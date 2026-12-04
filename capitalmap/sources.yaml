@@ -2,32 +2,44 @@
 # Run `python -m capmap check-feeds` to confirm each feed still answers before relying on it.
 # paywall: none = full text free; partial = metered or some articles locked (the script writer then
 # leans on the RSS summary and needs a second free source to confirm numbers).
+#
+# tier: how much the outlet's name is worth on screen, because every video shows its source.
+#   1 = original reporting by named reporters with editors and a corrections record
+#   2 = specialist trade press: reliable, but often written from the company's press release
+#   3 = press-release aggregators: fine for spotting deals, never cited on screen
+# writer.max_tier in config.yaml (default 2) decides which tiers can be drafted and cited.
 feeds:
   # --- US / SF ---
   - name: TechCrunch Venture
     url: https://techcrunch.com/category/venture/feed/
     region: US
     paywall: none
+    tier: 1
   - name: Crunchbase News
     url: https://news.crunchbase.com/feed/
     region: US
     paywall: none
+    tier: 1
   - name: StrictlyVC
     url: https://strictlyvc.com/feed/
     region: US
     paywall: none
+    tier: 2
   - name: AlleyWatch (NYC daily funding report)
     url: https://www.alleywatch.com/feed/
     region: US
     paywall: none
+    tier: 2
   - name: FinSMEs (global deal wire)
     url: https://www.finsmes.com/feed
     region: US/EU
     paywall: none
+    tier: 3
   - name: Fortune Term Sheet
     url: https://fortune.com/tag/term-sheet/feed/
     region: US
     paywall: partial
+    tier: 1
     enabled: false   # newsletter archive; enable if check-feeds shows it answering
 
   # --- Europe ---
@@ -35,26 +47,32 @@ feeds:
     url: https://tech.eu/feed/
     region: EU
     paywall: none
+    tier: 2
   - name: EU-Startups
     url: https://www.eu-startups.com/feed/
     region: EU
     paywall: none
+    tier: 2
   - name: Sifted
     url: https://sifted.eu/feed
     region: EU
     paywall: partial
+    tier: 1
   - name: UKTN
     url: https://www.uktech.news/feed
     region: EU
     paywall: none
+    tier: 2
   - name: Tech Funding News
     url: https://techfundingnews.com/feed/
     region: EU
     paywall: none
+    tier: 3
   - name: Silicon Canals
     url: https://siliconcanals.com/feed/
     region: EU
     paywall: none
+    tier: 3
 
 # Read these yourself; they're email-only, so they're not fetched. Forward a good story with
 # `python -m capmap add <url>` to put it in the inbox.

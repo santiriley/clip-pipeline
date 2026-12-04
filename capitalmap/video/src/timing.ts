@@ -1,7 +1,7 @@
 import { Episode, Scene, Word } from "./types";
 import { FPS } from "./theme";
 
-const WPS = 2.7; // narration speed estimate when there is no audio yet
+const WPS = 3.5; // narration speed estimate when there is no audio yet
 const PAD = 0.35; // breath between scenes, seconds
 
 export const sceneSeconds = (s: Scene): number => {

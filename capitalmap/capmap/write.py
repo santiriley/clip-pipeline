@@ -21,13 +21,18 @@ Accuracy is the brand. Every number, name, date and city must come from the sour
 investor's headquarters city, which you may take from general knowledge and must flag. If the text doesn't support a
 fact, leave it out. Never guess a valuation. "Reportedly" when the source says reported.
 
-Structure, 150 to 190 words of narration in total (60 to 75 seconds):
+Structure, 215 to 245 words of narration in total. The narrator reads about 3.5 words a second, and the video must
+run past 60 seconds (TikTok pays only on 60+), so do not go under 215 words:
 1. hook: one or two sentences, under 18 words, that make someone stop scrolling: the surprising number or contrast.
+   The source article's headline is on screen during the hook, so don't repeat it word for word.
 2. map: who raised, from where, how much, and who wrote the lead checks (the video shows arcs from each investor's city).
-3. deal: the round terms that matter and what the company actually does, in plain language.
+   Name one or two notable other investors if the text lists them.
+3. deal: the round terms that matter, what the company actually does in plain language, and one concrete customer
+   or use case if the text gives one.
 4. chart: only if the source text gives 3 or more comparable numbers (past rounds, valuations over time, revenue).
-   Otherwise omit this scene and the chart.
-5. take: one or two sentences on what the deal signals about the market. An opinion, clearly marked as one by its tone.
+   Otherwise omit this scene and the chart, and give the deal and take scenes the extra words.
+5. take: two or three sentences on what the deal signals about the market, ending on a line worth repeating.
+   An opinion, clearly marked as one by its tone.
 """
 
 
@@ -97,7 +102,7 @@ def pick(cfg, log=print) -> list[dict]:
     pool = [i for i in load_inbox(cfg) if i["status"] == "new" and datetime.fromisoformat(i["published"]) > since]
     if not pool:
         return []
-    listing = "\n".join(f"{i['id']} | {i['source']} ({i['region']}) | {i['title']} | {i['summary'][:200]}" for i in pool)
+    listing = "\n".join(f"{i['id']} | {i['source']} (tier {i.get('tier', 3)}, {i['region']}) | {i['title']} | {i['summary'][:200]}" for i in pool)
     n = w.get("stories_per_day", 3)
     msg = _client().messages.parse(
         model=w.get("model", "claude-opus-5-5"),
@@ -108,7 +113,8 @@ def pick(cfg, log=print) -> list[dict]:
             f"Here are today's funding headlines (id | source | title | summary). Pick the {n} best stories for Capital "
             "Map. Only deals by companies based in the US or Europe. Prefer: big or surprising rounds, well-known "
             "investors, a clear trend, a story that explains well on a map. Skip fund closes, acquisitions, layoffs, "
-            "and duplicates (the same deal from two outlets: pick the free, fuller source). Return ids from the list.\n\n"
+            "and duplicates (the same deal from two outlets: pick the tier 1 outlet, or the free, fuller one). "
+            "Every video shows its source on screen, so prefer tier 1. Return ids from the list.\n\n"
             + listing)}],
         output_format=Picks,
     )
@@ -211,10 +217,12 @@ def save_draft(cfg, ep: dict, review: dict) -> None:
     j, md = draft_paths(cfg, ep["id"])
     j.write_text(json.dumps({"episode": ep, "review": review}, indent=2))
     words = sum(len(s["narration"].split()) for s in ep["scenes"])
+    secs = sum(s.get("durationSec") or 0 for s in ep["scenes"]) or words / 3.5
+    short = " · **under 60s: TikTok won't pay on it, add words**" if secs < 60 else ""
     lines = [
         f"# {ep['company']['name']}: {ep['deal']['amount']} {ep['deal']['round']}",
         "",
-        f"Status: **{review['status']}** · {words} words (~{round(words / 2.7)}s) · [source]({ep['source']['url']}) ({ep['source']['name']})",
+        f"Status: **{review['status']}** · {words} words (~{round(secs)}s){short} · [source]({ep['source']['url']}) ({ep['source']['name']})",
         "",
         f"Why this one: {review['pick_reason']}",
         "",

@@ -34,6 +34,14 @@ export type Episode = {
   investors: Investor[];
   chart?: { title: string; points: ChartPoint[]; footnote?: string };
   take: string;
-  source: { name: string; url: string };
+  source: {
+    name: string;
+    url: string;
+    /** Screenshot of the article's headline area, path under public/. Shown as on-screen proof. */
+    shot?: string;
+    /** Fallback when no screenshot: the article's own title and date, drawn as a card. */
+    title?: string;
+    published?: string;
+  };
   scenes: Scene[];
 };

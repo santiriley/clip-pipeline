@@ -6,6 +6,7 @@ writer:
   stories_per_day: 3          # how many drafts land in your review queue each morning
   lookback_hours: 30
   regions: [US, EU]
+  max_tier: 2                 # only outlets of this tier or better are drafted and shown as the source (see sources.yaml)
 
 voice:
   provider: elevenlabs

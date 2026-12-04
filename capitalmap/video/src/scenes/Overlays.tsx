@@ -2,6 +2,7 @@ import React from "react";
 import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT, MONO } from "../theme";
 import { Episode } from "../types";
+import { SourceCard } from "./SourceCard";
 
 const pop = (frame: number, fps: number, delay = 0) =>
   spring({ frame: frame - delay, fps, config: { damping: 14, stiffness: 140 } });
@@ -37,6 +38,9 @@ export const Hook: React.FC<{ ep: Episode }> = ({ ep }) => {
             </span>
           );
         })}
+      </div>
+      <div style={{ position: "absolute", left: -70, right: -70, top: 0 }}>
+        <SourceCard ep={ep} top={ep.headline.length > 22 ? 330 : 240} />
       </div>
     </div>
   );

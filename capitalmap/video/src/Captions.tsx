@@ -1,5 +1,5 @@
 import React from "react";
-import { useCurrentFrame } from "remotion";
+import { interpolate, useCurrentFrame } from "remotion";
 import { C, FONT, FPS } from "./theme";
 import { Word } from "./types";
 
@@ -20,15 +20,23 @@ const chunks = (words: Word[]): number[][] => {
   return out;
 };
 
-/** Word-by-word captions in chunks of up to 4 words, current word in brand green. */
+/**
+ * Captions in steady chunks: a chunk appears once, stays put, and only the colour of the spoken word changes.
+ * The current word is the last one whose start has passed, so pauses between words never make the text jump.
+ */
 export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
   const t = useCurrentFrame() / FPS;
-  const idx = words.findIndex((w) => t >= w.start && t < w.end);
-  const cur = idx === -1 ? (t < (words[0]?.start ?? 0) ? -1 : words.length - 1) : idx;
+  let cur = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (words[i].start <= t) cur = i;
+    else break;
+  }
   if (cur < 0) return null;
   const group = chunks(words).find((g) => g.includes(cur)) ?? [cur];
   const start = group[0];
-  const chunk = group.map((i) => words[i]);
+  // Gentle fade-up when a new chunk appears; nothing moves after that.
+  const since = t - words[start].start;
+  const appear = interpolate(since, [0, 0.12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <div
       style={{
@@ -47,23 +55,21 @@ export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
         textAlign: "center",
         textTransform: "uppercase",
         letterSpacing: -1,
+        opacity: appear,
+        transform: `translateY(${(1 - appear) * 12}px)`,
       }}
     >
-      {chunk.map((w, i) => {
-        const active = start + i === cur;
-        return (
-          <span
-            key={start + i}
-            style={{
-              color: active ? C.money : C.text,
-              transform: active ? "scale(1.06)" : "none",
-              textShadow: "0 6px 0 rgba(0,0,0,0.55), 0 0 24px rgba(0,0,0,0.6)",
-            }}
-          >
-            {w.text}
-          </span>
-        );
-      })}
+      {group.map((i) => (
+        <span
+          key={i}
+          style={{
+            color: i === cur ? C.money : i < cur ? C.text : "rgba(242,246,251,0.55)",
+            textShadow: "0 6px 0 rgba(0,0,0,0.55), 0 0 24px rgba(0,0,0,0.6)",
+          }}
+        >
+          {words[i].text}
+        </span>
+      ))}
     </div>
   );
 };

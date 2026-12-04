@@ -55,6 +55,11 @@ def _taken(cfg) -> set[str]:
         return {r["scheduled_for"] for r in csv.DictReader(f) if r.get("scheduled_for")}
 
 
+def _report_length(ep: dict) -> None:
+    secs = sum(s.get("durationSec") or 0 for s in ep["scenes"])
+    log(f"  narration: {secs:.1f}s" + ("  (under 60s: TikTok won't pay on this one)" if secs < 60 else ""))
+
+
 def cmd_post(cfg, ep: dict, video: Path) -> None:
     sys.path.insert(0, str(REPO))
     from clipper.post import Postiz, build_body, build_caption, next_slot  # reuse the clip pipeline's client
@@ -122,20 +127,28 @@ def main() -> None:
         ep = write.load_draft(cfg, args.id)["episode"]
         if args.silent:
             ep = {**ep, "scenes": [{k: v for k, v in s.items() if k not in ("audio", "words", "durationSec")} for s in ep["scenes"]]}
+        if not ep["source"].get("shot") and not ep["source"].get("title"):
+            from .sourceshot import attach
+            ep = attach(cfg, ep, log)
         log(str(render(cfg, ep, log)))
     elif args.cmd == "sample":
         from .render import render
         from .tts import narrate
+        from .sourceshot import attach
         ep = json.loads((Path(cfg["render"]["video_dir"]) / "sample-episode.json").read_text())
         ep["id"] = "sample-" + ep["id"]
-        log(str(render(cfg, narrate(cfg, ep, log), log)))
+        ep = attach(cfg, narrate(cfg, ep, log), log)
+        _report_length(ep)
+        log(str(render(cfg, ep, log)))
     elif args.cmd == "make":
         from .render import render
         from .tts import narrate
         d = write.load_draft(cfg, args.id)
         if d["review"]["status"] != "approved":
             raise SystemExit(f"{args.id} is '{d['review']['status']}'. Approve it first: python -m capmap approve {args.id}")
-        ep = narrate(cfg, d["episode"], log)
+        from .sourceshot import attach
+        ep = attach(cfg, narrate(cfg, d["episode"], log), log)
+        _report_length(ep)
         write.save_draft(cfg, ep, d["review"])
         video = render(cfg, ep, log)
         cmd_post(cfg, ep, video)

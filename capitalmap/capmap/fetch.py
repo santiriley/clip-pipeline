@@ -46,7 +46,9 @@ def is_funding(title: str, keywords: list[str]) -> bool:
 
 
 def feeds(cfg) -> list[dict]:
-    return [f for f in cfg["sources"]["feeds"] if f.get("enabled", True)]
+    """Enabled feeds at or above the quality bar (writer.max_tier). Lower tiers never reach a draft."""
+    max_tier = cfg.get("writer", {}).get("max_tier", 2)
+    return [f for f in cfg["sources"]["feeds"] if f.get("enabled", True) and f.get("tier", 3) <= max_tier]
 
 
 def fetch(cfg, log=print) -> int:
@@ -77,6 +79,7 @@ def fetch(cfg, log=print) -> int:
                 "source": f["name"],
                 "region": f.get("region", ""),
                 "paywall": f.get("paywall", "none"),
+                "tier": f.get("tier", 3),
                 "published": _when(e).isoformat(),
                 "summary": _clean(e.get("summary", ""))[:1500],
                 "status": "new",
@@ -93,7 +96,7 @@ def fetch(cfg, log=print) -> int:
 def add_url(cfg, url: str, title: str = "") -> dict:
     items = load_inbox(cfg)
     item = {
-        "id": _id(url), "title": title or url, "url": url, "source": "manual", "region": "",
+        "id": _id(url), "title": title or url, "url": url, "source": "manual", "region": "", "tier": 1,
         "paywall": "none", "published": datetime.now(timezone.utc).isoformat(), "summary": "", "status": "new",
     }
     items = [i for i in items if i["id"] != item["id"]] + [item]
@@ -134,6 +137,6 @@ def check_feeds(cfg, log=print) -> None:
             n = len(parsed.entries)
             fund = sum(is_funding(_clean(e.get("title", "")), kw) for e in parsed.entries)
             state = "ok" if r.ok and n else f"HTTP {r.status_code}, {n} entries"
-            log(f"  {'on ' if f.get('enabled', True) else 'off'} {f['name']:<38} {state:<18} {fund}/{n} look like funding stories")
+            log(f"  {'on ' if f in feeds(cfg) else 'off'} tier {f.get('tier', 3)} {f['name']:<38} {state:<18} {fund}/{n} look like funding stories")
         except Exception as e:
-            log(f"  {'on ' if f.get('enabled', True) else 'off'} {f['name']:<38} FAILED: {e}")
+            log(f"  {'on ' if f in feeds(cfg) else 'off'} tier {f.get('tier', 3)} {f['name']:<38} FAILED: {e}")
