@@ -2,6 +2,7 @@
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -13,7 +14,10 @@ def render(cfg, ep: dict, log=print) -> Path:
     props = cfg["work_dir"] / "episodes" / f"{ep['id']}.json"
     props.write_text(json.dumps(ep, indent=2))
     out = cfg["work_dir"] / "videos" / f"{ep['id']}.mp4"
-    cmd = ["npx", "remotion", "render", "CapitalMap", str(out), f"--props={props}"]
+    # A long frame timeout survives a slow or throttled machine; caffeinate keeps a Mac awake for the whole render.
+    cmd = ["npx", "remotion", "render", "CapitalMap", str(out), f"--props={props}", "--timeout=120000"]
+    if sys.platform == "darwin" and shutil.which("caffeinate"):
+        cmd = ["caffeinate", "-dims", *cmd]
     if cfg["render"].get("browser_executable"):
         cmd.append(f"--browser-executable={cfg['render']['browser_executable']}")
     if not shutil.which("npx"):

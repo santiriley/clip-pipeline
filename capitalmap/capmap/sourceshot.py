@@ -14,6 +14,9 @@ from bs4 import BeautifulSoup
 
 from .config import user_agent
 
+# Wire/stock agency photos: usually generic (a keyboard with a $ key) and licensed per use, so no inset.
+STOCK = re.compile(r"getty|shutterstock|istock|alamy|adobestock|reuters|apnews|/ap-photo|dreamstime|123rf", re.I)
+
 EXT = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "image/gif": ".gif", "image/svg+xml": ".svg"}
 
 
@@ -60,6 +63,9 @@ def metadata(cfg, url: str) -> dict:
     if not soup:
         return {}
     title = _meta(soup, "og:title", "twitter:title") or (soup.title.string.strip() if soup.title and soup.title.string else "")
+    # Many outlets append their name to og:title ("... | TechCrunch"); the card already shows the outlet.
+    site = _meta(soup, "og:site_name")
+    title = re.sub(r"\s+[|\u2013\u2014-]\s+[^|\u2013\u2014-]{2,40}$", "", title) if re.search(r"\s[|\u2013\u2014-]\s", title) and (not site or title.rstrip().lower().endswith(site.lower()) or "|" in title) else title
     date = _meta(soup, "article:published_time", "og:published_time", "date", "parsely-pub-date")
     m = re.match(r"(\d{4})-(\d{2})-(\d{2})", date or "")
     if m:
@@ -68,7 +74,7 @@ def metadata(cfg, url: str) -> dict:
     return {
         "title": title,
         "published": date,
-        "site": _meta(soup, "og:site_name"),
+        "site": site,
         "image": urljoin(final, image) if image else "",
         "image_alt": _meta(soup, "og:image:alt", "twitter:image:alt"),
         "icon": _icon(soup, final),
@@ -112,7 +118,11 @@ def attach(cfg, ep: dict, log=print) -> dict:
 
     if (p := download(cfg, meta.get("icon", ""), folder / "outlet")):
         src["logo"] = rel(p)
-    if cfg["render"].get("media_inset", True) and (p := download(cfg, meta.get("image", ""), folder / "image", 5000)):
+    image = meta.get("image", "")
+    if STOCK.search(image):
+        log(f"  skipped stock photo for the inset: {image}")
+        image = ""
+    if cfg["render"].get("media_inset", True) and (p := download(cfg, image, folder / "image", 5000)):
         src["image"] = rel(p)
         log(f"  media inset: {meta['image']}")
     else:

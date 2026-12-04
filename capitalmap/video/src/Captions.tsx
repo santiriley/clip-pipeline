@@ -29,10 +29,21 @@ const chunks = (words: Word[]): number[][] => {
   return out;
 };
 
-const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9$%.]/g, "").replace(/\.$/, "");
+const norm = (t: string) =>
+  t.toLowerCase().replace(/['’]s$/, "").replace(/[^a-z0-9$%.]/g, "").replace(/\.$/, "");
+
+// The narration spells numbers out ("three billion"), so number words count as keywords too.
+const NUMBER_WORDS = new Set(
+  ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen " +
+    "eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million billion trillion " +
+    "percent half double triple tripled doubled").split(" "),
+);
 
 /** Money, numbers and the story's names are keywords, coloured red like a news ticker. */
-const isKey = (text: string, keys: Set<string>) => /[$€£]|\d/.test(text) || keys.has(norm(text));
+const isKey = (text: string, keys: Set<string>) => {
+  const n = norm(text);
+  return /[$€£]|\d/.test(text) || keys.has(n) || NUMBER_WORDS.has(n) || n.split("-").some((p) => NUMBER_WORDS.has(p));
+};
 
 /**
  * One line of captions at the top of the frame. A line appears once and stays put; words fade in as they are

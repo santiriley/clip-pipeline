@@ -53,7 +53,7 @@ export const Chart: React.FC<{ ep: Episode }> = ({ ep }) => {
   if (!ep.chart) return null;
   const pts = ep.chart.points;
   const max = Math.max(...pts.map((p) => p.value));
-  const top = 560;
+  const top = 600;
   const bottom = 1180;
   const left = 110;
   const right = 1080 - 110;
@@ -61,7 +61,7 @@ export const Chart: React.FC<{ ep: Episode }> = ({ ep }) => {
   const bw = slot * 0.62;
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: FONT, color: C.text }}>
-      <div style={{ position: "absolute", left: 70, right: 70, top: 370, fontWeight: 900, fontSize: 62, lineHeight: 1.05 }}>{ep.chart.title}</div>
+      <div style={{ position: "absolute", left: 70, right: 70, top: 410, fontWeight: 900, fontSize: 62, lineHeight: 1.05 }}>{ep.chart.title}</div>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         <line x1={left - 20} x2={right + 20} y1={bottom} y2={bottom} stroke={C.muted} strokeOpacity={0.5} strokeWidth={3} />
         {pts.map((p, i) => {

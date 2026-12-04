@@ -83,7 +83,7 @@ export const HeadlineCard: React.FC<{ ep: Episode; words: Word[]; top: number; d
             </span>
           ))}
         </div>
-        <div style={{ marginTop: 16, fontFamily: MONO, fontSize: 18, color: "#8A8A8A" }}>Headline as published · capitalmap card</div>
+        <div style={{ marginTop: 16, fontFamily: MONO, fontSize: 18, color: "#8A8A8A" }}>Headline as published</div>
       </div>
     </div>
   );
