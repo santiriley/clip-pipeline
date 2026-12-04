@@ -21,8 +21,8 @@ Accuracy is the brand. Every number, name, date and city must come from the sour
 investor's headquarters city, which you may take from general knowledge and must flag. If the text doesn't support a
 fact, leave it out. Never guess a valuation. "Reportedly" when the source says reported.
 
-Structure, 175 to 200 words of narration in total. The narrator reads about 2.7 words a second, and the video must
-land between 62 and 80 seconds (TikTok pays only on 60+; longer loses viewers), so stay inside that range:
+Structure, 160 to 185 words of narration in total. The narrator reads about 2.5 words a second, and the video must
+land between 62 and 78 seconds (TikTok pays only on 60+; longer loses viewers), so stay inside that range:
 1. hook: one or two sentences, under 18 words, that make someone stop scrolling: the surprising number or contrast.
    The source article's headline is on screen during the hook, so don't repeat it word for word.
 2. map: who raised, from where, how much, and who wrote the lead checks (the video shows arcs from each investor's city).
@@ -217,7 +217,7 @@ def save_draft(cfg, ep: dict, review: dict) -> None:
     j, md = draft_paths(cfg, ep["id"])
     j.write_text(json.dumps({"episode": ep, "review": review}, indent=2))
     words = sum(len(s["narration"].split()) for s in ep["scenes"])
-    secs = sum(s.get("durationSec") or 0 for s in ep["scenes"]) or words / 2.7
+    secs = sum(s.get("durationSec") or 0 for s in ep["scenes"]) or words / 2.5
     short = " · **under 60s: TikTok won't pay on it, add words**" if secs < 60 else ""
     lines = [
         f"# {ep['company']['name']}: {ep['deal']['amount']} {ep['deal']['round']}",

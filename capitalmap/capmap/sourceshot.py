@@ -20,6 +20,16 @@ CLEAN_JS = r"""
     const r = el.getBoundingClientRect();
     if (r.top <= 2 && r.height < 140) { el.style.position = 'relative'; } else { kill(el); }
   }
+  // Photos and ads push the headline down on phones; hide them so logo, date, byline and headline sit together.
+  document.querySelectorAll('img, picture, figure, video, svg[class*="illustration" i], aside, [class*="advert" i], [id*="advert" i], [class*="ad-slot" i], [class*="ad-unit" i], [class*="ad-container" i], [id^="ad-" i], [class^="ad-" i], [class*=" ad-" i], [class*="sponsor" i], [class*="credit" i]').forEach((el) => {
+    if (el.closest('header') && (el.tagName === 'IMG' || el.tagName === 'svg' || el.tagName === 'SVG')) return; // keep the logo
+    el.style.display = 'none';
+  });
+  for (const el of document.querySelectorAll('body *')) {
+    if (/^\s*advertisement\s*$/i.test(el.textContent || '') && el.children.length === 0) {
+      (el.parentElement || el).style.display = 'none';
+    }
+  }
   document.documentElement.style.overflow = 'auto';
   document.body.style.overflow = 'auto';
 }
@@ -101,9 +111,9 @@ def screenshot(url: str, out: Path) -> bool:
                 b.close()
                 return False
             # From the top of the page (logo) through the headline and the byline/date under it.
-            bottom = h["bottom"] + 110
+            bottom = h["bottom"] + 50
             top = 0 if h["top"] < 700 else h["top"] - 260  # skip a tall hero image above the headline
-            pg.screenshot(path=str(out), full_page=True, clip={"x": 0, "y": top, "width": 430, "height": min(900, bottom - top)})
+            pg.screenshot(path=str(out), full_page=True, clip={"x": 0, "y": top, "width": 430, "height": min(820, bottom - top)})
             b.close()
             return out.exists()
     except Exception:

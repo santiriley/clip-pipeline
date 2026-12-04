@@ -32,7 +32,7 @@ export const SourceCard: React.FC<{ ep: Episode; delay?: number; top?: number }>
         }}
       >
         {src.shot ? (
-          <Img src={staticFile(src.shot)} style={{ width: "100%", display: "block", maxHeight: 580, objectFit: "cover", objectPosition: "top" }} />
+          <Img src={staticFile(src.shot)} style={{ width: "100%", display: "block", maxHeight: 600, objectFit: "contain", objectPosition: "top", background: "#FFFFFF" }} />
         ) : (
           <div style={{ padding: "34px 38px", color: "#111" }}>
             <div style={{ fontFamily: MONO, fontSize: 26, color: "#666", letterSpacing: 2 }}>{src.name.toUpperCase()}</div>

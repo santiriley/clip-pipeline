@@ -68,30 +68,30 @@
   "take": "Training gets the headlines. Inference is the bill that never stops, and investors are paying up to own it.",
   "source": {
     "name": "TechCrunch",
-    "url": "https://finance.yahoo.com/technology/ai/articles/inference-startup-baseten-raises-3b-234946840.html",
+    "url": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/",
     "title": "Inference startup Baseten raises $3B at $30B valuation",
     "published": "Dec 3, 2026"
   },
   "scenes": [
     {
       "kind": "hook",
-      "narration": "Fifteen months ago, this company was worth two billion dollars. This week, investors priced it at thirty billion. Here's who's paying, and why."
+      "narration": "Fifteen months ago, this company was worth two billion dollars. This week, investors priced it at thirty billion."
     },
     {
       "kind": "map",
-      "narration": "Baseten, out of San Francisco, just raised a three billion dollar Series G. The lead checks came from Sands Capital in Virginia, and Altimeter, just down the road in Menlo Park. Other backers include Nvidia, CapitalG, IVP and Greylock."
+      "narration": "Baseten, out of San Francisco, just raised a three billion dollar Series G. Sands Capital in Virginia and Altimeter in Menlo Park led it, with Nvidia, CapitalG and Greylock also on the cap table."
     },
     {
       "kind": "deal",
-      "narration": "The money came in two tranches, priced at twenty six and thirty billion dollars. So what does Baseten actually do? It doesn't build AI models. It runs them. When a company ships an AI feature, every answer has to be computed somewhere. Canva, Coinbase and HubSpot use Baseten to do that fast and cheap in production, and to keep control of what it costs."
+      "narration": "It came in two tranches, at twenty six and thirty billion. Baseten doesn't build AI models. It runs them. Canva, Coinbase and HubSpot use it to serve their models fast and cheap, and to control what that costs."
     },
     {
       "kind": "chart",
-      "narration": "Now look at the climb. Two billion in September 2025. Five billion in January. Thirteen billion in June. Thirty billion now. That's about fourteen times in fifteen months. And the company says its annual revenue run rate has tripled."
+      "narration": "Look at the climb. Two billion in September 2025. Five in January. Thirteen in June. Thirty now. About fourteen times in fifteen months, and the company says its revenue run rate has tripled."
     },
     {
       "kind": "take",
-      "narration": "Here's the read. Training models gets the headlines, but inference is the bill that never stops. Every prompt, every agent, every API call runs somewhere, and someone gets paid each time. Investors are paying up to own that toll road. Follow for one deal a day, mapped."
+      "narration": "Here's the read. Training gets the headlines, but inference is the bill that never stops. Every prompt and every agent runs somewhere, and investors are paying up to own that toll road. Follow for one deal a day, mapped."
     }
   ]
 }
