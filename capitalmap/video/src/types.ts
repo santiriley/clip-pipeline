@@ -1,0 +1,39 @@
+export type City = { name: string; lat: number; lon: number };
+
+export type Investor = { name: string; city: City; lead: boolean };
+
+export type Word = { text: string; start: number; end: number };
+
+export type SceneKind = "hook" | "map" | "deal" | "chart" | "take";
+
+export type Scene = {
+  kind: SceneKind;
+  narration: string;
+  /** Path under public/, e.g. "episodes/2026-12-04-baseten/0.mp3". Optional: silent preview without it. */
+  audio?: string;
+  /** Seconds. Filled from the audio length by the TTS step; estimated from word count otherwise. */
+  durationSec?: number;
+  /** Word timings in seconds, relative to the scene start. Filled by the TTS step. */
+  words?: Word[];
+};
+
+export type ChartPoint = { label: string; value: number; display: string; highlight?: boolean };
+
+export type Episode = {
+  id: string;
+  date: string; // display date, e.g. "Dec 4, 2026"
+  kicker: string; // e.g. "SERIES G · AI INFRASTRUCTURE"
+  headline: string; // hook card text
+  company: { name: string; what: string; city: City };
+  deal: {
+    amount: string; // "$3B"
+    amountValue: number; // 3000 (in $M) for the count-up
+    round: string; // "Series G"
+    valuation?: string; // "$30B"
+  };
+  investors: Investor[];
+  chart?: { title: string; points: ChartPoint[]; footnote?: string };
+  take: string;
+  source: { name: string; url: string };
+  scenes: Scene[];
+};

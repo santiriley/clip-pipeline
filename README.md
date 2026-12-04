@@ -1,5 +1,7 @@
 # clip-pipeline
 
+> Also here: [`capitalmap/`](capitalmap/README.md), a daily animated-map explainer of SF, US and European venture deals (news in, narrated 9:16 video out, Postiz draft for review).
+
 Long video in, vertical captioned clips out, scheduled to TikTok, YouTube Shorts and Instagram Reels.
 
 ```

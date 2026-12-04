@@ -1,0 +1,139 @@
+"""Capital Map CLI. Run from the capitalmap/ folder.
+
+  python -m capmap check-feeds        # which news feeds answer, and how many funding stories each has
+  python -m capmap fetch              # pull new funding stories into data/inbox.jsonl
+  python -m capmap add URL            # put one story you found yourself in the inbox
+  python -m capmap draft              # pick today's best stories and write episode drafts
+  python -m capmap daily              # fetch + draft (what the morning schedule runs)
+  python -m capmap list               # drafts and their status
+  python -m capmap show ID            # rewrite the review file after you edit a draft's JSON
+  python -m capmap approve ID         # mark a draft ready
+  python -m capmap reject ID
+  python -m capmap make ID            # approved draft -> narration -> video -> Postiz draft
+  python -m capmap render ID --silent # preview a video without narration (no ElevenLabs needed)
+"""
+import argparse
+import csv
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+from . import config, fetch, write
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+def log(msg: str) -> None:
+    print(msg, flush=True)
+
+
+def _set_status(cfg, ep_id: str, status: str) -> dict:
+    d = write.load_draft(cfg, ep_id)
+    d["review"]["status"] = status
+    write.save_draft(cfg, d["episode"], d["review"])
+    return d
+
+
+def _ledger(cfg, row: dict) -> None:
+    p = cfg["work_dir"] / "ledger.csv"
+    fields = ["logged_at", "episode", "video", "scheduled_for", "postiz_post_ids", "status"]
+    new = not p.exists()
+    with p.open("a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        if new:
+            w.writeheader()
+        w.writerow({"logged_at": datetime.now().isoformat(timespec="seconds"), **row})
+
+
+def _taken(cfg) -> set[str]:
+    p = cfg["work_dir"] / "ledger.csv"
+    if not p.exists():
+        return set()
+    with p.open() as f:
+        return {r["scheduled_for"] for r in csv.DictReader(f) if r.get("scheduled_for")}
+
+
+def cmd_post(cfg, ep: dict, video: Path) -> None:
+    sys.path.insert(0, str(REPO))
+    from clipper.post import Postiz, build_body, build_caption, next_slot  # reuse the clip pipeline's client
+
+    posting = cfg["posting"]
+    api = Postiz(posting["api_url"], posting["api_key"])
+    title = f"{ep['company']['name']} raised {ep['deal']['amount']}. Here's who wrote the checks."
+    caption = build_caption(f"{ep['headline']}. Source: {ep['source']['name']}.", posting)
+    when = next_slot(posting.get("slots", ["19:30"]), posting.get("timezone", "UTC"), _taken(cfg))
+    media = api.upload(video)
+    res = api.create(build_body(media, caption, title, when, posting))
+    ids = ",".join(str(r.get("postId")) for r in res) if isinstance(res, list) else str(res)
+    _ledger(cfg, {"episode": ep["id"], "video": str(video), "scheduled_for": when.isoformat(), "postiz_post_ids": ids,
+                  "status": posting.get("mode", "draft")})
+    log(f"  Postiz {posting.get('mode', 'draft')} for {when:%a %b %d %H:%M} ({ids})")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(prog="capmap", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config", default=None)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("check-feeds", "fetch", "draft", "daily", "list"):
+        sub.add_parser(name)
+    a = sub.add_parser("add")
+    a.add_argument("url")
+    a.add_argument("--title", default="")
+    for name in ("show", "approve", "reject", "make"):
+        sub.add_parser(name).add_argument("id")
+    r = sub.add_parser("render")
+    r.add_argument("id")
+    r.add_argument("--silent", action="store_true", help="skip narration; captions use estimated timing")
+    args = ap.parse_args()
+    cfg = config.load(args.config)
+
+    if args.cmd == "check-feeds":
+        fetch.check_feeds(cfg, log)
+    elif args.cmd == "fetch":
+        log(f"{fetch.fetch(cfg, log)} new funding stories")
+    elif args.cmd == "add":
+        log(f"added {fetch.add_url(cfg, args.url, args.title)['id']}")
+    elif args.cmd in ("draft", "daily"):
+        if args.cmd == "daily":
+            fetch.fetch(cfg, log)
+        eps = write.draft_day(cfg, log)
+        for ep in eps:
+            log(f"draft ready: {cfg['work_dir'] / 'drafts' / (ep['id'] + '.md')}")
+        if not eps:
+            log("no drafts today")
+    elif args.cmd == "list":
+        for j in sorted((cfg["work_dir"] / "drafts").glob("*.json"), reverse=True):
+            d = json.loads(j.read_text())
+            e = d["episode"]
+            log(f"{d['review']['status']:<9} {e['id']:<40} {e['deal']['amount']:>7} {e['deal']['round']}")
+    elif args.cmd == "show":
+        d = write.load_draft(cfg, args.id)
+        write.save_draft(cfg, d["episode"], d["review"])
+        log(str(write.draft_paths(cfg, args.id)[1]))
+    elif args.cmd == "approve":
+        _set_status(cfg, args.id, "approved")
+        log(f"approved. Next: python -m capmap make {args.id}")
+    elif args.cmd == "reject":
+        _set_status(cfg, args.id, "rejected")
+    elif args.cmd == "render":
+        from .render import render
+        ep = write.load_draft(cfg, args.id)["episode"]
+        if args.silent:
+            ep = {**ep, "scenes": [{k: v for k, v in s.items() if k not in ("audio", "words", "durationSec")} for s in ep["scenes"]]}
+        log(str(render(cfg, ep, log)))
+    elif args.cmd == "make":
+        from .render import render
+        from .tts import narrate
+        d = write.load_draft(cfg, args.id)
+        if d["review"]["status"] != "approved":
+            raise SystemExit(f"{args.id} is '{d['review']['status']}'. Approve it first: python -m capmap approve {args.id}")
+        ep = narrate(cfg, d["episode"], log)
+        write.save_draft(cfg, ep, d["review"])
+        video = render(cfg, ep, log)
+        cmd_post(cfg, ep, video)
+        _set_status(cfg, args.id, "posted")
+
+
+if __name__ == "__main__":
+    main()
