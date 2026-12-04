@@ -13,6 +13,8 @@ export type Scene = {
   audio?: string;
   /** Seconds. Filled from the audio length by the TTS step; estimated from word count otherwise. */
   durationSec?: number;
+  /** Seconds of silence to skip at the start of the audio file. Filled by the TTS step. */
+  audioOffsetSec?: number;
   /** Word timings in seconds, relative to the scene start. Filled by the TTS step. */
   words?: Word[];
 };

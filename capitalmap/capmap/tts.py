@@ -66,7 +66,17 @@ def narrate(cfg, ep: dict, log=print) -> dict:
         f.write_bytes(base64.b64decode(data["audio_base64"]))
         words = words_from_alignment(data.get("alignment") or {"characters": [], "character_start_times_seconds": [], "character_end_times_seconds": []})
         s["audio"] = f"episodes/{ep['id']}/{i}.mp3"
-        s["words"] = words
-        s["durationSec"] = duration(f) or (words[-1]["end"] if words else 0)
-        log(f"  scene {i} ({s['kind']}): {s['durationSec']:.1f}s")
+        file_len = duration(f)
+        if words:
+            # Cut the silence ElevenLabs leaves before the first and after the last word.
+            lead = max(0.0, words[0]["start"] - 0.08)
+            s["audioOffsetSec"] = round(lead, 3)
+            s["words"] = [{**w, "start": w["start"] - lead, "end": w["end"] - lead} for w in words]
+            s["durationSec"] = round(words[-1]["end"] - lead + 0.15, 3)
+        else:
+            s["audioOffsetSec"] = 0
+            s["words"] = []
+            s["durationSec"] = file_len
+        n = len(s["narration"].split())
+        log(f"  scene {i} ({s['kind']}): {s['durationSec']:.1f}s spoken ({n / max(s['durationSec'], 0.1):.1f} words/s; file {file_len:.1f}s)")
     return ep

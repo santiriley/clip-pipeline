@@ -8,20 +8,38 @@ from bs4 import BeautifulSoup
 
 from .config import user_agent
 
-# Pop-ups that cover headlines: cookie banners, paywall modals, newsletter prompts, sticky nav.
+# Pop-ups that cover headlines: cookie banners, paywall modals, newsletter prompts. A fixed or sticky bar at the very
+# top is usually the outlet's logo header, so it's pinned in place rather than removed.
 CLEAN_JS = r"""
 () => {
   const kill = (el) => { try { el.remove(); } catch (e) {} };
-  document.querySelectorAll('[id*="cookie" i],[class*="cookie" i],[id*="consent" i],[class*="consent" i],[class*="paywall" i],[id*="paywall" i],[class*="modal" i],[class*="newsletter" i],[aria-modal="true"],iframe').forEach(kill);
+  document.querySelectorAll('[id*="cookie" i],[class*="cookie" i],[id*="consent" i],[class*="consent" i],[class*="paywall" i],[id*="paywall" i],[class*="modal" i],[class*="newsletter" i],[class*="popup" i],[aria-modal="true"],iframe').forEach(kill);
   for (const el of document.querySelectorAll('body *')) {
     const cs = getComputedStyle(el);
-    if ((cs.position === 'fixed' || cs.position === 'sticky') && el.tagName !== 'H1') kill(el);
+    if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+    const r = el.getBoundingClientRect();
+    if (r.top <= 2 && r.height < 140) { el.style.position = 'relative'; } else { kill(el); }
   }
   document.documentElement.style.overflow = 'auto';
   document.body.style.overflow = 'auto';
 }
 """
 
+# The article's main headline: the biggest-type h1/h2 in the top part of the page.
+HEADLINE_JS = r"""
+() => {
+  let best = null, size = 0;
+  for (const el of document.querySelectorAll('h1, h2')) {
+    const r = el.getBoundingClientRect();
+    if (r.height < 20 || r.width < 150 || r.top + window.scrollY > 2200) continue;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    if (fs > size) { size = fs; best = el; }
+  }
+  if (!best) return null;
+  const r = best.getBoundingClientRect();
+  return { top: r.top + window.scrollY, bottom: r.bottom + window.scrollY };
+}
+"""
 
 def metadata(cfg, url: str) -> dict:
     """Title, outlet and publish date from the page's own meta tags."""
@@ -59,7 +77,10 @@ def _launch(p):
 
 
 def screenshot(url: str, out: Path) -> bool:
-    """Headline + byline area of the article, 2x for sharp text. Needs `pip install playwright && playwright install chromium`."""
+    """The top of the article as a phone shows it: outlet logo, headline, byline and date, edge to edge.
+
+    Needs Playwright (pip install playwright); it uses your Google Chrome, or `playwright install chromium`.
+    """
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
@@ -67,23 +88,22 @@ def screenshot(url: str, out: Path) -> bool:
     try:
         with sync_playwright() as p:
             b = _launch(p)
-            pg = b.new_page(viewport={"width": 900, "height": 1400}, device_scale_factor=2,
-                            user_agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+            pg = b.new_page(
+                viewport={"width": 430, "height": 932}, device_scale_factor=3, is_mobile=True, has_touch=True,
+                user_agent="Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+            )
             pg.goto(url, wait_until="domcontentloaded", timeout=45000)
             pg.wait_for_timeout(2500)
             pg.evaluate(CLEAN_JS)
-            h1 = pg.query_selector("article h1") or pg.query_selector("main h1") or pg.query_selector("h1")
-            if not h1:
-                b.close()
-                return False
-            h1.scroll_into_view_if_needed()
             pg.wait_for_timeout(300)
-            box = h1.bounding_box()
-            if not box or box["height"] < 20:
+            h = pg.evaluate(HEADLINE_JS)
+            if not h:
                 b.close()
                 return False
-            top = max(0, box["y"] - 90)
-            pg.screenshot(path=str(out), clip={"x": 0, "y": top, "width": 900, "height": min(480, box["height"] + 230)})
+            # From the top of the page (logo) through the headline and the byline/date under it.
+            bottom = h["bottom"] + 110
+            top = 0 if h["top"] < 700 else h["top"] - 260  # skip a tall hero image above the headline
+            pg.screenshot(path=str(out), full_page=True, clip={"x": 0, "y": top, "width": 430, "height": min(900, bottom - top)})
             b.close()
             return out.exists()
     except Exception:

@@ -57,7 +57,8 @@ def _taken(cfg) -> set[str]:
 
 def _report_length(ep: dict) -> None:
     secs = sum(s.get("durationSec") or 0 for s in ep["scenes"])
-    log(f"  narration: {secs:.1f}s" + ("  (under 60s: TikTok won't pay on this one)" if secs < 60 else ""))
+    note = "  (under 60s: TikTok won't pay on this one)" if secs < 60 else "  (over 80s: trim it, viewers drop off)" if secs > 80 else ""
+    log(f"  narration: {secs:.1f}s{note}")
 
 
 def cmd_post(cfg, ep: dict, video: Path) -> None:

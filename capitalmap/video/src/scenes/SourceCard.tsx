@@ -14,8 +14,8 @@ export const SourceCard: React.FC<{ ep: Episode; delay?: number; top?: number }>
     <div
       style={{
         position: "absolute",
-        left: 90,
-        right: 90,
+        left: 150,
+        right: 150,
         top,
         opacity: s,
         transform: `translateY(${(1 - s) * 80}px) rotate(${-1.5 * s}deg)`,
@@ -32,7 +32,7 @@ export const SourceCard: React.FC<{ ep: Episode; delay?: number; top?: number }>
         }}
       >
         {src.shot ? (
-          <Img src={staticFile(src.shot)} style={{ width: "100%", display: "block", maxHeight: 520, objectFit: "cover", objectPosition: "top" }} />
+          <Img src={staticFile(src.shot)} style={{ width: "100%", display: "block", maxHeight: 580, objectFit: "cover", objectPosition: "top" }} />
         ) : (
           <div style={{ padding: "34px 38px", color: "#111" }}>
             <div style={{ fontFamily: MONO, fontSize: 26, color: "#666", letterSpacing: 2 }}>{src.name.toUpperCase()}</div>
@@ -40,10 +40,6 @@ export const SourceCard: React.FC<{ ep: Episode; delay?: number; top?: number }>
             {src.published && <div style={{ marginTop: 16, fontSize: 28, color: "#666" }}>{src.published}</div>}
           </div>
         )}
-      </div>
-      <div style={{ marginTop: 18, display: "flex", alignItems: "center", gap: 12, fontFamily: MONO, fontSize: 26, color: C.muted }}>
-        <span style={{ color: C.money, fontWeight: 700 }}>SOURCE</span>
-        <span>{src.name}{src.published ? ` · ${src.published}` : ""}</span>
       </div>
     </div>
   );

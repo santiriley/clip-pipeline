@@ -69,7 +69,7 @@ export const CapitalMap: React.FC<Episode> = (ep) => {
         return (
           <Sequence key={index} from={from} durationInFrames={last ? total - from : frames} layout="none">
             {O && <O ep={ep} />}
-            {scene.audio && <Audio src={staticFile(scene.audio)} />}
+            {scene.audio && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} />}
             <Captions words={sceneWords(scene)} />
           </Sequence>
         );
