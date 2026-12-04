@@ -26,7 +26,15 @@ export type Episode = {
   date: string; // display date, e.g. "Dec 4, 2026"
   kicker: string; // e.g. "SERIES G · AI INFRASTRUCTURE"
   headline: string; // hook card text
-  company: { name: string; what: string; city: City };
+  company: {
+    name: string;
+    what: string;
+    city: City;
+    /** Company website domain, e.g. "baseten.co". Used to fetch its logo for the map callout. */
+    site?: string;
+    /** Company logo, path under public/. Filled by the source step. */
+    logo?: string;
+  };
   deal: {
     amount: string; // "$3B"
     amountValue: number; // 3000 (in $M) for the count-up
@@ -39,11 +47,15 @@ export type Episode = {
   source: {
     name: string;
     url: string;
-    /** Screenshot of the article's headline area, path under public/. Shown as on-screen proof. */
-    shot?: string;
-    /** Fallback when no screenshot: the article's own title and date, drawn as a card. */
+    /** The article's own headline and date, exactly as published. Drawn as the headline card. */
     title?: string;
     published?: string;
+    /** The outlet's own logo/icon, path under public/. Drawn in the headline card's header. */
+    logo?: string;
+    /** The article's lead image (og:image), path under public/. Shown as the labeled media inset. */
+    image?: string;
+    /** Label over the media inset, e.g. "BASETEN CEO TUHIN SRIVASTAVA". Defaults to the company name. */
+    imageLabel?: string;
   };
   scenes: Scene[];
 };

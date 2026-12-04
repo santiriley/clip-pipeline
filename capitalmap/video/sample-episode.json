@@ -10,7 +10,8 @@
       "name": "San Francisco",
       "lat": 37.7749,
       "lon": -122.4194
-    }
+    },
+    "site": "baseten.co"
   },
   "deal": {
     "amount": "$3B",

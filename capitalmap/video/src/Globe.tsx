@@ -1,33 +1,90 @@
 import React, { useMemo } from "react";
-import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
-import { BORDERS, LAND, US_STATES, ll } from "./geo";
-import { C, FONT, W } from "./theme";
+import { geoDistance, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
+import { staticFile } from "remotion";
+import { Earth } from "./Earth";
+import { Flag, hasFlag } from "./Flags";
+import { BORDERS, US_STATES, countryOf, ll } from "./geo";
+import { C, MONO, W } from "./theme";
 import { City, Investor } from "./types";
 
 type Props = {
   center: [number, number];
   R: number;
   cy?: number;
-  company?: { name: string; city: City };
+  company?: { name: string; what: string; city: City; logo?: string };
   investors?: Investor[];
   /** 0..1 per investor: how much of each arc is drawn. */
   arcs?: number[];
-  labels?: boolean;
+  /** 0..1: how visible the pins, flags and tags are. */
+  labels?: number;
+  /** 0..1: the company callout card. */
+  callout?: number;
   pulse?: number; // frame counter for the company pulse
   dim?: number; // 0..1 darken overlay
 };
 
-const GRAT = geoGraticule10();
+const H = 1920;
 
-export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = true, pulse = 0, dim = 0 }) => {
+/** Black name tag over a white place tag, monospace caps, like a newsroom map. */
+const Tag: React.FC<{ x: number; y: number; name: string; place: string; anchor: "start" | "middle" | "end"; accent: string }> = ({
+  x,
+  y,
+  name,
+  place,
+  anchor,
+  accent,
+}) => {
+  const fs1 = 26;
+  const fs2 = 21;
+  const w1 = name.length * fs1 * 0.62 + 28;
+  const w2 = place.length * fs2 * 0.62 + 22;
+  const left = (w: number) => (anchor === "start" ? x : anchor === "end" ? x - w : x - w / 2);
+  return (
+    <g fontFamily={MONO} fontWeight={800}>
+      <rect x={left(w1)} y={y} width={w1} height={fs1 + 16} fill="#0A0A0A" />
+      <rect x={left(w1)} y={y} width={6} height={fs1 + 16} fill={accent} />
+      <text x={left(w1) + w1 / 2 + 3} y={y + fs1 + 3} textAnchor="middle" fontSize={fs1} fill="#FFFFFF" letterSpacing={1}>
+        {name.toUpperCase()}
+      </text>
+      <rect x={left(w2)} y={y + fs1 + 16} width={w2} height={fs2 + 12} fill="#F4F4F0" />
+      <text x={left(w2) + w2 / 2} y={y + fs1 + 16 + fs2 + 3} textAnchor="middle" fontSize={fs2} fill="#111111">
+        {place.toUpperCase()}
+      </text>
+    </g>
+  );
+};
+
+/** Map pin: a white teardrop with a coloured core, point at (x, y). */
+const Pin: React.FC<{ x: number; y: number; color: string; s?: number }> = ({ x, y, color, s = 1 }) => (
+  <g transform={`translate(${x},${y}) scale(${s})`}>
+    <path d="M0,0 C-6,-12 -16,-20 -16,-32 A16,16 0 1 1 16,-32 C16,-20 6,-12 0,0 Z" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth={2} />
+    <circle cx={0} cy={-32} r={7} fill={color} />
+  </g>
+);
+
+export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0 }) => {
   const proj = useMemo(
     () => geoOrthographic().scale(R).translate([W / 2, cy]).rotate([-center[0], -center[1]]).clipAngle(90).precision(0.3),
     [R, cy, center[0], center[1]],
   );
   const path = geoPath(proj);
   const visible = (c: City) => geoDistance(center, ll(c)) < Math.PI / 2 - 0.02;
-  const showStates = R > 1400;
-  const stroke = Math.max(1, Math.min(3, R / 900));
+  const showStates = R > 1100;
+  const stroke = Math.max(1, Math.min(2.5, R / 1000));
+
+  // Countries in the story get a tint: the company's in green, investors' in gold/blue.
+  const fills = useMemo(() => {
+    const seen = new Map<string, { f: any; color: string }>();
+    if (company) {
+      const f = countryOf(company.city);
+      if (f) seen.set(String(f.id), { f, color: C.money });
+    }
+    investors.forEach((inv) => {
+      const f = countryOf(inv.city);
+      if (f && !seen.has(String(f.id))) seen.set(String(f.id), { f, color: inv.lead ? C.lead : C.other });
+    });
+    return [...seen.values()];
+  }, [company, investors]);
 
   const arcPaths = investors.map((inv, i) => {
     if (!company) return null;
@@ -37,121 +94,107 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
     const n = 48;
     const coords: [number, number][] = [];
     for (let k = 0; k <= Math.ceil(n * t); k++) coords.push(interp(Math.min(t, k / n)) as [number, number]);
-    const d = path({ type: "LineString", coordinates: coords });
-    return d;
+    return path({ type: "LineString", coordinates: coords });
   });
 
+  const cp = company && visible(company.city) ? proj(ll(company.city)) : null;
+  const flagFor = (c: City) => {
+    const f = countryOf(c);
+    return f && hasFlag(String(f.id)) ? String(f.id) : null;
+  };
+
   return (
-    <svg width={W} height={1920} style={{ position: "absolute", inset: 0 }}>
-      <defs>
-        <radialGradient id="ocean" cx="40%" cy="35%" r="75%">
-          <stop offset="0%" stopColor="#10243F" />
-          <stop offset="100%" stopColor={C.ocean} />
-        </radialGradient>
-        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="6" result="b" />
-          <feMerge>
-            <feMergeNode in="b" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-      <path d={path({ type: "Sphere" }) ?? ""} fill="url(#ocean)" stroke={C.landEdge} strokeWidth={2} />
-      <path d={path(GRAT) ?? ""} fill="none" stroke={C.grid} strokeWidth={1} />
-      <path d={path(LAND) ?? ""} fill={C.land} />
-      <path d={path(BORDERS) ?? ""} fill="none" stroke={C.landEdge} strokeWidth={stroke} />
-      {showStates && <path d={path(US_STATES) ?? ""} fill="none" stroke={C.landEdge} strokeOpacity={0.6} strokeWidth={stroke * 0.7} />}
+    <>
+      <Earth center={center} R={R} cy={cy} height={H} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <radialGradient id="atmo" cx="50%" cy="50%" r="50%">
+            <stop offset="88%" stopColor="#5FA8FF" stopOpacity={0} />
+            <stop offset="100%" stopColor="#5FA8FF" stopOpacity={0.35} />
+          </radialGradient>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#000" floodOpacity="0.6" />
+          </filter>
+        </defs>
+        <circle cx={W / 2} cy={cy} r={R * 1.04} fill="url(#atmo)" />
+        {fills.map(({ f, color }, i) => (
+          <path key={i} d={path(f) ?? ""} fill={color} fillOpacity={0.16} stroke={color} strokeOpacity={0.9} strokeWidth={stroke * 1.6} />
+        ))}
+        <path d={path(BORDERS) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={stroke} />
+        {showStates && <path d={path(US_STATES) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={stroke * 0.7} />}
 
-      {arcPaths.map((d, i) =>
-        d ? (
-          <path
-            key={i}
-            d={d}
-            fill="none"
-            stroke={investors[i].lead ? C.lead : C.other}
-            strokeWidth={investors[i].lead ? 7 : 4}
-            strokeLinecap="round"
-            filter="url(#glow)"
-          />
-        ) : null,
-      )}
+        {arcPaths.map((d, i) =>
+          d ? (
+            <path key={i} d={d} fill="none" stroke={investors[i].lead ? C.lead : C.other} strokeWidth={investors[i].lead ? 7 : 4} strokeLinecap="round" filter="url(#glow)" />
+          ) : null,
+        )}
 
-      {investors.map((inv, i) => {
-        if (!visible(inv.city)) return null;
-        const p = proj(ll(inv.city));
-        if (!p) return null;
-        const col = inv.lead ? C.lead : C.other;
-        return <circle key={i} cx={p[0]} cy={p[1]} r={inv.lead ? 11 : 8} fill={col} stroke={C.bg0} strokeWidth={3} />;
-      })}
-
-      {company && visible(company.city) && (() => {
-        const p = proj(ll(company.city))!;
-        const ring = (pulse % 45) / 45;
-        return (
-          <g>
-            <circle cx={p[0]} cy={p[1]} r={16 + ring * 50} fill="none" stroke={C.money} strokeOpacity={1 - ring} strokeWidth={4} />
-            <circle cx={p[0]} cy={p[1]} r={16} fill={C.money} filter="url(#glow)" />
-          </g>
-        );
-      })()}
-
-      {labels &&
-        investors.map((inv, i) => {
-          if (!visible(inv.city) || (arcs[i] ?? 0) < 0.05) return null;
-          const p = proj(ll(inv.city))!;
-          const col = inv.lead ? C.lead : C.other;
-          const up = i % 2 === 0;
-          const op = Math.min(1, (arcs[i] ?? 0) * 3);
-          // An investor next door to the company gets its label pushed to the left so the two don't collide.
-          const near = company ? geoDistance(ll(inv.city), ll(company.city)) < 0.06 : false;
-          const lx = near ? p[0] - 40 : p[0];
-          const anchor = near ? "end" : "middle";
-          const ny = near ? -40 : up ? -30 : 52;
-          const cyOff = near ? -84 : up ? -74 : 90;
+        {cp && (() => {
+          const ring = (pulse % 45) / 45;
           return (
-            <g key={`l${i}`} opacity={op}>
-              <text
-                x={lx}
-                y={p[1] + ny}
-                textAnchor={anchor}
-                fontFamily={FONT}
-                fontWeight={800}
-                fontSize={36}
-                fill={col}
-                stroke={C.bg0}
-                strokeWidth={8}
-                paintOrder="stroke"
-              >
-                {inv.name}
-              </text>
-              <text
-                x={lx}
-                y={p[1] + cyOff}
-                textAnchor={anchor}
-                fontFamily={FONT}
-                fontWeight={600}
-                fontSize={26}
-                fill={C.muted}
-                stroke={C.bg0}
-                strokeWidth={6}
-                paintOrder="stroke"
-              >
-                {inv.city.name}
-              </text>
+            <g>
+              <circle cx={cp[0]} cy={cp[1]} r={14 + ring * 50} fill="none" stroke={C.money} strokeOpacity={1 - ring} strokeWidth={4} />
+              <circle cx={cp[0]} cy={cp[1]} r={12} fill={C.money} filter="url(#glow)" />
             </g>
           );
-        })}
+        })()}
 
-      {labels && company && visible(company.city) && (() => {
-        const p = proj(ll(company.city))!;
-        return (
-          <text x={p[0]} y={p[1] + 70} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={46} fill={C.money} stroke={C.bg0} strokeWidth={9} paintOrder="stroke">
-            {company.name}
-          </text>
-        );
-      })()}
+        {labels > 0 && (
+          <g opacity={labels}>
+            {investors.map((inv, i) => {
+              if (!visible(inv.city)) return null;
+              const p = proj(ll(inv.city))!;
+              const col = inv.lead ? C.lead : C.other;
+              // An investor next door to the company gets its tag pushed left so the two don't collide.
+              const near = company ? geoDistance(ll(inv.city), ll(company.city)) < 0.08 : false;
+              const fl = flagFor(inv.city);
+              return (
+                <g key={`l${i}`} filter="url(#shadow)">
+                  {fl && !near && <Flag id={fl} x={p[0] - 30} y={p[1] - 112} />}
+                  <Pin x={p[0]} y={p[1]} color={col} />
+                  <Tag x={near ? p[0] - 24 : p[0]} y={near ? p[1] - 10 : p[1] + 14} anchor={near ? "end" : "middle"} name={inv.name} place={inv.city.name} accent={col} />
+                </g>
+              );
+            })}
+            {cp && company && (() => {
+              const fl = flagFor(company.city);
+              const nearAny = investors.some((inv) => geoDistance(ll(inv.city), ll(company.city)) < 0.08);
+              return (
+                <g filter="url(#shadow)">
+                  {fl && <Flag id={fl} x={cp[0] - 30} y={cp[1] - 112} />}
+                  <Pin x={cp[0]} y={cp[1]} color={C.money} s={1.15} />
+                  <Tag x={nearAny ? cp[0] + 24 : cp[0]} y={nearAny ? cp[1] - 10 : cp[1] + 14} anchor={nearAny ? "start" : "middle"} name={company.name} place={company.city.name} accent={C.money} />
+                </g>
+              );
+            })()}
+          </g>
+        )}
 
-      {dim > 0 && <rect x={0} y={0} width={W} height={1920} fill={C.bg0} opacity={dim} />}
-    </svg>
+        {dim > 0 && <rect x={0} y={0} width={W} height={H} fill={C.bg0} opacity={dim} />}
+
+        {/* Callout card: the company's logo, framed like a newsroom portrait, in the top right corner during the deal scene. */}
+        {callout > 0 && company?.logo && (() => {
+          const size = 180;
+          // Top right, beside the big deal number.
+          const x = W - size - 80;
+          const y = 400;
+          return (
+            <g opacity={callout} transform={`translate(0, ${(1 - callout) * 30})`} filter="url(#shadow)">
+              <rect x={x - 6} y={y - 6} width={size + 12} height={size + 12} fill="#FFFFFF" />
+              <image href={staticFile(company.logo)} x={x + 12} y={y + 12} width={size - 24} height={size - 24} preserveAspectRatio="xMidYMid meet" />
+              <Tag x={x + size / 2} y={y + size + 12} anchor="middle" name={company.name} place={company.city.name} accent={C.money} />
+            </g>
+          );
+        })()}
+
+      </svg>
+    </>
   );
 };

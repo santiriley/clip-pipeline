@@ -1,4 +1,4 @@
-import { geoCentroid, geoDistance } from "d3-geo";
+import { geoCentroid, geoContains, geoDistance } from "d3-geo";
 import { feature, mesh } from "topojson-client";
 import type { FeatureCollection, MultiLineString } from "geojson";
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
@@ -19,7 +19,7 @@ export const fitCamera = (cities: City[]) => {
   const pts = cities.map(ll);
   const center = geoCentroid({ type: "MultiPoint", coordinates: pts }) as [number, number];
   const theta = Math.max(0.012, ...pts.map((p) => geoDistance(center, p)));
-  const R = Math.min(5200, Math.max(470, 380 / Math.sin(Math.min(theta, Math.PI / 2))));
+  const R = Math.min(3000, Math.max(470, 380 / Math.sin(Math.min(theta, Math.PI / 2))));
   return { center, R };
 };
 
@@ -29,4 +29,14 @@ export const lerpLonLat = (a: [number, number], b: [number, number], t: number):
   if (dl > 180) dl -= 360;
   if (dl < -180) dl += 360;
   return [a[0] + dl * t, a[1] + (b[1] - a[1]) * t];
+};
+
+export const COUNTRIES = LAND.features;
+
+/** The world-atlas country (ISO numeric id + feature) a city sits in, if any. */
+const countryCache = new Map<string, (typeof COUNTRIES)[number] | undefined>();
+export const countryOf = (c: City) => {
+  const k = `${c.lat},${c.lon}`;
+  if (!countryCache.has(k)) countryCache.set(k, COUNTRIES.find((f) => geoContains(f as any, ll(c))));
+  return countryCache.get(k);
 };

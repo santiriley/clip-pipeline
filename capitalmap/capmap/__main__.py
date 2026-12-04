@@ -128,7 +128,7 @@ def main() -> None:
         ep = write.load_draft(cfg, args.id)["episode"]
         if args.silent:
             ep = {**ep, "scenes": [{k: v for k, v in s.items() if k not in ("audio", "words", "durationSec")} for s in ep["scenes"]]}
-        if not ep["source"].get("shot") and not ep["source"].get("title"):
+        if not ep["source"].get("logo") and not ep["source"].get("image"):
             from .sourceshot import attach
             ep = attach(cfg, ep, log)
         log(str(render(cfg, ep, log)))

@@ -1,48 +1,20 @@
 import React from "react";
 import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT, MONO } from "../theme";
-import { Episode } from "../types";
-import { SourceCard } from "./SourceCard";
+import { Episode, Word } from "../types";
+import { HeadlineCard, MediaInset } from "./SourceCard";
 
 const pop = (frame: number, fps: number, delay = 0) =>
   spring({ frame: frame - delay, fps, config: { damping: 14, stiffness: 140 } });
 
-export const Hook: React.FC<{ ep: Episode }> = ({ ep }) => {
-  const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const words = ep.headline.split(" ");
+/** Hook: the source article as a rebuilt headline card, with its lead image under it. The map sits above. */
+export const Hook: React.FC<{ ep: Episode; words: Word[] }> = ({ ep, words }) => {
+  const withImage = !!ep.source.image;
   return (
-    <div style={{ position: "absolute", left: 70, right: 70, top: 330, fontFamily: FONT, color: C.text }}>
-      <div
-        style={{
-          display: "inline-block",
-          padding: "12px 24px",
-          borderRadius: 12,
-          background: C.money,
-          color: C.bg0,
-          fontWeight: 900,
-          fontSize: 34,
-          letterSpacing: 3,
-          transform: `scale(${pop(f, fps)})`,
-          transformOrigin: "left center",
-        }}
-      >
-        {ep.kicker}
-      </div>
-      <div style={{ marginTop: 36, fontWeight: 900, fontSize: 92, lineHeight: 1.02, letterSpacing: -2 }}>
-        {words.map((w, i) => {
-          const s = pop(f, fps, 4 + i * 2);
-          return (
-            <span key={i} style={{ display: "inline-block", marginRight: 22, opacity: s, transform: `translateY(${(1 - s) * 40}px)` }}>
-              {w}
-            </span>
-          );
-        })}
-      </div>
-      <div style={{ position: "absolute", left: -70, right: -70, top: 0 }}>
-        <SourceCard ep={ep} top={ep.headline.length > 22 ? 330 : 240} />
-      </div>
-    </div>
+    <>
+      <HeadlineCard ep={ep} words={words} top={withImage ? 690 : 820} />
+      {withImage && <MediaInset ep={ep} top={1040} />}
+    </>
   );
 };
 
@@ -89,7 +61,7 @@ export const Chart: React.FC<{ ep: Episode }> = ({ ep }) => {
   const bw = slot * 0.62;
   return (
     <div style={{ position: "absolute", inset: 0, fontFamily: FONT, color: C.text }}>
-      <div style={{ position: "absolute", left: 70, right: 70, top: 330, fontWeight: 900, fontSize: 62, lineHeight: 1.05 }}>{ep.chart.title}</div>
+      <div style={{ position: "absolute", left: 70, right: 70, top: 370, fontWeight: 900, fontSize: 62, lineHeight: 1.05 }}>{ep.chart.title}</div>
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         <line x1={left - 20} x2={right + 20} y1={bottom} y2={bottom} stroke={C.muted} strokeOpacity={0.5} strokeWidth={3} />
         {pts.map((p, i) => {
@@ -126,6 +98,7 @@ export const Take: React.FC<{ ep: Episode }> = ({ ep }) => {
       <div style={{ fontFamily: MONO, fontSize: 30, letterSpacing: 4, color: C.money }}>THE TAKE</div>
       <div style={{ marginTop: 24, fontWeight: 900, fontSize: 78, lineHeight: 1.08, letterSpacing: -1 }}>{ep.take}</div>
       <div style={{ marginTop: 60, fontWeight: 700, fontSize: 36, color: C.muted }}>Follow for one deal a day, mapped.</div>
+      <div style={{ marginTop: 18, fontFamily: MONO, fontWeight: 800, fontSize: 28, letterSpacing: 6, color: C.money }}>CAPITAL MAP</div>
     </div>
   );
 };

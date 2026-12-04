@@ -16,7 +16,7 @@ anything the writer took from general knowledge (usually an investor's HQ city).
 
 | Beat | Screen | Narration |
 |---|---|---|
-| Hook | Kicker chip + headline, and a screenshot of the source article's headline as proof | The surprising number, under 18 words |
+| Hook | Rebuilt headline card (outlet, date, the headline exactly as published, highlighted as it's read) over the article's lead image | The surprising number, under 18 words |
 | Map | Camera flies to the company; arcs fly in from each investor's city (gold = lead) | Who raised, how much, who led |
 | Deal | Amount counts up; round, valuation, leads | What the company actually does |
 | Chart | Bars for past rounds or valuations (only when the article gives 3+ numbers) | The trend |
@@ -31,7 +31,6 @@ Fonts (Inter, JetBrains Mono, OFL) ship in `video/public/fonts`.
 cd ~/Projects/clip-pipeline/capitalmap
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-playwright install chromium     # only if you don't have Google Chrome; it's used for source screenshots
 cp config.example.yaml config.yaml
 cp .env.example .env            # fill ELEVENLABS_API_KEY, POSTIZ_API_KEY, CONTACT_EMAIL
 ant auth login                  # or put ANTHROPIC_API_KEY in .env

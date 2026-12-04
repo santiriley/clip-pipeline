@@ -67,6 +67,7 @@ class Draft(BaseModel):
     company_name: str
     company_what: str = Field(description="What the company does, under 10 words")
     company_city: CityRef
+    company_site: str = Field(description="Company website domain, e.g. 'baseten.co', only if the source text gives it or you are certain; else empty")
     round: str = Field(description="e.g. 'Series B', 'Seed', 'Growth round'")
     amount_usd_millions: float
     amount_display: str = Field(description="e.g. '$40M', '$3B'. Convert other currencies only if the source gives USD")
@@ -185,7 +186,7 @@ def assemble(cfg, item: dict, d: Draft, log=print) -> dict | None:
         "date": f"{today:%b} {today.day}, {today.year}",
         "kicker": d.kicker.upper(),
         "headline": d.headline,
-        "company": {"name": d.company_name, "what": d.company_what, "city": company_city},
+        "company": {"name": d.company_name, "what": d.company_what, "city": company_city, **({"site": d.company_site} if d.company_site else {})},
         "deal": {"amount": d.amount_display, "amountValue": d.amount_usd_millions, "round": d.round,
                  **({"valuation": d.valuation_display} if d.valuation_display else {})},
         "investors": investors,

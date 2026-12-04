@@ -1,31 +1,46 @@
 import React from "react";
 import { interpolate, useCurrentFrame } from "remotion";
-import { C, FONT, FPS } from "./theme";
+import { C, FONT, FPS, W } from "./theme";
 import { Word } from "./types";
 
-const CHUNK = 4;
+const MAX_WORDS = 4;
+const MAX_CHARS = 24; // keeps every chunk on one line at the top of the frame
 
-/** Groups of up to 4 words that never run across a sentence or clause break. */
+/** Groups that fit on one line and never run across a sentence or clause break. */
 const chunks = (words: Word[]): number[][] => {
   const out: number[][] = [];
   let cur: number[] = [];
+  let len = 0;
   words.forEach((w, i) => {
-    cur.push(i);
-    if (cur.length >= CHUNK || /[.?!,;:]$/.test(w.text)) {
+    if (cur.length && len + 1 + w.text.length > MAX_CHARS) {
       out.push(cur);
       cur = [];
+      len = 0;
+    }
+    cur.push(i);
+    len += (len ? 1 : 0) + w.text.length;
+    if (cur.length >= MAX_WORDS || /[.?!,;:]$/.test(w.text)) {
+      out.push(cur);
+      cur = [];
+      len = 0;
     }
   });
   if (cur.length) out.push(cur);
   return out;
 };
 
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9$%.]/g, "").replace(/\.$/, "");
+
+/** Money, numbers and the story's names are keywords, coloured red like a news ticker. */
+const isKey = (text: string, keys: Set<string>) => /[$€£]|\d/.test(text) || keys.has(norm(text));
+
 /**
- * Captions in steady chunks: a chunk appears once, stays put, and only the colour of the spoken word changes.
- * The current word is the last one whose start has passed, so pauses between words never make the text jump.
+ * One line of captions at the top of the frame. A line appears once and stays put; words fade in as they are
+ * spoken in place (their space is reserved), so nothing shifts. Keywords are red, the rest white.
  */
-export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
+export const Captions: React.FC<{ words: Word[]; keywords?: string[] }> = ({ words, keywords = [] }) => {
   const t = useCurrentFrame() / FPS;
+  const keys = new Set(keywords.map(norm).filter((k) => k.length > 1));
   let cur = -1;
   for (let i = 0; i < words.length; i++) {
     if (words[i].start <= t) cur = i;
@@ -33,43 +48,40 @@ export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
   }
   if (cur < 0) return null;
   const group = chunks(words).find((g) => g.includes(cur)) ?? [cur];
-  const start = group[0];
-  // Gentle fade-up when a new chunk appears; nothing moves after that.
-  const since = t - words[start].start;
-  const appear = interpolate(since, [0, 0.12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const text = group.map((i) => words[i].text).join(" ");
+  // Shrink long lines rather than wrap them.
+  const fontSize = Math.min(64, ((W - 140) / Math.max(1, text.length)) * 1.75);
   return (
     <div
       style={{
         position: "absolute",
         left: 70,
         right: 70,
-        top: 1330,
-        display: "flex",
-        flexWrap: "wrap",
-        justifyContent: "center",
-        gap: "0 22px",
-        fontFamily: FONT,
-        fontWeight: 900,
-        fontSize: 76,
-        lineHeight: 1.15,
+        top: 250,
         textAlign: "center",
-        textTransform: "uppercase",
-        letterSpacing: -1,
-        opacity: appear,
-        transform: `translateY(${(1 - appear) * 12}px)`,
+        whiteSpace: "nowrap",
+        fontFamily: FONT,
+        fontWeight: 700,
+        fontSize,
+        letterSpacing: -0.5,
       }}
     >
-      {group.map((i) => (
-        <span
-          key={i}
-          style={{
-            color: i === cur ? C.money : i < cur ? C.text : "rgba(242,246,251,0.55)",
-            textShadow: "0 6px 0 rgba(0,0,0,0.55), 0 0 24px rgba(0,0,0,0.6)",
-          }}
-        >
-          {words[i].text}
-        </span>
-      ))}
+      {group.map((i, n) => {
+        const op = i <= cur ? interpolate(t - words[i].start, [0, 0.08], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+        return (
+          <span
+            key={i}
+            style={{
+              opacity: op,
+              color: isKey(words[i].text, keys) ? C.key : "#FFFFFF",
+              textShadow: "0 3px 10px rgba(0,0,0,0.9), 0 0 2px rgba(0,0,0,0.9)",
+            }}
+          >
+            {words[i].text}
+            {n < group.length - 1 ? " " : ""}
+          </span>
+        );
+      })}
     </div>
   );
 };
