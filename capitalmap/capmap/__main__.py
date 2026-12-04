@@ -11,6 +11,7 @@
   python -m capmap reject ID
   python -m capmap make ID            # approved draft -> narration -> video -> Postiz draft
   python -m capmap render ID --silent # preview a video without narration (no ElevenLabs needed)
+  python -m capmap sample             # narrate + render the bundled Baseten sample (tests your voice setup)
 """
 import argparse
 import csv
@@ -75,7 +76,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(prog="capmap", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=None)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("check-feeds", "fetch", "draft", "daily", "list"):
+    for name in ("check-feeds", "fetch", "draft", "daily", "list", "sample"):
         sub.add_parser(name)
     a = sub.add_parser("add")
     a.add_argument("url")
@@ -122,6 +123,12 @@ def main() -> None:
         if args.silent:
             ep = {**ep, "scenes": [{k: v for k, v in s.items() if k not in ("audio", "words", "durationSec")} for s in ep["scenes"]]}
         log(str(render(cfg, ep, log)))
+    elif args.cmd == "sample":
+        from .render import render
+        from .tts import narrate
+        ep = json.loads((Path(cfg["render"]["video_dir"]) / "sample-episode.json").read_text())
+        ep["id"] = "sample-" + ep["id"]
+        log(str(render(cfg, narrate(cfg, ep, log), log)))
     elif args.cmd == "make":
         from .render import render
         from .tts import narrate

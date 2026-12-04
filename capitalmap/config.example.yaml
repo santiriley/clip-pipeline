@@ -9,7 +9,9 @@ writer:
 
 voice:
   provider: elevenlabs
-  voice_id: ""                 # paste the narrator voice id after you pick it in ElevenLabs
+  # Brian (American, narration). Shortlist: Daniel onwK4e9ZLuTAKqWW03F9 (British, news),
+  # Sarah EXAVITQu4vr4xnSDxMaL (American, news), Liam TX3LPaxmHKxFdv7VOQHJ (American, narration).
+  voice_id: nPczCjzI2devNBz1zQrb
   model_id: eleven_multilingual_v2
 
 render:
