@@ -26,7 +26,7 @@ render:
 posting:
   mode: draft                  # draft = lands in Postiz for you to release. Keep it that way.
   timezone: America/New_York
-  slots: ["19:30"]
+  slots: ["12:30", "19:30"]
   disclosure: ""
   hashtags: ["#venturecapital", "#startups", "#funding", "#tech"]
   platforms:
