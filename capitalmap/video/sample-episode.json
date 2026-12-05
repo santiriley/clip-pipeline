@@ -1,0 +1,98 @@
+{
+  "id": "2026-12-04-baseten",
+  "date": "Dec 4, 2026",
+  "kicker": "SERIES G \u00b7 AI INFRASTRUCTURE",
+  "headline": "$2B to $30B in 15 months",
+  "company": {
+    "name": "Baseten",
+    "what": "Runs AI models in production (inference)",
+    "city": {
+      "name": "San Francisco",
+      "lat": 37.7749,
+      "lon": -122.4194
+    },
+    "site": "baseten.co"
+  },
+  "deal": {
+    "amount": "$3B",
+    "amountValue": 3000,
+    "round": "Series G",
+    "valuation": "$26B to $30B"
+  },
+  "investors": [
+    {
+      "name": "Sands Capital",
+      "lead": true,
+      "city": {
+        "name": "Arlington, VA",
+        "lat": 38.8816,
+        "lon": -77.091
+      }
+    },
+    {
+      "name": "Altimeter",
+      "lead": true,
+      "city": {
+        "name": "Menlo Park, CA",
+        "lat": 37.453,
+        "lon": -122.1817
+      }
+    }
+  ],
+  "chart": {
+    "title": "Baseten's valuation, last 4 rounds",
+    "points": [
+      {
+        "label": "SEP '25",
+        "value": 2.15,
+        "display": "$2.15B"
+      },
+      {
+        "label": "JAN '26",
+        "value": 5,
+        "display": "$5B"
+      },
+      {
+        "label": "JUN '26",
+        "value": 13,
+        "display": "$13B"
+      },
+      {
+        "label": "DEC '26",
+        "value": 30,
+        "display": "$30B",
+        "highlight": true
+      }
+    ],
+    "footnote": "Dec '26 is the top of two tranches ($26B and $30B)"
+  },
+  "take": "Training gets the headlines. Inference is the bill that never stops, and investors are paying up to own it.",
+  "source": {
+    "name": "TechCrunch",
+    "url": "https://techcrunch.com/2026/12/03/inference-startup-baseten-raises-3b-at-30b-valuation/",
+    "title": "Inference startup Baseten raises $3B at $30B valuation",
+    "published": "Dec 3, 2026"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "narration": "Fifteen months ago, this company was worth two billion dollars. This week, investors priced it at thirty billion."
+    },
+    {
+      "kind": "map",
+      "narration": "Baseten, out of San Francisco, just raised a three billion dollar Series G. Sands Capital in Virginia and Altimeter in Menlo Park led it, with Nvidia, CapitalG and Greylock also on the cap table."
+    },
+    {
+      "kind": "deal",
+      "narration": "It came in two tranches, at twenty six and thirty billion. Baseten doesn't build AI models. It runs them. Canva, Coinbase and HubSpot use it to serve their models fast and cheap, and to control what that costs."
+    },
+    {
+      "kind": "chart",
+      "narration": "Look at the climb. Two billion in September 2025. Five in January. Thirteen in June. Thirty now. About fourteen times in fifteen months, and the company says its revenue run rate has tripled."
+    },
+    {
+      "kind": "take",
+      "narration": "Here's the read. Training gets the headlines, but inference is the bill that never stops. Every prompt and every agent runs somewhere, and investors are paying up to own that toll road. Follow for one deal a day, mapped."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+import { loadFont } from "@remotion/fonts";
+import { staticFile } from "remotion";
+
+// Fonts ship with the repo (OFL, see public/fonts) so renders never depend on Google Fonts.
+loadFont({ family: "Inter", url: staticFile("fonts/inter-latin-wght-normal.woff2"), weight: "100 900" });
+loadFont({ family: "Source Serif 4", url: staticFile("fonts/source-serif-4-latin-opsz-normal.woff2"), weight: "200 900" });
+loadFont({ family: "JetBrains Mono", url: staticFile("fonts/jetbrains-mono-latin-wght-normal.woff2"), weight: "100 800" });
+
+export const FONT = "Inter, sans-serif";
+export const SERIF = "'Source Serif 4', Georgia, serif";
+export const MONO = "'JetBrains Mono', monospace";
+
+export const C = {
+  bg0: "#07111F",
+  bg1: "#0C1B30",
+  land: "#16304F",
+  landEdge: "#2A4C74",
+  ocean: "#0A1729",
+  grid: "rgba(120,160,210,0.10)",
+  text: "#F2F6FB",
+  muted: "#8FA6C2",
+  money: "#3DDC97", // the brand green: money, the company
+  lead: "#FFC24B", // lead investors
+  other: "#7FB2FF", // other investors
+  key: "#FF3B4E", // caption keywords
+  hi: "#F9A8BC", // headline highlight
+};
+
+export const W = 1080;
+export const H = 1920;
+export const FPS = 30;

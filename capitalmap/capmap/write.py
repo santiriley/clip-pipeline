@@ -1,0 +1,264 @@
+"""Pick the day's best deals and turn each into a reviewed-before-posting episode draft."""
+import json
+import re
+from datetime import datetime, timedelta, timezone
+from typing import Literal
+
+import anthropic
+from pydantic import BaseModel, Field
+
+from .fetch import article_text, load_inbox, mark
+from .geocode import Geocoder
+
+STYLE = """You write scripts for Capital Map, a faceless short-video account (TikTok, Reels, Shorts) that explains one
+venture deal per video with an animated map and one narrator voice. Audience: founders, operators, VC-curious people.
+
+Voice: a sharp analyst talking to a smart friend. Plain words, short sentences, one idea each. No hype words
+("game-changer", "revolutionary", "massive"), no emojis, no hashtags, no em dashes. Numbers spoken the way a person
+says them ("three billion dollars", "twenty six billion").
+
+Accuracy is the brand. Every number, name, date and city must come from the source text you are given, except an
+investor's headquarters city, which you may take from general knowledge and must flag. If the text doesn't support a
+fact, leave it out. Never guess a valuation. "Reportedly" when the source says reported.
+
+Structure, 160 to 185 words of narration in total. The narrator reads about 2.5 words a second, and the video must
+land between 62 and 78 seconds (TikTok pays only on 60+; longer loses viewers), so stay inside that range:
+1. hook: one or two sentences, under 18 words, that make someone stop scrolling: the surprising number or contrast.
+   The source article's headline is on screen during the hook, so don't repeat it word for word.
+2. map: who raised, from where, how much, and who wrote the lead checks (the video shows arcs from each investor's city).
+   Name one or two notable other investors if the text lists them.
+3. deal: the round terms that matter, what the company actually does in plain language, and one concrete customer
+   or use case if the text gives one.
+4. chart: only if the source text gives 3 or more comparable numbers (past rounds, valuations over time, revenue).
+   Otherwise omit this scene and the chart, keep the deal scene under 75 words, and give the map and take scenes the extra words.
+5. take: two or three sentences on what the deal signals about the market, ending on a line worth repeating.
+   An opinion, clearly marked as one by its tone.
+"""
+
+
+class CityRef(BaseModel):
+    name: str = Field(description="City as people say it, e.g. 'San Francisco', 'London', 'Arlington, VA'")
+    country: str
+
+
+class InvestorOut(BaseModel):
+    name: str
+    lead: bool
+    city: CityRef
+    city_from_knowledge: bool = Field(description="True if the HQ city is not stated in the source text")
+
+
+class ChartPointOut(BaseModel):
+    label: str = Field(description="Short x-axis label, e.g. \"JAN '26\"")
+    value: float
+    display: str = Field(description="What to print on the bar, e.g. '$5B'")
+    highlight: bool
+    evidence: str = Field(description="Exact quote from the source text supporting this value")
+
+
+class SceneOut(BaseModel):
+    kind: Literal["hook", "map", "deal", "chart", "take"]
+    narration: str
+
+
+class Draft(BaseModel):
+    usable: bool = Field(description="False if the text is not about a specific funding round or lacks the amount")
+    skip_reason: str
+    company_name: str
+    company_what: str = Field(description="What the company does, under 10 words")
+    company_city: CityRef
+    company_site: str = Field(description="Company website domain, e.g. 'baseten.co', only if the source text gives it or you are certain; else empty")
+    round: str = Field(description="e.g. 'Series B', 'Seed', 'Growth round'")
+    amount_usd_millions: float
+    amount_display: str = Field(description="e.g. '$40M', '$3B'. Convert other currencies only if the source gives USD")
+    amount_evidence: str = Field(description="Exact quote from the source text stating the amount")
+    valuation_display: str = Field(description="e.g. '$1.5B', or empty string if not stated")
+    investors: list[InvestorOut] = Field(description="Leads first, at most 5 in total")
+    kicker: str = Field(description="UPPERCASE label, e.g. 'SERIES B · FINTECH', under 32 characters")
+    headline: str = Field(description="On-screen hook card, under 40 characters")
+    chart_title: str
+    chart_points: list[ChartPointOut]
+    chart_footnote: str
+    take: str = Field(description="On-screen version of the take, under 120 characters")
+    scenes: list[SceneOut]
+    facts_to_check: list[str] = Field(description="Anything a careful editor should verify before posting")
+
+
+class PickItem(BaseModel):
+    id: str
+    reason: str
+
+
+class Picks(BaseModel):
+    picks: list[PickItem]
+
+
+def _client() -> anthropic.Anthropic:
+    return anthropic.Anthropic()  # ANTHROPIC_API_KEY, or the `ant auth login` profile
+
+
+def pick(cfg, log=print) -> list[dict]:
+    w = cfg.get("writer", {})
+    since = datetime.now(timezone.utc) - timedelta(hours=w.get("lookback_hours", 30))
+    pool = [i for i in load_inbox(cfg) if i["status"] == "new" and datetime.fromisoformat(i["published"]) > since]
+    if not pool:
+        return []
+    listing = "\n".join(f"{i['id']} | {i['source']} (tier {i.get('tier', 3)}, {i['region']}) | {i['title']} | {i['summary'][:200]}" for i in pool)
+    n = w.get("stories_per_day", 3)
+    msg = _client().messages.parse(
+        model=w.get("model", "claude-opus-5-5"),
+        max_tokens=4000,
+        output_config={"effort": "low"},
+        system=STYLE,
+        messages=[{"role": "user", "content": (
+            f"Here are today's funding headlines (id | source | title | summary). Pick the {n} best stories for Capital "
+            "Map. Only deals by companies based in the US or Europe. Prefer: big or surprising rounds, well-known "
+            "investors, a clear trend, a story that explains well on a map. Skip fund closes, acquisitions, layoffs, "
+            "and duplicates (the same deal from two outlets: pick the tier 1 outlet, or the free, fuller one). "
+            "Every video shows its source on screen, so prefer tier 1. Return ids from the list.\n\n"
+            + listing)}],
+        output_format=Picks,
+    )
+    if msg.stop_reason == "refusal" or not msg.parsed_output:
+        log("picker declined; no picks today")
+        return []
+    by_id = {i["id"]: i for i in pool}
+    chosen = [by_id[p.id] for p in msg.parsed_output.picks if p.id in by_id][:n]
+    for c, p in zip(chosen, msg.parsed_output.picks):
+        c["pick_reason"] = p.reason
+    return chosen
+
+
+def write_one(cfg, item: dict, log=print) -> dict | None:
+    text = article_text(cfg, item["url"])
+    paywall_note = "This outlet is partly paywalled; if the body looks cut off, rely on what is there and flag gaps." if item.get("paywall") != "none" else ""
+    msg = _client().messages.parse(
+        model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
+        max_tokens=16000,
+        output_config={"effort": "high"},
+        system=STYLE,
+        messages=[{"role": "user", "content": (
+            f"Write a Capital Map episode for this story. {paywall_note}\n\n"
+            f"SOURCE: {item['source']}\nURL: {item['url']}\nHEADLINE: {item['title']}\nRSS SUMMARY: {item['summary']}\n\n"
+            f"ARTICLE TEXT:\n{text}")}],
+        output_format=Draft,
+    )
+    if msg.stop_reason == "refusal" or not msg.parsed_output:
+        log(f"  {item['title'][:60]}: writer declined")
+        return None
+    d = msg.parsed_output
+    if not d.usable:
+        log(f"  {item['title'][:60]}: skipped ({d.skip_reason})")
+        return None
+    return assemble(cfg, item, d, log)
+
+
+def _slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
+
+
+def assemble(cfg, item: dict, d: Draft, log=print) -> dict | None:
+    geo = Geocoder(cfg)
+    problems = []
+
+    def city(c: CityRef):
+        ll = geo(c.name, c.country)
+        if not ll:
+            problems.append(f"could not place '{c.name}, {c.country}' on the map")
+            return None
+        return {"name": c.name, "lat": ll[0], "lon": ll[1]}
+
+    company_city = city(d.company_city)
+    investors = []
+    for inv in d.investors[:5]:
+        c = city(inv.city)
+        if c:
+            investors.append({"name": inv.name, "lead": inv.lead, "city": c})
+        if inv.city_from_knowledge:
+            problems.append(f"{inv.name} HQ ({inv.city.name}) is from the model's knowledge, not the article")
+    if not company_city:
+        log(f"  {d.company_name}: no map location, skipped")
+        return None
+    scenes = [s.model_dump() for s in d.scenes if s.kind != "chart" or len(d.chart_points) >= 3]
+    today = datetime.now()
+    ep = {
+        "id": f"{today:%Y-%m-%d}-{_slug(d.company_name)}",
+        "date": f"{today:%b} {today.day}, {today.year}",
+        "kicker": d.kicker.upper(),
+        "headline": d.headline,
+        "company": {"name": d.company_name, "what": d.company_what, "city": company_city, **({"site": d.company_site} if d.company_site else {})},
+        "deal": {"amount": d.amount_display, "amountValue": d.amount_usd_millions, "round": d.round,
+                 **({"valuation": d.valuation_display} if d.valuation_display else {})},
+        "investors": investors,
+        **({"chart": {"title": d.chart_title, "footnote": d.chart_footnote,
+                      "points": [{"label": p.label, "value": p.value, "display": p.display, "highlight": p.highlight}
+                                 for p in d.chart_points]}} if len(d.chart_points) >= 3 else {}),
+        "take": d.take,
+        "source": {"name": item["source"], "url": item["url"]},
+        "scenes": scenes,
+    }
+    review = {
+        "status": "draft",
+        "inbox_id": item["id"],
+        "pick_reason": item.get("pick_reason", ""),
+        "amount_evidence": d.amount_evidence,
+        "chart_evidence": [p.evidence for p in d.chart_points],
+        "facts_to_check": d.facts_to_check + problems,
+    }
+    save_draft(cfg, ep, review)
+    return ep
+
+
+def draft_paths(cfg, ep_id: str):
+    base = cfg["work_dir"] / "drafts" / ep_id
+    return base.with_suffix(".json"), base.with_suffix(".md")
+
+
+def save_draft(cfg, ep: dict, review: dict) -> None:
+    j, md = draft_paths(cfg, ep["id"])
+    j.write_text(json.dumps({"episode": ep, "review": review}, indent=2))
+    words = sum(len(s["narration"].split()) for s in ep["scenes"])
+    secs = sum(s.get("durationSec") or 0 for s in ep["scenes"]) or words / 2.5
+    short = " · **under 60s: TikTok won't pay on it, add words**" if secs < 60 else ""
+    lines = [
+        f"# {ep['company']['name']}: {ep['deal']['amount']} {ep['deal']['round']}",
+        "",
+        f"Status: **{review['status']}** · {words} words (~{round(secs)}s){short} · [source]({ep['source']['url']}) ({ep['source']['name']})",
+        "",
+        f"Why this one: {review['pick_reason']}",
+        "",
+        "## Script",
+        "",
+    ]
+    for s in ep["scenes"]:
+        lines += [f"**{s['kind'].upper()}:** {s['narration']}", ""]
+    lines += ["## On screen", "", f"- Kicker: {ep['kicker']}", f"- Headline: {ep['headline']}", f"- Take: {ep['take']}"]
+    lines += [f"- Map: {ep['company']['name']} in {ep['company']['city']['name']}; "
+              + "; ".join(f"{i['name']} ({'lead, ' if i['lead'] else ''}{i['city']['name']})" for i in ep["investors"])]
+    if ep.get("chart"):
+        lines += [f"- Chart: {ep['chart']['title']}: " + ", ".join(f"{p['label']} {p['display']}" for p in ep["chart"]["points"])]
+    lines += ["", "## Check before approving", "", f"- Amount, per source: \"{review['amount_evidence']}\""]
+    lines += [f"- Chart value, per source: \"{e}\"" for e in review["chart_evidence"]]
+    lines += [f"- {f}" for f in review["facts_to_check"]]
+    lines += ["", f"Approve: `python -m capmap approve {ep['id']}` · Kill: `python -m capmap reject {ep['id']}`",
+              f"Edit the script in drafts/{ep['id']}.json, then run `python -m capmap show {ep['id']}` to refresh this file."]
+    md.write_text("\n".join(lines) + "\n")
+
+
+def load_draft(cfg, ep_id: str) -> dict:
+    j, _ = draft_paths(cfg, ep_id)
+    if not j.exists():
+        raise SystemExit(f"No draft {ep_id}. See `python -m capmap list`.")
+    return json.loads(j.read_text())
+
+
+def draft_day(cfg, log=print) -> list[dict]:
+    chosen = pick(cfg, log)
+    out = []
+    for item in chosen:
+        log(f"  writing: {item['title'][:80]}")
+        ep = write_one(cfg, item, log)
+        mark(cfg, {item["id"]}, "drafted" if ep else "skipped")
+        if ep:
+            out.append(ep)
+    return out

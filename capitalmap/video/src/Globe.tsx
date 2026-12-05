@@ -1,0 +1,246 @@
+import React, { useMemo } from "react";
+import { geoDistance, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
+import { staticFile } from "remotion";
+import { Earth } from "./Earth";
+import { Flag, hasFlag } from "./Flags";
+import { BORDERS, US_STATES, countryOf, ll } from "./geo";
+import { C, MONO, W } from "./theme";
+import { City, Investor } from "./types";
+
+type Props = {
+  center: [number, number];
+  R: number;
+  cy?: number;
+  company?: { name: string; what: string; city: City; logo?: string };
+  investors?: Investor[];
+  /** 0..1 per investor: how much of each arc is drawn. */
+  arcs?: number[];
+  /** 0..1: how visible the pins, flags and tags are. */
+  labels?: number;
+  /** Camera used to solve tag placement once (the most crowded view). Defaults to the current camera. */
+  layoutCam?: { center: [number, number]; R: number; cy: number };
+  /** 0..1: the company callout card. */
+  callout?: number;
+  pulse?: number; // frame counter for the company pulse
+  dim?: number; // 0..1 darken overlay
+};
+
+const H = 1920;
+
+const FS1 = 26;
+const FS2 = 21;
+const tagSize = (name: string, place: string) => {
+  const w1 = name.length * FS1 * 0.62 + 28;
+  const w2 = place.length * FS2 * 0.62 + 22;
+  return { w1, w2, w: Math.max(w1, w2), h: FS1 + 16 + FS2 + 12 };
+};
+
+/** Black name tag over a white place tag, monospace caps, left edges aligned at x. */
+const Tag: React.FC<{ x: number; y: number; name: string; place: string; accent: string }> = ({ x, y, name, place, accent }) => {
+  const fs1 = FS1;
+  const fs2 = FS2;
+  const { w1, w2 } = tagSize(name, place);
+  const left = (_w: number) => x;
+  return (
+    <g fontFamily={MONO} fontWeight={800}>
+      <rect x={left(w1)} y={y} width={w1} height={fs1 + 16} fill="#0A0A0A" />
+      <rect x={left(w1)} y={y} width={6} height={fs1 + 16} fill={accent} />
+      <text x={left(w1) + w1 / 2 + 3} y={y + fs1 + 3} textAnchor="middle" fontSize={fs1} fill="#FFFFFF" letterSpacing={1}>
+        {name.toUpperCase()}
+      </text>
+      <rect x={left(w2)} y={y + fs1 + 16} width={w2} height={fs2 + 12} fill="#F4F4F0" />
+      <text x={left(w2) + w2 / 2} y={y + fs1 + 16 + fs2 + 3} textAnchor="middle" fontSize={fs2} fill="#111111">
+        {place.toUpperCase()}
+      </text>
+    </g>
+  );
+};
+
+/** Map pin: a white teardrop with a coloured core, point at (x, y). */
+const Pin: React.FC<{ x: number; y: number; color: string; s?: number }> = ({ x, y, color, s = 1 }) => (
+  <g transform={`translate(${x},${y}) scale(${s})`}>
+    <path d="M0,0 C-6,-12 -16,-20 -16,-32 A16,16 0 1 1 16,-32 C16,-20 6,-12 0,0 Z" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth={2} />
+    <circle cx={0} cy={-32} r={7} fill={color} />
+  </g>
+);
+
+export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam }) => {
+  const proj = useMemo(
+    () => geoOrthographic().scale(R).translate([W / 2, cy]).rotate([-center[0], -center[1]]).clipAngle(90).precision(0.3),
+    [R, cy, center[0], center[1]],
+  );
+  const path = geoPath(proj);
+  const visible = (c: City) => geoDistance(center, ll(c)) < Math.PI / 2 - 0.02;
+  const showStates = R > 1100;
+  const stroke = Math.max(1, Math.min(2.5, R / 1000));
+
+  // Countries in the story get a tint: the company's in green, investors' in gold/blue.
+  const fills = useMemo(() => {
+    const seen = new Map<string, { f: any; color: string }>();
+    if (company) {
+      const f = countryOf(company.city);
+      if (f) seen.set(String(f.id), { f, color: C.money });
+    }
+    investors.forEach((inv) => {
+      const f = countryOf(inv.city);
+      if (f && !seen.has(String(f.id))) seen.set(String(f.id), { f, color: inv.lead ? C.lead : C.other });
+    });
+    return [...seen.values()];
+  }, [company, investors]);
+
+  // Tags: investors in the same city share one tag ("NVIDIA + AMD VENTURES"). Placement is solved once, at the
+  // most crowded camera (layoutCam), so tags never jump between sides while the camera moves.
+  const groups = useMemo(() => {
+    const out: { city: City; name: string; color: string; company: boolean; w: number; h: number; hideFlag?: boolean }[] = [];
+    investors.forEach((inv) => {
+      const g = out.find((o) => !o.company && geoDistance(ll(o.city), ll(inv.city)) < 0.002);
+      if (g) g.name = `${g.name} + ${inv.name}`;
+      else out.push({ city: inv.city, name: inv.name, color: inv.lead ? C.lead : C.other, company: false, w: 0, h: 0 });
+    });
+    if (company) out.push({ city: company.city, name: company.name, color: C.money, company: true, w: 0, h: 0 });
+    out.forEach((g) => Object.assign(g, tagSize(g.name, g.city.name)));
+    return out;
+  }, [company, investors]);
+
+  const offsets = useMemo(() => {
+    const cam = layoutCam ?? { center, R, cy };
+    const lp = geoOrthographic().scale(cam.R).translate([W / 2, cam.cy]).rotate([-cam.center[0], -cam.center[1]]).clipAngle(90);
+    const pts = groups.map((g) => lp(ll(g.city)) ?? [W / 2, cam.cy]);
+    type Box = { x: number; y: number; w: number; h: number };
+    const hit = (a: Box, b: Box) => a.x < b.x + b.w + 10 && b.x < a.x + a.w + 10 && a.y < b.y + b.h + 8 && b.y < a.y + a.h + 8;
+    // Pins (and their flags) are obstacles too.
+    const taken: Box[] = pts.map((p) => ({ x: p[0] - 32, y: p[1] - 116, w: 64, h: 116 }));
+    // Company first so it gets the best spot, then leads, then the rest.
+    const order = groups.map((g, i) => i).sort((a, b) => Number(groups[b].company) - Number(groups[a].company));
+    const res: { dx: number; dy: number; side: string }[] = groups.map(() => ({ dx: 0, dy: 14, side: "below" }));
+    for (const i of order) {
+      const g = groups[i];
+      const [x, y] = pts[i];
+      const cands = [
+        { side: "below", dx: -g.w / 2, dy: 14 },
+        { side: "right", dx: 30, dy: -g.h / 2 - 24 },
+        { side: "left", dx: -30 - g.w, dy: -g.h / 2 - 24 },
+        { side: "below-right", dx: 10, dy: 30 },
+        { side: "below-left", dx: -10 - g.w, dy: 30 },
+        { side: "above", dx: -g.w / 2, dy: -60 - g.h },
+        // Last resort: stack under the pin, one tag-height further down each time.
+        ...[1, 2, 3, 4].map((k) => ({ side: `below${k + 1}`, dx: -g.w / 2, dy: 14 + k * (g.h + 16) })),
+      ];
+      const clampX = (bx: number) => Math.max(16, Math.min(W - 16 - g.w, bx));
+      const own = (b: Box, j: number) => j === i && b === taken[j];
+      let pick = cands[0];
+      for (const c of cands) {
+        const box = { x: clampX(x + c.dx), y: y + c.dy, w: g.w, h: g.h };
+        if (!taken.some((b, j) => !own(b, j) && hit(box, b))) {
+          pick = c;
+          break;
+        }
+      }
+      taken.push({ x: clampX(x + pick.dx), y: y + pick.dy, w: g.w, h: g.h });
+      res[i] = pick;
+    }
+    return res;
+  }, [groups, layoutCam?.R, layoutCam?.cy, layoutCam?.center[0], layoutCam?.center[1]]);
+
+  const arcPaths = investors.map((inv, i) => {
+    if (!company) return null;
+    const t = Math.max(0, Math.min(1, arcs[i] ?? 0));
+    if (t <= 0) return null;
+    const interp = geoInterpolate(ll(inv.city), ll(company.city));
+    const n = 48;
+    const coords: [number, number][] = [];
+    for (let k = 0; k <= Math.ceil(n * t); k++) coords.push(interp(Math.min(t, k / n)) as [number, number]);
+    return path({ type: "LineString", coordinates: coords });
+  });
+
+  const cp = company && visible(company.city) ? proj(ll(company.city)) : null;
+  const flagFor = (c: City) => {
+    const f = countryOf(c);
+    return f && hasFlag(String(f.id)) ? String(f.id) : null;
+  };
+
+  return (
+    <>
+      <Earth center={center} R={R} cy={cy} height={H} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <radialGradient id="atmo" cx="50%" cy="50%" r="50%">
+            <stop offset="88%" stopColor="#5FA8FF" stopOpacity={0} />
+            <stop offset="100%" stopColor="#5FA8FF" stopOpacity={0.35} />
+          </radialGradient>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#000" floodOpacity="0.6" />
+          </filter>
+        </defs>
+        <circle cx={W / 2} cy={cy} r={R * 1.04} fill="url(#atmo)" />
+        {fills.map(({ f, color }, i) => (
+          <path key={i} d={path(f) ?? ""} fill={color} fillOpacity={0.16} stroke={color} strokeOpacity={0.9} strokeWidth={stroke * 1.6} />
+        ))}
+        <path d={path(BORDERS) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={stroke} />
+        {showStates && <path d={path(US_STATES) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={stroke * 0.7} />}
+
+        {arcPaths.map((d, i) =>
+          d ? (
+            <path key={i} d={d} fill="none" stroke={investors[i].lead ? C.lead : C.other} strokeWidth={investors[i].lead ? 7 : 4} strokeLinecap="round" filter="url(#glow)" />
+          ) : null,
+        )}
+
+        {cp && (() => {
+          const ring = (pulse % 45) / 45;
+          return (
+            <g>
+              <circle cx={cp[0]} cy={cp[1]} r={14 + ring * 50} fill="none" stroke={C.money} strokeOpacity={1 - ring} strokeWidth={4} />
+              <circle cx={cp[0]} cy={cp[1]} r={12} fill={C.money} filter="url(#glow)" />
+            </g>
+          );
+        })()}
+
+        {labels > 0 && (
+          <g opacity={labels}>
+            {groups.map((g, gi) => {
+              if (!visible(g.city)) return null;
+              const p = proj(ll(g.city))!;
+              const off = offsets[gi];
+              const fl = flagFor(g.city);
+              const tx = Math.max(16, Math.min(W - 16 - g.w, p[0] + off.dx));
+              // Flags sit above the pin; skip them where the caption line runs, or where the tag itself sits.
+              const showFlag = fl && off.side !== "above" && p[1] - 112 > 340 && !g.hideFlag;
+              return (
+                <g key={`g${gi}`} filter="url(#shadow)">
+                  {showFlag && <Flag id={fl!} x={p[0] - 30} y={p[1] - 112} />}
+                  <Pin x={p[0]} y={p[1]} color={g.color} s={g.company ? 1.15 : 1} />
+                  <Tag x={tx} y={p[1] + off.dy} name={g.name} place={g.city.name} accent={g.color} />
+                </g>
+              );
+            })}
+          </g>
+        )}
+
+        {dim > 0 && <rect x={0} y={0} width={W} height={H} fill={C.bg0} opacity={dim} />}
+
+        {/* Callout card: the company's logo, framed like a newsroom portrait, top right during the deal scene. */}
+        {callout > 0 && company?.logo && (() => {
+          const size = 170;
+          // Top right, beside the deal number (which shrinks to leave room for it).
+          const x = W - size - 70;
+          const y = 390;
+          return (
+            <g opacity={callout} transform={`translate(0, ${(1 - callout) * 30})`} filter="url(#shadow)">
+              <rect x={x - 6} y={y - 6} width={size + 12} height={size + 12} fill="#FFFFFF" />
+              <image href={staticFile(company.logo)} x={x + 12} y={y + 12} width={size - 24} height={size - 24} preserveAspectRatio="xMidYMid meet" />
+              <Tag x={x - 6} y={y + size + 12} name={company.name} place={company.city.name} accent={C.money} />
+            </g>
+          );
+        })()}
+
+      </svg>
+    </>
+  );
+};

@@ -1,0 +1,56 @@
+# Copy to config.yaml. Secrets go in .env (see .env.example), never here.
+work_dir: ./data
+
+writer:
+  model: claude-opus-5-5
+  stories_per_day: 3          # how many drafts land in your review queue each morning
+  lookback_hours: 30
+  regions: [US, EU]
+  max_tier: 2                 # only outlets of this tier or better are drafted and shown as the source (see sources.yaml)
+
+voice:
+  provider: elevenlabs
+  # Brian (American, narration). Shortlist: Daniel onwK4e9ZLuTAKqWW03F9 (British, news),
+  # Sarah EXAVITQu4vr4xnSDxMaL (American, news), Liam TX3LPaxmHKxFdv7VOQHJ (American, narration).
+  voice_id: nPczCjzI2devNBz1zQrb
+  model_id: eleven_multilingual_v2
+
+render:
+  # Where the Remotion template lives (relative to this file).
+  video_dir: ./video
+  # Optional: a Chrome/Chromium binary. Leave empty to let Remotion download its own.
+  browser_executable: ""
+  # The article's lead image (og:image) under the headline card, credited to the outlet. Set false to skip it.
+  media_inset: true
+
+posting:
+  mode: draft                  # draft = lands in Postiz for you to release. Keep it that way.
+  timezone: America/New_York
+  slots: ["19:30"]
+  disclosure: ""
+  hashtags: ["#venturecapital", "#startups", "#funding", "#tech"]
+  platforms:
+    tiktok:
+      integration_id: ""
+      settings:
+        __type: tiktok
+        privacy_level: PUBLIC_TO_EVERYONE
+        duet: false
+        stitch: false
+        comment: true
+        autoAddMusic: "no"
+        brand_content_toggle: false
+        brand_organic_toggle: false
+        video_made_with_ai: true   # AI narration: disclose it
+        content_posting_method: DIRECT_POST
+    youtube:
+      integration_id: ""
+      settings:
+        __type: youtube
+        type: public
+        selfDeclaredMadeForKids: "no"
+    instagram:
+      integration_id: ""
+      settings:
+        __type: instagram
+        post_type: post
