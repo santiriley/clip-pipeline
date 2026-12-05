@@ -21,8 +21,12 @@ export const Hook: React.FC<{ ep: Episode; words: Word[] }> = ({ ep, words }) =>
 export const Deal: React.FC<{ ep: Episode }> = ({ ep }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const count = interpolate(f, [0, 1.2 * fps], [0, ep.deal.amountValue], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
-  const amountText = ep.deal.amountValue >= 1000 ? `$${(count / 1000).toFixed(count >= ep.deal.amountValue ? (ep.deal.amountValue % 1000 ? 1 : 0) : 1)}B` : `$${Math.round(count)}M`;
+  // Euro/pound rounds carry amountValue 0 (no sourced USD figure): count up the reported amount in its own currency.
+  const cur = /^[€£]/.test(ep.deal.amount) ? ep.deal.amount[0] : "$";
+  const parsed = parseFloat(ep.deal.amount.replace(/[^0-9.]/g, "")) * (/B\b/i.test(ep.deal.amount) ? 1000 : 1);
+  const v = ep.deal.amountValue || (Number.isFinite(parsed) ? parsed : 0);
+  const count = interpolate(f, [0, 1.2 * fps], [0, v], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
+  const amountText = v >= 1000 ? `${cur}${(count / 1000).toFixed(count >= v ? (v % 1000 ? 1 : 0) : 1)}B` : `${cur}${count >= v ? v : Math.round(count)}M`;
   const others = ep.investors.filter((i) => !i.lead).map((i) => i.name);
   const rows: [string, string, string][] = [
     ["ROUND", ep.deal.round, C.money],
@@ -33,8 +37,7 @@ export const Deal: React.FC<{ ep: Episode }> = ({ ep }) => {
   ];
   // Leave room for the logo callout on the right, and spread the rows over the first half of the scene so a long
   // deal scene keeps adding information instead of sitting still.
-  const v = ep.deal.amountValue;
-  const finalText = v >= 1000 ? `$${(v / 1000).toFixed(v % 1000 ? 1 : 0)}B` : `$${v}M`;
+  const finalText = v >= 1000 ? `${cur}${(v / 1000).toFixed(v % 1000 ? 1 : 0)}B` : `${cur}${v}M`;
   const maxW = ep.company.logo ? 640 : 900;
   const amountSize = Math.min(230, maxW / (finalText.length * 0.62));
   const span = Math.max(24, Math.min(durationInFrames * 0.5, 14 * fps));
