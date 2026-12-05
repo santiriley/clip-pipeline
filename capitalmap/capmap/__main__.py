@@ -16,6 +16,7 @@
 import argparse
 import csv
 import json
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -71,9 +72,10 @@ def phone_caption(cfg, ep: dict) -> str:
     if leads:
         line += f", led by {' + '.join(leads)}"
     tags = " ".join(cfg["posting"].get("hashtags", []))
+    outlet = re.sub(r" \(.*\)$", "", ep["source"]["name"])  # "AlleyWatch (NYC daily funding report)" -> "AlleyWatch"
     return (
         f"{ep['headline']}\n\n{line}.\n\n{ep['take']}\n\n"
-        f"Source: {ep['source']['name']} ({ep['source'].get('title') or ep['source']['url']})\n"
+        f"Source: {outlet}\n"
         f"Not investment advice. AI voice.\n\n{tags}\n"
     )
 

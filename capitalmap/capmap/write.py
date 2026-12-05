@@ -30,7 +30,7 @@ land between 62 and 78 seconds (TikTok pays only on 60+; longer loses viewers), 
 3. deal: the round terms that matter, what the company actually does in plain language, and one concrete customer
    or use case if the text gives one.
 4. chart: only if the source text gives 3 or more comparable numbers (past rounds, valuations over time, revenue).
-   Otherwise omit this scene and the chart, and give the deal and take scenes the extra words.
+   Otherwise omit this scene and the chart, keep the deal scene under 75 words, and give the map and take scenes the extra words.
 5. take: two or three sentences on what the deal signals about the market, ending on a line worth repeating.
    An opinion, clearly marked as one by its tone.
 """

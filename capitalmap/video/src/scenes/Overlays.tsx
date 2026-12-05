@@ -20,25 +20,35 @@ export const Hook: React.FC<{ ep: Episode; words: Word[] }> = ({ ep, words }) =>
 
 export const Deal: React.FC<{ ep: Episode }> = ({ ep }) => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const count = interpolate(f, [0, 1.2 * fps], [0, ep.deal.amountValue], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const amountText = ep.deal.amountValue >= 1000 ? `$${(count / 1000).toFixed(count >= ep.deal.amountValue ? (ep.deal.amountValue % 1000 ? 1 : 0) : 1)}B` : `$${Math.round(count)}M`;
-  const rows: [string, string][] = [
-    ["ROUND", ep.deal.round],
-    ...(ep.deal.valuation ? ([["VALUATION", ep.deal.valuation]] as [string, string][]) : []),
-    ["LED BY", ep.investors.filter((i) => i.lead).map((i) => i.name).join(" + ") || "Undisclosed"],
+  const others = ep.investors.filter((i) => !i.lead).map((i) => i.name);
+  const rows: [string, string, string][] = [
+    ["ROUND", ep.deal.round, C.money],
+    ...(ep.deal.valuation ? ([["VALUATION", ep.deal.valuation, C.money]] as [string, string, string][]) : []),
+    ["LED BY", ep.investors.filter((i) => i.lead).map((i) => i.name).join(" + ") || "Undisclosed", C.lead],
+    ...(others.length ? ([["ALSO IN", others.slice(0, 3).join(", "), C.other]] as [string, string, string][]) : []),
+    ["WHAT THEY DO", ep.company.what, C.text],
   ];
+  // Leave room for the logo callout on the right, and spread the rows over the first half of the scene so a long
+  // deal scene keeps adding information instead of sitting still.
+  const v = ep.deal.amountValue;
+  const finalText = v >= 1000 ? `$${(v / 1000).toFixed(v % 1000 ? 1 : 0)}B` : `$${v}M`;
+  const maxW = ep.company.logo ? 640 : 900;
+  const amountSize = Math.min(230, maxW / (finalText.length * 0.62));
+  const span = Math.max(24, Math.min(durationInFrames * 0.5, 14 * fps));
   return (
-    <div style={{ position: "absolute", left: 70, right: 70, top: 360, fontFamily: FONT, color: C.text }}>
+    <div style={{ position: "absolute", left: 70, right: 70, top: 370, fontFamily: FONT, color: C.text }}>
       <div style={{ fontWeight: 800, fontSize: 44, color: C.muted }}>{ep.company.name} raised</div>
-      <div style={{ fontWeight: 900, fontSize: 230, lineHeight: 1, color: C.money, letterSpacing: -6, fontVariantNumeric: "tabular-nums" }}>{amountText}</div>
-      <div style={{ marginTop: 50, display: "flex", flexDirection: "column", gap: 26 }}>
-        {rows.map(([k, v], i) => {
-          const s = pop(f, fps, 18 + i * 8);
+      <div style={{ fontWeight: 900, fontSize: amountSize, lineHeight: 1, color: C.money, letterSpacing: -6, fontVariantNumeric: "tabular-nums" }}>{amountText}</div>
+      <div style={{ marginTop: 44, display: "flex", flexDirection: "column", gap: 24 }}>
+        {rows.map(([k, val, col], i) => {
+          const s = pop(f, fps, 18 + (i * span) / Math.max(1, rows.length - 1));
           return (
-            <div key={k} style={{ opacity: s, transform: `translateX(${(1 - s) * -60}px)`, borderLeft: `6px solid ${i === 2 ? C.lead : C.money}`, paddingLeft: 26 }}>
+            <div key={k} style={{ opacity: s, transform: `translateX(${(1 - s) * -60}px)`, borderLeft: `6px solid ${col}`, paddingLeft: 26 }}>
               <div style={{ fontFamily: MONO, fontSize: 28, color: C.muted, letterSpacing: 3 }}>{k}</div>
-              <div style={{ fontWeight: 800, fontSize: 56, lineHeight: 1.1 }}>{v}</div>
+              <div style={{ fontWeight: 800, fontSize: val.length > 34 ? 44 : 56, lineHeight: 1.1 }}>{val}</div>
             </div>
           );
         })}

@@ -17,6 +17,8 @@ type Props = {
   arcs?: number[];
   /** 0..1: how visible the pins, flags and tags are. */
   labels?: number;
+  /** Camera used to solve tag placement once (the most crowded view). Defaults to the current camera. */
+  layoutCam?: { center: [number, number]; R: number; cy: number };
   /** 0..1: the company callout card. */
   callout?: number;
   pulse?: number; // frame counter for the company pulse
@@ -25,20 +27,20 @@ type Props = {
 
 const H = 1920;
 
-/** Black name tag over a white place tag, monospace caps, like a newsroom map. */
-const Tag: React.FC<{ x: number; y: number; name: string; place: string; anchor: "start" | "middle" | "end"; accent: string }> = ({
-  x,
-  y,
-  name,
-  place,
-  anchor,
-  accent,
-}) => {
-  const fs1 = 26;
-  const fs2 = 21;
-  const w1 = name.length * fs1 * 0.62 + 28;
-  const w2 = place.length * fs2 * 0.62 + 22;
-  const left = (w: number) => (anchor === "start" ? x : anchor === "end" ? x - w : x - w / 2);
+const FS1 = 26;
+const FS2 = 21;
+const tagSize = (name: string, place: string) => {
+  const w1 = name.length * FS1 * 0.62 + 28;
+  const w2 = place.length * FS2 * 0.62 + 22;
+  return { w1, w2, w: Math.max(w1, w2), h: FS1 + 16 + FS2 + 12 };
+};
+
+/** Black name tag over a white place tag, monospace caps, left edges aligned at x. */
+const Tag: React.FC<{ x: number; y: number; name: string; place: string; accent: string }> = ({ x, y, name, place, accent }) => {
+  const fs1 = FS1;
+  const fs2 = FS2;
+  const { w1, w2 } = tagSize(name, place);
+  const left = (_w: number) => x;
   return (
     <g fontFamily={MONO} fontWeight={800}>
       <rect x={left(w1)} y={y} width={w1} height={fs1 + 16} fill="#0A0A0A" />
@@ -62,7 +64,7 @@ const Pin: React.FC<{ x: number; y: number; color: string; s?: number }> = ({ x,
   </g>
 );
 
-export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0 }) => {
+export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam }) => {
   const proj = useMemo(
     () => geoOrthographic().scale(R).translate([W / 2, cy]).rotate([-center[0], -center[1]]).clipAngle(90).precision(0.3),
     [R, cy, center[0], center[1]],
@@ -85,6 +87,60 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
     });
     return [...seen.values()];
   }, [company, investors]);
+
+  // Tags: investors in the same city share one tag ("NVIDIA + AMD VENTURES"). Placement is solved once, at the
+  // most crowded camera (layoutCam), so tags never jump between sides while the camera moves.
+  const groups = useMemo(() => {
+    const out: { city: City; name: string; color: string; company: boolean; w: number; h: number; hideFlag?: boolean }[] = [];
+    investors.forEach((inv) => {
+      const g = out.find((o) => !o.company && geoDistance(ll(o.city), ll(inv.city)) < 0.002);
+      if (g) g.name = `${g.name} + ${inv.name}`;
+      else out.push({ city: inv.city, name: inv.name, color: inv.lead ? C.lead : C.other, company: false, w: 0, h: 0 });
+    });
+    if (company) out.push({ city: company.city, name: company.name, color: C.money, company: true, w: 0, h: 0 });
+    out.forEach((g) => Object.assign(g, tagSize(g.name, g.city.name)));
+    return out;
+  }, [company, investors]);
+
+  const offsets = useMemo(() => {
+    const cam = layoutCam ?? { center, R, cy };
+    const lp = geoOrthographic().scale(cam.R).translate([W / 2, cam.cy]).rotate([-cam.center[0], -cam.center[1]]).clipAngle(90);
+    const pts = groups.map((g) => lp(ll(g.city)) ?? [W / 2, cam.cy]);
+    type Box = { x: number; y: number; w: number; h: number };
+    const hit = (a: Box, b: Box) => a.x < b.x + b.w + 10 && b.x < a.x + a.w + 10 && a.y < b.y + b.h + 8 && b.y < a.y + a.h + 8;
+    // Pins (and their flags) are obstacles too.
+    const taken: Box[] = pts.map((p) => ({ x: p[0] - 32, y: p[1] - 116, w: 64, h: 116 }));
+    // Company first so it gets the best spot, then leads, then the rest.
+    const order = groups.map((g, i) => i).sort((a, b) => Number(groups[b].company) - Number(groups[a].company));
+    const res: { dx: number; dy: number; side: string }[] = groups.map(() => ({ dx: 0, dy: 14, side: "below" }));
+    for (const i of order) {
+      const g = groups[i];
+      const [x, y] = pts[i];
+      const cands = [
+        { side: "below", dx: -g.w / 2, dy: 14 },
+        { side: "right", dx: 30, dy: -g.h / 2 - 24 },
+        { side: "left", dx: -30 - g.w, dy: -g.h / 2 - 24 },
+        { side: "below-right", dx: 10, dy: 30 },
+        { side: "below-left", dx: -10 - g.w, dy: 30 },
+        { side: "above", dx: -g.w / 2, dy: -60 - g.h },
+        // Last resort: stack under the pin, one tag-height further down each time.
+        ...[1, 2, 3, 4].map((k) => ({ side: `below${k + 1}`, dx: -g.w / 2, dy: 14 + k * (g.h + 16) })),
+      ];
+      const clampX = (bx: number) => Math.max(16, Math.min(W - 16 - g.w, bx));
+      const own = (b: Box, j: number) => j === i && b === taken[j];
+      let pick = cands[0];
+      for (const c of cands) {
+        const box = { x: clampX(x + c.dx), y: y + c.dy, w: g.w, h: g.h };
+        if (!taken.some((b, j) => !own(b, j) && hit(box, b))) {
+          pick = c;
+          break;
+        }
+      }
+      taken.push({ x: clampX(x + pick.dx), y: y + pick.dy, w: g.w, h: g.h });
+      res[i] = pick;
+    }
+    return res;
+  }, [groups, layoutCam?.R, layoutCam?.cy, layoutCam?.center[0], layoutCam?.center[1]]);
 
   const arcPaths = investors.map((inv, i) => {
     if (!company) return null;
@@ -148,48 +204,38 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
 
         {labels > 0 && (
           <g opacity={labels}>
-            {investors.map((inv, i) => {
-              if (!visible(inv.city)) return null;
-              const p = proj(ll(inv.city))!;
-              const col = inv.lead ? C.lead : C.other;
-              // An investor next door to the company gets its tag pushed left so the two don't collide.
-              const near = company ? geoDistance(ll(inv.city), ll(company.city)) < 0.08 : false;
-              const fl = flagFor(inv.city);
+            {groups.map((g, gi) => {
+              if (!visible(g.city)) return null;
+              const p = proj(ll(g.city))!;
+              const off = offsets[gi];
+              const fl = flagFor(g.city);
+              const tx = Math.max(16, Math.min(W - 16 - g.w, p[0] + off.dx));
+              // Flags sit above the pin; skip them where the caption line runs, or where the tag itself sits.
+              const showFlag = fl && off.side !== "above" && p[1] - 112 > 340 && !g.hideFlag;
               return (
-                <g key={`l${i}`} filter="url(#shadow)">
-                  {fl && !near && <Flag id={fl} x={p[0] - 30} y={p[1] - 112} />}
-                  <Pin x={p[0]} y={p[1]} color={col} />
-                  <Tag x={near ? p[0] - 24 : p[0]} y={near ? p[1] - 10 : p[1] + 14} anchor={near ? "end" : "middle"} name={inv.name} place={inv.city.name} accent={col} />
+                <g key={`g${gi}`} filter="url(#shadow)">
+                  {showFlag && <Flag id={fl!} x={p[0] - 30} y={p[1] - 112} />}
+                  <Pin x={p[0]} y={p[1]} color={g.color} s={g.company ? 1.15 : 1} />
+                  <Tag x={tx} y={p[1] + off.dy} name={g.name} place={g.city.name} accent={g.color} />
                 </g>
               );
             })}
-            {cp && company && (() => {
-              const fl = flagFor(company.city);
-              const nearAny = investors.some((inv) => geoDistance(ll(inv.city), ll(company.city)) < 0.08);
-              return (
-                <g filter="url(#shadow)">
-                  {fl && <Flag id={fl} x={cp[0] - 30} y={cp[1] - 112} />}
-                  <Pin x={cp[0]} y={cp[1]} color={C.money} s={1.15} />
-                  <Tag x={nearAny ? cp[0] + 24 : cp[0]} y={nearAny ? cp[1] - 10 : cp[1] + 14} anchor={nearAny ? "start" : "middle"} name={company.name} place={company.city.name} accent={C.money} />
-                </g>
-              );
-            })()}
           </g>
         )}
 
         {dim > 0 && <rect x={0} y={0} width={W} height={H} fill={C.bg0} opacity={dim} />}
 
-        {/* Callout card: the company's logo, framed like a newsroom portrait, in the top right corner during the deal scene. */}
+        {/* Callout card: the company's logo, framed like a newsroom portrait, top right during the deal scene. */}
         {callout > 0 && company?.logo && (() => {
-          const size = 180;
-          // Top right, beside the big deal number.
-          const x = W - size - 80;
-          const y = 400;
+          const size = 170;
+          // Top right, beside the deal number (which shrinks to leave room for it).
+          const x = W - size - 70;
+          const y = 390;
           return (
             <g opacity={callout} transform={`translate(0, ${(1 - callout) * 30})`} filter="url(#shadow)">
               <rect x={x - 6} y={y - 6} width={size + 12} height={size + 12} fill="#FFFFFF" />
               <image href={staticFile(company.logo)} x={x + 12} y={y + 12} width={size - 24} height={size - 24} preserveAspectRatio="xMidYMid meet" />
-              <Tag x={x + size / 2} y={y + size + 12} anchor="middle" name={company.name} place={company.city.name} accent={C.money} />
+              <Tag x={x - 6} y={y + size + 12} name={company.name} place={company.city.name} accent={C.money} />
             </g>
           );
         })()}

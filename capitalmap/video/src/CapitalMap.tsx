@@ -76,7 +76,7 @@ export const CapitalMap: React.FC<Episode> = (ep) => {
 
   return (
     <Frame ep={ep}>
-      <Globe center={center} R={R} cy={cy} company={ep.company} investors={ep.investors} arcs={arcs} labels={labels} callout={callout} pulse={frame} dim={dim} />
+      <Globe center={center} R={R} cy={cy} company={ep.company} investors={ep.investors} arcs={arcs} labels={labels} callout={callout} layoutCam={{ center: fit.center, R: hookR, cy: hookCy }} pulse={frame} dim={dim} />
       {timed.map(({ scene, from, frames, index }) => {
         const O = OVERLAY[scene.kind];
         const last = index === timed.length - 1;
