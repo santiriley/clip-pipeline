@@ -1,0 +1,124 @@
+{
+  "episode": {
+    "id": "2026-12-05-baseten",
+    "date": "Dec 5, 2026",
+    "kicker": "SERIES G \u00b7 AI INFRASTRUCTURE",
+    "headline": "Baseten doubles down: $3B at $30B",
+    "company": {
+      "name": "Baseten",
+      "what": "AI infrastructure for running AI products",
+      "city": {
+        "name": "San Francisco",
+        "lat": 37.7749,
+        "lon": -122.4194
+      },
+      "site": "baseten.co"
+    },
+    "deal": {
+      "amount": "$3B",
+      "amountValue": 3000.0,
+      "round": "Series G",
+      "valuation": "$30B"
+    },
+    "investors": [
+      {
+        "name": "Sands Capital",
+        "lead": true,
+        "city": {
+          "name": "Arlington, VA",
+          "lat": 38.8816,
+          "lon": -77.091
+        }
+      },
+      {
+        "name": "Altimeter Capital",
+        "lead": true,
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        }
+      }
+    ],
+    "chart": {
+      "title": "This week's biggest U.S. rounds",
+      "footnote": "Source: Crunchbase News weekly top 10 U.S. funding rounds. Cognition raised \"over $3 billion.\"",
+      "points": [
+        {
+          "label": "BASETEN",
+          "value": 3000.0,
+          "display": "$3B",
+          "highlight": true
+        },
+        {
+          "label": "COGNITION",
+          "value": 3000.0,
+          "display": "$3B+",
+          "highlight": false
+        },
+        {
+          "label": "DISCOVERY LOOP",
+          "value": 1200.0,
+          "display": "$1.2B",
+          "highlight": false
+        },
+        {
+          "label": "COVENANT",
+          "value": 500.0,
+          "display": "$500M",
+          "highlight": false
+        }
+      ]
+    },
+    "take": "The money is moving down the stack. Apps get the headlines. Pipes get the checks.",
+    "source": {
+      "name": "Crunchbase News",
+      "url": "https://news.crunchbase.com/venture/biggest-startup-rounds-cognition-baseten/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "In June, Baseten raised one and a half billion dollars. Now it's back for twice that."
+      },
+      {
+        "kind": "map",
+        "narration": "Baseten is based in San Francisco. This week it closed a three billion dollar Series G at a thirty billion dollar valuation. Two firms led the round. Sands Capital, out of Arlington, Virginia. And Altimeter Capital, out of Menlo Park."
+      },
+      {
+        "kind": "deal",
+        "narration": "So what does it actually do? Crunchbase files it under AI infrastructure. In plain terms, that's the plumbing underneath AI products, not the products themselves. The gap between its Series F and Series G? A matter of months."
+      },
+      {
+        "kind": "chart",
+        "narration": "And it wasn't alone. Cognition, which sells agentic AI tools that automate enterprise software development, also raised over three billion, at a seventy eight billion dollar valuation. Discovery Loop pulled in one point two billion in seed funding. Defense startup Covenant raised five hundred million."
+      },
+      {
+        "kind": "take",
+        "narration": "My read: the money is moving down the stack. Three of this week's top ten were AI infrastructure or AI computing. Apps get the headlines. Pipes get the checks. Is the real AI money in the apps, or in the pipes they run on?"
+      }
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "42241cbf9e98",
+    "pick_reason": "Usable only as a starting point, with a caveat. This is a tier 1 roundup, not one deal. Its lead is a pair of three billion dollar AI rounds, exactly the kind of big, recognizable story the format wants. The script should cover just one of those megadeals, and only if the article names the company, its investors and the terms. If it doesn't, find a fuller tier 1 article on that deal before scripting.",
+    "amount_evidence": "AI infrastructure unicorn Baseten secured $3 billion in Series G funding at a $30 billion valuation.",
+    "chart_evidence": [
+      "Baseten , $3B, AI infrastructure : AI infrastructure unicorn Baseten secured $3 billion in Series G funding at a $30 billion valuation.",
+      "Cognition, a provider of agentic AI tools to automate enterprise software development, has raised over $3 billion at a $78 billion valuation.",
+      "pulled in $1.2 billion in seed funding led by Radical Ventures and Khosla Ventures.",
+      "Washington DC-based Covenant, a developer of long-range precision strike weapons, secured $500 million in Series C funding."
+    ],
+    "facts_to_check": [
+      "Sands Capital HQ (Arlington, VA) and Altimeter Capital HQ (Menlo Park) are from general knowledge, not the source.",
+      "Source says the $1.5B Series F was 'in June' without a year; confirm it was the most recent June so 'a matter of months' holds.",
+      "Confirm whether the $30B valuation is pre- or post-money (source does not say).",
+      "Company site baseten.co is not in the source; verify.",
+      "'Three of this week's top ten were AI infrastructure or AI computing' relies on Crunchbase's category labels for Baseten, Panthalassa (AI infrastructure) and Nuvacore (AI computing).",
+      "Plain-language description of Baseten as 'plumbing underneath AI products' is a gloss on 'AI infrastructure'; source gives no product detail or customer.",
+      "Cognition amount is 'over $3 billion'; chart shows $3B+.",
+      "Sands Capital HQ (Arlington, VA) is from the model's knowledge, not the article",
+      "Altimeter Capital HQ (Menlo Park) is from the model's knowledge, not the article"
+    ]
+  }
+}
