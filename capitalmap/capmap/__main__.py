@@ -10,6 +10,9 @@
   python -m capmap approve ID         # mark a draft ready
   python -m capmap reject ID
   python -m capmap make ID            # approved draft -> narration -> video -> Postiz draft
+  python -m capmap digest             # today's drafts, numbered (the GitHub issue body)
+  python -m capmap approve-digest "approve 1 3"   # approve, make and send those
+  python -m capmap integrations       # Postiz channel ids
   python -m capmap render ID --silent # preview a video without narration (no ElevenLabs needed)
   python -m capmap sample             # narrate + render the bundled Baseten sample (tests your voice setup)
 """
@@ -121,6 +124,10 @@ def main() -> None:
     a.add_argument("--title", default="")
     for name in ("show", "approve", "reject", "make"):
         sub.add_parser(name).add_argument("id")
+    sub.add_parser("digest", help="today's drafts as numbered markdown (for the GitHub issue)").add_argument("--out", default="")
+    ad = sub.add_parser("approve-digest", help="'approve 1 3' from the digest: approve, make and send those")
+    ad.add_argument("comment")
+    sub.add_parser("integrations", help="list Postiz channel ids for config / repo variables")
     r = sub.add_parser("render")
     r.add_argument("id")
     r.add_argument("--silent", action="store_true", help="skip narration; captions use estimated timing")
@@ -174,19 +181,44 @@ def main() -> None:
         _report_length(ep)
         log(str(render(cfg, ep, log)))
     elif args.cmd == "make":
-        from .render import render
-        from .tts import narrate
-        d = write.load_draft(cfg, args.id)
-        if d["review"]["status"] != "approved":
-            raise SystemExit(f"{args.id} is '{d['review']['status']}'. Approve it first: python -m capmap approve {args.id}")
-        from .sourceshot import attach
-        ep = attach(cfg, narrate(cfg, d["episode"], log), log)
-        _report_length(ep)
-        write.save_draft(cfg, ep, d["review"])
-        video = render(cfg, ep, log)
-        cmd_post(cfg, ep, video)
-        _set_status(cfg, args.id, "posted")
+        make(cfg, args.id)
+    elif args.cmd == "digest":
+        from . import digest
+        md, _ = digest.build(cfg)
+        if args.out:
+            Path(args.out).write_text(md)
+        log(md)
+    elif args.cmd == "approve-digest":
+        from . import digest
+        nums = digest.parse(args.comment)
+        if nums is None:
+            raise SystemExit("Reply with `approve 1 3` or `skip`.")
+        ids = digest.resolve(cfg, nums) if nums else []
+        digest.reject_rest(cfg, ids)
+        for ep_id in ids:
+            _set_status(cfg, ep_id, "approved")
+            make(cfg, ep_id)
+        log(f"made: {', '.join(ids) or 'nothing (skipped)'}")
+    elif args.cmd == "integrations":
+        sys.path.insert(0, str(REPO))
+        from clipper.post import Postiz
+        for i in Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).integrations():
+            log(f"{i.get('providerIdentifier', i.get('identifier', '?')):<22} {i.get('id')}  {i.get('name', '')}")
 
+
+def make(cfg, ep_id: str) -> None:
+    from .render import render
+    from .sourceshot import attach
+    from .tts import narrate
+    d = write.load_draft(cfg, ep_id)
+    if d["review"]["status"] != "approved":
+        raise SystemExit(f"{ep_id} is '{d['review']['status']}'. Approve it first: python -m capmap approve {ep_id}")
+    ep = attach(cfg, narrate(cfg, d["episode"], log), log)
+    _report_length(ep)
+    write.save_draft(cfg, ep, d["review"])
+    video = render(cfg, ep, log)
+    cmd_post(cfg, ep, video)
+    _set_status(cfg, ep_id, "posted")
 
 if __name__ == "__main__":
     main()

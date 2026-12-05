@@ -27,6 +27,12 @@ def load(path: str | None = None) -> dict:
     cfg.setdefault("posting", {})
     cfg["posting"]["api_url"] = os.getenv("POSTIZ_API_URL", "http://localhost:4007/api/public/v1").rstrip("/")
     cfg["posting"]["api_key"] = os.getenv("POSTIZ_API_KEY", "")
+    # CI (GitHub Actions) sets channel ids and mode through the environment instead of config.yaml.
+    for name, p in cfg["posting"].get("platforms", {}).items():
+        if os.getenv(f"POSTIZ_{name.upper()}_ID"):
+            p["integration_id"] = os.getenv(f"POSTIZ_{name.upper()}_ID")
+    if os.getenv("POSTING_MODE"):
+        cfg["posting"]["mode"] = os.getenv("POSTING_MODE")
     cfg["contact"] = os.getenv("CONTACT_EMAIL", "")
     return cfg
 

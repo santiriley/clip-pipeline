@@ -1,0 +1,76 @@
+"""The daily review digest: today's drafts as one numbered markdown page (posted as a GitHub issue), and the
+"approve 1 3" step that turns picked numbers back into draft ids."""
+import json
+import re
+from datetime import date
+
+from . import write
+
+
+def digest_path(cfg):
+    return cfg["work_dir"] / "digest.json"
+
+
+def build(cfg, day: str | None = None) -> tuple[str, dict]:
+    """Markdown for every still-unreviewed draft from `day` (default today), numbered from 1."""
+    day = day or date.today().isoformat()
+    drafts = []
+    for j in sorted((cfg["work_dir"] / "drafts").glob(f"{day}-*.json")):
+        d = json.loads(j.read_text())
+        if d["review"]["status"] == "draft":
+            drafts.append(d)
+    mapping = {str(n): d["episode"]["id"] for n, d in enumerate(drafts, 1)}
+    digest_path(cfg).write_text(json.dumps({"day": day, "drafts": mapping}, indent=2))
+    if not drafts:
+        return f"No usable deals for {day}.", mapping
+
+    out = [f"Capital Map drafts for **{day}**. Reply `approve 1 3` to render and send those to Postiz, or `skip`.", ""]
+    for n, d in enumerate(drafts, 1):
+        ep, rv = d["episode"], d["review"]
+        words = sum(len(s["narration"].split()) for s in ep["scenes"])
+        dl = ep["deal"]
+        terms = f"{dl['amount']} {dl['round']}" + (f" at {dl['valuation']}" if dl.get("valuation") else "")
+        leads = " + ".join(i["name"] for i in ep["investors"] if i["lead"]) or "lead undisclosed"
+        out += [
+            f"## {n}. {ep['company']['name']}: {terms}",
+            f"{ep['company']['what']} · {ep['company']['city']['name']} · led by {leads}",
+            f"Source: [{ep['source']['name']}]({ep['source']['url']}) · {words} words (~{round(words / 2.5)}s)",
+            "",
+            f"> **Hook:** {ep['scenes'][0]['narration']}",
+            f"> **Take:** {ep['take']}",
+            "",
+            "**Check:** " + "; ".join([f"amount per source: \"{rv['amount_evidence']}\""] + rv["facts_to_check"]),
+            "",
+            "<details><summary>Full script</summary>",
+            "",
+        ]
+        out += [f"**{s['kind'].upper()}:** {s['narration']}  " for s in ep["scenes"]]
+        out += ["", "</details>", ""]
+    return "\n".join(out), mapping
+
+
+def parse(comment: str) -> list[str] | None:
+    """'approve 1 3' / 'approve 1,3' -> ['1', '3']; 'skip' -> []; anything else -> None."""
+    c = comment.strip().lower()
+    if re.match(r"^(skip|none|no)\b", c):
+        return []
+    m = re.match(r"^approve\s+([\d,\s]+)$", c)
+    if not m:
+        return None
+    return [x for x in re.split(r"[,\s]+", m[1]) if x]
+
+
+def resolve(cfg, nums: list[str]) -> list[str]:
+    mapping = json.loads(digest_path(cfg).read_text())["drafts"]
+    missing = [n for n in nums if n not in mapping]
+    if missing:
+        raise SystemExit(f"No draft numbered {', '.join(missing)} in today's digest.")
+    return [mapping[n] for n in nums]
+
+
+def reject_rest(cfg, keep: list[str]) -> None:
+    for ep_id in json.loads(digest_path(cfg).read_text())["drafts"].values():
+        if ep_id not in keep:
+            d = write.load_draft(cfg, ep_id)
+            d["review"]["status"] = "rejected"
+            write.save_draft(cfg, d["episode"], d["review"])
