@@ -86,7 +86,11 @@ def phone_caption(cfg, ep: dict) -> str:
 def save_for_phone(cfg, ep: dict, video: Path) -> None:
     """No Postiz yet: put the video and a ready-to-paste caption on the Desktop to post from the phone."""
     import shutil
-    out = Path.home() / "Desktop" / "capital-map-posts"
+    # One folder per day: ~/Desktop/Capital Map/posts/YYYY-MM-DD/ (episode ids start with the date).
+    import re
+    m = re.match(r"\d{4}-\d{2}-\d{2}", ep["id"])
+    day = m.group(0) if m else __import__("datetime").date.today().isoformat()
+    out = Path.home() / "Desktop" / "Capital Map" / "posts" / day
     out.mkdir(parents=True, exist_ok=True)
     shutil.copy2(video, out / video.name)
     (out / f"{ep['id']}.txt").write_text(phone_caption(cfg, ep))
