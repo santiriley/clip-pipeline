@@ -61,7 +61,37 @@ def _report_length(ep: dict) -> None:
     log(f"  narration: {secs:.1f}s{note}")
 
 
+def phone_caption(cfg, ep: dict) -> str:
+    """Caption for posting by hand: the hook, the deal in one line, the credit, hashtags."""
+    d = ep["deal"]
+    leads = [i["name"] for i in ep["investors"] if i["lead"]]
+    line = f"{ep['company']['name']} raised {d['amount']} ({d['round']})"
+    if d.get("valuation"):
+        line += f" at {d['valuation']}"
+    if leads:
+        line += f", led by {' + '.join(leads)}"
+    tags = " ".join(cfg["posting"].get("hashtags", []))
+    return (
+        f"{ep['headline']}\n\n{line}.\n\n{ep['take']}\n\n"
+        f"Source: {ep['source']['name']} ({ep['source'].get('title') or ep['source']['url']})\n"
+        f"Not investment advice. AI voice.\n\n{tags}\n"
+    )
+
+
+def save_for_phone(cfg, ep: dict, video: Path) -> None:
+    """No Postiz yet: put the video and a ready-to-paste caption on the Desktop to post from the phone."""
+    import shutil
+    out = Path.home() / "Desktop" / "capital-map-posts"
+    out.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(video, out / video.name)
+    (out / f"{ep['id']}.txt").write_text(phone_caption(cfg, ep))
+    _ledger(cfg, {"episode": ep["id"], "video": str(video), "scheduled_for": "", "postiz_post_ids": "", "status": "manual"})
+    log(f"  ready to post by hand: {out / video.name} + {ep['id']}.txt")
+
+
 def cmd_post(cfg, ep: dict, video: Path) -> None:
+    if not cfg["posting"].get("api_key"):
+        return save_for_phone(cfg, ep, video)
     sys.path.insert(0, str(REPO))
     from clipper.post import Postiz, build_body, build_caption, next_slot  # reuse the clip pipeline's client
 
