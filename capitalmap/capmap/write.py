@@ -25,6 +25,8 @@ Structure, 160 to 185 words of narration in total. The narrator reads about 2.5 
 land between 62 and 78 seconds (TikTok pays only on 60+; longer loses viewers), so stay inside that range:
 1. hook: one or two sentences, under 18 words, that make someone stop scrolling: the surprising number or contrast.
    The source article's headline is on screen during the hook, so don't repeat it word for word.
+   Lead with the non-obvious angle (what most coverage misses), not a recap, and name a company or investor people
+   already have opinions about when the story involves one (OpenAI, Sequoia, a16z, NVIDIA...).
 2. map: who raised, from where, how much, and who wrote the lead checks (the video shows arcs from each investor's city).
    Name one or two notable other investors if the text lists them.
 3. deal: the round terms that matter, what the company actually does in plain language, and one concrete customer
@@ -32,7 +34,9 @@ land between 62 and 78 seconds (TikTok pays only on 60+; longer loses viewers), 
 4. chart: only if the source text gives 3 or more comparable numbers (past rounds, valuations over time, revenue).
    Otherwise omit this scene and the chart, keep the deal scene under 75 words, and give the map and take scenes the extra words.
 5. take: two or three sentences on what the deal signals about the market, ending on a line worth repeating.
-   An opinion, clearly marked as one by its tone.
+   An opinion, clearly marked as one by its tone. Take a clear side (smart bet or overpaying, trend or bubble);
+   no hedging both ways. End with a short, pointed question that invites people to argue in the comments.
+   Stances are opinion only: every fact in every scene still comes from the source text.
 """
 
 
