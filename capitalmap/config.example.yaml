@@ -26,7 +26,7 @@ render:
 posting:
   mode: draft                  # draft = lands in Postiz for you to release. Keep it that way.
   timezone: America/New_York
-  slots: ["12:30", "19:30"]
+  slots: ["08:30", "12:30"]   # ET: US morning / EU afternoon, and US lunch / EU evening
   disclosure: ""
   hashtags: ["#venturecapital", "#startups", "#funding", "#tech"]
   platforms:
@@ -54,3 +54,12 @@ posting:
       settings:
         __type: instagram
         post_type: post
+    x:                         # leave integration_id empty until connected in Postiz
+      integration_id: ""
+      settings:
+        __type: x
+        who_can_reply_post: everyone
+    facebook:
+      integration_id: ""
+      settings:
+        __type: facebook
