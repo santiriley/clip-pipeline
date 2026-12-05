@@ -34,8 +34,10 @@ land between 62 and 78 seconds (TikTok pays only on 60+; longer loses viewers), 
 4. chart: only if the source text gives 3 or more comparable numbers (past rounds, valuations over time, revenue).
    Otherwise omit this scene and the chart, keep the deal scene under 75 words, and give the map and take scenes the extra words.
 5. take: two or three sentences on what the deal signals about the market, ending on a line worth repeating.
-   An opinion, clearly marked as one by its tone. Take a clear side (smart bet or overpaying, trend or bubble);
-   no hedging both ways. End with a short, pointed question that invites people to argue in the comments.
+   An opinion, clearly marked as one by its tone. Take a clear side on the market or thesis
+   (e.g. "inference is the new land grab", "climate hardware is back"), no hedging both ways. Never judge whether this
+   company, round or price is a good or bad investment: no buy/sell, overvalued/undervalued or "smart bet" verdicts.
+   End with a short, pointed question about the trend that invites people to argue in the comments.
    Stances are opinion only: every fact in every scene still comes from the source text.
 """
 
