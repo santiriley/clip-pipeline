@@ -50,6 +50,8 @@ jobs:
           POSTIZ_YOUTUBE_ID: ${{ vars.POSTIZ_YOUTUBE_ID }}
           POSTIZ_INSTAGRAM_ID: ${{ vars.POSTIZ_INSTAGRAM_ID }}
           POSTIZ_TIKTOK_ID: ${{ vars.POSTIZ_TIKTOK_ID }}
+          POSTIZ_X_ID: ${{ vars.POSTIZ_X_ID }}
+          POSTIZ_FACEBOOK_ID: ${{ vars.POSTIZ_FACEBOOK_ID }}
           POSTING_MODE: ${{ vars.POSTING_MODE || 'draft' }}
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: python -m capmap approve-digest "$COMMENT" 2>&1 | tee "$RUNNER_TEMP/make.log"

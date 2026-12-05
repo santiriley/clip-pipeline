@@ -61,9 +61,17 @@ def build_body(media: dict, caption: str, title: str, when: datetime, posting: d
         settings = dict(p.get("settings", {}))
         if settings.get("__type") == "youtube":
             settings["title"] = title[:100]
+        text = caption
+        if settings.get("__type") == "x" and len(text) > 280:
+            # X (non-Premium) caps posts at 280 characters: keep the opening lines, then the first two hashtags.
+            head, _, tags = text.partition("\n\n#")
+            tag2 = " ".join(("#" + tags).split()[:2]) if tags else ""
+            room = 280 - (len(tag2) + 2 if tag2 else 0)
+            head = head if len(head) <= room else head[: room - 1].rsplit(" ", 1)[0] + "…"
+            text = head + ("\n\n" + tag2 if tag2 else "")
         posts.append({
             "integration": {"id": p["integration_id"]},
-            "value": [{"content": caption, "image": [{"id": media["id"], "path": media["path"]}]}],
+            "value": [{"content": text, "image": [{"id": media["id"], "path": media["path"]}]}],
             "settings": settings,
         })
     if not posts:
