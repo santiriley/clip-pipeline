@@ -12,7 +12,8 @@
         "lat": 37.7749,
         "lon": -122.4194
       },
-      "site": "baseten.co"
+      "site": "baseten.co",
+      "logo": "episodes/2026-12-05-baseten/company.png"
     },
     "deal": {
       "amount": "$3B",
@@ -73,33 +74,977 @@
     "take": "The money is moving down the stack. Apps get the headlines. Pipes get the checks.",
     "source": {
       "name": "Crunchbase News",
-      "url": "https://news.crunchbase.com/venture/biggest-startup-rounds-cognition-baseten/"
+      "url": "https://news.crunchbase.com/venture/biggest-startup-rounds-cognition-baseten/",
+      "title": "The Week\u2019s 10 Biggest Funding Rounds: Pair Of $3B AI Megadeals Lead Busy Lineup",
+      "published": "Dec 4, 2026",
+      "logo": "episodes/2026-12-05-baseten/outlet.png",
+      "image": "episodes/2026-12-05-baseten/image.jpg"
     },
     "scenes": [
       {
         "kind": "hook",
-        "narration": "In June, Baseten raised one and a half billion dollars. Now it's back for twice that."
+        "narration": "In June, Baseten raised one and a half billion dollars. Now it's back for twice that.",
+        "audio": "episodes/2026-12-05-baseten/0.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "In",
+            "start": 0.0,
+            "end": 0.128
+          },
+          {
+            "text": "June,",
+            "start": 0.209,
+            "end": 0.569
+          },
+          {
+            "text": "Baseten",
+            "start": 0.592,
+            "end": 1.045
+          },
+          {
+            "text": "raised",
+            "start": 1.103,
+            "end": 1.382
+          },
+          {
+            "text": "one",
+            "start": 1.44,
+            "end": 1.579
+          },
+          {
+            "text": "and",
+            "start": 1.602,
+            "end": 1.672
+          },
+          {
+            "text": "a",
+            "start": 1.718,
+            "end": 1.741
+          },
+          {
+            "text": "half",
+            "start": 1.788,
+            "end": 1.95
+          },
+          {
+            "text": "billion",
+            "start": 2.02,
+            "end": 2.322
+          },
+          {
+            "text": "dollars.",
+            "start": 2.368,
+            "end": 2.879
+          },
+          {
+            "text": "Now",
+            "start": 3.32,
+            "end": 3.553
+          },
+          {
+            "text": "it's",
+            "start": 3.611,
+            "end": 3.738
+          },
+          {
+            "text": "back",
+            "start": 3.796,
+            "end": 3.994
+          },
+          {
+            "text": "for",
+            "start": 4.052,
+            "end": 4.156
+          },
+          {
+            "text": "twice",
+            "start": 4.203,
+            "end": 4.528
+          },
+          {
+            "text": "that.",
+            "start": 4.574,
+            "end": 5.201
+          }
+        ],
+        "durationSec": 5.351
       },
       {
         "kind": "map",
-        "narration": "Baseten is based in San Francisco. This week it closed a three billion dollar Series G at a thirty billion dollar valuation. Two firms led the round. Sands Capital, out of Arlington, Virginia. And Altimeter Capital, out of Menlo Park."
+        "narration": "Baseten is based in San Francisco. This week it closed a three billion dollar Series G at a thirty billion dollar valuation. Two firms led the round. Sands Capital, out of Arlington, Virginia. And Altimeter Capital, out of Menlo Park.",
+        "audio": "episodes/2026-12-05-baseten/1.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Baseten",
+            "start": 0.0,
+            "end": 0.615
+          },
+          {
+            "text": "is",
+            "start": 0.673,
+            "end": 0.755
+          },
+          {
+            "text": "based",
+            "start": 0.824,
+            "end": 1.103
+          },
+          {
+            "text": "in",
+            "start": 1.138,
+            "end": 1.207
+          },
+          {
+            "text": "San",
+            "start": 1.265,
+            "end": 1.416
+          },
+          {
+            "text": "Francisco.",
+            "start": 1.474,
+            "end": 2.218
+          },
+          {
+            "text": "This",
+            "start": 2.543,
+            "end": 2.775
+          },
+          {
+            "text": "week",
+            "start": 2.856,
+            "end": 3.053
+          },
+          {
+            "text": "it",
+            "start": 3.111,
+            "end": 3.17
+          },
+          {
+            "text": "closed",
+            "start": 3.216,
+            "end": 3.553
+          },
+          {
+            "text": "a",
+            "start": 3.587,
+            "end": 3.622
+          },
+          {
+            "text": "three",
+            "start": 3.692,
+            "end": 3.947
+          },
+          {
+            "text": "billion",
+            "start": 4.005,
+            "end": 4.284
+          },
+          {
+            "text": "dollar",
+            "start": 4.331,
+            "end": 4.563
+          },
+          {
+            "text": "Series",
+            "start": 4.632,
+            "end": 4.981
+          },
+          {
+            "text": "G",
+            "start": 5.039,
+            "end": 5.248
+          },
+          {
+            "text": "at",
+            "start": 5.399,
+            "end": 5.526
+          },
+          {
+            "text": "a",
+            "start": 5.573,
+            "end": 5.608
+          },
+          {
+            "text": "thirty",
+            "start": 5.677,
+            "end": 5.968
+          },
+          {
+            "text": "billion",
+            "start": 6.026,
+            "end": 6.293
+          },
+          {
+            "text": "dollar",
+            "start": 6.327,
+            "end": 6.56
+          },
+          {
+            "text": "valuation.",
+            "start": 6.606,
+            "end": 7.384
+          },
+          {
+            "text": "Two",
+            "start": 7.895,
+            "end": 8.104
+          },
+          {
+            "text": "firms",
+            "start": 8.197,
+            "end": 8.499
+          },
+          {
+            "text": "led",
+            "start": 8.557,
+            "end": 8.707
+          },
+          {
+            "text": "the",
+            "start": 8.754,
+            "end": 8.824
+          },
+          {
+            "text": "round.",
+            "start": 8.87,
+            "end": 9.265
+          },
+          {
+            "text": "Sands",
+            "start": 9.706,
+            "end": 10.112
+          },
+          {
+            "text": "Capital,",
+            "start": 10.182,
+            "end": 10.716
+          },
+          {
+            "text": "out",
+            "start": 10.739,
+            "end": 10.855
+          },
+          {
+            "text": "of",
+            "start": 10.89,
+            "end": 10.937
+          },
+          {
+            "text": "Arlington,",
+            "start": 10.995,
+            "end": 11.401
+          },
+          {
+            "text": "Virginia.",
+            "start": 11.424,
+            "end": 11.982
+          },
+          {
+            "text": "And",
+            "start": 12.307,
+            "end": 12.458
+          },
+          {
+            "text": "Altimeter",
+            "start": 12.516,
+            "end": 13.003
+          },
+          {
+            "text": "Capital,",
+            "start": 13.061,
+            "end": 13.514
+          },
+          {
+            "text": "out",
+            "start": 13.537,
+            "end": 13.642
+          },
+          {
+            "text": "of",
+            "start": 13.677,
+            "end": 13.723
+          },
+          {
+            "text": "Menlo",
+            "start": 13.758,
+            "end": 14.013
+          },
+          {
+            "text": "Park.",
+            "start": 14.083,
+            "end": 15.0
+          }
+        ],
+        "durationSec": 15.15
       },
       {
         "kind": "deal",
-        "narration": "So what does it actually do? Crunchbase files it under AI infrastructure. In plain terms, that's the plumbing underneath AI products, not the products themselves. The gap between its Series F and Series G? A matter of months."
+        "narration": "So what does it actually do? Crunchbase files it under AI infrastructure. In plain terms, that's the plumbing underneath AI products, not the products themselves. The gap between its Series F and Series G? A matter of months.",
+        "audio": "episodes/2026-12-05-baseten/2.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "So",
+            "start": 0.0,
+            "end": 0.186
+          },
+          {
+            "text": "what",
+            "start": 0.232,
+            "end": 0.337
+          },
+          {
+            "text": "does",
+            "start": 0.372,
+            "end": 0.488
+          },
+          {
+            "text": "it",
+            "start": 0.522,
+            "end": 0.592
+          },
+          {
+            "text": "actually",
+            "start": 0.639,
+            "end": 0.975
+          },
+          {
+            "text": "do?",
+            "start": 1.022,
+            "end": 1.416
+          },
+          {
+            "text": "Crunchbase",
+            "start": 1.858,
+            "end": 2.473
+          },
+          {
+            "text": "files",
+            "start": 2.519,
+            "end": 2.891
+          },
+          {
+            "text": "it",
+            "start": 2.937,
+            "end": 3.007
+          },
+          {
+            "text": "under",
+            "start": 3.065,
+            "end": 3.262
+          },
+          {
+            "text": "AI",
+            "start": 3.344,
+            "end": 3.646
+          },
+          {
+            "text": "infrastructure.",
+            "start": 3.692,
+            "end": 4.505
+          },
+          {
+            "text": "In",
+            "start": 4.888,
+            "end": 5.05
+          },
+          {
+            "text": "plain",
+            "start": 5.132,
+            "end": 5.445
+          },
+          {
+            "text": "terms,",
+            "start": 5.503,
+            "end": 6.084
+          },
+          {
+            "text": "that's",
+            "start": 6.142,
+            "end": 6.409
+          },
+          {
+            "text": "the",
+            "start": 6.467,
+            "end": 6.536
+          },
+          {
+            "text": "plumbing",
+            "start": 6.583,
+            "end": 6.931
+          },
+          {
+            "text": "underneath",
+            "start": 6.978,
+            "end": 7.384
+          },
+          {
+            "text": "AI",
+            "start": 7.442,
+            "end": 7.663
+          },
+          {
+            "text": "products,",
+            "start": 7.732,
+            "end": 8.301
+          },
+          {
+            "text": "not",
+            "start": 8.475,
+            "end": 8.649
+          },
+          {
+            "text": "the",
+            "start": 8.684,
+            "end": 8.754
+          },
+          {
+            "text": "products",
+            "start": 8.789,
+            "end": 9.125
+          },
+          {
+            "text": "themselves.",
+            "start": 9.16,
+            "end": 9.81
+          },
+          {
+            "text": "The",
+            "start": 10.252,
+            "end": 10.368
+          },
+          {
+            "text": "gap",
+            "start": 10.426,
+            "end": 10.67
+          },
+          {
+            "text": "between",
+            "start": 10.728,
+            "end": 11.041
+          },
+          {
+            "text": "its",
+            "start": 11.088,
+            "end": 11.192
+          },
+          {
+            "text": "Series",
+            "start": 11.262,
+            "end": 11.645
+          },
+          {
+            "text": "F",
+            "start": 11.714,
+            "end": 11.831
+          },
+          {
+            "text": "and",
+            "start": 11.9,
+            "end": 11.97
+          },
+          {
+            "text": "Series",
+            "start": 12.016,
+            "end": 12.307
+          },
+          {
+            "text": "G?",
+            "start": 12.341,
+            "end": 12.794
+          },
+          {
+            "text": "A",
+            "start": 13.119,
+            "end": 13.201
+          },
+          {
+            "text": "matter",
+            "start": 13.282,
+            "end": 13.502
+          },
+          {
+            "text": "of",
+            "start": 13.549,
+            "end": 13.595
+          },
+          {
+            "text": "months.",
+            "start": 13.63,
+            "end": 14.118
+          }
+        ],
+        "durationSec": 14.268
       },
       {
         "kind": "chart",
-        "narration": "And it wasn't alone. Cognition, which sells agentic AI tools that automate enterprise software development, also raised over three billion, at a seventy eight billion dollar valuation. Discovery Loop pulled in one point two billion in seed funding. Defense startup Covenant raised five hundred million."
+        "narration": "And it wasn't alone. Cognition, which sells agentic AI tools that automate enterprise software development, also raised over three billion, at a seventy eight billion dollar valuation. Discovery Loop pulled in one point two billion in seed funding. Defense startup Covenant raised five hundred million.",
+        "audio": "episodes/2026-12-05-baseten/3.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "And",
+            "start": 0.0,
+            "end": 0.163
+          },
+          {
+            "text": "it",
+            "start": 0.221,
+            "end": 0.267
+          },
+          {
+            "text": "wasn't",
+            "start": 0.313,
+            "end": 0.639
+          },
+          {
+            "text": "alone.",
+            "start": 0.697,
+            "end": 1.219
+          },
+          {
+            "text": "Cognition,",
+            "start": 1.498,
+            "end": 2.38
+          },
+          {
+            "text": "which",
+            "start": 2.473,
+            "end": 2.682
+          },
+          {
+            "text": "sells",
+            "start": 2.728,
+            "end": 3.111
+          },
+          {
+            "text": "agentic",
+            "start": 3.181,
+            "end": 3.727
+          },
+          {
+            "text": "AI",
+            "start": 3.843,
+            "end": 4.168
+          },
+          {
+            "text": "tools",
+            "start": 4.238,
+            "end": 4.632
+          },
+          {
+            "text": "that",
+            "start": 4.679,
+            "end": 4.818
+          },
+          {
+            "text": "automate",
+            "start": 4.876,
+            "end": 5.41
+          },
+          {
+            "text": "enterprise",
+            "start": 5.526,
+            "end": 6.049
+          },
+          {
+            "text": "software",
+            "start": 6.084,
+            "end": 6.513
+          },
+          {
+            "text": "development,",
+            "start": 6.548,
+            "end": 7.129
+          },
+          {
+            "text": "also",
+            "start": 7.512,
+            "end": 7.941
+          },
+          {
+            "text": "raised",
+            "start": 8.034,
+            "end": 8.371
+          },
+          {
+            "text": "over",
+            "start": 8.417,
+            "end": 8.58
+          },
+          {
+            "text": "three",
+            "start": 8.649,
+            "end": 8.905
+          },
+          {
+            "text": "billion,",
+            "start": 8.963,
+            "end": 9.474
+          },
+          {
+            "text": "at",
+            "start": 9.752,
+            "end": 9.915
+          },
+          {
+            "text": "a",
+            "start": 9.961,
+            "end": 9.996
+          },
+          {
+            "text": "seventy",
+            "start": 10.066,
+            "end": 10.449
+          },
+          {
+            "text": "eight",
+            "start": 10.507,
+            "end": 10.693
+          },
+          {
+            "text": "billion",
+            "start": 10.739,
+            "end": 11.122
+          },
+          {
+            "text": "dollar",
+            "start": 11.18,
+            "end": 11.447
+          },
+          {
+            "text": "valuation.",
+            "start": 11.494,
+            "end": 12.248
+          },
+          {
+            "text": "Discovery",
+            "start": 12.689,
+            "end": 13.235
+          },
+          {
+            "text": "Loop",
+            "start": 13.293,
+            "end": 13.525
+          },
+          {
+            "text": "pulled",
+            "start": 13.641,
+            "end": 13.908
+          },
+          {
+            "text": "in",
+            "start": 13.943,
+            "end": 14.001
+          },
+          {
+            "text": "one",
+            "start": 14.094,
+            "end": 14.315
+          },
+          {
+            "text": "point",
+            "start": 14.384,
+            "end": 14.617
+          },
+          {
+            "text": "two",
+            "start": 14.663,
+            "end": 14.837
+          },
+          {
+            "text": "billion",
+            "start": 14.895,
+            "end": 15.22
+          },
+          {
+            "text": "in",
+            "start": 15.255,
+            "end": 15.313
+          },
+          {
+            "text": "seed",
+            "start": 15.383,
+            "end": 15.592
+          },
+          {
+            "text": "funding.",
+            "start": 15.638,
+            "end": 16.126
+          },
+          {
+            "text": "Defense",
+            "start": 16.637,
+            "end": 17.055
+          },
+          {
+            "text": "startup",
+            "start": 17.078,
+            "end": 17.391
+          },
+          {
+            "text": "Covenant",
+            "start": 17.461,
+            "end": 17.879
+          },
+          {
+            "text": "raised",
+            "start": 17.949,
+            "end": 18.204
+          },
+          {
+            "text": "five",
+            "start": 18.25,
+            "end": 18.506
+          },
+          {
+            "text": "hundred",
+            "start": 18.529,
+            "end": 18.738
+          },
+          {
+            "text": "million.",
+            "start": 18.761,
+            "end": 19.69
+          }
+        ],
+        "durationSec": 19.84
       },
       {
         "kind": "take",
-        "narration": "My read: the money is moving down the stack. Three of this week's top ten were AI infrastructure or AI computing. Apps get the headlines. Pipes get the checks. Is the real AI money in the apps, or in the pipes they run on?"
+        "narration": "My read: the money is moving down the stack. Three of this week's top ten were AI infrastructure or AI computing. Apps get the headlines. Pipes get the checks. Is the real AI money in the apps, or in the pipes they run on?",
+        "audio": "episodes/2026-12-05-baseten/4.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "My",
+            "start": 0.0,
+            "end": 0.186
+          },
+          {
+            "text": "read:",
+            "start": 0.267,
+            "end": 0.731
+          },
+          {
+            "text": "the",
+            "start": 1.057,
+            "end": 1.161
+          },
+          {
+            "text": "money",
+            "start": 1.242,
+            "end": 1.474
+          },
+          {
+            "text": "is",
+            "start": 1.521,
+            "end": 1.602
+          },
+          {
+            "text": "moving",
+            "start": 1.672,
+            "end": 1.916
+          },
+          {
+            "text": "down",
+            "start": 1.962,
+            "end": 2.136
+          },
+          {
+            "text": "the",
+            "start": 2.159,
+            "end": 2.229
+          },
+          {
+            "text": "stack.",
+            "start": 2.264,
+            "end": 2.786
+          },
+          {
+            "text": "Three",
+            "start": 3.39,
+            "end": 3.646
+          },
+          {
+            "text": "of",
+            "start": 3.669,
+            "end": 3.715
+          },
+          {
+            "text": "this",
+            "start": 3.75,
+            "end": 3.878
+          },
+          {
+            "text": "week's",
+            "start": 3.936,
+            "end": 4.168
+          },
+          {
+            "text": "top",
+            "start": 4.214,
+            "end": 4.447
+          },
+          {
+            "text": "ten",
+            "start": 4.516,
+            "end": 4.76
+          },
+          {
+            "text": "were",
+            "start": 4.83,
+            "end": 5.004
+          },
+          {
+            "text": "AI",
+            "start": 5.062,
+            "end": 5.457
+          },
+          {
+            "text": "infrastructure",
+            "start": 5.515,
+            "end": 6.235
+          },
+          {
+            "text": "or",
+            "start": 6.293,
+            "end": 6.409
+          },
+          {
+            "text": "AI",
+            "start": 6.478,
+            "end": 6.769
+          },
+          {
+            "text": "computing.",
+            "start": 6.827,
+            "end": 7.477
+          },
+          {
+            "text": "Apps",
+            "start": 7.918,
+            "end": 8.208
+          },
+          {
+            "text": "get",
+            "start": 8.255,
+            "end": 8.382
+          },
+          {
+            "text": "the",
+            "start": 8.417,
+            "end": 8.487
+          },
+          {
+            "text": "headlines.",
+            "start": 8.533,
+            "end": 9.218
+          },
+          {
+            "text": "Pipes",
+            "start": 9.392,
+            "end": 9.694
+          },
+          {
+            "text": "get",
+            "start": 9.741,
+            "end": 9.857
+          },
+          {
+            "text": "the",
+            "start": 9.892,
+            "end": 9.961
+          },
+          {
+            "text": "checks.",
+            "start": 9.996,
+            "end": 10.553
+          },
+          {
+            "text": "Is",
+            "start": 10.937,
+            "end": 11.111
+          },
+          {
+            "text": "the",
+            "start": 11.157,
+            "end": 11.227
+          },
+          {
+            "text": "real",
+            "start": 11.308,
+            "end": 11.587
+          },
+          {
+            "text": "AI",
+            "start": 11.668,
+            "end": 12.028
+          },
+          {
+            "text": "money",
+            "start": 12.121,
+            "end": 12.353
+          },
+          {
+            "text": "in",
+            "start": 12.388,
+            "end": 12.446
+          },
+          {
+            "text": "the",
+            "start": 12.481,
+            "end": 12.55
+          },
+          {
+            "text": "apps,",
+            "start": 12.62,
+            "end": 13.084
+          },
+          {
+            "text": "or",
+            "start": 13.142,
+            "end": 13.27
+          },
+          {
+            "text": "in",
+            "start": 13.317,
+            "end": 13.375
+          },
+          {
+            "text": "the",
+            "start": 13.41,
+            "end": 13.479
+          },
+          {
+            "text": "pipes",
+            "start": 13.526,
+            "end": 13.816
+          },
+          {
+            "text": "they",
+            "start": 13.839,
+            "end": 13.955
+          },
+          {
+            "text": "run",
+            "start": 14.013,
+            "end": 14.176
+          },
+          {
+            "text": "on?",
+            "start": 14.234,
+            "end": 14.675
+          }
+        ],
+        "durationSec": 14.825
       }
     ]
   },
   "review": {
-    "status": "draft",
+    "status": "posted",
     "inbox_id": "42241cbf9e98",
     "pick_reason": "Usable only as a starting point, with a caveat. This is a tier 1 roundup, not one deal. Its lead is a pair of three billion dollar AI rounds, exactly the kind of big, recognizable story the format wants. The script should cover just one of those megadeals, and only if the article names the company, its investors and the terms. If it doesn't, find a fuller tier 1 article on that deal before scripting.",
     "amount_evidence": "AI infrastructure unicorn Baseten secured $3 billion in Series G funding at a $30 billion valuation.",

@@ -1,6 +1,6 @@
 # Narrative: $25M Funding round
 
-Status: **draft** · 181 words (~72s) · [source](https://www.alleywatch.com/2026/12/narrative-ai-risk-bank-compliance-automaton-fintech-platform-jeff-silver/) (AlleyWatch (NYC daily funding report))
+Status: **rejected** · 181 words (~72s) · [source](https://www.alleywatch.com/2026/12/narrative-ai-risk-bank-compliance-automaton-fintech-platform-jeff-silver/) (AlleyWatch (NYC daily funding report))
 
 Why this one: The best fit on this list. It is a single, clearly defined deal: Narrative raised twenty five million dollars and is based in New York, which works well on a map. It has a concrete use case for the deal scene, compliance reviews that quietly kill product launches, such as an insurance product that could have cut rates in half. It sits in the AI-for-regulated-industries trend. The source is tier 2, but it is the only single-deal story available.
 
