@@ -1,5 +1,6 @@
 """Pick the day's best deals and turn each into a reviewed-before-posting episode draft."""
 import json
+from pathlib import Path
 import re
 from datetime import datetime, timedelta, timezone
 from typing import Literal
@@ -103,12 +104,27 @@ def _client() -> anthropic.Anthropic:
     return anthropic.Anthropic()  # ANTHROPIC_API_KEY, or the `ant auth login` profile
 
 
+def covered(cfg) -> set[str]:
+    """Companies already covered: every approved/posted draft, plus data/covered.txt for anything posted by hand."""
+    names = set()
+    for f in (Path(__file__).resolve().parent.parent / "covered.txt", cfg["work_dir"] / "covered.txt"):
+        if f.exists():
+            names |= {l.strip().lower() for l in f.read_text().splitlines() if l.strip() and not l.startswith("#")}
+    for j in (cfg["work_dir"] / "drafts").glob("*.json"):
+        d = json.loads(j.read_text())
+        if d["review"]["status"] in ("approved", "posted"):
+            names.add(d["episode"]["company"]["name"].strip().lower())
+    return names
+
+
 def pick(cfg, log=print) -> list[dict]:
     w = cfg.get("writer", {})
     since = datetime.now(timezone.utc) - timedelta(hours=w.get("lookback_hours", 30))
     pool = [i for i in load_inbox(cfg) if i["status"] == "new" and datetime.fromisoformat(i["published"]) > since]
     if not pool:
         return []
+    done = covered(cfg)
+    skip_note = ("Already covered, never pick these companies again: " + ", ".join(sorted(done)) + ".\n\n") if done else ""
     listing = "\n".join(f"{i['id']} | {i['source']} (tier {i.get('tier', 3)}, {i['region']}) | {i['title']} | {i['summary'][:200]}" for i in pool)
     n = w.get("stories_per_day", 3)
     msg = _client().messages.parse(
@@ -122,7 +138,7 @@ def pick(cfg, log=print) -> list[dict]:
             "investors, a clear trend, a story that explains well on a map. Skip fund closes, acquisitions, layoffs, "
             "and duplicates (the same deal from two outlets: pick the tier 1 outlet, or the free, fuller one). "
             "Every video shows its source on screen, so prefer tier 1. Return ids from the list.\n\n"
-            + listing)}],
+            + skip_note + listing)}],
         output_format=Picks,
     )
     if msg.stop_reason == "refusal" or not msg.parsed_output:
@@ -264,6 +280,11 @@ def draft_day(cfg, log=print) -> list[dict]:
     for item in chosen:
         log(f"  writing: {item['title'][:80]}")
         ep = write_one(cfg, item, log)
+        if ep and ep["company"]["name"].strip().lower() in covered(cfg):
+            log(f"  skipped: {ep['company']['name']} was already covered")
+            draft_paths(cfg, ep["id"])[0].unlink(missing_ok=True)
+            draft_paths(cfg, ep["id"])[1].unlink(missing_ok=True)
+            ep = None
         mark(cfg, {item["id"]}, "drafted" if ep else "skipped")
         if ep:
             out.append(ep)
