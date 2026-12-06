@@ -4,7 +4,8 @@ name: Capital Map daily drafts
 
 on:
   schedule:
-    - cron: "0 12 * * *" # 7:00 AM New York (winter), 6:00 AM Costa Rica
+    # Off the top of the hour: GitHub delays or drops scheduled runs at :00 most. 6:47 AM New York, 5:47 AM Costa Rica.
+    - cron: "47 11 * * *"
   workflow_dispatch:
 
 permissions:
