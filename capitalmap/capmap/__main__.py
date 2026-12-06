@@ -131,6 +131,7 @@ def main() -> None:
     sub.add_parser("digest", help="today's drafts as numbered markdown (for the GitHub issue)").add_argument("--out", default="")
     ad = sub.add_parser("approve-digest", help="'approve 1 3' from the digest: approve, make and send those")
     ad.add_argument("comment")
+    ad.add_argument("--day", default="", help="digest date, YYYY-MM-DD (from the issue title)")
     sub.add_parser("integrations", help="list Postiz channel ids for config / repo variables")
     r = sub.add_parser("render")
     r.add_argument("id")
@@ -197,8 +198,9 @@ def main() -> None:
         nums = digest.parse(args.comment)
         if nums is None:
             raise SystemExit("Reply with `approve 1 3` or `skip`.")
-        ids = digest.resolve(cfg, nums) if nums else []
-        digest.reject_rest(cfg, ids)
+        day = args.day or None
+        ids = digest.resolve(cfg, nums, day) if nums else []
+        digest.reject_rest(cfg, ids, day)
         for ep_id in ids:
             _set_status(cfg, ep_id, "approved")
             make(cfg, ep_id)
