@@ -54,7 +54,11 @@ jobs:
           POSTIZ_FACEBOOK_ID: ${{ vars.POSTIZ_FACEBOOK_ID }}
           POSTING_MODE: ${{ vars.POSTING_MODE || 'draft' }}
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
-        run: python -m capmap approve-digest "$COMMENT" 2>&1 | tee "$RUNNER_TEMP/make.log"
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          set -o pipefail
+          DAY=$(echo "$ISSUE_TITLE" | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' || true)
+          python -m capmap approve-digest "$COMMENT" --day "$DAY" 2>&1 | tee "$RUNNER_TEMP/make.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -62,7 +66,7 @@ jobs:
           path: capitalmap/data/videos/*.mp4
           if-no-files-found: ignore
           retention-days: 14
-      - run: ci/data.sh save "made from issue #${{ github.event.issue.number }}"
+      - run: 'ci/data.sh save "made from issue ${{ github.event.issue.number }}"'
         if: always()
       - name: Report back on the issue
         if: always()
@@ -75,7 +79,7 @@ jobs:
             echo "**${STATUS}.** Videos and log: ${RUN_URL}"
             echo
             echo '```'
-            grep -E "made:|Postiz|narration:|ready to post|Error|error" "$RUNNER_TEMP/make.log" | tail -20 || true
+            grep -E "made:|Postiz|narration:|ready to post|Error|error|No draft" "$RUNNER_TEMP/make.log" | tail -20 || true
             echo '```'
           } > "$RUNNER_TEMP/report.md"
           gh issue comment ${{ github.event.issue.number }} --body-file "$RUNNER_TEMP/report.md"

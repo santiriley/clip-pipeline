@@ -7,20 +7,38 @@ from datetime import date
 from . import write
 
 
-def digest_path(cfg):
-    return cfg["work_dir"] / "digest.json"
+def digest_path(cfg, day: str | None = None):
+    """Per-day mapping, so a later run (or a quiet day) never overwrites the numbers an open issue refers to."""
+    return cfg["work_dir"] / (f"digest-{day}.json" if day else "digest.json")
 
 
-def build(cfg, day: str | None = None) -> tuple[str, dict]:
-    """Markdown for every still-unreviewed draft from `day` (default today), numbered from 1."""
-    day = day or date.today().isoformat()
+def _pending(cfg, day: str) -> list[dict]:
     drafts = []
     for j in sorted((cfg["work_dir"] / "drafts").glob(f"{day}-*.json")):
         d = json.loads(j.read_text())
         if d["review"]["status"] == "draft":
             drafts.append(d)
+    return drafts
+
+
+def _mapping(cfg, day: str | None) -> dict:
+    if day and digest_path(cfg, day).exists():
+        return json.loads(digest_path(cfg, day).read_text())["drafts"]
+    if day:
+        # Issues opened before per-day files existed: rebuild the numbering the same way build() did.
+        return {str(n): d["episode"]["id"] for n, d in enumerate(_pending(cfg, day), 1)}
+    return json.loads(digest_path(cfg).read_text())["drafts"]
+
+
+def build(cfg, day: str | None = None) -> tuple[str, dict]:
+    """Markdown for every still-unreviewed draft from `day` (default today), numbered from 1."""
+    day = day or date.today().isoformat()
+    drafts = _pending(cfg, day)
     mapping = {str(n): d["episode"]["id"] for n, d in enumerate(drafts, 1)}
-    digest_path(cfg).write_text(json.dumps({"day": day, "drafts": mapping}, indent=2))
+    body = json.dumps({"day": day, "drafts": mapping}, indent=2)
+    digest_path(cfg).write_text(body)
+    if drafts:
+        digest_path(cfg, day).write_text(body)
     if not drafts:
         return f"No usable deals for {day}.", mapping
 
@@ -60,16 +78,16 @@ def parse(comment: str) -> list[str] | None:
     return [x for x in re.split(r"[,\s]+", m[1]) if x]
 
 
-def resolve(cfg, nums: list[str]) -> list[str]:
-    mapping = json.loads(digest_path(cfg).read_text())["drafts"]
+def resolve(cfg, nums: list[str], day: str | None = None) -> list[str]:
+    mapping = _mapping(cfg, day)
     missing = [n for n in nums if n not in mapping]
     if missing:
-        raise SystemExit(f"No draft numbered {', '.join(missing)} in today's digest.")
+        raise SystemExit(f"No draft numbered {', '.join(missing)} in the {day or 'latest'} digest.")
     return [mapping[n] for n in nums]
 
 
-def reject_rest(cfg, keep: list[str]) -> None:
-    for ep_id in json.loads(digest_path(cfg).read_text())["drafts"].values():
+def reject_rest(cfg, keep: list[str], day: str | None = None) -> None:
+    for ep_id in _mapping(cfg, day).values():
         if ep_id not in keep:
             d = write.load_draft(cfg, ep_id)
             d["review"]["status"] = "rejected"
