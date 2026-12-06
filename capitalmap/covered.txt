@@ -1,0 +1,6 @@
+# Companies already posted by hand (outside the cloud pipeline). One per line; the picker never drafts them again.
+Narrative
+Riverlane
+Podimo
+InSpace
+Baseten
