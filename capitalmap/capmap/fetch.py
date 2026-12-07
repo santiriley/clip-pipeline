@@ -153,17 +153,6 @@ def _domain(url: str) -> str:
     return re.sub(r"^www\.", "", urlparse(url).netloc.lower())
 
 
-def web_search(cfg, query: str, n: int = 10) -> list[dict]:
-    """Bing web results as RSS: [{title, url}]. Finds company newsrooms and investor blogs, which news search misses."""
-    try:
-        r = requests.get("https://www.bing.com/search", params={"q": query, "format": "rss", "setlang": "en-us", "cc": "US"},
-                         headers={"User-Agent": "Mozilla/5.0 " + user_agent(cfg)}, timeout=20)
-        r.raise_for_status()
-    except Exception:
-        return []
-    return [{"title": _clean(e.get("title", "")), "url": e.get("link", "")} for e in feedparser.parse(r.content).entries[:n]]
-
-
 def _slug(name: str) -> str:
     """'Aikido Security' -> 'aikido'; 'Index Ventures' -> 'indexventures'. Used to spot first-party domains."""
     words = [w for w in re.findall(r"[a-z0-9]+", name.lower()) if w not in {"the", "inc", "ai", "labs", "security", "technologies"}]
@@ -174,12 +163,13 @@ def first_party(cfg, company: str, investor: str = "") -> list[dict]:
     """The company's own newsroom/blog post and the lead investor's announcement, when search can find them.
     Only results on a domain that carries the company's or investor's name count as first-party."""
     out = []
-    for who, q in ((company, f'"{company}" announces funding round blog'),
-                   (investor, f'"{investor}" "{company}" investment') if investor else (None, None)):
+    # Bing News, not Bing web search: the web RSS ignores the query from some regions (tested Dec 7).
+    for who, q in ((company, f'"{company}" announces'),
+                   (investor, f'"{investor}" "{company}"') if investor else (None, None)):
         if not who:
             continue
         slugs = {_slug(who), re.sub(r"[^a-z0-9]", "", who.lower())} - {""}
-        for c in web_search(cfg, q):
+        for c in news_search(cfg, q):
             d = _domain(c["url"]).replace("-", "")
             if any(s in d for s in slugs):
                 out.append(c)
