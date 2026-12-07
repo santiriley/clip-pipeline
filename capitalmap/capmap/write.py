@@ -49,6 +49,20 @@ Sound like a person who knows this market, never like a model reading a document
   noting", "The timing is the story", "So here's the question". Vary how each take opens and closes.
 - If the source is too thin to write 160 words of real substance (no product, no customer, no context), set usable
   to false instead of padding.
+
+The bar: this posted script is what good sounds like. Match its density and confidence, not its wording.
+HOOK: In June, Baseten raised one and a half billion dollars. Now it's back for twice that.
+MAP: Baseten is based in San Francisco. This week it closed a three billion dollar Series G at a thirty billion
+dollar valuation. Two firms led the round. Sands Capital, out of Arlington, Virginia. And Altimeter Capital, out of
+Menlo Park.
+DEAL: So what does it actually do? It's AI infrastructure: the plumbing underneath AI products, not the products
+themselves. The gap between its Series F and Series G? A matter of months.
+CHART: And it wasn't alone. Cognition, which sells AI agents that automate enterprise software work, also raised over
+three billion, at a seventy eight billion dollar valuation. Defense startup Covenant raised five hundred million.
+TAKE: The money is moving down the stack. Three of this week's top ten were AI infrastructure. Apps get the
+headlines. Pipes get the checks. Is the real AI money in the apps, or in the pipes they run on?
+Why it works: every sentence carries a fact or a point, nothing explains what the script can or can't see, and the
+take is a market thesis, not a verdict on the company.
 """
 
 
