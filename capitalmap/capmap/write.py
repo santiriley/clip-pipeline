@@ -40,6 +40,15 @@ land between 62 and 78 seconds (TikTok pays only on 60+; longer loses viewers), 
    company, round or price is a good or bad investment: no buy/sell, overvalued/undervalued or "smart bet" verdicts.
    End with a short, pointed question about the trend that invites people to argue in the comments.
    Stances are opinion only: every fact in every scene still comes from the source text.
+
+Sound like a person who knows this market, never like a model reading a document:
+- Never mention your source material or your process: no "the text", "the article", "the headline", "the source",
+  "the report says", "what we can confirm", "we won't guess", "isn't spelled out", "wasn't disclosed in what we have".
+  If a fact is missing, simply don't bring it up. Name the outlet only for a scoop ("Sifted reports").
+- No stock AI framing: no "Here's my read", "Here's the thing", "Let's dive in", "In a world where", "It's worth
+  noting", "The timing is the story", "So here's the question". Vary how each take opens and closes.
+- If the source is too thin to write 160 words of real substance (no product, no customer, no context), set usable
+  to false instead of padding.
 """
 
 
@@ -151,28 +160,64 @@ def pick(cfg, log=print) -> list[dict]:
     return chosen
 
 
+META = re.compile(
+    r"\b(the|this) (text|article|source|headline|report|summary|piece)\b|\bin the text\b|\bwe can confirm\b|"
+    r"\bwon'?t guess\b|\bisn'?t spelled out\b|\bnot (specified|disclosed|mentioned) in\b|\bwe (don'?t|do not) have\b|"
+    r"\bi (don'?t|do not|can'?t|cannot) (have|see|access|comment)\b|\bas an ai\b|\bhere'?s my read\b|"
+    r"\bhere'?s the thing\b|\blet'?s dive\b|\bit'?s worth noting\b|\bthe timing is the story\b|\bso here'?s the question\b",
+    re.I)
+MIN_TEXT = 1200  # characters of article body; below this the writer pads with filler, so skip the story
+
+
+def meta_lines(d) -> list[str]:
+    """Narration sentences that talk about the source or sound like a model, which must never reach the voiceover."""
+    out = []
+    for sc in d.scenes:
+        for sent in re.split(r"(?<=[.!?])\s+", sc.narration):
+            if META.search(sent):
+                out.append(sent.strip())
+    return out
+
+
 def write_one(cfg, item: dict, log=print) -> dict | None:
     text = article_text(cfg, item["url"])
+    if len(text or "") < MIN_TEXT:
+        log(f"  {item['title'][:60]}: skipped (article body too thin to write from: {len(text or '')} chars)")
+        return None
     paywall_note = "This outlet is partly paywalled; if the body looks cut off, rely on what is there and flag gaps." if item.get("paywall") != "none" else ""
-    msg = _client().messages.parse(
-        model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
-        max_tokens=16000,
-        output_config={"effort": "high"},
-        system=STYLE,
-        messages=[{"role": "user", "content": (
-            f"Write a Capital Map episode for this story. {paywall_note}\n\n"
-            f"SOURCE: {item['source']}\nURL: {item['url']}\nHEADLINE: {item['title']}\nRSS SUMMARY: {item['summary']}\n\n"
-            f"ARTICLE TEXT:\n{text}")}],
-        output_format=Draft,
-    )
-    if msg.stop_reason == "refusal" or not msg.parsed_output:
-        log(f"  {item['title'][:60]}: writer declined")
-        return None
-    d = msg.parsed_output
-    if not d.usable:
-        log(f"  {item['title'][:60]}: skipped ({d.skip_reason})")
-        return None
-    return assemble(cfg, item, d, log)
+    messages = [{"role": "user", "content": (
+        f"Write a Capital Map episode for this story. {paywall_note}\n\n"
+        f"SOURCE: {item['source']}\nURL: {item['url']}\nHEADLINE: {item['title']}\nRSS SUMMARY: {item['summary']}\n\n"
+        f"ARTICLE TEXT:\n{text}")}]
+    for attempt in range(2):
+        msg = _client().messages.parse(
+            model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
+            max_tokens=16000,
+            output_config={"effort": "high"},
+            system=STYLE,
+            messages=messages,
+            output_format=Draft,
+        )
+        if msg.stop_reason == "refusal" or not msg.parsed_output:
+            log(f"  {item['title'][:60]}: writer declined")
+            return None
+        d = msg.parsed_output
+        if not d.usable:
+            log(f"  {item['title'][:60]}: skipped ({d.skip_reason})")
+            return None
+        bad = meta_lines(d)
+        if not bad:
+            return assemble(cfg, item, d, log)
+        log(f"  {item['title'][:60]}: meta/AI lines in narration, rewriting: {bad}")
+        messages = messages + [
+            {"role": "assistant", "content": d.model_dump_json()},
+            {"role": "user", "content": (
+                "These narration lines talk about the source or sound machine-written, and can't be voiced: "
+                + " | ".join(bad) + ". Rewrite the episode without them. Drop missing facts silently; if what is left "
+                "is too thin for 160 words of substance, set usable to false.")},
+        ]
+    log(f"  {item['title'][:60]}: skipped (narration still had meta lines after a rewrite)")
+    return None
 
 
 def _slug(s: str) -> str:
