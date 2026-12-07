@@ -74,20 +74,10 @@ feeds:
     paywall: none
     tier: 3
 
-  # Press-release wires: the company's own full announcement, always open. Tier 3, so they corroborate facts but are
+  # Press-release wires (GlobeNewswire and Business Wire feeds tested empty Dec 7; news search covers them): the company's own full announcement, always open. Tier 3, so they corroborate facts but are
   # never the on-screen source.
-  - name: GlobeNewswire (financing)
-    url: https://www.globenewswire.com/RssFeed/subjectcode/27-Financing%20Agreements/feedTitle/GlobeNewswire%20-%20Financing%20Agreements
-    region: global
-    paywall: none
-    tier: 3
   - name: PR Newswire (venture capital)
     url: https://www.prnewswire.com/rss/financial-services-latest-news/venture-capital-list.rss
-    region: global
-    paywall: none
-    tier: 3
-  - name: Business Wire (funding)
-    url: https://feed.businesswire.com/rss/home/?rss=G1QFDERJXkJeEFtRXA==
     region: global
     paywall: none
     tier: 3

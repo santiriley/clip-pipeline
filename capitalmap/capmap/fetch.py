@@ -156,7 +156,7 @@ def _domain(url: str) -> str:
 def news_search(cfg, query: str, n: int = 12) -> list[dict]:
     """Bing News RSS for a query: [{title, url}]. Free, no key; links are unwrapped from Bing's click redirect."""
     try:
-        r = requests.get("https://www.bing.com/news/search", params={"q": query, "format": "rss"},
+        r = requests.get("https://www.bing.com/news/search", params={"q": query, "format": "rss", "setlang": "en-us", "cc": "US"},
                          headers={"User-Agent": "Mozilla/5.0 " + user_agent(cfg)}, timeout=20)
         r.raise_for_status()
     except Exception:
@@ -170,6 +170,15 @@ def news_search(cfg, query: str, n: int = 12) -> list[dict]:
     return out
 
 
+_EN = re.compile(r"\b(the|and|of|to|with|for|is|its|has)\b", re.I)
+
+
+def _english(text: str) -> bool:
+    """Cheap language check: English prose has these function words at roughly 1 in 8 words."""
+    words = len(text.split()) or 1
+    return len(_EN.findall(text)) / words > 0.08
+
+
 def corroborate(cfg, item: dict, company: str, want: int = 3, log=print) -> list[dict]:
     """Up to `want` other open, full-text articles about the same deal: other feeds in the inbox first (press wires,
     deal wires, trade press), then a news search. Each is [{source, url, text}] with at least MIN_BODY characters
@@ -180,16 +189,17 @@ def corroborate(cfg, item: dict, company: str, want: int = 3, log=print) -> list
     seen = {_domain(item["url"])}
     cands = [{"title": i["title"], "url": i["url"]} for i in load_inbox(cfg)
              if i["id"] != item["id"] and name.lower() in i["title"].lower()]
-    cands += news_search(cfg, f'"{name}" raises OR funding OR "Series"')
-    cands += news_search(cfg, f'"{name}" press release funding')
+    # Bing News RSS returns nothing for queries with OR, so run plain searches.
+    cands += news_search(cfg, f'"{name}" raises')
+    cands += news_search(cfg, f'"{name}" funding')
     found = []
     for c in cands:
         d = _domain(c["url"])
-        if not d or d in seen or LOCKED.search(c["url"]):
+        if not d or d in seen or LOCKED.search(c["url"]) or d.endswith("msn.com"):
             continue
         seen.add(d)
         text = article_text(cfg, c["url"])
-        if len(text) >= MIN_BODY and name.lower() in text.lower():
+        if len(text) >= MIN_BODY and name.lower() in text.lower() and _english(text):
             found.append({"source": d, "url": c["url"], "text": text[:9000]})
             if len(found) >= want:
                 break
