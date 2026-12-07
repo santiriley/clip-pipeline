@@ -4,7 +4,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qs, unquote, urljoin, urlparse
 
 import feedparser
 import requests
@@ -153,26 +153,93 @@ def _domain(url: str) -> str:
     return re.sub(r"^www\.", "", urlparse(url).netloc.lower())
 
 
+# Where the bigger leads post their own deal announcements. Listing pages are scanned for a link naming the company.
+VC_NEWS = {
+    "andreessen": ["https://a16z.com/news-content/"], "a16z": ["https://a16z.com/news-content/"],
+    "sequoia": ["https://sequoiacap.com/stories/"], "accel": ["https://www.accel.com/noteworthies"],
+    "index ventures": ["https://www.indexventures.com/perspectives/"], "lightspeed": ["https://lsvp.com/stories/"],
+    "general catalyst": ["https://www.generalcatalyst.com/stories"], "kleiner": ["https://www.kleinerperkins.com/perspectives/"],
+    "greylock": ["https://greylock.com/greymatter/"], "balderton": ["https://www.balderton.com/news/"],
+    "atomico": ["https://atomico.com/insights"], "ivp": ["https://www.ivp.com/news/"],
+    "insight partners": ["https://www.insightpartners.com/ideas/"], "bessemer": ["https://www.bvp.com/news"],
+    "khosla": ["https://www.khoslaventures.com/posts"], "northzone": ["https://northzone.com/news/"],
+    "creandum": ["https://creandum.com/news/"], "psg": ["https://www.psgequity.com/news/"],
+    "lakestar": ["https://www.lakestar.com/news"], "eqt ventures": ["https://eqtgroup.com/news"],
+}
+COMPANY_PAGES = ["/blog", "/news", "/newsroom", "/press", "/press-releases", "/company/news"]
+DEAL_WORDS = re.compile(r"rais|series|funding|seed|round|invest|backed|capital", re.I)
+
+
+def _html(cfg, url: str):
+    try:
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0 " + user_agent(cfg)}, timeout=20)
+        r.raise_for_status()
+        return BeautifulSoup(r.text, "html.parser")
+    except Exception:
+        return None
+
+
 def _slug(name: str) -> str:
-    """'Aikido Security' -> 'aikido'; 'Index Ventures' -> 'indexventures'. Used to spot first-party domains."""
+    """'Aikido Security' -> 'aikido'. Used to spot the company's own domain."""
     words = [w for w in re.findall(r"[a-z0-9]+", name.lower()) if w not in {"the", "inc", "ai", "labs", "security", "technologies"}]
     return words[0] if words else ""
 
 
-def first_party(cfg, company: str, investor: str = "") -> list[dict]:
-    """The company's own newsroom/blog post and the lead investor's announcement, when search can find them.
-    Only results on a domain that carries the company's or investor's name count as first-party."""
-    out = []
-    # Bing News, not Bing web search: the web RSS ignores the query from some regions (tested Dec 7).
-    for who, q in ((company, f'"{company}" announces'),
-                   (investor, f'"{investor}" "{company}"') if investor else (None, None)):
-        if not who:
+def company_site(cfg, company: str, article_urls: list[str]) -> str:
+    """The company's homepage, taken from outbound links in articles about the deal (outlets link the company)."""
+    slug = _slug(company)
+    if not slug:
+        return ""
+    for url in article_urls[:4]:
+        soup = _html(cfg, url)
+        if not soup:
             continue
-        slugs = {_slug(who), re.sub(r"[^a-z0-9]", "", who.lower())} - {""}
-        for c in news_search(cfg, q):
-            d = _domain(c["url"]).replace("-", "")
-            if any(s in d for s in slugs):
-                out.append(c)
+        here = _domain(url)
+        for a in soup.find_all("a", href=True):
+            d = _domain(a["href"])
+            if d and d != here and slug in d.split(".")[0].replace("-", "") and not LOCKED.search(d):
+                return f"https://{urlparse(a['href']).netloc}"
+    return ""
+
+
+def _links_naming(soup, base: str, must) -> list[str]:
+    out = []
+    for a in soup.find_all("a", href=True):
+        href = urljoin(base, a["href"])
+        if must.search(a.get_text(" ", strip=True) + " " + href) and href not in out:
+            out.append(href)
+    return out
+
+
+def first_party(cfg, company: str, investor: str = "", article_urls: list[str] | None = None, log=print) -> list[dict]:
+    """The company's own announcement (found via its blog/news pages) and the lead investor's post (from a short list
+    of VC news pages). Direct fetches, no search engine: free search doesn't index these pages (tested Dec 7)."""
+    out = []
+    site = company_site(cfg, company, article_urls or [])
+    if site:
+        for path in COMPANY_PAGES:
+            soup = _html(cfg, site + path)
+            if not soup:
+                continue
+            same = [u for u in _links_naming(soup, site + path, DEAL_WORDS) if _domain(u) == _domain(site)
+                    and urlparse(u).path.rstrip("/") not in {p.rstrip("/") for p in COMPANY_PAGES} | {""}]
+            if same:
+                out.append({"title": "company announcement", "url": same[0]})
+                break
+    slug = _slug(company)
+    inv = investor.lower()
+    if slug and inv:
+        pat = re.compile(re.escape(slug), re.I)
+        for key, pages in VC_NEWS.items():
+            if key in inv:
+                for page in pages:
+                    soup = _html(cfg, page)
+                    hits = _links_naming(soup, page, pat) if soup else []
+                    if hits:
+                        out.append({"title": "investor announcement", "url": hits[0]})
+                        break
+                break
+    log(f"    first-party for {company}: site={site or 'not found'}, {len(out)} page(s)")
     return out
 
 
@@ -210,13 +277,13 @@ def corroborate(cfg, item: dict, company: str, want: int = 3, investor: str = ""
     if not name:
         return []
     seen = {_domain(item["url"])}
-    # First-party first: the company's own announcement and the lead investor's post are the best fact checks.
-    cands = first_party(cfg, name, investor.strip())
-    cands += [{"title": i["title"], "url": i["url"]} for i in load_inbox(cfg)
+    inbox = [{"title": i["title"], "url": i["url"]} for i in load_inbox(cfg)
              if i["id"] != item["id"] and name.lower() in i["title"].lower()]
     # Bing News RSS returns nothing for queries with OR, so run plain searches.
-    cands += news_search(cfg, f'"{name}" raises')
-    cands += news_search(cfg, f'"{name}" funding')
+    news = news_search(cfg, f'"{name}" raises') + news_search(cfg, f'"{name}" funding')
+    # First-party first: the company's own announcement and the lead investor's post are the best fact checks.
+    open_urls = [item["url"]] + [c["url"] for c in news if not LOCKED.search(c["url"])]
+    cands = first_party(cfg, name, investor.strip(), open_urls, log) + inbox + news
     found = []
     for c in cands:
         d = _domain(c["url"])
