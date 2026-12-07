@@ -3,8 +3,9 @@ work_dir: ./data
 
 writer:
   model: claude-opus-5-5
-  stories_per_day: 3          # how many drafts land in your review queue each morning
-  lookback_hours: 30
+  target_drafts: 2            # drafts in the morning issue: the best deals that pass every check, one per slot
+  lookback_hours: 30          # first window; widens to the values below if fewer than target_drafts pass
+  widen_lookback_hours: [30, 54, 78]
   regions: [US, EU]
   max_tier: 2                 # only outlets of this tier or better are drafted and shown as the source (see sources.yaml)
 
