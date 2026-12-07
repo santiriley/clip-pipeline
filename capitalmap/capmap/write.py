@@ -8,7 +8,7 @@ from typing import Literal
 import anthropic
 from pydantic import BaseModel, Field
 
-from .fetch import article_text, load_inbox, mark
+from .fetch import article_text, corroborate, load_inbox, mark
 from .geocode import Geocoder
 
 STYLE = """You write scripts for Capital Map, a faceless short-video account (TikTok, Reels, Shorts) that explains one
@@ -116,6 +116,7 @@ class Draft(BaseModel):
 
 class PickItem(BaseModel):
     id: str
+    company: str = Field(description="The company that raised, exactly as named in the headline")
     reason: str
 
 
@@ -140,24 +141,27 @@ def covered(cfg) -> set[str]:
     return names
 
 
-def pick(cfg, log=print) -> list[dict]:
+def pick(cfg, log=print, n=None, lookback=None) -> list[dict]:
+    """Rank up to n candidate stories from the last `lookback` hours, best first."""
     w = cfg.get("writer", {})
-    since = datetime.now(timezone.utc) - timedelta(hours=w.get("lookback_hours", 30))
-    pool = [i for i in load_inbox(cfg) if i["status"] == "new" and datetime.fromisoformat(i["published"]) > since]
+    since = datetime.now(timezone.utc) - timedelta(hours=lookback or w.get("lookback_hours", 30))
+    max_tier = w.get("max_tier", 2)
+    pool = [i for i in load_inbox(cfg) if i["status"] == "new" and datetime.fromisoformat(i["published"]) > since
+            and i.get("tier", 3) <= max_tier]
     if not pool:
         return []
     done = covered(cfg)
     skip_note = ("Already covered, never pick these companies again: " + ", ".join(sorted(done)) + ".\n\n") if done else ""
     listing = "\n".join(f"{i['id']} | {i['source']} (tier {i.get('tier', 3)}, {i['region']}) | {i['title']} | {i['summary'][:200]}" for i in pool)
-    n = w.get("stories_per_day", 3)
+    n = n or w.get("stories_per_day", 3)
     msg = _client().messages.parse(
         model=w.get("model", "claude-opus-5-5"),
         max_tokens=4000,
         output_config={"effort": "low"},
         system=STYLE,
         messages=[{"role": "user", "content": (
-            f"Here are today's funding headlines (id | source | title | summary). Pick the {n} best stories for Capital "
-            "Map. Only deals by companies based in the US or Europe. Prefer: big or surprising rounds, well-known "
+            f"Here are recent funding headlines (id | source | title | summary). Pick up to {n} stories for Capital "
+            "Map, ranked best first (later ones are backups if an earlier one can't be sourced). Only deals by companies based in the US or Europe. Prefer: big or surprising rounds, well-known "
             "investors, a clear trend, a story that explains well on a map. Skip fund closes, acquisitions, layoffs, "
             "and duplicates (the same deal from two outlets: pick the tier 1 outlet, or the free, fuller one). "
             "Every video shows its source on screen, so prefer tier 1. Return ids from the list.\n\n"
@@ -171,6 +175,7 @@ def pick(cfg, log=print) -> list[dict]:
     chosen = [by_id[p.id] for p in msg.parsed_output.picks if p.id in by_id][:n]
     for c, p in zip(chosen, msg.parsed_output.picks):
         c["pick_reason"] = p.reason
+        c["company"] = p.company
     return chosen
 
 
@@ -195,14 +200,20 @@ def meta_lines(d) -> list[str]:
 
 def write_one(cfg, item: dict, log=print) -> dict | None:
     text = article_text(cfg, item["url"])
-    if len(text or "") < MIN_TEXT:
-        log(f"  {item['title'][:60]}: skipped (article body too thin to write from: {len(text or '')} chars)")
+    extra = corroborate(cfg, item, item.get("company", ""), log=log)
+    full = [t for t in [text] if len(t or "") >= MIN_TEXT] + [e["text"] for e in extra]
+    if not full:
+        log(f"  {item['title'][:60]}: skipped (no open source with a full article: {len(text or '')} chars from "
+            f"{item['source']}, {len(extra)} others)")
         return None
+    others = "".join(f"\n\nALSO REPORTED BY {e['source']} ({e['url']}):\n{e['text']}" for e in extra)
     paywall_note = "This outlet is partly paywalled; if the body looks cut off, rely on what is there and flag gaps." if item.get("paywall") != "none" else ""
     messages = [{"role": "user", "content": (
         f"Write a Capital Map episode for this story. {paywall_note}\n\n"
         f"SOURCE: {item['source']}\nURL: {item['url']}\nHEADLINE: {item['title']}\nRSS SUMMARY: {item['summary']}\n\n"
-        f"ARTICLE TEXT:\n{text}")}]
+        f"ARTICLE TEXT:\n{text}{others}\n\n"
+        "Facts may come from any of these articles. Where they disagree, use the primary source's figure or leave "
+        "the fact out. The primary outlet stays the on-screen source.")}]
     for attempt in range(2):
         msg = _client().messages.parse(
             model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
@@ -334,17 +345,31 @@ def load_draft(cfg, ep_id: str) -> dict:
 
 
 def draft_day(cfg, log=print) -> list[dict]:
-    chosen = pick(cfg, log)
+    """Always aim for the day's best `target_drafts` deals (one per posting slot). Candidates are tried best first;
+    if too few pass the full-article and script checks, the lookback widens. Quality bars never drop."""
+    w = cfg.get("writer", {})
+    target = w.get("target_drafts", 2)
+    base = w.get("lookback_hours", 30)
+    windows = w.get("widen_lookback_hours", [base, 54, 78])
     out = []
-    for item in chosen:
-        log(f"  writing: {item['title'][:80]}")
-        ep = write_one(cfg, item, log)
-        if ep and ep["company"]["name"].strip().lower() in covered(cfg):
-            log(f"  skipped: {ep['company']['name']} was already covered")
-            draft_paths(cfg, ep["id"])[0].unlink(missing_ok=True)
-            draft_paths(cfg, ep["id"])[1].unlink(missing_ok=True)
-            ep = None
-        mark(cfg, {item["id"]}, "drafted" if ep else "skipped")
-        if ep:
-            out.append(ep)
+    for hours in windows:
+        if len(out) >= target:
+            break
+        chosen = pick(cfg, log, n=max(6, 3 * (target - len(out))), lookback=hours)
+        log(f"  window {hours}h: {len(chosen)} candidates, need {target - len(out)} more")
+        for item in chosen:
+            if len(out) >= target:
+                break
+            log(f"  writing: {item['title'][:80]}")
+            ep = write_one(cfg, item, log)
+            if ep and ep["company"]["name"].strip().lower() in covered(cfg):
+                log(f"  skipped: {ep['company']['name']} was already covered")
+                draft_paths(cfg, ep["id"])[0].unlink(missing_ok=True)
+                draft_paths(cfg, ep["id"])[1].unlink(missing_ok=True)
+                ep = None
+            mark(cfg, {item["id"]}, "drafted" if ep else "skipped")
+            if ep:
+                out.append(ep)
+    if len(out) < target:
+        log(f"  only {len(out)} of {target} deals passed the checks after widening to {windows[-1]}h")
     return out

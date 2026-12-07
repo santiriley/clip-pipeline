@@ -74,6 +74,14 @@ feeds:
     paywall: none
     tier: 3
 
+  # Press-release wires (GlobeNewswire and Business Wire feeds tested empty Dec 7; news search covers them): the company's own full announcement, always open. Tier 3, so they corroborate facts but are
+  # never the on-screen source.
+  - name: PR Newswire (venture capital)
+    url: https://www.prnewswire.com/rss/financial-services-latest-news/venture-capital-list.rss
+    region: global
+    paywall: none
+    tier: 3
+
 # Read these yourself; they're email-only, so they're not fetched. Forward a good story with
 # `python -m capmap add <url>` to put it in the inbox.
 newsletters:

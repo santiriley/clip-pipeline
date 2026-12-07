@@ -42,7 +42,7 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
     if not drafts:
         return f"No usable deals for {day}.", mapping
 
-    out = [f"Capital Map drafts for **{day}**. Reply `approve 1 3` to render and send those to Postiz, or `skip`.", ""]
+    out = [f"Capital Map drafts for **{day}**. Reply `approve 1 2` to render and schedule both, `approve 1` for one, or `skip`.", ""]
     for n, d in enumerate(drafts, 1):
         ep, rv = d["episode"], d["review"]
         words = sum(len(s["narration"].split()) for s in ep["scenes"])
