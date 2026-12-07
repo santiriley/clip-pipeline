@@ -1,0 +1,74 @@
+{
+  "episode": {
+    "id": "2026-12-07-arondite",
+    "date": "Dec 7, 2026",
+    "kicker": "SERIES A \u00b7 DEFENCE AI",
+    "headline": "Contract first, cash a week later",
+    "company": {
+      "name": "Arondite",
+      "what": "London defence startup holding a UK MoD AI contract",
+      "city": {
+        "name": "London",
+        "lat": 51.5074,
+        "lon": -0.1278
+      }
+    },
+    "deal": {
+      "amount": "$30M",
+      "amountValue": 30.0,
+      "round": "Series A"
+    },
+    "investors": [
+      {
+        "name": "HV Capital",
+        "lead": true,
+        "city": {
+          "name": "Munich",
+          "lat": 48.1351,
+          "lon": 11.582
+        }
+      }
+    ],
+    "take": "Win the government contract first. In European defence, the capital now follows within a week.",
+    "source": {
+      "name": "Sifted",
+      "url": "https://sifted.eu/articles/defence-startup-arondite-fundraise-uk-military-contracts/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "First the UK Ministry of Defence awarded an AI contract. A week later, thirty million dollars followed."
+      },
+      {
+        "kind": "map",
+        "narration": "The company is Arondite, a defence startup based in London. It has raised a thirty million dollar Series A. The lead check came from HV Capital, a venture firm based in Munich. A German fund, backing a British defence company."
+      },
+      {
+        "kind": "deal",
+        "narration": "The terms we can confirm are simple. Thirty million dollars, Series A, HV Capital leading. No valuation was given, so we won't guess one. The timing is the story. Sifted reports the raise came just a week after the UK Ministry of Defence announced it awarded Arondite an AI contract. The headline calls them military contracts, plural. What the product does day to day isn't spelled out in the text we have."
+      },
+      {
+        "kind": "take",
+        "narration": "Here's my read. In European defence, a government contract is now the best pitch deck. Win the customer first, and the capital follows within a week. Sovereign buyers are setting the pace for venture, not the other way round. So here's the question: should defence founders chase the contract before the round?"
+      }
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "53871db5f7ed",
+    "pick_reason": "The only eligible deal in the list. UK defence startup Arondite raised thirty million dollars led by HV from a tier 1 outlet, Sifted, and it rides the clear European defence tech trend. The UK military contracts give a concrete use case. The second headline is a valuation report, not a deal, so only one story qualifies today.",
+    "amount_evidence": "London-based defence startup Arondite has raised $30m in Series A funding led by HV Capital",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "Article body appears cut off by the paywall; only one sentence was available. Confirm full details before posting.",
+      "HV Capital HQ city (Munich) is from general knowledge, not the source; HV also has a Berlin office. Confirm which city to use for the map arc.",
+      "Confirm whether other investors participated in the round; none are named in the available text.",
+      "Headline says 'UK military contracts' (plural) while the body mentions one AI contract; verify how many contracts and what they cover.",
+      "What Arondite's product actually does is not described in the available text; deal scene avoids specifics. Add a plain-language description if the full article provides one.",
+      "No valuation stated; confirm none was reported.",
+      "Confirm the 'just a week' timing between the MoD announcement and the raise, and the exact dates.",
+      "Company website domain not given in source; left blank.",
+      "HV Capital HQ (Munich) is from the model's knowledge, not the article"
+    ]
+  }
+}
