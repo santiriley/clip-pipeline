@@ -4,8 +4,12 @@ name: Capital Map daily drafts
 
 on:
   schedule:
-    # Off the top of the hour: GitHub delays or drops scheduled runs at :00 most. 6:47 AM New York, 5:47 AM Costa Rica.
+    # GitHub delays and sometimes drops scheduled runs, so backups follow the 5:47 AM Costa Rica slot.
+    # Whichever fires first opens today's issue; the rest see it and stop (the guard job).
     - cron: "47 11 * * *"
+    - cron: "17 12 * * *"
+    - cron: "43 12 * * *"
+    - cron: "13 13 * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +19,23 @@ permissions:
 concurrency: capmap
 
 jobs:
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          n=$(gh issue list --state all --search "in:title \"Capital Map drafts $(date -u +%F)\"" --json number --jq length)
+          echo "skip=$([ "$n" != "0" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          [ "$n" != "0" ] && echo "Today's issue already exists; nothing to do." || true
+
   draft:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults:
