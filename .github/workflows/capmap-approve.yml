@@ -76,7 +76,10 @@ jobs:
           STATUS: ${{ job.status }}
         run: |
           {
-            echo "**${STATUS}.** Videos and log: ${RUN_URL}"
+            echo "**${STATUS}.** Log: ${RUN_URL}"
+            echo
+            # Tappable previews (the exact file Postiz will post). To stop one, delete it in Postiz before its slot.
+            grep -oE "preview [^:]+: https?://[^ ]+" "$RUNNER_TEMP/make.log" | sed -E 's/^preview ([^:]+): (.*)$/- ▶️ [\1](\2)/' || true
             echo
             echo '```'
             grep -E "made:|Postiz|narration:|ready to post|Error|error|No draft" "$RUNNER_TEMP/make.log" | tail -20 || true
