@@ -1,6 +1,6 @@
 # clip-pipeline
 
-> Also here: [`capitalmap/`](capitalmap/README.md), a daily animated-map explainer of SF, US and European venture deals (news in, narrated 9:16 video out, Postiz draft for review).
+> Also here: [`capitalmap/`](capitalmap/README.md), Capital Map: two venture deals a day as narrated 9:16 globe videos, fully automated on GitHub Actions + Postiz Cloud, posted after a one-comment approval.
 
 Long video in, vertical captioned clips out, scheduled to TikTok, YouTube Shorts and Instagram Reels.
 
