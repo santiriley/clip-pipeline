@@ -8,7 +8,7 @@ from typing import Literal
 import anthropic
 from pydantic import BaseModel, Field
 
-from .fetch import article_text, load_inbox, mark
+from .fetch import article_text, corroborate, load_inbox, mark
 from .geocode import Geocoder
 
 STYLE = """You write scripts for Capital Map, a faceless short-video account (TikTok, Reels, Shorts) that explains one
@@ -116,6 +116,7 @@ class Draft(BaseModel):
 
 class PickItem(BaseModel):
     id: str
+    company: str = Field(description="The company that raised, exactly as named in the headline")
     reason: str
 
 
@@ -143,7 +144,9 @@ def covered(cfg) -> set[str]:
 def pick(cfg, log=print) -> list[dict]:
     w = cfg.get("writer", {})
     since = datetime.now(timezone.utc) - timedelta(hours=w.get("lookback_hours", 30))
-    pool = [i for i in load_inbox(cfg) if i["status"] == "new" and datetime.fromisoformat(i["published"]) > since]
+    max_tier = w.get("max_tier", 2)
+    pool = [i for i in load_inbox(cfg) if i["status"] == "new" and datetime.fromisoformat(i["published"]) > since
+            and i.get("tier", 3) <= max_tier]
     if not pool:
         return []
     done = covered(cfg)
@@ -171,6 +174,7 @@ def pick(cfg, log=print) -> list[dict]:
     chosen = [by_id[p.id] for p in msg.parsed_output.picks if p.id in by_id][:n]
     for c, p in zip(chosen, msg.parsed_output.picks):
         c["pick_reason"] = p.reason
+        c["company"] = p.company
     return chosen
 
 
@@ -195,14 +199,20 @@ def meta_lines(d) -> list[str]:
 
 def write_one(cfg, item: dict, log=print) -> dict | None:
     text = article_text(cfg, item["url"])
-    if len(text or "") < MIN_TEXT:
-        log(f"  {item['title'][:60]}: skipped (article body too thin to write from: {len(text or '')} chars)")
+    extra = corroborate(cfg, item, item.get("company", ""), log=log)
+    full = [t for t in [text] if len(t or "") >= MIN_TEXT] + [e["text"] for e in extra]
+    if not full:
+        log(f"  {item['title'][:60]}: skipped (no open source with a full article: {len(text or '')} chars from "
+            f"{item['source']}, {len(extra)} others)")
         return None
+    others = "".join(f"\n\nALSO REPORTED BY {e['source']} ({e['url']}):\n{e['text']}" for e in extra)
     paywall_note = "This outlet is partly paywalled; if the body looks cut off, rely on what is there and flag gaps." if item.get("paywall") != "none" else ""
     messages = [{"role": "user", "content": (
         f"Write a Capital Map episode for this story. {paywall_note}\n\n"
         f"SOURCE: {item['source']}\nURL: {item['url']}\nHEADLINE: {item['title']}\nRSS SUMMARY: {item['summary']}\n\n"
-        f"ARTICLE TEXT:\n{text}")}]
+        f"ARTICLE TEXT:\n{text}{others}\n\n"
+        "Facts may come from any of these articles. Where they disagree, use the primary source's figure or leave "
+        "the fact out. The primary outlet stays the on-screen source.")}]
     for attempt in range(2):
         msg = _client().messages.parse(
             model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),

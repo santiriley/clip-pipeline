@@ -4,6 +4,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
 
 import feedparser
 import requests
@@ -46,9 +47,9 @@ def is_funding(title: str, keywords: list[str]) -> bool:
 
 
 def feeds(cfg) -> list[dict]:
-    """Enabled feeds at or above the quality bar (writer.max_tier). Lower tiers never reach a draft."""
-    max_tier = cfg.get("writer", {}).get("max_tier", 2)
-    return [f for f in cfg["sources"]["feeds"] if f.get("enabled", True) and f.get("tier", 3) <= max_tier]
+    """Every enabled feed. Lower-tier outlets are fetched as extra fact sources for corroboration; only outlets at or
+    above writer.max_tier can be picked as a story's on-screen source (see write.pick)."""
+    return [f for f in cfg["sources"]["feeds"] if f.get("enabled", True)]
 
 
 def fetch(cfg, log=print) -> int:
@@ -140,3 +141,57 @@ def check_feeds(cfg, log=print) -> None:
             log(f"  {'on ' if f in feeds(cfg) else 'off'} tier {f.get('tier', 3)} {f['name']:<38} {state:<18} {fund}/{n} look like funding stories")
         except Exception as e:
             log(f"  {'on ' if f in feeds(cfg) else 'off'} tier {f.get('tier', 3)} {f['name']:<38} FAILED: {e}")
+
+
+# Outlets that usually return a teaser to a script: never used as a corroborating source.
+LOCKED = re.compile(r"sifted\.eu|ft\.com|wsj\.com|bloomberg\.com|theinformation\.com|fortune\.com|businessinsider\.com|"
+                    r"axios\.com/pro|economist\.com|nytimes\.com|reuters\.com|forbes\.com")
+MIN_BODY = 1200
+
+
+def _domain(url: str) -> str:
+    return re.sub(r"^www\.", "", urlparse(url).netloc.lower())
+
+
+def news_search(cfg, query: str, n: int = 12) -> list[dict]:
+    """Bing News RSS for a query: [{title, url}]. Free, no key; links are unwrapped from Bing's click redirect."""
+    try:
+        r = requests.get("https://www.bing.com/news/search", params={"q": query, "format": "rss"},
+                         headers={"User-Agent": "Mozilla/5.0 " + user_agent(cfg)}, timeout=20)
+        r.raise_for_status()
+    except Exception:
+        return []
+    out = []
+    for e in feedparser.parse(r.content).entries[:n]:
+        link = e.get("link", "")
+        q = parse_qs(urlparse(link).query)
+        link = unquote(q["url"][0]) if "url" in q else link
+        out.append({"title": _clean(e.get("title", "")), "url": link})
+    return out
+
+
+def corroborate(cfg, item: dict, company: str, want: int = 3, log=print) -> list[dict]:
+    """Up to `want` other open, full-text articles about the same deal: other feeds in the inbox first (press wires,
+    deal wires, trade press), then a news search. Each is [{source, url, text}] with at least MIN_BODY characters
+    that actually name the company."""
+    name = company.strip()
+    if not name:
+        return []
+    seen = {_domain(item["url"])}
+    cands = [{"title": i["title"], "url": i["url"]} for i in load_inbox(cfg)
+             if i["id"] != item["id"] and name.lower() in i["title"].lower()]
+    cands += news_search(cfg, f'"{name}" raises OR funding OR "Series"')
+    cands += news_search(cfg, f'"{name}" press release funding')
+    found = []
+    for c in cands:
+        d = _domain(c["url"])
+        if not d or d in seen or LOCKED.search(c["url"]):
+            continue
+        seen.add(d)
+        text = article_text(cfg, c["url"])
+        if len(text) >= MIN_BODY and name.lower() in text.lower():
+            found.append({"source": d, "url": c["url"], "text": text[:9000]})
+            if len(found) >= want:
+                break
+    log(f"    corroboration for {name}: {len(found)} open source(s) " + ", ".join(f["source"] for f in found))
+    return found
