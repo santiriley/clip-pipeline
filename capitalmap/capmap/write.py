@@ -117,6 +117,7 @@ class Draft(BaseModel):
 class PickItem(BaseModel):
     id: str
     company: str = Field(description="The company that raised, exactly as named in the headline")
+    lead_investor: str = Field(default="", description="The lead investor if the headline or summary names one, else empty")
     reason: str
 
 
@@ -176,6 +177,7 @@ def pick(cfg, log=print, n=None, lookback=None) -> list[dict]:
     for c, p in zip(chosen, msg.parsed_output.picks):
         c["pick_reason"] = p.reason
         c["company"] = p.company
+        c["lead_investor"] = p.lead_investor
     return chosen
 
 
@@ -200,7 +202,7 @@ def meta_lines(d) -> list[str]:
 
 def write_one(cfg, item: dict, log=print) -> dict | None:
     text = article_text(cfg, item["url"])
-    extra = corroborate(cfg, item, item.get("company", ""), log=log)
+    extra = corroborate(cfg, item, item.get("company", ""), investor=item.get("lead_investor", ""), log=log)
     full = [t for t in [text] if len(t or "") >= MIN_TEXT] + [e["text"] for e in extra]
     if not full:
         log(f"  {item['title'][:60]}: skipped (no open source with a full article: {len(text or '')} chars from "
