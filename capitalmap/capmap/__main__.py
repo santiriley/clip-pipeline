@@ -219,6 +219,10 @@ def make(cfg, ep_id: str) -> None:
     d = write.load_draft(cfg, ep_id)
     if d["review"]["status"] != "approved":
         raise SystemExit(f"{ep_id} is '{d['review']['status']}'. Approve it first: python -m capmap approve {ep_id}")
+    bad = [s for sc in d["episode"]["scenes"] for s in __import__("re").split(r"(?<=[.!?])\s+", sc["narration"])
+           if write.META.search(s)]
+    if bad:
+        raise SystemExit(f"{ep_id} not made: narration talks about its source or sounds machine-written: {bad}")
     ep = attach(cfg, narrate(cfg, d["episode"], log), log)
     _report_length(ep)
     write.save_draft(cfg, ep, d["review"])
