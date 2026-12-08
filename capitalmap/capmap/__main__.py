@@ -116,6 +116,8 @@ def cmd_post(cfg, ep: dict, video: Path) -> None:
     _ledger(cfg, {"episode": ep["id"], "video": str(video), "scheduled_for": when.isoformat(), "postiz_post_ids": ids,
                   "status": posting.get("mode", "draft")})
     log(f"  Postiz {posting.get('mode', 'draft')} for {when:%a %b %d %H:%M} ({ids})")
+    if media.get("path"):
+        log(f"  preview {ep['company']['name']}: {media['path']}")
 
 
 def main() -> None:
