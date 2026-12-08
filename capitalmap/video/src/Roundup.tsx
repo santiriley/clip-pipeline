@@ -106,6 +106,9 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
   );
 };
 
+/** "Undisclosed" or a bare "Funding round" says nothing on screen: leave it out. */
+const roundLabel = (r: string) => (/^(undisclosed|funding|funding round|round|venture round)?$/i.test(r.trim()) ? "" : r);
+
 const usePop = (delay = 0) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -173,7 +176,7 @@ const DealCard: React.FC<{ ep: RoundupEp; n: number }> = ({ ep, n }) => {
         <div style={{ marginTop: 8, fontWeight: 700, fontSize: 34, color: C.muted }}>{d.what}</div>
         <div style={{ marginTop: 18, display: "flex", alignItems: "baseline", gap: 22 }}>
           <span style={{ fontWeight: 900, fontSize: 96, color: C.money, letterSpacing: -3 }}>{d.amount}</span>
-          <span style={{ fontWeight: 800, fontSize: 44 }}>{d.round}</span>
+          <span style={{ fontWeight: 800, fontSize: 44 }}>{roundLabel(d.round)}</span>
         </div>
         {d.lead && <div style={{ marginTop: 10, borderLeft: `6px solid ${C.lead}`, paddingLeft: 20, fontWeight: 800, fontSize: 38 }}>Led by {d.lead}</div>}
         <div style={{ marginTop: 18, fontFamily: MONO, fontSize: 24, color: C.muted }}>SOURCE: {outlet.toUpperCase()}</div>
@@ -191,7 +194,7 @@ const Outro: React.FC<{ ep: RoundupEp }> = ({ ep }) => {
         {ep.deals.map((d) => (
           <div key={d.company} style={{ display: "flex", justifyContent: "space-between", fontSize: ep.deals.length > 7 ? 34 : 40, fontWeight: 800, borderBottom: "1px solid rgba(143,166,194,0.2)", paddingBottom: ep.deals.length > 7 ? 5 : 8 }}>
             <span>{d.company}</span>
-            <span style={{ color: C.money }}>{d.amount} <span style={{ color: C.muted, fontWeight: 600, fontSize: 30 }}>{d.round}</span></span>
+            <span style={{ color: C.money }}>{d.amount} <span style={{ color: C.muted, fontWeight: 600, fontSize: 30 }}>{roundLabel(d.round)}</span></span>
           </div>
         ))}
       </div>

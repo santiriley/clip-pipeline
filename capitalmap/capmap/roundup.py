@@ -56,7 +56,8 @@ Aim for 8 to 10 deals: the bundle is the point, every viewer should find one dea
   big jumps first; B2B infrastructure later.
 - Each deal line, staccato: who, what they do in plain words, how much, which round, who led, plus one sharp detail
   if there's room. No filler between deals ("next up", "meanwhile").
-- The intro names the day's pattern or total, not "here are today's deals". The outro is a market thesis that ends in
+- The intro hooks with the day's total or its standout deal, not "here are today's deals". Name a single theme
+  only if most of the deals really share it; never force one onto a mixed day. The outro is a market thesis that ends in
   a question for the comments. Never a verdict on a company, round or price.
 - Every amount must be quoted exactly from that deal's own text (amount_evidence). If a deal's text doesn't state it,
   leave the deal out.
@@ -141,6 +142,13 @@ def _draft(cfg, log, mode: str) -> dict | None:
     if len(pool) < MIN_DEALS:
         log(f"  roundup: only {len(pool)} stories in the window, no reel today")
         return None
+    skip = set()
+    if mode == "daily":  # companies getting their own video today stay out of today's reel
+        for f in (cfg["work_dir"] / "drafts").glob(f"{datetime.now():%Y-%m-%d}-*.json"):
+            try:
+                skip.add(json.loads(f.read_text())["episode"]["company"]["name"].strip().lower())
+            except (KeyError, ValueError):
+                pass
     size = POOL if mode == "daily" else 40
     pool = sorted(pool, key=lambda i: (i.get("tier", 3), -datetime.fromisoformat(i["published"]).timestamp()))[:size]
     blocks = []
@@ -155,7 +163,8 @@ def _draft(cfg, log, mode: str) -> dict | None:
         max_tokens=12000,
         output_config={"effort": "high"},
         system=VOICE + "\n" + ROUNDUP_RULES + extra,
-        messages=[{"role": "user", "content": "Write today's episode from these stories.\n\n" + "\n\n---\n\n".join(blocks)}],
+        messages=[{"role": "user", "content": "Write today's episode from these stories.\n\n"
+                   + (f"Leave out these companies, they get their own video today: {', '.join(sorted(skip))}.\n\n" if skip else "") + "\n\n---\n\n".join(blocks)}],
         output_format=RoundupDraft,
     )
     d = msg.parsed_output
@@ -171,7 +180,7 @@ def _draft(cfg, log, mode: str) -> dict | None:
         if not src or not quote or quote not in re.sub(r"\s+", " ", src[1]).lower():
             log(f"  roundup: dropped {x.company} (amount not quoted from its own text)")
             continue
-        if x.company.lower() in seen or META.search(x.narration):
+        if x.company.lower() in seen or x.company.strip().lower() in skip or META.search(x.narration):
             continue
         ll = geo(x.city.name, x.city.country)
         if not ll:
@@ -208,7 +217,8 @@ def _draft(cfg, log, mode: str) -> dict | None:
 
 def nice(title: str) -> str:
     """'EUROPE'S DEFENSE RUSH' -> "Europe's Defense Rush" (str.title() would give "Europe'S")."""
-    return " ".join(w.capitalize() for w in title.lower().split())
+    keep = {"AI", "US", "UK", "EU", "VC", "VCS", "IPO", "USA"}
+    return " ".join(w if w.strip("'’s") in keep or w in keep else w.capitalize() for w in title.split())
 
 
 def flag(code: str) -> str:
@@ -227,7 +237,8 @@ def caption(cfg, ep: dict) -> str:
     lines = [f"{head} in {secs} seconds 🌍", ""]
     for x in ep["deals"]:
         lead = f", led by {x['lead']}" if x["lead"] else ""
-        lines.append(f"{flag(x.get('country', ''))} {x['company']} ({x['what']}) raised {x['amount']} {x['round']}{lead}")
+        rnd = "" if re.fullmatch(r"(undisclosed|funding|funding round|round|venture round)?", x["round"].strip().lower()) else f" {x['round']}"
+        lines.append(f"{flag(x.get('country', ''))} {x['company']} ({x['what']}) raised {x['amount']}{rnd}{lead}")
     outro = ep["scenes"][-1]["narration"]
     q = re.findall(r"[^.!?]*\?", outro)
     sources = sorted({x["source"].split(" (")[0] for x in ep["deals"]})
