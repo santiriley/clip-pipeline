@@ -1,0 +1,1673 @@
+{
+ "fund": "Index Ventures",
+ "url": "https://www.indexventures.com/companies/",
+ "region": "EU",
+ "updated": "2026-12-08T12:58:14.564443+00:00",
+ "companies": {
+  "1stdibs": {
+   "name": "1stdibs",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "7ai": {
+   "name": "7AI",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "abacus-ai": {
+   "name": "Abacus.ai",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "adaptive-ml": {
+   "name": "Adaptive ML",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "adfin": {
+   "name": "Adfin",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "adyen": {
+   "name": "Adyen",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "adzuna": {
+   "name": "Adzuna",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "alan": {
+   "name": "Alan",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "albert": {
+   "name": "Albert",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "allara": {
+   "name": "Allara",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "alta": {
+   "name": "Alta",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ando": {
+   "name": "Ando",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "anine-bing": {
+   "name": "Anine Bing",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ankar-ai": {
+   "name": "ankar.ai",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ankorstore": {
+   "name": "Ankorstore",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "anrok": {
+   "name": "Anrok",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "anthropic": {
+   "name": "Anthropic",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "apex": {
+   "name": "Apex",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "applyboard-inc": {
+   "name": "ApplyBoard Inc.",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "apron": {
+   "name": "Apron",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "arca": {
+   "name": "Arca",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "argent": {
+   "name": "Argent",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "arondite": {
+   "name": "Arondite",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "arthurai": {
+   "name": "ArthurAI",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ascend": {
+   "name": "Ascend",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "astelia": {
+   "name": "Astelia",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "atlantic-money": {
+   "name": "Atlantic Money",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "atlar": {
+   "name": "Atlar",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "attackiq": {
+   "name": "AttackIQ",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "augment": {
+   "name": "Augment",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "aurora": {
+   "name": "Aurora",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "auxmoney": {
+   "name": "Auxmoney",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "backbone": {
+   "name": "Backbone",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ballertv": {
+   "name": "BallerTV",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "beam": {
+   "name": "Beam",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "beamery": {
+   "name": "Beamery",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "beauty-pie": {
+   "name": "Beauty Pie",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "because": {
+   "name": "Because",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "behavox": {
+   "name": "Behavox",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "beside": {
+   "name": "Beside",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bigger-games": {
+   "name": "Bigger Games",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "big-health": {
+   "name": "Big Health",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bird": {
+   "name": "Bird",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "birdie": {
+   "name": "Birdie",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bit-odd": {
+   "name": "BIT ODD",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bitpay": {
+   "name": "BitPay",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "blablacar": {
+   "name": "BlaBlaCar",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bloom-wild": {
+   "name": "Bloom & Wild",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "boulevard": {
+   "name": "Boulevard",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "brightgo": {
+   "name": "BrightGo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "brighthire": {
+   "name": "BrightHire",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "brinc": {
+   "name": "BRINC",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "build": {
+   "name": "Build",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "built": {
+   "name": "Built",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "capitolis": {
+   "name": "Capitolis",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cargo-one": {
+   "name": "cargo.one",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cartesia": {
+   "name": "Cartesia",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "castle": {
+   "name": "Castle",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "catch": {
+   "name": "Catch",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "causaly": {
+   "name": "Causaly",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "chai-discovery": {
+   "name": "Chai Discovery",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "check": {
+   "name": "Check",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ciphercloud": {
+   "name": "CipherCloud",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "citymapper": {
+   "name": "Citymapper",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "class-companion": {
+   "name": "Class Companion",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "clickhouse": {
+   "name": "ClickHouse",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "clumio": {
+   "name": "Clumio",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "coalition": {
+   "name": "Coalition",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cockroach-labs": {
+   "name": "Cockroach Labs",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cocoon": {
+   "name": "Cocoon",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "codat": {
+   "name": "Codat",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "codecademy": {
+   "name": "Codecademy",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "codesignal-inc": {
+   "name": "CodeSignal, Inc.",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cohere": {
+   "name": "Cohere",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "collibra": {
+   "name": "Collibra",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "common-room": {
+   "name": "Common Room",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "complyadvantage": {
+   "name": "ComplyAdvantage",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "conduct": {
+   "name": "Conduct",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "confluent": {
+   "name": "Confluent",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cord": {
+   "name": "Cord",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "covariant-ai": {
+   "name": "Covariant.ai",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cowboy": {
+   "name": "Cowboy",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cowboy-space": {
+   "name": "Cowboy Space",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cradle": {
+   "name": "Cradle",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "creative-juice": {
+   "name": "Creative Juice",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "credit-benchmark": {
+   "name": "Credit Benchmark",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "crosby": {
+   "name": "Crosby",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "crossing-minds": {
+   "name": "Crossing Minds",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "culture-amp": {
+   "name": "Culture Amp",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "curtsy": {
+   "name": "Curtsy",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cutover": {
+   "name": "Cutover",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "datadog": {
+   "name": "Datadog",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "datasnipper": {
+   "name": "DataSnipper",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "daydream": {
+   "name": "Daydream",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "decagon": {
+   "name": "Decagon",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "deepl": {
+   "name": "DeepL",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "deepnote": {
+   "name": "Deepnote",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "deepscribe": {
+   "name": "DeepScribe",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "deliveroo": {
+   "name": "Deliveroo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "dev-agents": {
+   "name": "/dev/agents",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "discord": {
+   "name": "Discord",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "dorsia": {
+   "name": "Dorsia",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "dot-product": {
+   "name": "Dot Product",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "double": {
+   "name": "Double",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "draftwise": {
+   "name": "DraftWise",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "dream-games": {
+   "name": "Dream Games",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "duffel": {
+   "name": "Duffel",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "duna": {
+   "name": "Duna",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "duvo-ai": {
+   "name": "duvo.ai",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "eisen": {
+   "name": "Eisen",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "elementl": {
+   "name": "Elementl",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "empathy": {
+   "name": "Empathy",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "enigma": {
+   "name": "Enigma",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ethonai": {
+   "name": "EthonAI",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "evervault": {
+   "name": "evervault",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "expel": {
+   "name": "Expel",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "factual": {
+   "name": "Factual",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "feathery": {
+   "name": "Feathery",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ferry-health": {
+   "name": "Ferry Health",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "figma": {
+   "name": "Figma",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "fireblocks": {
+   "name": "Fireblocks",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "fireworks": {
+   "name": "Fireworks",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "flagship": {
+   "name": "Flagship",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "flapping-airplanes": {
+   "name": "Flapping Airplanes",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "flatfair": {
+   "name": "flatfair",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "flipboard": {
+   "name": "Flipboard",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "fomo": {
+   "name": "fomo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "fonoa": {
+   "name": "Fonoa",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "footprint": {
+   "name": "Footprint",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "frame-security": {
+   "name": "Frame Security",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "funding-circle": {
+   "name": "Funding Circle",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "garner-health": {
+   "name": "Garner Health",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gather": {
+   "name": "Gather",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gatsby": {
+   "name": "Gatsby",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "getharley": {
+   "name": "GetHarley",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "glossier": {
+   "name": "Glossier",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "glow": {
+   "name": "Glow",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "goat": {
+   "name": "GOAT",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gong": {
+   "name": "Gong",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "good-eggs": {
+   "name": "Good Eggs",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "goody": {
+   "name": "Goody",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "grailed": {
+   "name": "Grailed",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "granola": {
+   "name": "Granola",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "greg": {
+   "name": "Greg",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gremlin": {
+   "name": "Gremlin",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "harmonic": {
+   "name": "Harmonic",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hebbia": {
+   "name": "Hebbia",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hone": {
+   "name": "Hone",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hoop": {
+   "name": "Hoop",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "humanloop": {
+   "name": "Humanloop",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "humu": {
+   "name": "Humu",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hutch-games": {
+   "name": "Hutch Games",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hyperline": {
+   "name": "Hyperline",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ideogram-ai": {
+   "name": "Ideogram AI",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "immersive-gamebox": {
+   "name": "Immersive Gamebox",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "incident-io": {
+   "name": "incident.io",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ineffable": {
+   "name": "Ineffable",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "inherent": {
+   "name": "Inherent",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "instabase": {
+   "name": "Instabase",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "instinct": {
+   "name": "Instinct",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "intelligence": {
+   "name": "Intelligence",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "intercom": {
+   "name": "Intercom",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "iterable": {
+   "name": "Iterable",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "josh-wood-colour": {
+   "name": "Josh Wood Colour",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "jumbo": {
+   "name": "Jumbo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "jump": {
+   "name": "Jump",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "justpark": {
+   "name": "JustPark",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "justworks": {
+   "name": "Justworks",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kayrros": {
+   "name": "Kayrros",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kindred": {
+   "name": "Kindred",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kong": {
+   "name": "Kong",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kry-livi": {
+   "name": "KRY | LIVI",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lever": {
+   "name": "Lever",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lightning-ai": {
+   "name": "Lightning AI",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "linear": {
+   "name": "Linear",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "linktree": {
+   "name": "Linktree",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "linx-security": {
+   "name": "Linx Security",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lithic": {
+   "name": "Lithic",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "livekit": {
+   "name": "LiveKit",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "loctax": {
+   "name": "Loctax",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lookout": {
+   "name": "Lookout",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "loop": {
+   "name": "Loop",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "marker": {
+   "name": "Marker",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "matera": {
+   "name": "Matera",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mercantile": {
+   "name": "Mercantile",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "metromile": {
+   "name": "Metromile",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mirage": {
+   "name": "Mirage",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mirelo": {
+   "name": "Mirelo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mistral": {
+   "name": "Mistral",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "moment": {
+   "name": "Moment",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "monad": {
+   "name": "Monad",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "monograph": {
+   "name": "Monograph",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "montonio": {
+   "name": "Montonio",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "moo": {
+   "name": "MOO",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "motive": {
+   "name": "Motive",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "motorway": {
+   "name": "Motorway",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "multiverse": {
+   "name": "Multiverse",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "myheritage": {
+   "name": "MyHeritage",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nacelle": {
+   "name": "Nacelle",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "natoma": {
+   "name": "Natoma",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "navabi": {
+   "name": "navabi",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "newcore": {
+   "name": "NewCore",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "newfront": {
+   "name": "Newfront",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nexos-ai": {
+   "name": "nexos.ai",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nexthink": {
+   "name": "Nexthink",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nomos": {
+   "name": "Nomos",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "noths": {
+   "name": "NOTHS",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "notion": {
+   "name": "Notion",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nourish": {
+   "name": "Nourish",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nova-credit": {
+   "name": "Nova Credit",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "novus": {
+   "name": "Novus",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nuvo": {
+   "name": "Nuvo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "okendo": {
+   "name": "Okendo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "openx": {
+   "name": "OpenX",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ora": {
+   "name": "Ora",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "oratomic": {
+   "name": "Oratomic",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "otrium": {
+   "name": "Otrium",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "otterize": {
+   "name": "Otterize",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "outbrain": {
+   "name": "Outbrain",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ozon-ru": {
+   "name": "OZON.ru",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "parallel": {
+   "name": "Parallel",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "parallel-web-systems": {
+   "name": "Parallel Web Systems",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "patreon": {
+   "name": "Patreon",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pave": {
+   "name": "Pave",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "peanut": {
+   "name": "Peanut",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pepper": {
+   "name": "Pepper",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "persona": {
+   "name": "Persona",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "personio": {
+   "name": "Personio",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "phaidra": {
+   "name": "Phaidra",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "physical-intelligence": {
+   "name": "Physical Intelligence",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pilot": {
+   "name": "Pilot",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pi-ata-farms": {
+   "name": "Pi\u00f1ata Farms",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pitch": {
+   "name": "Pitch",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "plaid": {
+   "name": "Plaid",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "plain": {
+   "name": "Plain",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pointfive": {
+   "name": "PointFive",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pomelo": {
+   "name": "Pomelo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "printify": {
+   "name": "Printify",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "prodigy-finance": {
+   "name": "Prodigy Finance",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "productboard": {
+   "name": "Productboard",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "qapa": {
+   "name": "Qapa",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "quantive": {
+   "name": "Quantive",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "quill": {
+   "name": "Quill",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "quilter": {
+   "name": "Quilter",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "raisin": {
+   "name": "Raisin",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "readyset": {
+   "name": "ReadySet",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rebtel": {
+   "name": "Rebtel",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rec-room": {
+   "name": "Rec Room",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "remote": {
+   "name": "Remote",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "resistant-ai": {
+   "name": "Resistant AI",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "revel": {
+   "name": "Revel",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "revenuecat": {
+   "name": "RevenueCat",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "revolut": {
+   "name": "Revolut",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "robinhood": {
+   "name": "Robinhood",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "roblox": {
+   "name": "Roblox",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rohlik": {
+   "name": "Rohlik",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "roli": {
+   "name": "Roli",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ryft": {
+   "name": "Ryft",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "safetyculture": {
+   "name": "SafetyCulture",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sanlo": {
+   "name": "Sanlo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "savvy": {
+   "name": "Savvy",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "scale": {
+   "name": "Scale",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "science-exchange": {
+   "name": "Science Exchange",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "scoop": {
+   "name": "Scoop",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "scope": {
+   "name": "Scope",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "second-home": {
+   "name": "Second Home",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "secret-escapes": {
+   "name": "Secret Escapes",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "seedcamp": {
+   "name": "Seedcamp",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "seedlegals": {
+   "name": "SeedLegals",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "servicetitan": {
+   "name": "ServiceTitan",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "seso": {
+   "name": "Seso",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "shapeways": {
+   "name": "Shapeways",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "shopmonkey": {
+   "name": "Shopmonkey",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "signal-sciences": {
+   "name": "Signal Sciences",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "silverfin": {
+   "name": "Silverfin",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "simile": {
+   "name": "Simile",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "siro": {
+   "name": "Siro",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sof-a": {
+   "name": "Sof\u00eda",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "solvo": {
+   "name": "Solvo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sourceful": {
+   "name": "Sourceful",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "spendesk": {
+   "name": "Spendesk",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "spiko": {
+   "name": "Spiko",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "squarespace": {
+   "name": "Squarespace",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "stack-overflow": {
+   "name": "Stack Overflow",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "starburst": {
+   "name": "Starburst",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "strapi": {
+   "name": "Strapi",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "stytch": {
+   "name": "Stytch",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sublime-security": {
+   "name": "Sublime Security",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "subset": {
+   "name": "Subset",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "superconductive": {
+   "name": "Superconductive",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "super-evil-megacorp": {
+   "name": "Super Evil Megacorp",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "superlinked": {
+   "name": "Superlinked",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "supersolid": {
+   "name": "Supersolid",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "swile": {
+   "name": "Swile",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sylvera": {
+   "name": "Sylvera",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tactic": {
+   "name": "Tactic",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tactile-games": {
+   "name": "Tactile Games",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tacto": {
+   "name": "Tacto",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "taktile": {
+   "name": "Taktile",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "taxfix": {
+   "name": "Taxfix",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tebi": {
+   "name": "Tebi",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tekion": {
+   "name": "Tekion",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tema": {
+   "name": "Tema",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "temporal": {
+   "name": "Temporal",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tessl-io": {
+   "name": "tessl.io",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "thatch": {
+   "name": "Thatch",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "the-business-of-fashion": {
+   "name": "The Business of Fashion",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "thread-ai": {
+   "name": "Thread AI",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tiney": {
+   "name": "Tiney",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tofu": {
+   "name": "Tofu",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "transcend": {
+   "name": "Transcend",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "trustpilot": {
+   "name": "Trustpilot",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "twelve-labs": {
+   "name": "Twelve Labs",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "typeform": {
+   "name": "Typeform",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ubiquity6": {
+   "name": "Ubiquity6",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "upollo": {
+   "name": "Upollo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "valdera": {
+   "name": "Valdera",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "venice": {
+   "name": "Venice",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vetted": {
+   "name": "Vetted",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vinyl-equity": {
+   "name": "Vinyl Equity",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vizcom": {
+   "name": "Vizcom",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vooma": {
+   "name": "Vooma",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vouch": {
+   "name": "Vouch",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "wealthfront": {
+   "name": "Wealthfront",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "weaviate": {
+   "name": "Weaviate",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "wetravel": {
+   "name": "WeTravel",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "wise": {
+   "name": "Wise",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "wiz": {
+   "name": "Wiz",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "wonderful": {
+   "name": "Wonderful",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "wordsmith-ai": {
+   "name": "Wordsmith AI",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "workbounce": {
+   "name": "Workbounce",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "worldover": {
+   "name": "Worldover",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "xata": {
+   "name": "Xata",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  }
+ }
+}

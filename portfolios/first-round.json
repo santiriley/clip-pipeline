@@ -1,0 +1,118 @@
+{
+ "fund": "First Round",
+ "url": "https://www.firstround.com/companies",
+ "region": "US",
+ "updated": "2026-12-08T12:58:14.564443+00:00",
+ "companies": {
+  "notion": {
+   "name": "Notion",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "clay": {
+   "name": "Clay",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pomelo": {
+   "name": "Pomelo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "roblox": {
+   "name": "Roblox",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "k2-space": {
+   "name": "K2 Space",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "square": {
+   "name": "Square",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "looker": {
+   "name": "Looker",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "fal": {
+   "name": "Fal",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "loyal": {
+   "name": "Loyal",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "upstart": {
+   "name": "Upstart",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "prepared": {
+   "name": "Prepared",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "uber": {
+   "name": "Uber",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "verkada": {
+   "name": "Verkada",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "flatiron-health": {
+   "name": "Flatiron Health",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "persona": {
+   "name": "Persona",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "evolutioniq": {
+   "name": "EvolutionIQ",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gumloop": {
+   "name": "Gumloop",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "flexport": {
+   "name": "Flexport",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "parallel": {
+   "name": "Parallel",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "clover-health": {
+   "name": "Clover Health",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "omni": {
+   "name": "Omni",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "assort-health": {
+   "name": "Assort Health",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  }
+ }
+}

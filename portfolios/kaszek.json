@@ -1,0 +1,638 @@
+{
+ "fund": "Kaszek",
+ "url": "https://www.kaszek.com/wp-json/wp/v2/company?per_page=100&page={page}&_fields=title",
+ "region": "LatAm",
+ "updated": "2026-12-08T12:58:14.564443+00:00",
+ "companies": {
+  "travelx": {
+   "name": "TravelX",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "primero-ai": {
+   "name": "Primero AI",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "wonderful": {
+   "name": "Wonderful",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "enter": {
+   "name": "Enter",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "segura": {
+   "name": "Segura",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "humand": {
+   "name": "humand",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cicada": {
+   "name": "Cicada",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "arvo": {
+   "name": "Arvo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gr-o-direto": {
+   "name": "Gr\u00e3o Direto",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "niva": {
+   "name": "Niva",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zig": {
+   "name": "Zig",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cxc": {
+   "name": "CXC",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "picaio": {
+   "name": "Picaio",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tapi": {
+   "name": "Tapi",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "winnin": {
+   "name": "Winnin",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kanastra": {
+   "name": "Kanastra",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cometa": {
+   "name": "Cometa",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "yuno": {
+   "name": "Yuno",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "brandlovrs": {
+   "name": "Brandlovrs",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pomelo": {
+   "name": "Pomelo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gopass": {
+   "name": "GoPass",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zatlas": {
+   "name": "Zatlas",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bia": {
+   "name": "Bia",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "somos": {
+   "name": "Somos",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cobre": {
+   "name": "Cobre",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "brinta": {
+   "name": "Brinta",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zivo": {
+   "name": "Zivo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "woba": {
+   "name": "Woba",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "suaquadra": {
+   "name": "SuaQuadra",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kalto": {
+   "name": "Kalto",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "arq": {
+   "name": "ARQ",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mombak": {
+   "name": "Mombak",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lemon-energy": {
+   "name": "Lemon Energy",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "justos": {
+   "name": "Justos",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "trela": {
+   "name": "Trela",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sooper": {
+   "name": "Sooper",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "melvi": {
+   "name": "Melvi",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "musa": {
+   "name": "Musa",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "draftea": {
+   "name": "Draftea",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "crack-the-code": {
+   "name": "Crack The Code",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "z1": {
+   "name": "Z1",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "neta": {
+   "name": "NETA",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "jokr": {
+   "name": "JOKR",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "isaac": {
+   "name": "Isaac",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "minka": {
+   "name": "Minka",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "exactly": {
+   "name": "Exactly",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "99-minutos": {
+   "name": "99 minutos",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "clara": {
+   "name": "Clara",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "xepelin": {
+   "name": "Xepelin",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "aplazo": {
+   "name": "Aplazo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "omnichat": {
+   "name": "OmniChat",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "valoreo": {
+   "name": "Valoreo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "phage": {
+   "name": "Phage",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "azos": {
+   "name": "Azos",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "volanty": {
+   "name": "Volanty",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "agilis": {
+   "name": "Agilis",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zup": {
+   "name": "Zup",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "yop": {
+   "name": "Yop",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nubeliu": {
+   "name": "Nubeliu",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lovemondays": {
+   "name": "LoveMondays",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "dress-go": {
+   "name": "Dress&Go",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "doghero": {
+   "name": "DogHero",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zupcat": {
+   "name": "Zupcat",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "safertaxi": {
+   "name": "SaferTaxi",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "restorando": {
+   "name": "Restorando",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pedidosya": {
+   "name": "PedidosYa",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "oppa": {
+   "name": "Oppa",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "netcomm": {
+   "name": "Netcomm",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "netmovies": {
+   "name": "NetMovies",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lulu": {
+   "name": "Lulu",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "grupo-zap": {
+   "name": "Grupo Zap",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "eventioz": {
+   "name": "Eventioz",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "eotica": {
+   "name": "Eotica",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "delivery-direto": {
+   "name": "Delivery Direto",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "belezanaweb": {
+   "name": "BelezaNaWeb",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "warren": {
+   "name": "Warren",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "urbvan": {
+   "name": "Urbvan",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "truora": {
+   "name": "Truora",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tiendapago": {
+   "name": "TiendaPago",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nuvemshop": {
+   "name": "NuvemShop",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "technisys": {
+   "name": "Technisys",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sou-smile": {
+   "name": "Sou Smile",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sofia": {
+   "name": "Sofia",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sallve": {
+   "name": "Sallve",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "remessa": {
+   "name": "Remessa",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "quanto": {
+   "name": "Quanto",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pitzi": {
+   "name": "Pitzi",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "olga-ri": {
+   "name": "Olga Ri",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "madeiramadeira": {
+   "name": "MadeiraMadeira",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "livup": {
+   "name": "LivUp",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "legiti": {
+   "name": "Legiti",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kushki": {
+   "name": "Kushki",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "konfio": {
+   "name": "Konfio",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hash": {
+   "name": "Hash",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "guiche-virtual": {
+   "name": "Guiche Virtual",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gringo": {
+   "name": "Gringo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "fintual": {
+   "name": "Fintual",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "eden": {
+   "name": "Eden",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "escale": {
+   "name": "Escale",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "docket": {
+   "name": "Docket",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "digital-house": {
+   "name": "Digital House",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cuenca": {
+   "name": "Cuenca",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "crabi": {
+   "name": "Crabi",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cora": {
+   "name": "Cora",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hubla": {
+   "name": "Hubla",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bitso": {
+   "name": "Bitso",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ayenda": {
+   "name": "Ayenda",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "alice": {
+   "name": "Alice",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "quintoandar": {
+   "name": "QuintoAndar",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pipo-saude": {
+   "name": "Pipo Saude",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lahaus": {
+   "name": "LaHaus",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kavak": {
+   "name": "Kavak",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "wellhub": {
+   "name": "Wellhub",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "guiabolso": {
+   "name": "Guiabolso",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gointegro": {
+   "name": "GOintegro",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "dr-consulta": {
+   "name": "Dr. Consulta",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "creditas": {
+   "name": "Creditas",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "covalto": {
+   "name": "Covalto",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "contabilizei": {
+   "name": "Contabilizei",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "compara": {
+   "name": "Compara",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "casai": {
+   "name": "Casai",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "camino": {
+   "name": "Camino",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "notco": {
+   "name": "NotCo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "belvo": {
+   "name": "Belvo",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "loggi": {
+   "name": "Loggi",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nubank": {
+   "name": "Nubank",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  }
+ }
+}

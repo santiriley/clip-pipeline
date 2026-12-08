@@ -1,0 +1,328 @@
+{
+ "fund": "Founders Fund",
+ "url": "https://foundersfund.com/portfolio/",
+ "region": "US",
+ "updated": "2026-12-08T12:58:14.564443+00:00",
+ "companies": {
+  "spacex": {
+   "name": "SpaceX",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "palantir": {
+   "name": "Palantir",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "anduril": {
+   "name": "Anduril",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "stripe": {
+   "name": "Stripe",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "facebook": {
+   "name": "Facebook",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "airbnb": {
+   "name": "Airbnb",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ramp": {
+   "name": "Ramp",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "neuralink": {
+   "name": "Neuralink",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "openai": {
+   "name": "OpenAI",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cognition": {
+   "name": "Cognition",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nubank": {
+   "name": "Nubank",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "trade-republic": {
+   "name": "Trade Republic",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "spotify": {
+   "name": "Spotify",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rippling": {
+   "name": "Rippling",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "affirm": {
+   "name": "Affirm",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "crusoe": {
+   "name": "Crusoe",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "polymarket": {
+   "name": "Polymarket",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lighter": {
+   "name": "Lighter",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "figma": {
+   "name": "Figma",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "varda": {
+   "name": "Varda",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "general-matter": {
+   "name": "General Matter",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "impulse": {
+   "name": "Impulse",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hadrian": {
+   "name": "Hadrian",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "enter": {
+   "name": "Enter",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "arq": {
+   "name": "ARQ",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "psiquantum": {
+   "name": "PsiQuantum",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "until": {
+   "name": "Until",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "deepmind": {
+   "name": "DeepMind",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "scale": {
+   "name": "Scale",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "flock-safety": {
+   "name": "Flock Safety",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "boring-company": {
+   "name": "Boring Company",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "oculus": {
+   "name": "Oculus",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "persona": {
+   "name": "Persona",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "buildops": {
+   "name": "BuildOps",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "twilio": {
+   "name": "Twilio",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "credit-karma": {
+   "name": "Credit Karma",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "netic": {
+   "name": "Netic",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "monaco": {
+   "name": "Monaco",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "oscar": {
+   "name": "Oscar",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "solugen": {
+   "name": "Solugen",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "wave": {
+   "name": "Wave",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kavak": {
+   "name": "Kavak",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "flexport": {
+   "name": "Flexport",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "faire": {
+   "name": "Faire",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "workrise": {
+   "name": "Workrise",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "aven": {
+   "name": "Aven",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "found": {
+   "name": "Found",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cedar": {
+   "name": "Cedar",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "asana": {
+   "name": "Asana",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lyft": {
+   "name": "Lyft",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "wish": {
+   "name": "Wish",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "postmates": {
+   "name": "Postmates",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tagomi": {
+   "name": "Tagomi",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sword-health": {
+   "name": "Sword Health",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "the-athletic": {
+   "name": "The Athletic",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "traba": {
+   "name": "Traba",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "paxos": {
+   "name": "Paxos",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "fortell": {
+   "name": "Fortell",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nanotronics": {
+   "name": "Nanotronics",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zocdoc": {
+   "name": "ZocDoc",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mnzil": {
+   "name": "Mnzil",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "endurosat": {
+   "name": "EnduroSat",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nominal": {
+   "name": "Nominal",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "river": {
+   "name": "River",
+   "url": "",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  }
+ }
+}

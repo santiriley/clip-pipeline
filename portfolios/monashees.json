@@ -1,0 +1,568 @@
+{
+ "fund": "Monashees",
+ "url": "https://www.monashees.com/portfolio",
+ "region": "LatAm",
+ "updated": "2026-12-08T12:58:14.564443+00:00",
+ "companies": {
+  "180-seguros": {
+   "name": "180 Seguros",
+   "url": "https://180s.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "99": {
+   "name": "99",
+   "url": "https://99app.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "addi": {
+   "name": "Addi",
+   "url": "https://co.addi.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "astor": {
+   "name": "Astor",
+   "url": "https://www.astor.app",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "azion": {
+   "name": "Azion",
+   "url": "https://www.azion.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "back4app": {
+   "name": "back4app",
+   "url": "https://www.back4app.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bhub": {
+   "name": "BHub",
+   "url": "https://bhub.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "biz": {
+   "name": "Biz",
+   "url": "https://bizcapital.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "blu365": {
+   "name": "BLU365",
+   "url": "https://www.blu365.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "boo-box": {
+   "name": "boo-box",
+   "url": "https://www.linkedin.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "buser": {
+   "name": "Buser",
+   "url": "https://www.buser.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "calii": {
+   "name": "Calii",
+   "url": "https://www.calii.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cambly": {
+   "name": "Cambly",
+   "url": "https://www.cambly.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "chiper": {
+   "name": "Chiper",
+   "url": "https://chiper.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "clara": {
+   "name": "Clara",
+   "url": "https://www.clara.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "coderhouse": {
+   "name": "Coderhouse",
+   "url": "https://www.coderhouse.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "contaazul": {
+   "name": "ContaAzul",
+   "url": "https://www.contaazul.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "daki": {
+   "name": "Daki",
+   "url": "https://www.soudaki.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "datasnipper": {
+   "name": "DataSnipper",
+   "url": "https://datasnipper.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "doghero": {
+   "name": "DogHero",
+   "url": "https://www.doghero.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "eduk": {
+   "name": "eduk",
+   "url": "https://www.app.eduk.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "elo7": {
+   "name": "Elo7",
+   "url": "https://www.elo7.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "emcasa": {
+   "name": "EmCasa",
+   "url": "https://emcasa.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "enjoei": {
+   "name": "enjoei",
+   "url": "https://www.enjoei.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "facio": {
+   "name": "Facio",
+   "url": "https://facio.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "farmu": {
+   "name": "Farmu",
+   "url": "https://farmu.com.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "felix": {
+   "name": "Felix",
+   "url": "https://felixpago.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "fintoc": {
+   "name": "Fintoc",
+   "url": "https://fintoc.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "flaner": {
+   "name": "Flaner",
+   "url": "https://wellhub.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "flash": {
+   "name": "Flash",
+   "url": "https://flashapp.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "flieber": {
+   "name": "Flieber",
+   "url": "https://flieber.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gatekeeperx": {
+   "name": "GatekeeperX",
+   "url": "https://gatekeeperx.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "getninjas": {
+   "name": "GetNinjas",
+   "url": "https://www.getninjas.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gorila": {
+   "name": "Gorila",
+   "url": "https://gorila.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "grupo-zap": {
+   "name": "Grupo Zap",
+   "url": "https://www.linkedin.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "idwall": {
+   "name": "idwall",
+   "url": "https://idwall.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "igual": {
+   "name": "Igual",
+   "url": "https://www.linkedin.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "inventa": {
+   "name": "Inventa",
+   "url": "https://inventa.shop",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "iorq": {
+   "name": "IORQ",
+   "url": "https://iorq.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "jokr": {
+   "name": "JOKR",
+   "url": "https://jokr.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "jusbrasil": {
+   "name": "Jusbrasil",
+   "url": "https://jusbrasil.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "juxta-labs": {
+   "name": "Juxta Labs",
+   "url": "https://www.mappen.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "keepcon": {
+   "name": "Keepcon",
+   "url": "https://keepcon.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "keyfetch": {
+   "name": "Keyfetch",
+   "url": "https://as.keyfetch.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kovi": {
+   "name": "Kovi",
+   "url": "https://kovi.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kunumi": {
+   "name": "Kunumi",
+   "url": "https://kunumi.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lia": {
+   "name": "Lia",
+   "url": "https://lia.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "liti": {
+   "name": "Liti",
+   "url": "https://litisaude.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "livance": {
+   "name": "Livance",
+   "url": "https://livance.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "loft": {
+   "name": "Loft",
+   "url": "https://loft.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "loggi": {
+   "name": "Loggi",
+   "url": "https://loggi.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "loopi": {
+   "name": "Loopi",
+   "url": "https://loopi.finance",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "luzia": {
+   "name": "Luzia",
+   "url": "https://luzia.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "madeiramadeira": {
+   "name": "MadeiraMadeira",
+   "url": "https://madeiramadeira.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "magnetis": {
+   "name": "Magnetis",
+   "url": "https://www.btgpactual.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "manda": {
+   "name": "Manda\u00ea",
+   "url": "https://mandae.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mecanizou": {
+   "name": "Mecanizou",
+   "url": "https://mecanizou.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "meemo": {
+   "name": "Meemo",
+   "url": "https://meemo.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "memed": {
+   "name": "Memed",
+   "url": "https://memed.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "merama": {
+   "name": "Merama",
+   "url": "https://merama.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mercos": {
+   "name": "Mercos",
+   "url": "https://www.linkedin.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mind-lab": {
+   "name": "Mind lab",
+   "url": "https://mindlab.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "modak": {
+   "name": "Modak",
+   "url": "https://modakmakers.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "moises": {
+   "name": "Moises",
+   "url": "https://www.moises.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "monato": {
+   "name": "Monato",
+   "url": "https://monato.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "motorista-px": {
+   "name": "Motorista PX",
+   "url": "https://motoristapx.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "m-liuz": {
+   "name": "M\u00e9liuz",
+   "url": "https://www.meliuz.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "neon": {
+   "name": "Neon",
+   "url": "https://neon.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "neoway": {
+   "name": "Neoway",
+   "url": "https://neoway.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ng-cash": {
+   "name": "NG.CASH",
+   "url": "https://ng.cash",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nomad": {
+   "name": "Nomad",
+   "url": "https://nomadglobal.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nowports": {
+   "name": "Nowports",
+   "url": "https://nowports.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "open-co": {
+   "name": "Open Co",
+   "url": "https://www.open-co.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "oxio": {
+   "name": "Oxio",
+   "url": "https://oxio.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "peixe-urbano": {
+   "name": "Peixe Urbano",
+   "url": "https://peixeurbano.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "petlove": {
+   "name": "Petlove",
+   "url": "https://petlove.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pier": {
+   "name": "Pier",
+   "url": "https://pier.digital",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pipedrive": {
+   "name": "Pipedrive",
+   "url": "https://www.pipedrive.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pipo-sa-de": {
+   "name": "Pipo Sa\u00fade",
+   "url": "https://www.piposaude.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pomelo": {
+   "name": "Pomelo",
+   "url": "https://pomelo.la",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "qive": {
+   "name": "Qive",
+   "url": "https://qive.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rappi": {
+   "name": "Rappi",
+   "url": "https://rappi.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rebel": {
+   "name": "Rebel",
+   "url": "https://www.rebel.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rivio": {
+   "name": "Rivio",
+   "url": "https://rivio.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rocket-chat": {
+   "name": "Rocket.chat",
+   "url": "https://rocket.chat",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "runway": {
+   "name": "Runway",
+   "url": "https://runwayml.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sanctu": {
+   "name": "Sanctu",
+   "url": "https://www.sanctu.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "satellogic": {
+   "name": "Satellogic",
+   "url": "https://satellogic.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "shiva": {
+   "name": "Shiva",
+   "url": "https://omshiva.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "simco": {
+   "name": "SiMCo",
+   "url": "https://clinicasim.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "simetrik": {
+   "name": "Simetrik",
+   "url": "https://simetrik.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "slope": {
+   "name": "Slope",
+   "url": "https://slope.so",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "spot2": {
+   "name": "Spot2",
+   "url": "https://spot2.mx",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "strider": {
+   "name": "Strider",
+   "url": "https://strider.ag",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tarken": {
+   "name": "Tarken",
+   "url": "https://tarken.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "teewa": {
+   "name": "Teewa",
+   "url": "https://www.jusbrasil.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tela": {
+   "name": "Tela",
+   "url": "https://tela.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "the-coffee": {
+   "name": "The Coffee",
+   "url": "https://thecoffee.jp",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tractian": {
+   "name": "Tractian",
+   "url": "https://tractian.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "truehome": {
+   "name": "TrueHome",
+   "url": "https://truehome.com.mx",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tul": {
+   "name": "TUL",
+   "url": "https://tul.com.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ual": {
+   "name": "Ual\u00e1",
+   "url": "https://uala.com.ar",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vambe": {
+   "name": "Vambe",
+   "url": "https://vambe.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vammo": {
+   "name": "Vammo",
+   "url": "https://vammo.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "voi": {
+   "name": "Voi",
+   "url": "https://voi.health",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "volanty": {
+   "name": "Volanty",
+   "url": "https://origin-hml.volanty.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vortexa": {
+   "name": "Vortexa",
+   "url": "https://vortexa.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "weel": {
+   "name": "Weel",
+   "url": "https://app.weel.com.br",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "worldsense": {
+   "name": "WorldSense",
+   "url": "https://www.linkedin.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "yaydoo": {
+   "name": "Yaydoo",
+   "url": "https://yaydoo.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "yuno": {
+   "name": "Yuno",
+   "url": "https://y.uno",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zak": {
+   "name": "ZAK",
+   "url": "https://zak.app",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  }
+ }
+}

@@ -1,0 +1,583 @@
+{
+ "fund": "Khosla Ventures",
+ "url": "https://www.khoslaventures.com/portfolio",
+ "region": "US",
+ "updated": "2026-12-08T12:58:14.564443+00:00",
+ "companies": {
+  "doordash": {
+   "name": "DoorDash",
+   "url": "https://www.doordash.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "eight": {
+   "name": "Eight",
+   "url": "https://eightsleep.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "instacart": {
+   "name": "Instacart",
+   "url": "https://www.instacart.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "emergent": {
+   "name": "Emergent",
+   "url": "https://app.emergent.sh",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "honey-homes": {
+   "name": "Honey Homes",
+   "url": "https://www.honeyhomes.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "impossible-foods": {
+   "name": "Impossible Foods",
+   "url": "https://www.impossiblefoods.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "inkitt": {
+   "name": "Inkitt",
+   "url": "https://www.inkitt.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lovable": {
+   "name": "Lovable",
+   "url": "https://lovable.dev",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "outsmart-college": {
+   "name": "Outsmart College",
+   "url": "https://outsmartcollege.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sabi": {
+   "name": "Sabi",
+   "url": "https://sabi.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "speak": {
+   "name": "Speak",
+   "url": "https://www.speak.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tolan": {
+   "name": "Tolan",
+   "url": "https://www.tolans.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cognition": {
+   "name": "Cognition",
+   "url": "https://www.cognition.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sakana": {
+   "name": "Sakana",
+   "url": "https://sakana.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "openai": {
+   "name": "OpenAI",
+   "url": "https://openai.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gitlab": {
+   "name": "GitLab",
+   "url": "https://about.gitlab.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "neon": {
+   "name": "Neon",
+   "url": "https://neon.tech",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "distyl": {
+   "name": "Distyl",
+   "url": "https://distyl.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "basis": {
+   "name": "Basis",
+   "url": "https://www.getbasis.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "clickhouse": {
+   "name": "Clickhouse",
+   "url": "https://clickhouse.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cylance": {
+   "name": "Cylance",
+   "url": "https://www.blackberry.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "factory": {
+   "name": "Factory",
+   "url": "https://factory.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kiddom": {
+   "name": "Kiddom",
+   "url": "https://www.kiddom.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "norm-ai": {
+   "name": "Norm Ai",
+   "url": "https://www.norm.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nutanix": {
+   "name": "Nutanix",
+   "url": "https://www.nutanix.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "okta": {
+   "name": "Okta",
+   "url": "https://www.okta.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "oratomic": {
+   "name": "Oratomic",
+   "url": "https://www.oratomic.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "parallel-web-systems": {
+   "name": "Parallel Web Systems",
+   "url": "https://www.parallel.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "poly-ai": {
+   "name": "Poly AI",
+   "url": "https://www.polyai.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rubrik": {
+   "name": "Rubrik",
+   "url": "https://www.rubrik.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sarvam-ai": {
+   "name": "Sarvam AI",
+   "url": "https://www.sarvam.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "spellbook": {
+   "name": "Spellbook",
+   "url": "https://www.spellbook.legal",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "twenty": {
+   "name": "Twenty",
+   "url": "https://twenty.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vercel": {
+   "name": "Vercel",
+   "url": "https://vercel.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "block": {
+   "name": "Block",
+   "url": "https://block.xyz",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "stripe": {
+   "name": "Stripe",
+   "url": "https://stripe.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "aven": {
+   "name": "Aven",
+   "url": "https://aven.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "affirm": {
+   "name": "Affirm",
+   "url": "https://www.affirm.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "credit-genie": {
+   "name": "Credit Genie",
+   "url": "https://creditgenie.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "imprint": {
+   "name": "Imprint",
+   "url": "https://imprint.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lead-bank": {
+   "name": "Lead Bank",
+   "url": "https://www.lead.bank",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ramp": {
+   "name": "Ramp",
+   "url": "https://ramp.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "slash": {
+   "name": "Slash",
+   "url": "https://www.slash.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "split-pay": {
+   "name": "Split Pay",
+   "url": "https://splitpay.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "upstart": {
+   "name": "Upstart",
+   "url": "https://www.upstart.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rocket-lab": {
+   "name": "Rocket Lab",
+   "url": "https://www.rocketlabusa.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "general-intuition": {
+   "name": "General Intuition",
+   "url": "https://www.generalintuition.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "waabi": {
+   "name": "Waabi",
+   "url": "https://waabi.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hermeus": {
+   "name": "Hermeus",
+   "url": "https://www.hermeus.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "fieldai": {
+   "name": "FieldAI",
+   "url": "https://fieldai.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "aim": {
+   "name": "AIM",
+   "url": "https://aim.vision",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "genesis": {
+   "name": "Genesis",
+   "url": "https://www.genesis.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mach-industries": {
+   "name": "Mach Industries",
+   "url": "https://www.machindustries.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "monumental": {
+   "name": "Monumental",
+   "url": "https://www.monumental.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "physical-intelligence": {
+   "name": "Physical intelligence",
+   "url": "https://www.physicalintelligence.company",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "prismml": {
+   "name": "PrismML",
+   "url": "https://prismml.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "reflex-robotics": {
+   "name": "Reflex Robotics",
+   "url": "https://reflexrobotics.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rhoda": {
+   "name": "Rhoda",
+   "url": "https://www.rhoda.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sagence-ai": {
+   "name": "Sagence AI",
+   "url": "https://www.sagence-ai.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "varda": {
+   "name": "Varda",
+   "url": "https://varda.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vayu-robotics": {
+   "name": "Vayu Robotics",
+   "url": "https://www.vayurobotics.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vinci": {
+   "name": "Vinci",
+   "url": "https://www.getvinci.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "windborne": {
+   "name": "WindBorne",
+   "url": "https://windbornesystems.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "commonwealth-fusion-systems-cfs": {
+   "name": "Commonwealth Fusion Systems (CFS)",
+   "url": "https://cfs.energy",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "fortera": {
+   "name": "Fortera",
+   "url": "https://forterausa.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "glydways": {
+   "name": "Glydways",
+   "url": "https://www.glydways.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hertha-metals": {
+   "name": "Hertha Metals",
+   "url": "https://herthametals.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "terra-ai": {
+   "name": "Terra AI",
+   "url": "https://terraai.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "blue-river-technology": {
+   "name": "Blue River Technology",
+   "url": "https://bluerivertechnology.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "enzymit": {
+   "name": "Enzymit",
+   "url": "https://www.enzymit.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lanzatech": {
+   "name": "LanzaTech",
+   "url": "https://lanzatech.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mainspring-energy": {
+   "name": "Mainspring Energy",
+   "url": "https://www.mainspringenergy.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mariana-minerals": {
+   "name": "Mariana Minerals",
+   "url": "https://marianaminerals.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mazama": {
+   "name": "Mazama",
+   "url": "https://mazamaenergy.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "quantumscape": {
+   "name": "QuantumScape",
+   "url": "https://www.quantumscape.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "realta-fusion": {
+   "name": "Realta Fusion",
+   "url": "https://realtafusion.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "redoxblox": {
+   "name": "Redoxblox",
+   "url": "https://redoxblox.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sword-health": {
+   "name": "Sword Health",
+   "url": "https://swordhealth.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "limbic": {
+   "name": "Limbic",
+   "url": "https://limbic.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "abridge": {
+   "name": "Abridge",
+   "url": "https://www.abridge.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "alivecor": {
+   "name": "AliveCor",
+   "url": "https://www.alivecor.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bold": {
+   "name": "Bold",
+   "url": "https://www.agebold.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bunkerhill-health": {
+   "name": "Bunkerhill Health",
+   "url": "https://www.bunkerhillhealth.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "curai": {
+   "name": "Curai",
+   "url": "https://curai.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ellipsis": {
+   "name": "Ellipsis",
+   "url": "https://www.ellipsishealth.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "headspace-health": {
+   "name": "Headspace Health",
+   "url": "https://www.headspacehealth.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "oscar": {
+   "name": "Oscar",
+   "url": "https://www.hioscar.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rad-ai": {
+   "name": "Rad AI",
+   "url": "https://www.radai.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "radical-health": {
+   "name": "Radical Health",
+   "url": "https://radicalhealth.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rightway-healthcare": {
+   "name": "Rightway Healthcare",
+   "url": "https://rightwayhealthcare.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zocdoc": {
+   "name": "Zocdoc",
+   "url": "https://www.zocdoc.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vivodyne": {
+   "name": "Vivodyne",
+   "url": "https://www.vivodyne.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ultima-genomics": {
+   "name": "Ultima Genomics",
+   "url": "https://www.ultimagenomics.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "opentrons": {
+   "name": "Opentrons",
+   "url": "https://opentrons.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "inflammatix": {
+   "name": "Inflammatix",
+   "url": "https://inflammatix.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "guardant-health": {
+   "name": "Guardant Health",
+   "url": "https://guardanthealth.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "flow-neuroscience": {
+   "name": "Flow Neuroscience",
+   "url": "https://www.flowneuroscience.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "karius": {
+   "name": "Karius",
+   "url": "https://www.kariusdx.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "overture-life": {
+   "name": "Overture Life",
+   "url": "https://www.overture.life",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "science": {
+   "name": "Science",
+   "url": "https://science.xyz",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "synchron": {
+   "name": "Synchron",
+   "url": "https://synchron.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vitara-biomedical": {
+   "name": "Vitara Biomedical",
+   "url": "https://www.vitara.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kamau-therapeutics": {
+   "name": "Kamau Therapeutics",
+   "url": "https://kamautx.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "stylus-medicine": {
+   "name": "Stylus Medicine",
+   "url": "https://www.stylusmedicine.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "loyal": {
+   "name": "Loyal",
+   "url": "https://loyalfordogs.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cellino": {
+   "name": "Cellino",
+   "url": "https://www.cellinobio.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cellular-intelligence": {
+   "name": "Cellular Intelligence",
+   "url": "https://www.somite.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "egenesis": {
+   "name": "eGenesis",
+   "url": "https://www.egenesisbio.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "everyone-medicines": {
+   "name": "EveryONE Medicines",
+   "url": "https://www.everyonemedicines.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "excelsior-sciences": {
+   "name": "Excelsior Sciences",
+   "url": "https://excelsiorsci.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "liberate-bio": {
+   "name": "Liberate Bio",
+   "url": "https://www.liberatebio.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "moonwalk-biosciences": {
+   "name": "Moonwalk Biosciences",
+   "url": "https://moonwalk.bio",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pearl-bio": {
+   "name": "Pearl Bio",
+   "url": "https://pearlbio.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rubedo": {
+   "name": "Rubedo",
+   "url": "https://www.rubedolife.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ukko": {
+   "name": "Ukko",
+   "url": "https://www.ukko.us",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  }
+ }
+}

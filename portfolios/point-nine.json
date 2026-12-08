@@ -1,0 +1,988 @@
+{
+ "fund": "Point Nine",
+ "url": "https://www.pointnine.com/companies?f34b63bd_page={page}",
+ "region": "EU",
+ "updated": "2026-12-08T12:58:14.564443+00:00",
+ "companies": {
+  "15five": {
+   "name": "15Five",
+   "url": "https://www.15five.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "aardaia": {
+   "name": "Aardaia",
+   "url": "https://aardaia.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "airstoc": {
+   "name": "Airstoc",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "aletiq": {
+   "name": "Aletiq",
+   "url": "https://www.aletiq.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "algolia": {
+   "name": "Algolia",
+   "url": "https://www.algolia.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "amenitiz": {
+   "name": "Amenitiz",
+   "url": "https://www.amenitiz.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ammp": {
+   "name": "AMMP",
+   "url": "https://www.ammp.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "amperecloud": {
+   "name": "Amperecloud",
+   "url": "https://ampere.cloud",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "anthropic": {
+   "name": "Anthropic",
+   "url": "https://www.anthropic.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "asgoodasnew": {
+   "name": "asgoodasnew",
+   "url": "https://asgoodasnew.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "async": {
+   "name": "Async",
+   "url": "https://async.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "athenian": {
+   "name": "Athenian",
+   "url": "https://athenian.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "attio": {
+   "name": "Attio",
+   "url": "https://www.attio.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "automile": {
+   "name": "Automile",
+   "url": "https://www.automile.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bearer": {
+   "name": "Bearer",
+   "url": "https://www.bearer.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bitbond": {
+   "name": "Bitbond",
+   "url": "https://www.bitbond.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "bluelayer": {
+   "name": "BlueLayer",
+   "url": "https://bluelayer.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "brainly": {
+   "name": "Brainly",
+   "url": "https://brainly.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "brightback": {
+   "name": "Brightback",
+   "url": "https://brightback.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "calldesk": {
+   "name": "CallDesk",
+   "url": "https://calldesk.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "candis": {
+   "name": "Candis",
+   "url": "https://www.candis.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cardino": {
+   "name": "Cardino",
+   "url": "https://cardino.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cargo-one": {
+   "name": "cargo.one",
+   "url": "https://www.cargo.one",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "chainalysis": {
+   "name": "Chainalysis",
+   "url": "https://chainalysis.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "chartmogul": {
+   "name": "ChartMogul",
+   "url": "https://chartmogul.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "chicchickclub": {
+   "name": "ChicChickClub",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cibando": {
+   "name": "Cibando",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "circular": {
+   "name": "Circular",
+   "url": "https://circular.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "claimsforce": {
+   "name": "claimsforce",
+   "url": "https://www.claimsforce.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "clio": {
+   "name": "Clio",
+   "url": "https://www.clio.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cloudtalk": {
+   "name": "CloudTalk",
+   "url": "https://www.cloudtalk.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "combatant-gentlemen": {
+   "name": "Combatant Gentlemen",
+   "url": "https://www.combatgent.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "confrere": {
+   "name": "Confrere",
+   "url": "https://confrere.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "contactually": {
+   "name": "Contactually",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "contentful": {
+   "name": "Contentful",
+   "url": "https://www.contentful.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "couchsurfing": {
+   "name": "Couchsurfing",
+   "url": "https://www.couchsurfing.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "cryptio": {
+   "name": "Cryptio",
+   "url": "https://cryptio.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "dawanda": {
+   "name": "DaWanda",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "delivery-hero": {
+   "name": "Delivery Hero",
+   "url": "https://www.deliveryhero.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "detail": {
+   "name": "Detail",
+   "url": "https://www.detail.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "digitaleseiten": {
+   "name": "DigitaleSeiten",
+   "url": "https://www.digitaleseiten.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "docplanner": {
+   "name": "Docplanner",
+   "url": "https://www.docplanner.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "donna": {
+   "name": "Donna",
+   "url": "https://www.donna.legal",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "draxon": {
+   "name": "Draxon",
+   "url": "https://www.draxon.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "duplo": {
+   "name": "Duplo",
+   "url": "https://tryduplo.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "e2e": {
+   "name": "e2e",
+   "url": "https://e2e.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "enjoyhq": {
+   "name": "EnjoyHQ",
+   "url": "https://getenjoyhq.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "eradrive": {
+   "name": "EraDrive",
+   "url": "https://www.eradrive.space",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "eversports": {
+   "name": "Eversports",
+   "url": "https://www.eversports.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "f13": {
+   "name": "F13",
+   "url": "https://www.f13.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "factorial": {
+   "name": "Factorial",
+   "url": "https://factorialhr.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "figures": {
+   "name": "Figures",
+   "url": "https://figures.hr",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "findable": {
+   "name": "Findable",
+   "url": "https://www.findable.no",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "finiata": {
+   "name": "Finiata",
+   "url": "https://www.finiata.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "float": {
+   "name": "float",
+   "url": "https://float.build",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "forithmus": {
+   "name": "Forithmus",
+   "url": "https://forithmus.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "freeagent": {
+   "name": "FreeAgent",
+   "url": "https://www.freeagent.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "front": {
+   "name": "Front",
+   "url": "https://frontapp.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "fyber": {
+   "name": "Fyber",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "geckoboard": {
+   "name": "Geckoboard",
+   "url": "https://www.geckoboard.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gengo": {
+   "name": "Gengo",
+   "url": "https://gengo.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gitbook": {
+   "name": "GitBook",
+   "url": "https://www.gitbook.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gladly": {
+   "name": "Gladly",
+   "url": "https://www.gladly.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "goodays": {
+   "name": "Goodays",
+   "url": "https://goodays.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "goopti": {
+   "name": "GoOpti",
+   "url": "https://www.goopti.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gospotcheck": {
+   "name": "GoSpotCheck",
+   "url": "https://www.gospotcheck.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gourmey": {
+   "name": "Gourmey",
+   "url": "https://gourmey.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "graneet": {
+   "name": "Graneet",
+   "url": "https://www.graneet.fr",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "grasp": {
+   "name": "Grasp",
+   "url": "https://grasp.study",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "gravity-sketch": {
+   "name": "Gravity Sketch",
+   "url": "https://www.gravitysketch.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "greenblender": {
+   "name": "GreenBlender",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "grubel": {
+   "name": "grubel",
+   "url": "https://grubel.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "handshake": {
+   "name": "Handshake",
+   "url": "https://www.handshake.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "happyco": {
+   "name": "HappyCo",
+   "url": "https://happy.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "helpling": {
+   "name": "Helpling",
+   "url": "https://www.helpling.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "heygo": {
+   "name": "HeyGo",
+   "url": "https://www.heygo.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "honey": {
+   "name": "Honey",
+   "url": "https://honey.is",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hula-earth": {
+   "name": "Hula Earth",
+   "url": "https://hula.earth",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hull": {
+   "name": "Hull",
+   "url": "https://www.hull.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "humanity": {
+   "name": "Humanity",
+   "url": "https://www.humanity.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "hundeland": {
+   "name": "Hundeland",
+   "url": "https://www.hundeland.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "incident-io": {
+   "name": "incident.io",
+   "url": "https://incident.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "infakt": {
+   "name": "inFakt",
+   "url": "https://www.infakt.pl",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "infogram": {
+   "name": "Infogram",
+   "url": "https://infogram.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "intenseye": {
+   "name": "Intenseye",
+   "url": "https://www.intenseye.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "jobber": {
+   "name": "Jobber",
+   "url": "https://getjobber.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "junction": {
+   "name": "Junction",
+   "url": "https://www.junction.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "june": {
+   "name": "June",
+   "url": "https://june.so",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "juro": {
+   "name": "Juro",
+   "url": "https://juro.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kaiko": {
+   "name": "Kaiko",
+   "url": "https://www.kaiko.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "keynua": {
+   "name": "Keynua",
+   "url": "https://www.keynua.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kisi": {
+   "name": "KISI",
+   "url": "https://getkisi.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kitchen-stories": {
+   "name": "Kitchen Stories",
+   "url": "https://kitchenstories.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kreditech": {
+   "name": "Kreditech",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "laserhub": {
+   "name": "Laserhub",
+   "url": "https://laserhub.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lemoncat": {
+   "name": "Lemoncat",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lessonleap": {
+   "name": "LessonLeap",
+   "url": "https://lessonleap.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lift": {
+   "name": "LIFT",
+   "url": "https://www.liftaircraft.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "loom": {
+   "name": "Loom",
+   "url": "https://www.loom.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "lottielab": {
+   "name": "Lottielab",
+   "url": "https://www.lottielab.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "madvertise": {
+   "name": "Madvertise",
+   "url": "https://madvertise.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mambu": {
+   "name": "Mambu",
+   "url": "https://www.mambu.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "marley-spoon": {
+   "name": "Marley Spoon",
+   "url": "https://www.marleyspoon.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mason": {
+   "name": "Mason",
+   "url": "https://www.trymason.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mavenoid": {
+   "name": "Mavenoid",
+   "url": "https://www.mavenoid.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mention": {
+   "name": "Mention",
+   "url": "https://mention.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "merxu": {
+   "name": "merXu",
+   "url": "https://merxu.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "metalshub": {
+   "name": "Metalshub",
+   "url": "https://www.metals-hub.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mission-barns": {
+   "name": "Mission Barns",
+   "url": "https://missionbarns.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "misterspex": {
+   "name": "MisterSpex",
+   "url": "https://www.misterspex.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "moai-cash": {
+   "name": "Moai.cash",
+   "url": "https://www.moai.cash",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "modern-relay": {
+   "name": "Modern Relay",
+   "url": "https://modernrelay.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "mokker-ai": {
+   "name": "Mokker.ai",
+   "url": "https://mokker.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "momox": {
+   "name": "Momox",
+   "url": "https://www.momox.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "nexhealth": {
+   "name": "NexHealth",
+   "url": "https://www.nexhealth.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "odyssey": {
+   "name": "Odyssey",
+   "url": "https://odyssey.ml",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "oferteo": {
+   "name": "Oferteo",
+   "url": "https://www.oferteo.pl",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "omnea": {
+   "name": "Omnea",
+   "url": "https://www.omnea.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "ontruck": {
+   "name": "Ontruck",
+   "url": "https://www.ontruck.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pento": {
+   "name": "Pento",
+   "url": "https://www.pento.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "persistiq": {
+   "name": "PersistIQ",
+   "url": "https://persistiq.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "petsapp": {
+   "name": "Petsapp",
+   "url": "https://petsapp.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "playplay": {
+   "name": "PlayPlay",
+   "url": "https://playplay.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "polar-analytics": {
+   "name": "Polar Analytics",
+   "url": "https://www.polaranalytics.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "pomocni": {
+   "name": "Pomocni",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "poolside": {
+   "name": "Poolside",
+   "url": "https://poolside.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "preply": {
+   "name": "Preply",
+   "url": "https://preply.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "procurify": {
+   "name": "Procurify",
+   "url": "https://www.procurify.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "procuros": {
+   "name": "Procuros",
+   "url": "https://procuros.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "project-europe": {
+   "name": "Project Europe",
+   "url": "https://www.projecteurope.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "propertybase": {
+   "name": "Propertybase",
+   "url": "https://www.propertybase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "purmeo": {
+   "name": "Purmeo",
+   "url": "https://purmeo.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "qlub": {
+   "name": "Qlub",
+   "url": "https://qlub.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "qwilr": {
+   "name": "Qwilr",
+   "url": "https://qwilr.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "recast-systems": {
+   "name": "Recast Systems",
+   "url": "https://recastsystems.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rekki": {
+   "name": "REKKI",
+   "url": "https://rekki.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rekord": {
+   "name": "rekord",
+   "url": "https://www.rekordsoftware.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "remerge": {
+   "name": "Remerge",
+   "url": "https://www.remerge.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "reonic": {
+   "name": "Reonic",
+   "url": "https://reonic.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rerun": {
+   "name": "rerun",
+   "url": "https://rerun.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "revolut": {
+   "name": "Revolut",
+   "url": "https://revolut.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "riskmethods": {
+   "name": "riskmethods",
+   "url": "https://www.riskmethods.net",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rizm": {
+   "name": "Rizm",
+   "url": "https://www.rizm.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rollbox": {
+   "name": "Rollbox",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "roomorama": {
+   "name": "Roomorama",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "rooser": {
+   "name": "Rooser",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "root-global": {
+   "name": "Root Global",
+   "url": "https://www.rootglobal.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "samedi": {
+   "name": "samedi",
+   "url": "https://www.samedi.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "savedo": {
+   "name": "Savedo",
+   "url": "https://www.savedo.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "scondoo": {
+   "name": "Scondoo",
+   "url": "https://scondoo.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "screencloud": {
+   "name": "ScreenCloud",
+   "url": "https://screen.cloud",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sensmore": {
+   "name": "Sensmore",
+   "url": "https://www.sensmore.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sereact": {
+   "name": "Sereact",
+   "url": "https://sereact.ai",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "server-density": {
+   "name": "Server Density",
+   "url": "https://www.serverdensity.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "shapr3d": {
+   "name": "Shapr3D",
+   "url": "https://www.shapr3d.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "showbie": {
+   "name": "Showbie",
+   "url": "https://www.showbie.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "soba": {
+   "name": "Soba",
+   "url": "https://www.soba.xyz",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "soda": {
+   "name": "Soda",
+   "url": "https://www.soda.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "solarize": {
+   "name": "Solarize",
+   "url": "https://www.solarize.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "spacebase": {
+   "name": "Spacebase",
+   "url": "https://www.spacebase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "sqreen": {
+   "name": "Sqreen",
+   "url": "https://www.sqreen.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "starofservice": {
+   "name": "StarOfService",
+   "url": "https://www.starofservice.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "storefront": {
+   "name": "Storefront",
+   "url": "https://www.thestorefront.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "studocu": {
+   "name": "StuDocu",
+   "url": "https://www.studocu.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "styleseat": {
+   "name": "StyleSeat",
+   "url": "https://www.styleseat.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "superannotate": {
+   "name": "SuperAnnotate",
+   "url": "https://superannotate.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "superpopcorn": {
+   "name": "Superpopcorn",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tenderly": {
+   "name": "Tenderly",
+   "url": "https://tenderly.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tengo": {
+   "name": "Tengo",
+   "url": "https://www.tengo.cc",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "thalamed": {
+   "name": "Thalamed",
+   "url": "https://www.thalamed.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "thebrief": {
+   "name": "TheBrief",
+   "url": "https://www.creatopy.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tier": {
+   "name": "Tier",
+   "url": "https://www.tier.app",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tradelink": {
+   "name": "TradeLink",
+   "url": "https://www.tradelink.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tripaneer": {
+   "name": "Tripaneer",
+   "url": "https://www.tripaneer.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "typeform": {
+   "name": "Typeform",
+   "url": "https://www.typeform.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "unamo": {
+   "name": "Unamo",
+   "url": "https://unamo.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "unbounce": {
+   "name": "Unbounce",
+   "url": "https://unbounce.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "upciti": {
+   "name": "Upciti",
+   "url": "https://upciti.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "upcodes": {
+   "name": "UpCodes",
+   "url": "https://up.codes",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "userfox": {
+   "name": "Userfox",
+   "url": "https://www.crunchbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vend": {
+   "name": "Vend",
+   "url": "https://www.vendhq.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vercept": {
+   "name": "Vercept",
+   "url": "https://vercept.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "vev": {
+   "name": "Vev",
+   "url": "https://about.vev.co",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "westwing": {
+   "name": "Westwing",
+   "url": "https://www.westwing.de",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "whereby": {
+   "name": "Whereby",
+   "url": "https://whereby.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "wikifarmer": {
+   "name": "Wikifarmer",
+   "url": "https://wikifarmer.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "workerbase": {
+   "name": "Workerbase",
+   "url": "https://workerbase.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "xchange": {
+   "name": "xChange",
+   "url": "https://container-xchange.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "xeneta": {
+   "name": "Xeneta",
+   "url": "https://www.xeneta.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "yogaia": {
+   "name": "Yogaia",
+   "url": "https://yogaia.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zauber": {
+   "name": "Zauber",
+   "url": "https://gozauber.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zenaton": {
+   "name": "Zenaton",
+   "url": "https://zenaton.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zendesk": {
+   "name": "Zendesk",
+   "url": "https://www.zendesk.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zenml": {
+   "name": "ZenML",
+   "url": "https://zenml.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zentist": {
+   "name": "Zentist",
+   "url": "https://zentist.io",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "zype": {
+   "name": "Zype",
+   "url": "https://www.zype.com",
+   "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  }
+ }
+}

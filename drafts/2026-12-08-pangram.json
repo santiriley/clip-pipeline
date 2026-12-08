@@ -1,0 +1,116 @@
+{
+  "episode": {
+    "id": "2026-12-08-pangram",
+    "date": "Dec 8, 2026",
+    "kicker": "SERIES A \u00b7 AI DETECTION",
+    "headline": "a16z bets $50M on spotting AI",
+    "company": {
+      "name": "Pangram",
+      "what": "Detects AI-generated text, images and video",
+      "city": {
+        "name": "New York",
+        "lat": 40.7128,
+        "lon": -74.006
+      },
+      "site": "pangram.com"
+    },
+    "deal": {
+      "amount": "$50M",
+      "amountValue": 50.0,
+      "round": "Series A"
+    },
+    "investors": [
+      {
+        "name": "Andreessen Horowitz (a16z)",
+        "lead": true,
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        }
+      },
+      {
+        "name": "FirstMark",
+        "lead": false,
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "name": "Menlo Ventures",
+        "lead": false,
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        }
+      },
+      {
+        "name": "ScOp Venture Capital",
+        "lead": false,
+        "city": {
+          "name": "Atlanta",
+          "lat": 33.749,
+          "lon": -84.388
+        }
+      },
+      {
+        "name": "Haystack",
+        "lead": false,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      }
+    ],
+    "take": "Generation is cheap. Proof of a human is getting expensive. Detection is becoming a layer of the internet.",
+    "source": {
+      "name": "TechCrunch Venture",
+      "url": "https://techcrunch.com/2026/07/29/as-ai-content-floods-the-internet-pangram-raises-9m-to-detect-it/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "In July, Menlo Ventures led a nine million dollar round. By December, a16z led fifty million."
+      },
+      {
+        "kind": "map",
+        "narration": "Pangram is based in New York. On December third it announced a fifty million dollar Series A, led by Andreessen Horowitz out of Menlo Park. Menlo Ventures, ScOp and Haystack, all backers of the July round, came back in. FirstMark joined too. a16z partner Olivia Moore argues that when AI can generate anything, human input becomes the scarcest resource."
+      },
+      {
+        "kind": "deal",
+        "narration": "Pangram detects AI-written text, and now images and video. It trains on tens of millions of human documents, each paired with an AI-written mirror on the same topic and tone. The company claims over ninety nine percent accuracy, and says about one in ten thousand human documents gets wrongly flagged. Substack uses it to show readers which newsletters lean on AI. Quora is a customer too."
+      },
+      {
+        "kind": "take",
+        "narration": "Generation is getting cheap and proof of a human is getting expensive. Pangram's own July count found over forty percent of long LinkedIn posts were fully AI written, and rivals like GPTZero and Copyleaks chase the same buyers. Detection is turning into a layer of the internet, not a feature. Will \"human made\" become a label we pay for?"
+      }
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "1fcec19a53a3",
+    "pick_reason": "Only candidate: US-based (New York), tier 1 TechCrunch source, clear trend angle (AI slop vs. detection tools) that explains well. Small round, so the hook should lean on the contrast between floods of AI content and the money flowing to detect it. No lead investor is named in the summary, so it must be sourced from the full article.",
+    "amount_evidence": "We're proud to announce we've raised $50 million in Series A led by Andreessen Horowitz (a16z), with participation from FirstMark, Menlo Ventures, ScOp Venture Capital, and Haystack.",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "Two rounds in play: TechCrunch (July 29, 2026) reports a $9M round led by Menlo Ventures; Pangram's blog, PYMNTS and Unite.AI report a $50M Series A led by a16z announced December 3. Script centers on the $50M Series A; confirm this matches the on-screen TechCrunch headline choice.",
+      "PYMNTS says the Series A 'followed a June 2025 seed round that brought the company's pre-seed and seed funding to $3.98 million', which does not mention the $9M July 2026 round. Verify the $9M round and its timing before using it in the hook.",
+      "Announcement date: Unite.AI says December 3, 2026; PYMNTS cites a Thursday (Dec. 3) press release and a Wednesday blog post. Confirm the date.",
+      "Claim that Menlo Ventures, ScOp and Haystack backed both rounds is based on the TechCrunch July investor list plus the Series A list; confirm.",
+      "Valuation: Unite.AI's URL mentions a $250M valuation but no article text states it, so it was left out. Do not add it unless confirmed.",
+      "All investor HQ cities are from general knowledge, not the sources (Menlo Ventures may now be listed as San Francisco).",
+      "Over 99% accuracy and one-in-10,000 false positive rate are company claims, attributed as such.",
+      "The 40% LinkedIn figure (posts longer than 250 words, fully AI generated) is Pangram's own finding from July.",
+      "Olivia Moore line is a paraphrase of: 'the most scarce and valuable resource becomes human input.'",
+      "Andreessen Horowitz (a16z) HQ (Menlo Park) is from the model's knowledge, not the article",
+      "FirstMark HQ (New York) is from the model's knowledge, not the article",
+      "Menlo Ventures HQ (Menlo Park) is from the model's knowledge, not the article",
+      "ScOp Venture Capital HQ (Atlanta) is from the model's knowledge, not the article",
+      "Haystack HQ (San Francisco) is from the model's knowledge, not the article"
+    ]
+  }
+}
