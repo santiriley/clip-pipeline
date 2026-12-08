@@ -100,21 +100,50 @@ def save_for_phone(cfg, ep: dict, video: Path) -> None:
 def cmd_post(cfg, ep: dict, video: Path) -> None:
     if not cfg["posting"].get("api_key"):
         return save_for_phone(cfg, ep, video)
-    from .postiz import Postiz, build_body, build_caption, next_slot
+    posting = cfg["posting"]
+    if ep.get("format") == "roundup":
+        from .roundup import caption as roundup_caption
+        title = f"Last 24 hours in venture: {ep['date']}"
+        caption = roundup_caption(cfg, ep)
+        slots, label = posting.get("roundup_slots", ["17:30"]), "Last 24 hours"
+    else:
+        from .postiz import build_caption
+        title = f"{ep['company']['name']} raised {ep['deal']['amount']}. Here's who wrote the checks."
+        caption = build_caption(f"{ep['headline']}. Source: {ep['source']['name']}.", posting)
+        slots, label = posting.get("slots", ["19:30"]), ep["company"]["name"]
+    _schedule(cfg, ep["id"], [video], caption, title, slots, label)
 
+
+def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slots: list[str], label: str,
+              only: set[str] | None = None) -> None:
+    from .postiz import Postiz, build_body, next_slot
     posting = cfg["posting"]
     api = Postiz(posting["api_url"], posting["api_key"])
-    title = f"{ep['company']['name']} raised {ep['deal']['amount']}. Here's who wrote the checks."
-    caption = build_caption(f"{ep['headline']}. Source: {ep['source']['name']}.", posting)
-    when = next_slot(posting.get("slots", ["19:30"]), posting.get("timezone", "UTC"), _taken(cfg))
-    media = api.upload(video)
-    res = api.create(build_body(media, caption, title, when, posting))
+    when = next_slot(slots, posting.get("timezone", "UTC"), _taken(cfg))
+    media = [api.upload(f) for f in files]
+    res = api.create(build_body(media, caption, title, when, posting, only=only))
     ids = ",".join(str(r.get("postId")) for r in res) if isinstance(res, list) else str(res)
-    _ledger(cfg, {"episode": ep["id"], "video": str(video), "scheduled_for": when.isoformat(), "postiz_post_ids": ids,
+    _ledger(cfg, {"episode": ep_id, "video": str(files[0]), "scheduled_for": when.isoformat(), "postiz_post_ids": ids,
                   "status": posting.get("mode", "draft")})
     log(f"  Postiz {posting.get('mode', 'draft')} for {when:%a %b %d %H:%M} ({ids})")
-    if media.get("path"):
-        log(f"  preview {ep['company']['name']}: {media['path']}")
+    if media and media[0].get("path"):
+        log(f"  preview {label}: {media[0]['path']}")
+
+
+def post_carousel(cfg, ep: dict) -> None:
+    """Static slides of the same deal for Instagram, Facebook and X, at their own slot. Never blocks the video."""
+    posting = cfg["posting"]
+    if not posting.get("carousels", True) or not posting.get("api_key"):
+        return
+    from .postiz import IMAGE_PLATFORMS
+    from .render import render_slides
+    try:
+        slides = render_slides(cfg, ep, log)
+        caption = phone_caption(cfg, ep).replace("AI voice.", "").replace("Not investment advice. ", "Not investment advice.")
+        _schedule(cfg, ep["id"] + "-carousel", slides, caption, ep["headline"], posting.get("carousel_slots", ["10:30", "15:30"]),
+                  f"{ep['company']['name']} slides", only=IMAGE_PLATFORMS)
+    except Exception as e:
+        log(f"  carousel failed (video unaffected): {e}")
 
 
 def main() -> None:
@@ -160,6 +189,12 @@ def main() -> None:
             except Exception as e:
                 log(f"  portfolio tracking failed: {e}")
         eps = write.draft_day(cfg, log)
+        if args.cmd == "daily":
+            from . import roundup
+            try:  # the 24h reel is extra; never let it stop the deal drafts
+                roundup.draft(cfg, log)
+            except Exception as e:
+                log(f"  roundup failed: {e}")
         for ep in eps:
             log(f"draft ready: {cfg['work_dir'] / 'drafts' / (ep['id'] + '.md')}")
         if not eps:
@@ -213,6 +248,9 @@ def main() -> None:
         ids = digest.resolve(cfg, nums, day) if nums else []
         digest.reject_rest(cfg, ids, day)
         for ep_id in ids:
+            if ep_id.startswith("roundup:"):
+                make_roundup(cfg, ep_id.split(":", 1)[1])
+                continue
             _set_status(cfg, ep_id, "approved")
             make(cfg, ep_id)
         log(f"made: {', '.join(ids) or 'nothing (skipped)'}")
@@ -239,6 +277,25 @@ def make(cfg, ep_id: str) -> None:
     video = render(cfg, ep, log)
     cmd_post(cfg, ep, video)
     _set_status(cfg, ep_id, "posted")
+    post_carousel(cfg, ep)
+
+
+def make_roundup(cfg, rid: str) -> None:
+    from . import roundup
+    from .render import render
+    from .tts import narrate
+    d = roundup.load(cfg, rid)
+    bad = [s for sc in d["episode"]["scenes"] for s in re.split(r"(?<=[.!?])\s+", sc["narration"]) if write.META.search(s)]
+    if bad:
+        raise SystemExit(f"{rid} not made: narration talks about its source or sounds machine-written: {bad}")
+    ep = narrate(cfg, d["episode"], log)
+    _report_length(ep)
+    d["review"]["status"] = "approved"
+    roundup.save(cfg, ep, d["review"])
+    video = render(cfg, ep, log)
+    cmd_post(cfg, ep, video)
+    d["review"]["status"] = "posted"
+    roundup.save(cfg, ep, d["review"])
 
 if __name__ == "__main__":
     main()

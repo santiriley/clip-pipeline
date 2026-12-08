@@ -1,0 +1,22 @@
+{
+  "id": "sample-roundup",
+  "format": "roundup",
+  "date": "Dec 7, 2026",
+  "kicker": "$3.6B ACROSS 5 ROUNDS",
+  "deals": [
+    {"company": "Baseten", "what": "AI inference infrastructure", "amount": "$3B", "amountValue": 3000, "round": "Series G", "lead": "Sands Capital", "source": "TechCrunch Venture", "city": {"name": "San Francisco", "lat": 37.7749, "lon": -122.4194}},
+    {"company": "Aikido Security", "what": "Security platform for developers", "amount": "$370M", "amountValue": 370, "round": "Series C", "lead": "PSG", "source": "Tech.eu", "city": {"name": "Ghent", "lat": 51.0543, "lon": 3.7174}},
+    {"company": "Riverlane", "what": "Quantum error correction", "amount": "$140M", "amountValue": 140, "round": "Series D", "lead": "", "source": "UKTN", "city": {"name": "Cambridge", "lat": 52.2053, "lon": 0.1218}},
+    {"company": "Arondite", "what": "AI software for defense", "amount": "$30M", "amountValue": 30, "round": "Series A", "lead": "", "source": "Sifted", "city": {"name": "London", "lat": 51.5072, "lon": -0.1276}},
+    {"company": "Narrative", "what": "Product compliance reviews", "amount": "$25M", "amountValue": 25, "round": "Series A", "lead": "Threshold Ventures", "source": "AlleyWatch (NYC daily funding report)", "city": {"name": "New York", "lat": 40.7128, "lon": -74.006}}
+  ],
+  "scenes": [
+    {"kind": "intro", "narration": "Three and a half billion dollars moved in the last day, and almost all of it went to the plumbing, not the apps."},
+    {"kind": "deal", "deal": 0, "narration": "Baseten, out of San Francisco, raised a three billion dollar Series G led by Sands Capital. It runs the servers that AI products answer from."},
+    {"kind": "deal", "deal": 1, "narration": "In Ghent, Aikido Security closed three hundred seventy million, led by PSG. It finds the security holes in code before attackers do."},
+    {"kind": "deal", "deal": 2, "narration": "Cambridge's Riverlane raised one hundred forty million for quantum error correction, the part that makes quantum computers usable at all."},
+    {"kind": "deal", "deal": 3, "narration": "London's Arondite took thirty million to put AI software inside defense ministries, a buyer that moves slowly and pays for years."},
+    {"kind": "deal", "deal": 4, "narration": "And in New York, Narrative raised twenty five million, led by Threshold, to speed up the compliance reviews that slow product launches."},
+    {"kind": "outro", "narration": "Infrastructure took ninety percent of the day's money. Are investors early to the boring layer, or just late to the apps?"}
+  ]
+}

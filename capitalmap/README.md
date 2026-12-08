@@ -16,7 +16,7 @@ feeds + news search  >  Claude picks and writes the best 2 deals  >  GitHub issu
 | Time (Costa Rica) | What happens |
 |---|---|
 | ~5:47 AM | `capmap-daily` opens an issue titled **Capital Map drafts YYYY-MM-DD** with 2 numbered drafts (script, sources, review notes). |
-| When you're up | Comment `approve 1 2` (both), `approve 1` (one) or `skip`. Only the repo owner's comment counts. |
+| When you're up | Comment `approve 1 2 3` (both deals and the 24h reel), any subset, or `skip`. Only the repo owner's comment counts. |
 | ~10 min later | `capmap-approve` renders the videos, schedules them in Postiz, comments on the issue with a ▶️ preview link per video, and closes the issue. |
 | 7:30 AM / 11:30 AM | Postiz publishes (08:30 and 12:30 ET). Approvals after a slot has passed roll to the next free slot. |
 
@@ -55,6 +55,15 @@ was announced. A picked company found in a snapshot gets a "portfolio check" not
 **Picking the best 2:** Claude ranks about 6 candidates from the last 30 hours and writes them best first until 2 pass
 every check. If fewer than 2 pass, the window widens to 54, then 78 hours, then the portfolio pool. The checks never loosen; on a very slow
 day you may get 1.
+
+## Formats
+
+- **Deal video** (2 a day, 08:30 and 12:30 ET): one round explained on the globe, 62 to 78 seconds.
+- **Last 24 hours in venture** (1 a day, 17:30 ET): every notable US/European round from the last day on one globe,
+  one pin and card per deal. Drafted with the morning drafts and listed as the last number on the issue. Each amount
+  must be quoted from that deal's own article or the deal is dropped; under 4 deals means no reel that day.
+- **Carousel** (10:30 and 15:30 ET): every approved deal also becomes 4 slides (cover, the news, the deal sheet, the
+  take) for Instagram, Facebook and X. No narration, so no ElevenLabs cost. Turn off with `posting.carousels: false`.
 
 ## Guards
 

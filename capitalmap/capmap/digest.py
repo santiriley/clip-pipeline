@@ -30,19 +30,34 @@ def _mapping(cfg, day: str | None) -> dict:
     return json.loads(digest_path(cfg).read_text())["drafts"]
 
 
+def _roundup(cfg, day: str) -> dict | None:
+    p = cfg["work_dir"] / "roundups" / f"{day}-roundup.json"
+    if p.exists():
+        d = json.loads(p.read_text())
+        if d["review"]["status"] == "draft":
+            return d
+    return None
+
+
 def build(cfg, day: str | None = None) -> tuple[str, dict]:
-    """Markdown for every still-unreviewed draft from `day` (default today), numbered from 1."""
+    """Markdown for every still-unreviewed draft from `day` (default today), numbered from 1; the day's
+    "Last 24 hours" reel, if there is one, takes the last number."""
     day = day or date.today().isoformat()
     drafts = _pending(cfg, day)
     mapping = {str(n): d["episode"]["id"] for n, d in enumerate(drafts, 1)}
+    ru = _roundup(cfg, day)
+    if ru:
+        mapping[str(len(drafts) + 1)] = "roundup:" + ru["episode"]["id"]
     body = json.dumps({"day": day, "drafts": mapping}, indent=2)
     digest_path(cfg).write_text(body)
-    if drafts:
+    if mapping:
         digest_path(cfg, day).write_text(body)
-    if not drafts:
+    if not mapping:
         return f"No usable deals for {day}.", mapping
 
-    out = [f"Capital Map drafts for **{day}**. Reply `approve 1 2` to render and schedule both, `approve 1` for one, or `skip`.", ""]
+    every = " ".join(mapping)
+    out = [f"Capital Map drafts for **{day}**. Reply `approve {every}` to render and schedule all of them, list only the "
+           "numbers you want, or `skip`. Each approved deal also gets a 4-slide carousel (Instagram, Facebook, X).", ""]
     for n, d in enumerate(drafts, 1):
         ep, rv = d["episode"], d["review"]
         words = sum(len(s["narration"].split()) for s in ep["scenes"])
@@ -52,7 +67,7 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
         out += [
             f"## {n}. {ep['company']['name']}: {terms}",
             f"{ep['company']['what']} · {ep['company']['city']['name']} · led by {leads}",
-            f"Source: [{ep['source']['name']}]({ep['source']['url']}) · {words} words (~{round(words / 2.5)}s)",
+            f"Source: [{ep['source']['name']}]({ep['source']['url']}) · {words} words (~{round(words / 2.8)}s)",
             "",
             f"> **Hook:** {ep['scenes'][0]['narration']}",
             f"> **Take:** {ep['take']}",
@@ -62,6 +77,16 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
             "<details><summary>Full script</summary>",
             "",
         ]
+        out += [f"**{s['kind'].upper()}:** {s['narration']}  " for s in ep["scenes"]]
+        out += ["", "</details>", ""]
+    if ru:
+        ep = ru["episode"]
+        words = sum(len(s["narration"].split()) for s in ep["scenes"])
+        out += [f"## {len(drafts) + 1}. Last 24 hours in venture ({len(ep['deals'])} deals, ~{round(words / 2.8)}s)", ""]
+        out += [f"- {x['company']}: {x['amount']} {x['round']}" + (f", led by {x['lead']}" if x["lead"] else "")
+                + f" ([{x['source']}]({x.get('url', '')}))" for x in ep["deals"]]
+        out += ["", "**Check:** amounts per source: " + "; ".join(f"{k}: \"{v}\"" for k, v in ru["review"]["amount_evidence"].items()),
+                "", "<details><summary>Full script</summary>", ""]
         out += [f"**{s['kind'].upper()}:** {s['narration']}  " for s in ep["scenes"]]
         out += ["", "</details>", ""]
     return "\n".join(out), mapping
@@ -88,6 +113,12 @@ def resolve(cfg, nums: list[str], day: str | None = None) -> list[str]:
 
 def reject_rest(cfg, keep: list[str], day: str | None = None) -> None:
     for ep_id in _mapping(cfg, day).values():
+        if ep_id.startswith("roundup:") and ep_id not in keep:
+            from . import roundup
+            d = roundup.load(cfg, ep_id.split(":", 1)[1])
+            d["review"]["status"] = "rejected"
+            roundup.save(cfg, d["episode"], d["review"])
+            continue
         if ep_id not in keep:
             d = write.load_draft(cfg, ep_id)
             d["review"]["status"] = "rejected"

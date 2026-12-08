@@ -24,7 +24,8 @@ class Postiz:
 
     def upload(self, path: Path) -> dict:
         with open(path, "rb") as f:
-            return self._check(self.s.post(f"{self.url}/upload", files={"file": (path.name, f, "video/mp4")}, timeout=600))
+            mime = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}.get(path.suffix.lower(), "video/mp4")
+            return self._check(self.s.post(f"{self.url}/upload", files={"file": (path.name, f, mime)}, timeout=600))
 
     def create(self, body: dict):
         return self._check(self.s.post(f"{self.url}/posts", json=body, timeout=60))
@@ -52,11 +53,19 @@ def build_caption(title: str, posting: dict) -> str:
     return " ".join(p for p in parts if p) + ("\n\n" + tags if tags else "")
 
 
-def build_body(media: dict, caption: str, title: str, when: datetime, posting: dict) -> dict:
-    """One request covers every platform for a clip (create-post is rate limited)."""
+IMAGE_PLATFORMS = {"instagram", "facebook", "x", "linkedin", "linkedin-page", "threads"}
+
+
+def build_body(media: dict | list[dict], caption: str, title: str, when: datetime, posting: dict,
+               only: set[str] | None = None) -> dict:
+    """One request covers every platform for a clip (create-post is rate limited). media can be a list (a carousel);
+    `only` limits it to platforms by settings __type (e.g. IMAGE_PLATFORMS for slides)."""
+    media = media if isinstance(media, list) else [media]
     posts = []
     for name, p in posting.get("platforms", {}).items():
         if not p.get("integration_id"):
+            continue
+        if only and p.get("settings", {}).get("__type", name) not in only:
             continue
         settings = dict(p.get("settings", {}))
         if settings.get("__type") == "youtube":
@@ -71,7 +80,7 @@ def build_body(media: dict, caption: str, title: str, when: datetime, posting: d
             text = head + ("\n\n" + tag2 if tag2 else "")
         posts.append({
             "integration": {"id": p["integration_id"]},
-            "value": [{"content": text, "image": [{"id": media["id"], "path": media["path"]}]}],
+            "value": [{"content": text, "image": [{"id": m["id"], "path": m["path"]} for m in media[:4 if settings.get("__type") == "x" else 10]]}],
             "settings": settings,
         })
     if not posts:
