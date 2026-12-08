@@ -12,7 +12,8 @@
         "lat": 52.2297,
         "lon": 21.0122
       },
-      "site": "viktor.com"
+      "site": "viktor.com",
+      "logo": "episodes/2026-12-08-viktor/company.png"
     },
     "deal": {
       "amount": "$100M",
@@ -85,33 +86,981 @@
     "take": "Headcount is the wrong way to size a company now. Viktor: $50M run rate, just over 50 people.",
     "source": {
       "name": "Sifted",
-      "url": "https://sifted.eu/articles/viktor-ai-startup-funding-round/"
+      "url": "https://sifted.eu/articles/viktor-ai-startup-funding-round/",
+      "title": "AI startup Viktor raises $100m Series B at $2bn valuation",
+      "logo": "episodes/2026-12-08-viktor/outlet.ico",
+      "image": "episodes/2026-12-08-viktor/image.png"
     },
     "scenes": [
       {
         "kind": "hook",
-        "narration": "This startup was running out of cash this year. Now it's worth two billion."
+        "narration": "This startup was running out of cash this year. Now it's worth two billion.",
+        "audio": "episodes/2026-12-08-viktor/0.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "This",
+            "start": 0.0,
+            "end": 0.197
+          },
+          {
+            "text": "startup",
+            "start": 0.232,
+            "end": 0.557
+          },
+          {
+            "text": "was",
+            "start": 0.604,
+            "end": 0.697
+          },
+          {
+            "text": "running",
+            "start": 0.743,
+            "end": 0.952
+          },
+          {
+            "text": "out",
+            "start": 0.998,
+            "end": 1.091
+          },
+          {
+            "text": "of",
+            "start": 1.126,
+            "end": 1.173
+          },
+          {
+            "text": "cash",
+            "start": 1.196,
+            "end": 1.498
+          },
+          {
+            "text": "this",
+            "start": 1.544,
+            "end": 1.683
+          },
+          {
+            "text": "year.",
+            "start": 1.73,
+            "end": 2.067
+          },
+          {
+            "text": "Now",
+            "start": 2.403,
+            "end": 2.543
+          },
+          {
+            "text": "it's",
+            "start": 2.589,
+            "end": 2.728
+          },
+          {
+            "text": "worth",
+            "start": 2.763,
+            "end": 2.972
+          },
+          {
+            "text": "two",
+            "start": 3.019,
+            "end": 3.17
+          },
+          {
+            "text": "billion.",
+            "start": 3.228,
+            "end": 4.226
+          }
+        ],
+        "durationSec": 4.376
       },
       {
         "kind": "map",
-        "narration": "Viktor, out of Warsaw, just closed a one hundred million dollar Series B at a two billion dollar valuation. DST Global led. Accel, which led the Series A in May, came back, with Balderton and QuantumLight."
+        "narration": "Viktor, out of Warsaw, just closed a one hundred million dollar Series B at a two billion dollar valuation. DST Global led. Accel, which led the Series A in May, came back, with Balderton and QuantumLight.",
+        "audio": "episodes/2026-12-08-viktor/1.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Viktor,",
+            "start": 0.0,
+            "end": 0.453
+          },
+          {
+            "text": "out",
+            "start": 0.511,
+            "end": 0.662
+          },
+          {
+            "text": "of",
+            "start": 0.697,
+            "end": 0.743
+          },
+          {
+            "text": "Warsaw,",
+            "start": 0.789,
+            "end": 1.335
+          },
+          {
+            "text": "just",
+            "start": 1.382,
+            "end": 1.556
+          },
+          {
+            "text": "closed",
+            "start": 1.602,
+            "end": 1.881
+          },
+          {
+            "text": "a",
+            "start": 1.927,
+            "end": 1.962
+          },
+          {
+            "text": "one",
+            "start": 2.032,
+            "end": 2.241
+          },
+          {
+            "text": "hundred",
+            "start": 2.276,
+            "end": 2.566
+          },
+          {
+            "text": "million",
+            "start": 2.612,
+            "end": 2.949
+          },
+          {
+            "text": "dollar",
+            "start": 2.995,
+            "end": 3.274
+          },
+          {
+            "text": "Series",
+            "start": 3.332,
+            "end": 3.657
+          },
+          {
+            "text": "B",
+            "start": 3.704,
+            "end": 3.808
+          },
+          {
+            "text": "at",
+            "start": 4.145,
+            "end": 4.296
+          },
+          {
+            "text": "a",
+            "start": 4.342,
+            "end": 4.365
+          },
+          {
+            "text": "two",
+            "start": 4.435,
+            "end": 4.632
+          },
+          {
+            "text": "billion",
+            "start": 4.737,
+            "end": 5.039
+          },
+          {
+            "text": "dollar",
+            "start": 5.085,
+            "end": 5.352
+          },
+          {
+            "text": "valuation.",
+            "start": 5.399,
+            "end": 6.095
+          },
+          {
+            "text": "DST",
+            "start": 6.629,
+            "end": 7.012
+          },
+          {
+            "text": "Global",
+            "start": 7.152,
+            "end": 7.465
+          },
+          {
+            "text": "led.",
+            "start": 7.512,
+            "end": 7.906
+          },
+          {
+            "text": "Accel,",
+            "start": 8.359,
+            "end": 8.986
+          },
+          {
+            "text": "which",
+            "start": 9.009,
+            "end": 9.195
+          },
+          {
+            "text": "led",
+            "start": 9.242,
+            "end": 9.381
+          },
+          {
+            "text": "the",
+            "start": 9.427,
+            "end": 9.497
+          },
+          {
+            "text": "Series",
+            "start": 9.543,
+            "end": 9.81
+          },
+          {
+            "text": "A",
+            "start": 9.868,
+            "end": 9.938
+          },
+          {
+            "text": "in",
+            "start": 10.019,
+            "end": 10.089
+          },
+          {
+            "text": "May,",
+            "start": 10.147,
+            "end": 10.565
+          },
+          {
+            "text": "came",
+            "start": 10.704,
+            "end": 10.902
+          },
+          {
+            "text": "back,",
+            "start": 10.948,
+            "end": 11.32
+          },
+          {
+            "text": "with",
+            "start": 11.436,
+            "end": 11.622
+          },
+          {
+            "text": "Balderton",
+            "start": 11.668,
+            "end": 12.179
+          },
+          {
+            "text": "and",
+            "start": 12.249,
+            "end": 12.376
+          },
+          {
+            "text": "QuantumLight.",
+            "start": 12.423,
+            "end": 13.7
+          }
+        ],
+        "durationSec": 13.85
       },
       {
         "kind": "deal",
-        "narration": "The product is an AI employee, also named Viktor, that lives in your team's chat. It began as an email assistant whose per-message costs broke the economics. Its new Viktor Jobs feature takes a goal like selling out an event and works it for days, asking before it spends money. Apparel brand True Classic says competitor research went from five days to under an hour."
+        "narration": "The product is an AI employee, also named Viktor, that lives in your team's chat. It began as an email assistant whose per-message costs broke the economics. Its new Viktor Jobs feature takes a goal like selling out an event and works it for days, asking before it spends money. Apparel brand True Classic says competitor research went from five days to under an hour.",
+        "audio": "episodes/2026-12-08-viktor/2.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "The",
+            "start": 0.0,
+            "end": 0.139
+          },
+          {
+            "text": "product",
+            "start": 0.186,
+            "end": 0.511
+          },
+          {
+            "text": "is",
+            "start": 0.557,
+            "end": 0.639
+          },
+          {
+            "text": "an",
+            "start": 0.685,
+            "end": 0.743
+          },
+          {
+            "text": "AI",
+            "start": 0.789,
+            "end": 1.138
+          },
+          {
+            "text": "employee,",
+            "start": 1.161,
+            "end": 1.753
+          },
+          {
+            "text": "also",
+            "start": 1.811,
+            "end": 2.101
+          },
+          {
+            "text": "named",
+            "start": 2.159,
+            "end": 2.357
+          },
+          {
+            "text": "Viktor,",
+            "start": 2.392,
+            "end": 2.752
+          },
+          {
+            "text": "that",
+            "start": 2.798,
+            "end": 2.949
+          },
+          {
+            "text": "lives",
+            "start": 2.995,
+            "end": 3.193
+          },
+          {
+            "text": "in",
+            "start": 3.239,
+            "end": 3.297
+          },
+          {
+            "text": "your",
+            "start": 3.344,
+            "end": 3.46
+          },
+          {
+            "text": "team's",
+            "start": 3.506,
+            "end": 3.762
+          },
+          {
+            "text": "chat.",
+            "start": 3.808,
+            "end": 4.226
+          },
+          {
+            "text": "It",
+            "start": 4.76,
+            "end": 4.876
+          },
+          {
+            "text": "began",
+            "start": 4.923,
+            "end": 5.248
+          },
+          {
+            "text": "as",
+            "start": 5.294,
+            "end": 5.375
+          },
+          {
+            "text": "an",
+            "start": 5.422,
+            "end": 5.492
+          },
+          {
+            "text": "email",
+            "start": 5.538,
+            "end": 5.77
+          },
+          {
+            "text": "assistant",
+            "start": 5.817,
+            "end": 6.211
+          },
+          {
+            "text": "whose",
+            "start": 6.316,
+            "end": 6.548
+          },
+          {
+            "text": "per-message",
+            "start": 6.594,
+            "end": 7.07
+          },
+          {
+            "text": "costs",
+            "start": 7.117,
+            "end": 7.454
+          },
+          {
+            "text": "broke",
+            "start": 7.523,
+            "end": 7.767
+          },
+          {
+            "text": "the",
+            "start": 7.802,
+            "end": 7.872
+          },
+          {
+            "text": "economics.",
+            "start": 7.918,
+            "end": 8.615
+          },
+          {
+            "text": "Its",
+            "start": 8.951,
+            "end": 9.114
+          },
+          {
+            "text": "new",
+            "start": 9.172,
+            "end": 9.311
+          },
+          {
+            "text": "Viktor",
+            "start": 9.381,
+            "end": 9.636
+          },
+          {
+            "text": "Jobs",
+            "start": 9.706,
+            "end": 10.007
+          },
+          {
+            "text": "feature",
+            "start": 10.054,
+            "end": 10.379
+          },
+          {
+            "text": "takes",
+            "start": 10.425,
+            "end": 10.658
+          },
+          {
+            "text": "a",
+            "start": 10.704,
+            "end": 10.739
+          },
+          {
+            "text": "goal",
+            "start": 10.809,
+            "end": 11.052
+          },
+          {
+            "text": "like",
+            "start": 11.389,
+            "end": 11.598
+          },
+          {
+            "text": "selling",
+            "start": 11.644,
+            "end": 11.911
+          },
+          {
+            "text": "out",
+            "start": 11.958,
+            "end": 12.062
+          },
+          {
+            "text": "an",
+            "start": 12.097,
+            "end": 12.155
+          },
+          {
+            "text": "event",
+            "start": 12.202,
+            "end": 12.48
+          },
+          {
+            "text": "and",
+            "start": 12.538,
+            "end": 12.689
+          },
+          {
+            "text": "works",
+            "start": 12.736,
+            "end": 12.945
+          },
+          {
+            "text": "it",
+            "start": 12.98,
+            "end": 13.038
+          },
+          {
+            "text": "for",
+            "start": 13.072,
+            "end": 13.177
+          },
+          {
+            "text": "days,",
+            "start": 13.223,
+            "end": 13.699
+          },
+          {
+            "text": "asking",
+            "start": 13.943,
+            "end": 14.361
+          },
+          {
+            "text": "before",
+            "start": 14.408,
+            "end": 14.64
+          },
+          {
+            "text": "it",
+            "start": 14.675,
+            "end": 14.721
+          },
+          {
+            "text": "spends",
+            "start": 14.756,
+            "end": 15.0
+          },
+          {
+            "text": "money.",
+            "start": 15.046,
+            "end": 15.394
+          },
+          {
+            "text": "Apparel",
+            "start": 16.555,
+            "end": 16.962
+          },
+          {
+            "text": "brand",
+            "start": 17.008,
+            "end": 17.287
+          },
+          {
+            "text": "True",
+            "start": 17.333,
+            "end": 17.531
+          },
+          {
+            "text": "Classic",
+            "start": 17.566,
+            "end": 17.995
+          },
+          {
+            "text": "says",
+            "start": 18.053,
+            "end": 18.239
+          },
+          {
+            "text": "competitor",
+            "start": 18.297,
+            "end": 18.773
+          },
+          {
+            "text": "research",
+            "start": 18.819,
+            "end": 19.237
+          },
+          {
+            "text": "went",
+            "start": 19.284,
+            "end": 19.458
+          },
+          {
+            "text": "from",
+            "start": 19.504,
+            "end": 19.632
+          },
+          {
+            "text": "five",
+            "start": 19.713,
+            "end": 19.98
+          },
+          {
+            "text": "days",
+            "start": 20.027,
+            "end": 20.329
+          },
+          {
+            "text": "to",
+            "start": 20.549,
+            "end": 20.654
+          },
+          {
+            "text": "under",
+            "start": 20.758,
+            "end": 20.956
+          },
+          {
+            "text": "an",
+            "start": 21.002,
+            "end": 21.06
+          },
+          {
+            "text": "hour.",
+            "start": 21.107,
+            "end": 21.826
+          }
+        ],
+        "durationSec": 21.976
       },
       {
         "kind": "chart",
-        "narration": "Agent deals keep coming. Model ML raised two hundred fifty million for banker agents. Sierra raised one point seven five billion in November."
+        "narration": "Agent deals keep coming. Model ML raised two hundred fifty million for banker agents. Sierra raised one point seven five billion in November.",
+        "audio": "episodes/2026-12-08-viktor/3.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Agent",
+            "start": 0.0,
+            "end": 0.337
+          },
+          {
+            "text": "deals",
+            "start": 0.383,
+            "end": 0.604
+          },
+          {
+            "text": "keep",
+            "start": 0.65,
+            "end": 0.813
+          },
+          {
+            "text": "coming.",
+            "start": 0.859,
+            "end": 1.231
+          },
+          {
+            "text": "Model",
+            "start": 1.683,
+            "end": 1.974
+          },
+          {
+            "text": "ML",
+            "start": 2.043,
+            "end": 2.322
+          },
+          {
+            "text": "raised",
+            "start": 2.392,
+            "end": 2.635
+          },
+          {
+            "text": "two",
+            "start": 2.67,
+            "end": 2.821
+          },
+          {
+            "text": "hundred",
+            "start": 2.868,
+            "end": 3.088
+          },
+          {
+            "text": "fifty",
+            "start": 3.146,
+            "end": 3.39
+          },
+          {
+            "text": "million",
+            "start": 3.437,
+            "end": 3.738
+          },
+          {
+            "text": "for",
+            "start": 3.785,
+            "end": 3.889
+          },
+          {
+            "text": "banker",
+            "start": 3.936,
+            "end": 4.18
+          },
+          {
+            "text": "agents.",
+            "start": 4.226,
+            "end": 4.679
+          },
+          {
+            "text": "Sierra",
+            "start": 5.016,
+            "end": 5.41
+          },
+          {
+            "text": "raised",
+            "start": 5.468,
+            "end": 5.712
+          },
+          {
+            "text": "one",
+            "start": 5.782,
+            "end": 5.933
+          },
+          {
+            "text": "point",
+            "start": 5.979,
+            "end": 6.188
+          },
+          {
+            "text": "seven",
+            "start": 6.246,
+            "end": 6.49
+          },
+          {
+            "text": "five",
+            "start": 6.548,
+            "end": 6.78
+          },
+          {
+            "text": "billion",
+            "start": 6.815,
+            "end": 7.117
+          },
+          {
+            "text": "in",
+            "start": 7.163,
+            "end": 7.221
+          },
+          {
+            "text": "November.",
+            "start": 7.268,
+            "end": 8.081
+          }
+        ],
+        "durationSec": 8.231
       },
       {
         "kind": "take",
-        "narration": "Headcount is becoming the wrong way to size a company. Viktor says it hit fifty million in annualized revenue with just over fifty people, and its agent writes the code. The next org chart is mostly agents. How small can a two billion dollar company get?"
+        "narration": "Headcount is becoming the wrong way to size a company. Viktor says it hit fifty million in annualized revenue with just over fifty people, and its agent writes the code. The next org chart is mostly agents. How small can a two billion dollar company get?",
+        "audio": "episodes/2026-12-08-viktor/4.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Headcount",
+            "start": 0.0,
+            "end": 0.418
+          },
+          {
+            "text": "is",
+            "start": 0.464,
+            "end": 0.534
+          },
+          {
+            "text": "becoming",
+            "start": 0.58,
+            "end": 0.882
+          },
+          {
+            "text": "the",
+            "start": 0.929,
+            "end": 0.998
+          },
+          {
+            "text": "wrong",
+            "start": 1.033,
+            "end": 1.231
+          },
+          {
+            "text": "way",
+            "start": 1.289,
+            "end": 1.428
+          },
+          {
+            "text": "to",
+            "start": 1.474,
+            "end": 1.521
+          },
+          {
+            "text": "size",
+            "start": 1.567,
+            "end": 1.8
+          },
+          {
+            "text": "a",
+            "start": 1.823,
+            "end": 1.858
+          },
+          {
+            "text": "company.",
+            "start": 1.904,
+            "end": 2.38
+          },
+          {
+            "text": "Viktor",
+            "start": 2.717,
+            "end": 3.007
+          },
+          {
+            "text": "says",
+            "start": 3.053,
+            "end": 3.239
+          },
+          {
+            "text": "it",
+            "start": 3.286,
+            "end": 3.367
+          },
+          {
+            "text": "hit",
+            "start": 3.413,
+            "end": 3.553
+          },
+          {
+            "text": "fifty",
+            "start": 3.622,
+            "end": 3.913
+          },
+          {
+            "text": "million",
+            "start": 3.959,
+            "end": 4.249
+          },
+          {
+            "text": "in",
+            "start": 4.307,
+            "end": 4.377
+          },
+          {
+            "text": "annualized",
+            "start": 4.447,
+            "end": 4.911
+          },
+          {
+            "text": "revenue",
+            "start": 4.957,
+            "end": 5.283
+          },
+          {
+            "text": "with",
+            "start": 5.306,
+            "end": 5.433
+          },
+          {
+            "text": "just",
+            "start": 5.468,
+            "end": 5.642
+          },
+          {
+            "text": "over",
+            "start": 5.689,
+            "end": 5.863
+          },
+          {
+            "text": "fifty",
+            "start": 5.909,
+            "end": 6.188
+          },
+          {
+            "text": "people,",
+            "start": 6.235,
+            "end": 6.653
+          },
+          {
+            "text": "and",
+            "start": 6.896,
+            "end": 7.024
+          },
+          {
+            "text": "its",
+            "start": 7.07,
+            "end": 7.187
+          },
+          {
+            "text": "agent",
+            "start": 7.233,
+            "end": 7.581
+          },
+          {
+            "text": "writes",
+            "start": 7.616,
+            "end": 7.848
+          },
+          {
+            "text": "the",
+            "start": 7.895,
+            "end": 7.964
+          },
+          {
+            "text": "code.",
+            "start": 8.011,
+            "end": 8.417
+          },
+          {
+            "text": "The",
+            "start": 8.812,
+            "end": 8.94
+          },
+          {
+            "text": "next",
+            "start": 8.998,
+            "end": 9.195
+          },
+          {
+            "text": "org",
+            "start": 9.242,
+            "end": 9.404
+          },
+          {
+            "text": "chart",
+            "start": 9.451,
+            "end": 9.671
+          },
+          {
+            "text": "is",
+            "start": 9.718,
+            "end": 9.799
+          },
+          {
+            "text": "mostly",
+            "start": 9.857,
+            "end": 10.159
+          },
+          {
+            "text": "agents.",
+            "start": 10.217,
+            "end": 10.728
+          },
+          {
+            "text": "How",
+            "start": 10.948,
+            "end": 11.122
+          },
+          {
+            "text": "small",
+            "start": 11.204,
+            "end": 11.552
+          },
+          {
+            "text": "can",
+            "start": 11.61,
+            "end": 11.726
+          },
+          {
+            "text": "a",
+            "start": 11.773,
+            "end": 11.807
+          },
+          {
+            "text": "two",
+            "start": 11.854,
+            "end": 11.993
+          },
+          {
+            "text": "billion",
+            "start": 12.04,
+            "end": 12.318
+          },
+          {
+            "text": "dollar",
+            "start": 12.353,
+            "end": 12.574
+          },
+          {
+            "text": "company",
+            "start": 12.62,
+            "end": 12.945
+          },
+          {
+            "text": "get?",
+            "start": 12.992,
+            "end": 13.468
+          }
+        ],
+        "durationSec": 13.618
       }
     ]
   },
   "review": {
-    "status": "draft",
+    "status": "posted",
     "inbox_id": "989455d285ca",
     "pick_reason": "Tier 1 Sifted, a single European AI deal: a one hundred million dollar Series B at a two billion dollar valuation. A big headline number that works on a map.",
     "amount_evidence": "Warsaw-based AI startup Viktor has raised $100m in Series B funding led by DST Global, in a round which values the company at $2bn",

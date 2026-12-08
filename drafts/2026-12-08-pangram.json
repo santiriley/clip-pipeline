@@ -12,7 +12,8 @@
         "lat": 40.7128,
         "lon": -74.006
       },
-      "site": "pangram.com"
+      "site": "pangram.com",
+      "logo": "episodes/2026-12-08-pangram/company.png"
     },
     "deal": {
       "amount": "$50M",
@@ -69,29 +70,1053 @@
     "take": "Generation is cheap. Proof of a human is getting expensive. Detection is becoming a layer of the internet.",
     "source": {
       "name": "TechCrunch Venture",
-      "url": "https://techcrunch.com/2026/07/29/as-ai-content-floods-the-internet-pangram-raises-9m-to-detect-it/"
+      "url": "https://techcrunch.com/2026/07/29/as-ai-content-floods-the-internet-pangram-raises-9m-to-detect-it/",
+      "title": "As AI content floods the internet, Pangram raises $9M to detect it",
+      "published": "Jul 29, 2026",
+      "logo": "episodes/2026-12-08-pangram/outlet.png",
+      "image": "episodes/2026-12-08-pangram/image.png"
     },
     "scenes": [
       {
         "kind": "hook",
-        "narration": "In July, Menlo Ventures led a nine million dollar round. By December, a16z led fifty million."
+        "narration": "In July, Menlo Ventures led a nine million dollar round. By December, a16z led fifty million.",
+        "audio": "episodes/2026-12-08-pangram/0.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "In",
+            "start": 0.0,
+            "end": 0.128
+          },
+          {
+            "text": "July,",
+            "start": 0.174,
+            "end": 0.615
+          },
+          {
+            "text": "Menlo",
+            "start": 0.662,
+            "end": 0.906
+          },
+          {
+            "text": "Ventures",
+            "start": 0.964,
+            "end": 1.3
+          },
+          {
+            "text": "led",
+            "start": 1.347,
+            "end": 1.498
+          },
+          {
+            "text": "a",
+            "start": 1.544,
+            "end": 1.567
+          },
+          {
+            "text": "nine",
+            "start": 1.637,
+            "end": 1.823
+          },
+          {
+            "text": "million",
+            "start": 1.858,
+            "end": 2.09
+          },
+          {
+            "text": "dollar",
+            "start": 2.136,
+            "end": 2.368
+          },
+          {
+            "text": "round.",
+            "start": 2.415,
+            "end": 2.775
+          },
+          {
+            "text": "By",
+            "start": 3.019,
+            "end": 3.146
+          },
+          {
+            "text": "December,",
+            "start": 3.204,
+            "end": 3.727
+          },
+          {
+            "text": "a16z",
+            "start": 3.773,
+            "end": 4.586
+          },
+          {
+            "text": "led",
+            "start": 4.807,
+            "end": 4.969
+          },
+          {
+            "text": "fifty",
+            "start": 5.027,
+            "end": 5.294
+          },
+          {
+            "text": "million.",
+            "start": 5.341,
+            "end": 6.13
+          }
+        ],
+        "durationSec": 6.28
       },
       {
         "kind": "map",
-        "narration": "Pangram is based in New York. On December third it announced a fifty million dollar Series A, led by Andreessen Horowitz out of Menlo Park. Menlo Ventures, ScOp and Haystack, all backers of the July round, came back in. FirstMark joined too. a16z partner Olivia Moore argues that when AI can generate anything, human input becomes the scarcest resource."
+        "narration": "Pangram is based in New York. On December third it announced a fifty million dollar Series A, led by Andreessen Horowitz out of Menlo Park. Menlo Ventures, ScOp and Haystack, all backers of the July round, came back in. FirstMark joined too. a16z partner Olivia Moore argues that when AI can generate anything, human input becomes the scarcest resource.",
+        "audio": "episodes/2026-12-08-pangram/1.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Pangram",
+            "start": 0.0,
+            "end": 0.418
+          },
+          {
+            "text": "is",
+            "start": 0.464,
+            "end": 0.534
+          },
+          {
+            "text": "based",
+            "start": 0.58,
+            "end": 0.848
+          },
+          {
+            "text": "in",
+            "start": 0.882,
+            "end": 0.94
+          },
+          {
+            "text": "New",
+            "start": 0.975,
+            "end": 1.057
+          },
+          {
+            "text": "York.",
+            "start": 1.091,
+            "end": 1.44
+          },
+          {
+            "text": "On",
+            "start": 1.73,
+            "end": 1.881
+          },
+          {
+            "text": "December",
+            "start": 1.927,
+            "end": 2.299
+          },
+          {
+            "text": "third",
+            "start": 2.357,
+            "end": 2.635
+          },
+          {
+            "text": "it",
+            "start": 2.682,
+            "end": 2.752
+          },
+          {
+            "text": "announced",
+            "start": 2.786,
+            "end": 3.135
+          },
+          {
+            "text": "a",
+            "start": 3.17,
+            "end": 3.204
+          },
+          {
+            "text": "fifty",
+            "start": 3.286,
+            "end": 3.541
+          },
+          {
+            "text": "million",
+            "start": 3.587,
+            "end": 3.866
+          },
+          {
+            "text": "dollar",
+            "start": 3.901,
+            "end": 4.145
+          },
+          {
+            "text": "Series",
+            "start": 4.191,
+            "end": 4.481
+          },
+          {
+            "text": "A,",
+            "start": 4.539,
+            "end": 4.899
+          },
+          {
+            "text": "led",
+            "start": 5.19,
+            "end": 5.352
+          },
+          {
+            "text": "by",
+            "start": 5.387,
+            "end": 5.492
+          },
+          {
+            "text": "Andreessen",
+            "start": 5.55,
+            "end": 5.979
+          },
+          {
+            "text": "Horowitz",
+            "start": 6.026,
+            "end": 6.374
+          },
+          {
+            "text": "out",
+            "start": 6.42,
+            "end": 6.525
+          },
+          {
+            "text": "of",
+            "start": 6.56,
+            "end": 6.606
+          },
+          {
+            "text": "Menlo",
+            "start": 6.653,
+            "end": 6.873
+          },
+          {
+            "text": "Park.",
+            "start": 6.931,
+            "end": 7.326
+          },
+          {
+            "text": "Menlo",
+            "start": 7.663,
+            "end": 7.941
+          },
+          {
+            "text": "Ventures,",
+            "start": 8.011,
+            "end": 8.591
+          },
+          {
+            "text": "ScOp",
+            "start": 8.696,
+            "end": 9.033
+          },
+          {
+            "text": "and",
+            "start": 9.079,
+            "end": 9.149
+          },
+          {
+            "text": "Haystack,",
+            "start": 9.195,
+            "end": 9.718
+          },
+          {
+            "text": "all",
+            "start": 9.938,
+            "end": 10.17
+          },
+          {
+            "text": "backers",
+            "start": 10.228,
+            "end": 10.553
+          },
+          {
+            "text": "of",
+            "start": 10.6,
+            "end": 10.669
+          },
+          {
+            "text": "the",
+            "start": 10.716,
+            "end": 10.785
+          },
+          {
+            "text": "July",
+            "start": 10.832,
+            "end": 11.087
+          },
+          {
+            "text": "round,",
+            "start": 11.157,
+            "end": 11.505
+          },
+          {
+            "text": "came",
+            "start": 11.691,
+            "end": 11.888
+          },
+          {
+            "text": "back",
+            "start": 11.923,
+            "end": 12.109
+          },
+          {
+            "text": "in.",
+            "start": 12.179,
+            "end": 12.469
+          },
+          {
+            "text": "FirstMark",
+            "start": 12.864,
+            "end": 13.281
+          },
+          {
+            "text": "joined",
+            "start": 13.328,
+            "end": 13.56
+          },
+          {
+            "text": "too.",
+            "start": 13.583,
+            "end": 13.932
+          },
+          {
+            "text": "a16z",
+            "start": 14.384,
+            "end": 15.162
+          },
+          {
+            "text": "partner",
+            "start": 15.313,
+            "end": 15.615
+          },
+          {
+            "text": "Olivia",
+            "start": 15.673,
+            "end": 15.963
+          },
+          {
+            "text": "Moore",
+            "start": 16.021,
+            "end": 16.323
+          },
+          {
+            "text": "argues",
+            "start": 16.37,
+            "end": 16.73
+          },
+          {
+            "text": "that",
+            "start": 16.753,
+            "end": 16.857
+          },
+          {
+            "text": "when",
+            "start": 16.881,
+            "end": 17.02
+          },
+          {
+            "text": "AI",
+            "start": 17.066,
+            "end": 17.333
+          },
+          {
+            "text": "can",
+            "start": 17.38,
+            "end": 17.496
+          },
+          {
+            "text": "generate",
+            "start": 17.542,
+            "end": 17.902
+          },
+          {
+            "text": "anything,",
+            "start": 17.949,
+            "end": 18.425
+          },
+          {
+            "text": "human",
+            "start": 18.715,
+            "end": 18.982
+          },
+          {
+            "text": "input",
+            "start": 19.028,
+            "end": 19.295
+          },
+          {
+            "text": "becomes",
+            "start": 19.342,
+            "end": 19.655
+          },
+          {
+            "text": "the",
+            "start": 19.702,
+            "end": 19.771
+          },
+          {
+            "text": "scarcest",
+            "start": 19.818,
+            "end": 20.178
+          },
+          {
+            "text": "resource.",
+            "start": 20.224,
+            "end": 21.316
+          }
+        ],
+        "durationSec": 21.466
       },
       {
         "kind": "deal",
-        "narration": "Pangram detects AI-written text, and now images and video. It trains on tens of millions of human documents, each paired with an AI-written mirror on the same topic and tone. The company claims over ninety nine percent accuracy, and says about one in ten thousand human documents gets wrongly flagged. Substack uses it to show readers which newsletters lean on AI. Quora is a customer too."
+        "narration": "Pangram detects AI-written text, and now images and video. It trains on tens of millions of human documents, each paired with an AI-written mirror on the same topic and tone. The company claims over ninety nine percent accuracy, and says about one in ten thousand human documents gets wrongly flagged. Substack uses it to show readers which newsletters lean on AI. Quora is a customer too.",
+        "audio": "episodes/2026-12-08-pangram/2.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Pangram",
+            "start": 0.0,
+            "end": 0.453
+          },
+          {
+            "text": "detects",
+            "start": 0.499,
+            "end": 0.859
+          },
+          {
+            "text": "AI-written",
+            "start": 0.929,
+            "end": 1.591
+          },
+          {
+            "text": "text,",
+            "start": 1.637,
+            "end": 2.136
+          },
+          {
+            "text": "and",
+            "start": 2.426,
+            "end": 2.566
+          },
+          {
+            "text": "now",
+            "start": 2.624,
+            "end": 2.752
+          },
+          {
+            "text": "images",
+            "start": 2.833,
+            "end": 3.274
+          },
+          {
+            "text": "and",
+            "start": 3.344,
+            "end": 3.483
+          },
+          {
+            "text": "video.",
+            "start": 3.529,
+            "end": 4.122
+          },
+          {
+            "text": "It",
+            "start": 4.516,
+            "end": 4.644
+          },
+          {
+            "text": "trains",
+            "start": 4.679,
+            "end": 4.992
+          },
+          {
+            "text": "on",
+            "start": 5.039,
+            "end": 5.132
+          },
+          {
+            "text": "tens",
+            "start": 5.19,
+            "end": 5.468
+          },
+          {
+            "text": "of",
+            "start": 5.515,
+            "end": 5.573
+          },
+          {
+            "text": "millions",
+            "start": 5.619,
+            "end": 5.956
+          },
+          {
+            "text": "of",
+            "start": 5.991,
+            "end": 6.049
+          },
+          {
+            "text": "human",
+            "start": 6.095,
+            "end": 6.293
+          },
+          {
+            "text": "documents,",
+            "start": 6.339,
+            "end": 6.943
+          },
+          {
+            "text": "each",
+            "start": 7.338,
+            "end": 7.523
+          },
+          {
+            "text": "paired",
+            "start": 7.581,
+            "end": 7.86
+          },
+          {
+            "text": "with",
+            "start": 7.895,
+            "end": 8.022
+          },
+          {
+            "text": "an",
+            "start": 8.057,
+            "end": 8.115
+          },
+          {
+            "text": "AI-written",
+            "start": 8.162,
+            "end": 8.8
+          },
+          {
+            "text": "mirror",
+            "start": 8.847,
+            "end": 9.137
+          },
+          {
+            "text": "on",
+            "start": 9.474,
+            "end": 9.625
+          },
+          {
+            "text": "the",
+            "start": 9.671,
+            "end": 9.741
+          },
+          {
+            "text": "same",
+            "start": 9.787,
+            "end": 10.043
+          },
+          {
+            "text": "topic",
+            "start": 10.077,
+            "end": 10.379
+          },
+          {
+            "text": "and",
+            "start": 10.426,
+            "end": 10.495
+          },
+          {
+            "text": "tone.",
+            "start": 10.542,
+            "end": 10.948
+          },
+          {
+            "text": "The",
+            "start": 11.575,
+            "end": 11.703
+          },
+          {
+            "text": "company",
+            "start": 11.761,
+            "end": 12.075
+          },
+          {
+            "text": "claims",
+            "start": 12.121,
+            "end": 12.411
+          },
+          {
+            "text": "over",
+            "start": 12.458,
+            "end": 12.632
+          },
+          {
+            "text": "ninety",
+            "start": 12.701,
+            "end": 12.992
+          },
+          {
+            "text": "nine",
+            "start": 13.038,
+            "end": 13.201
+          },
+          {
+            "text": "percent",
+            "start": 13.236,
+            "end": 13.503
+          },
+          {
+            "text": "accuracy,",
+            "start": 13.549,
+            "end": 14.141
+          },
+          {
+            "text": "and",
+            "start": 14.385,
+            "end": 14.524
+          },
+          {
+            "text": "says",
+            "start": 14.571,
+            "end": 14.756
+          },
+          {
+            "text": "about",
+            "start": 14.803,
+            "end": 15.035
+          },
+          {
+            "text": "one",
+            "start": 15.093,
+            "end": 15.325
+          },
+          {
+            "text": "in",
+            "start": 15.383,
+            "end": 15.465
+          },
+          {
+            "text": "ten",
+            "start": 15.511,
+            "end": 15.72
+          },
+          {
+            "text": "thousand",
+            "start": 15.778,
+            "end": 16.103
+          },
+          {
+            "text": "human",
+            "start": 16.15,
+            "end": 16.393
+          },
+          {
+            "text": "documents",
+            "start": 16.44,
+            "end": 16.881
+          },
+          {
+            "text": "gets",
+            "start": 16.927,
+            "end": 17.102
+          },
+          {
+            "text": "wrongly",
+            "start": 17.148,
+            "end": 17.485
+          },
+          {
+            "text": "flagged.",
+            "start": 17.543,
+            "end": 18.065
+          },
+          {
+            "text": "Substack",
+            "start": 18.518,
+            "end": 19.041
+          },
+          {
+            "text": "uses",
+            "start": 19.122,
+            "end": 19.4
+          },
+          {
+            "text": "it",
+            "start": 19.447,
+            "end": 19.54
+          },
+          {
+            "text": "to",
+            "start": 19.575,
+            "end": 19.644
+          },
+          {
+            "text": "show",
+            "start": 19.702,
+            "end": 19.876
+          },
+          {
+            "text": "readers",
+            "start": 19.946,
+            "end": 20.283
+          },
+          {
+            "text": "which",
+            "start": 20.352,
+            "end": 20.585
+          },
+          {
+            "text": "newsletters",
+            "start": 20.643,
+            "end": 21.154
+          },
+          {
+            "text": "lean",
+            "start": 21.2,
+            "end": 21.374
+          },
+          {
+            "text": "on",
+            "start": 21.421,
+            "end": 21.502
+          },
+          {
+            "text": "AI.",
+            "start": 21.548,
+            "end": 22.024
+          },
+          {
+            "text": "Quora",
+            "start": 22.651,
+            "end": 23.069
+          },
+          {
+            "text": "is",
+            "start": 23.092,
+            "end": 23.162
+          },
+          {
+            "text": "a",
+            "start": 23.208,
+            "end": 23.232
+          },
+          {
+            "text": "customer",
+            "start": 23.278,
+            "end": 23.626
+          },
+          {
+            "text": "too.",
+            "start": 23.673,
+            "end": 24.381
+          }
+        ],
+        "durationSec": 24.531
       },
       {
         "kind": "take",
-        "narration": "Generation is getting cheap and proof of a human is getting expensive. Pangram's own July count found over forty percent of long LinkedIn posts were fully AI written, and rivals like GPTZero and Copyleaks chase the same buyers. Detection is turning into a layer of the internet, not a feature. Will \"human made\" become a label we pay for?"
+        "narration": "Generation is getting cheap and proof of a human is getting expensive. Pangram's own July count found over forty percent of long LinkedIn posts were fully AI written, and rivals like GPTZero and Copyleaks chase the same buyers. Detection is turning into a layer of the internet, not a feature. Will \"human made\" become a label we pay for?",
+        "audio": "episodes/2026-12-08-pangram/3.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Generation",
+            "start": 0.0,
+            "end": 0.569
+          },
+          {
+            "text": "is",
+            "start": 0.615,
+            "end": 0.697
+          },
+          {
+            "text": "getting",
+            "start": 0.743,
+            "end": 0.975
+          },
+          {
+            "text": "cheap",
+            "start": 1.022,
+            "end": 1.289
+          },
+          {
+            "text": "and",
+            "start": 1.347,
+            "end": 1.428
+          },
+          {
+            "text": "proof",
+            "start": 1.486,
+            "end": 1.707
+          },
+          {
+            "text": "of",
+            "start": 1.765,
+            "end": 1.823
+          },
+          {
+            "text": "a",
+            "start": 1.869,
+            "end": 1.892
+          },
+          {
+            "text": "human",
+            "start": 1.939,
+            "end": 2.229
+          },
+          {
+            "text": "is",
+            "start": 2.287,
+            "end": 2.368
+          },
+          {
+            "text": "getting",
+            "start": 2.415,
+            "end": 2.647
+          },
+          {
+            "text": "expensive.",
+            "start": 2.694,
+            "end": 3.286
+          },
+          {
+            "text": "Pangram's",
+            "start": 3.68,
+            "end": 4.238
+          },
+          {
+            "text": "own",
+            "start": 4.307,
+            "end": 4.505
+          },
+          {
+            "text": "July",
+            "start": 4.551,
+            "end": 4.899
+          },
+          {
+            "text": "count",
+            "start": 4.969,
+            "end": 5.224
+          },
+          {
+            "text": "found",
+            "start": 5.283,
+            "end": 5.492
+          },
+          {
+            "text": "over",
+            "start": 5.538,
+            "end": 5.7
+          },
+          {
+            "text": "forty",
+            "start": 5.782,
+            "end": 6.026
+          },
+          {
+            "text": "percent",
+            "start": 6.072,
+            "end": 6.374
+          },
+          {
+            "text": "of",
+            "start": 6.42,
+            "end": 6.467
+          },
+          {
+            "text": "long",
+            "start": 6.525,
+            "end": 6.745
+          },
+          {
+            "text": "LinkedIn",
+            "start": 6.792,
+            "end": 7.094
+          },
+          {
+            "text": "posts",
+            "start": 7.163,
+            "end": 7.465
+          },
+          {
+            "text": "were",
+            "start": 7.512,
+            "end": 7.663
+          },
+          {
+            "text": "fully",
+            "start": 7.709,
+            "end": 7.964
+          },
+          {
+            "text": "AI",
+            "start": 8.022,
+            "end": 8.266
+          },
+          {
+            "text": "written,",
+            "start": 8.313,
+            "end": 8.754
+          },
+          {
+            "text": "and",
+            "start": 9.044,
+            "end": 9.183
+          },
+          {
+            "text": "rivals",
+            "start": 9.242,
+            "end": 9.555
+          },
+          {
+            "text": "like",
+            "start": 9.601,
+            "end": 9.764
+          },
+          {
+            "text": "GPTZero",
+            "start": 9.81,
+            "end": 10.588
+          },
+          {
+            "text": "and",
+            "start": 10.646,
+            "end": 10.727
+          },
+          {
+            "text": "Copyleaks",
+            "start": 10.785,
+            "end": 11.331
+          },
+          {
+            "text": "chase",
+            "start": 11.436,
+            "end": 11.691
+          },
+          {
+            "text": "the",
+            "start": 11.726,
+            "end": 11.795
+          },
+          {
+            "text": "same",
+            "start": 11.842,
+            "end": 12.028
+          },
+          {
+            "text": "buyers.",
+            "start": 12.062,
+            "end": 12.515
+          },
+          {
+            "text": "Detection",
+            "start": 12.806,
+            "end": 13.282
+          },
+          {
+            "text": "is",
+            "start": 13.328,
+            "end": 13.421
+          },
+          {
+            "text": "turning",
+            "start": 13.467,
+            "end": 13.723
+          },
+          {
+            "text": "into",
+            "start": 13.758,
+            "end": 13.897
+          },
+          {
+            "text": "a",
+            "start": 13.967,
+            "end": 13.99
+          },
+          {
+            "text": "layer",
+            "start": 14.036,
+            "end": 14.245
+          },
+          {
+            "text": "of",
+            "start": 14.292,
+            "end": 14.338
+          },
+          {
+            "text": "the",
+            "start": 14.373,
+            "end": 14.443
+          },
+          {
+            "text": "internet,",
+            "start": 14.477,
+            "end": 14.884
+          },
+          {
+            "text": "not",
+            "start": 14.988,
+            "end": 15.139
+          },
+          {
+            "text": "a",
+            "start": 15.174,
+            "end": 15.197
+          },
+          {
+            "text": "feature.",
+            "start": 15.244,
+            "end": 15.662
+          },
+          {
+            "text": "Will",
+            "start": 16.114,
+            "end": 16.347
+          },
+          {
+            "text": "\"human",
+            "start": 16.381,
+            "end": 16.672
+          },
+          {
+            "text": "made\"",
+            "start": 16.718,
+            "end": 16.985
+          },
+          {
+            "text": "become",
+            "start": 17.008,
+            "end": 17.264
+          },
+          {
+            "text": "a",
+            "start": 17.299,
+            "end": 17.322
+          },
+          {
+            "text": "label",
+            "start": 17.368,
+            "end": 17.6
+          },
+          {
+            "text": "we",
+            "start": 17.647,
+            "end": 17.728
+          },
+          {
+            "text": "pay",
+            "start": 17.775,
+            "end": 17.914
+          },
+          {
+            "text": "for?",
+            "start": 17.96,
+            "end": 18.39
+          }
+        ],
+        "durationSec": 18.54
       }
     ]
   },
   "review": {
-    "status": "draft",
+    "status": "posted",
     "inbox_id": "1fcec19a53a3",
     "pick_reason": "Only candidate: US-based (New York), tier 1 TechCrunch source, clear trend angle (AI slop vs. detection tools) that explains well. Small round, so the hook should lean on the contrast between floods of AI content and the money flowing to detect it. No lead investor is named in the summary, so it must be sourced from the full article.",
     "amount_evidence": "We're proud to announce we've raised $50 million in Series A led by Andreessen Horowitz (a16z), with participation from FirstMark, Menlo Ventures, ScOp Venture Capital, and Haystack.",
