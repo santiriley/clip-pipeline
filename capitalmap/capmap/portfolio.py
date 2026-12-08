@@ -26,7 +26,8 @@ JUNK = re.compile(r"^(website|web|site|app|apps|visit|visit site|learn more|read
                   r"lp login|lp portal|login|log in|sign in|portal|investor login|go login|credits|careers|jobs|press|"
                   r"news|blog|contact|about|team|home|menu|privacy|terms|cookies|co|inc|frontier|forge|not optional|"
                   r"portfolio|companies|subscribe|podcast|download|watch|listen|share|next|previous|back)$", re.I)
-MAX_LEADS = 15  # news searches per run
+MAX_LEADS = 20  # portfolio companies researched per run (2 news searches each)
+LEAD_SINCE = datetime(2025, 1, 1, tzinfo=timezone.utc)  # 2025-26 rounds at portfolio companies are fair game as a fallback
 
 
 def _page(cfg, fund: dict) -> str:
@@ -127,39 +128,71 @@ def snapshot(cfg, log=print) -> dict[str, list[dict]]:
     return new
 
 
+def _research_order(cfg, new: dict[str, list[dict]]) -> list[tuple[str, dict]]:
+    """Companies to research today: newly listed ones first, then a rotation through every tracked portfolio,
+    least recently researched first, alternating funds so YC's thousands don't crowd out the others."""
+    seen_path = _dir(cfg) / "_researched.json"
+    seen = json.loads(seen_path.read_text()) if seen_path.exists() else {}
+    order = [(fund, c) for fund, cs in new.items() for c in cs]
+    per_fund = []
+    for p in sorted(_dir(cfg).glob("*.json")):
+        if p.name.startswith("_"):
+            continue
+        snap = json.loads(p.read_text())
+        cs = sorted(snap.get("companies", {}).items(), key=lambda kv: seen.get(kv[0], ""))
+        per_fund.append([(snap["fund"], v | {"key": k}) for k, v in cs])
+    i = 0
+    while any(per_fund) and len(order) < 400:
+        lst = per_fund[i % len(per_fund)]
+        if lst:
+            order.append(lst.pop(0))
+        i += 1
+    return order
+
+
 def leads(cfg, new: dict[str, list[dict]], log=print) -> int:
-    """Look for a recent funding story about each newly listed company, from an outlet we already trust (tier 1-2
-    feed domains), and put it in the inbox. Unknown outlets are ignored: every video shows its source."""
+    """Research portfolio companies as a pool of story ideas (used only when fresh news can't fill the day). Each day up to MAX_LEADS companies (new listings first,
+    then a rotation) get a news search; a funding story since LEAD_SINCE by an outlet we already trust
+    (tier 1-2 feed domains) goes into the inbox. Unknown outlets are ignored: every video shows its source."""
     outlets = {}
     for f in cfg["sources"]["feeds"]:
-        outlets.setdefault(_domain(f["url"]).split("/")[0], f)
+        outlets.setdefault(_domain(f["url"]), f)
     kw = cfg["sources"].get("funding_keywords", [])
     max_tier = cfg.get("writer", {}).get("max_tier", 2)
-    cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+    now = datetime.now(timezone.utc)
+    cutoff = LEAD_SINCE
     items = load_inbox(cfg)
     have = {i["id"] for i in items}
-    added, searched = 0, 0
-    for fund, companies in new.items():
-        for c in companies:
-            if searched >= MAX_LEADS:
-                break
-            searched += 1
-            for r in news_search(cfg, f'"{c["name"]}" raises'):
-                feed = outlets.get(_domain(r["url"]))
-                pub = r.get("published")
-                if (not feed or feed.get("tier", 3) > max_tier or not is_funding(r["title"], kw)
-                        or (pub and datetime.fromisoformat(pub) < cutoff) or _id(r["url"]) in have):
-                    continue
-                items.append({"id": _id(r["url"]), "title": r["title"], "url": r["url"], "source": feed["name"],
-                              "region": feed.get("region", ""), "paywall": feed.get("paywall", "none"),
-                              "tier": feed.get("tier", 3), "published": pub or datetime.now(timezone.utc).isoformat(),
-                              "summary": r.get("summary", ""), "status": "new", "lead_from": fund})
-                have.add(_id(r["url"]))
-                added += 1
-                log(f"  lead from {fund} portfolio: {r['title'][:80]}")
-                break
+    seen_path = _dir(cfg) / "_researched.json"
+    seen = json.loads(seen_path.read_text()) if seen_path.exists() else {}
+    added, searched, done = 0, 0, set()
+    for fund, c in _research_order(cfg, new):
+        if searched >= MAX_LEADS:
+            break
+        if c["key"] in done:
+            continue
+        done.add(c["key"])
+        searched += 1
+        seen[c["key"]] = now.isoformat()
+        for r in news_search(cfg, f'"{c["name"]}" raises') + news_search(cfg, f'"{c["name"]}" funding'):
+            feed = outlets.get(_domain(r["url"]))
+            pub = r.get("published")
+            if (not feed or feed.get("tier", 3) > max_tier or not is_funding(r["title"], kw)
+                    or c["name"].lower() not in r["title"].lower()
+                    or (pub and datetime.fromisoformat(pub) < cutoff) or _id(r["url"]) in have):
+                continue
+            items.append({"id": _id(r["url"]), "title": r["title"], "url": r["url"], "source": feed["name"],
+                          "region": feed.get("region", ""), "paywall": feed.get("paywall", "none"),
+                          "tier": feed.get("tier", 3), "published": pub or now.isoformat(), "found": now.isoformat(),
+                          "summary": r.get("summary", ""), "status": "new", "lead_from": fund})
+            have.add(_id(r["url"]))
+            added += 1
+            log(f"  lead from {fund} portfolio: {r['title'][:80]}")
+            break
+    seen_path.write_text(json.dumps(seen))
     if added:
         _save(cfg, items)
+    log(f"  portfolio research: {searched} companies searched, {added} leads")
     return added
 
 
@@ -170,6 +203,8 @@ def in_portfolios(cfg, company: str, site: str = "") -> list[str]:
     want = _domain(site) if site else ""
     out = []
     for p in _dir(cfg).glob("*.json"):
+        if p.name.startswith("_"):
+            continue
         snap = json.loads(p.read_text())
         for k, v in snap.get("companies", {}).items():
             if key not in (k, _key(v.get("name", ""))):

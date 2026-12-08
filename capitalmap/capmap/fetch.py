@@ -88,7 +88,7 @@ def fetch(cfg, log=print) -> int:
             n += 1
         log(f"  {f['name']}: {n} new funding stories")
         added += n
-    items = [i for i in have.values() if datetime.fromisoformat(i["published"]) > cutoff]
+    items = [i for i in have.values() if datetime.fromisoformat(i.get("found") or i["published"]) > cutoff]
     items.sort(key=lambda i: i["published"], reverse=True)
     _save(cfg, items)
     return added
