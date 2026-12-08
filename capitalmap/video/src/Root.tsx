@@ -3,6 +3,8 @@ import { Composition } from "remotion";
 import { CapitalMap } from "./CapitalMap";
 import { Carousel, SLIDES } from "./Carousel";
 import { Roundup } from "./Roundup";
+import { LH, LW, Longform } from "./Longform";
+import sampleLong from "../sample-longform.json";
 import sample from "../sample-episode.json";
 import sampleRoundup from "../sample-roundup.json";
 import { FPS, H, W } from "./theme";
@@ -29,6 +31,16 @@ export const RemotionRoot: React.FC = () => (
     fps={FPS}
     durationInFrames={300}
     defaultProps={sampleRoundup as unknown as Record<string, unknown>}
+    calculateMetadata={({ props }) => ({ durationInFrames: layout(props as unknown as Episode).total })}
+  />
+  <Composition
+    id="Longform"
+    component={Longform as unknown as React.FC<Record<string, unknown>>}
+    width={LW}
+    height={LH}
+    fps={FPS}
+    durationInFrames={300}
+    defaultProps={sampleLong as unknown as Record<string, unknown>}
     calculateMetadata={({ props }) => ({ durationInFrames: layout(props as unknown as Episode).total })}
   />
   <Composition

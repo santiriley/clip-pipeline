@@ -3,7 +3,7 @@ import { geoDistance, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import { staticFile } from "remotion";
 import { Earth } from "./Earth";
 import { Flag, hasFlag } from "./Flags";
-import { BORDERS, US_STATES, countryOf, ll } from "./geo";
+import { BORDERS, LAND, US_STATES, countryOf, ll } from "./geo";
 import { C, MONO, W } from "./theme";
 import { City, Investor } from "./types";
 
@@ -23,6 +23,19 @@ type Props = {
   callout?: number;
   pulse?: number; // frame counter for the company pulse
   dim?: number; // 0..1 darken overlay
+  /** Draw arcs from the company out to each pin (long-form: a firm's money going out) instead of pins inward. */
+  outward?: boolean;
+  /** Drawing width (default the 1080 Shorts frame) and the globe's centre x inside it (default the middle). */
+  width?: number;
+  cx?: number;
+  /** Tags stay left of this x (default: the drawing width), so a side panel never covers them. */
+  tagMax?: number;
+  /** Country flags over the pins (off for street-level views where every pin is the same country). */
+  flags?: boolean;
+  /** Pins closer than this (radians) share one tag. */
+  groupRad?: number;
+  /** 0..1: cover the satellite image with a flat vector map (street-level zoom, where the texture is a blur). */
+  vector?: number;
 };
 
 const H = 1920;
@@ -64,10 +77,12 @@ const Pin: React.FC<{ x: number; y: number; color: string; s?: number }> = ({ x,
   </g>
 );
 
-export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam }) => {
+export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0 }) => {
+  const cx = cxProp ?? width / 2;
+  const xMax = tagMax ?? width;
   const proj = useMemo(
-    () => geoOrthographic().scale(R).translate([W / 2, cy]).rotate([-center[0], -center[1]]).clipAngle(90).precision(0.3),
-    [R, cy, center[0], center[1]],
+    () => geoOrthographic().scale(R).translate([cx, cy]).rotate([-center[0], -center[1]]).clipAngle(90).precision(0.3),
+    [R, cx, cy, center[0], center[1]],
   );
   const path = geoPath(proj);
   const visible = (c: City) => geoDistance(center, ll(c)) < Math.PI / 2 - 0.02;
@@ -93,19 +108,19 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
   const groups = useMemo(() => {
     const out: { city: City; name: string; color: string; company: boolean; w: number; h: number; hideFlag?: boolean }[] = [];
     investors.forEach((inv) => {
-      const g = out.find((o) => !o.company && geoDistance(ll(o.city), ll(inv.city)) < 0.002);
+      const g = out.find((o) => !o.company && geoDistance(ll(o.city), ll(inv.city)) < groupRad);
       if (g) g.name = `${g.name} + ${inv.name}`;
       else out.push({ city: inv.city, name: inv.name, color: inv.lead ? C.lead : C.other, company: false, w: 0, h: 0 });
     });
     if (company) out.push({ city: company.city, name: company.name, color: C.money, company: true, w: 0, h: 0 });
     out.forEach((g) => Object.assign(g, tagSize(g.name, g.city.name)));
     return out;
-  }, [company, investors]);
+  }, [company, investors, groupRad]);
 
   const offsets = useMemo(() => {
     const cam = layoutCam ?? { center, R, cy };
-    const lp = geoOrthographic().scale(cam.R).translate([W / 2, cam.cy]).rotate([-cam.center[0], -cam.center[1]]).clipAngle(90);
-    const pts = groups.map((g) => lp(ll(g.city)) ?? [W / 2, cam.cy]);
+    const lp = geoOrthographic().scale(cam.R).translate([cx, cam.cy]).rotate([-cam.center[0], -cam.center[1]]).clipAngle(90);
+    const pts = groups.map((g) => lp(ll(g.city)) ?? [cx, cam.cy]);
     type Box = { x: number; y: number; w: number; h: number };
     const hit = (a: Box, b: Box) => a.x < b.x + b.w + 10 && b.x < a.x + a.w + 10 && a.y < b.y + b.h + 8 && b.y < a.y + a.h + 8;
     // Pins (and their flags) are obstacles too.
@@ -126,7 +141,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
         // Last resort: stack under the pin, one tag-height further down each time.
         ...[1, 2, 3, 4].map((k) => ({ side: `below${k + 1}`, dx: -g.w / 2, dy: 14 + k * (g.h + 16) })),
       ];
-      const clampX = (bx: number) => Math.max(16, Math.min(W - 16 - g.w, bx));
+      const clampX = (bx: number) => Math.max(16, Math.min(xMax - 16 - g.w, bx));
       const own = (b: Box, j: number) => j === i && b === taken[j];
       let pick = cands[0];
       for (const c of cands) {
@@ -140,13 +155,13 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
       res[i] = pick;
     }
     return res;
-  }, [groups, layoutCam?.R, layoutCam?.cy, layoutCam?.center[0], layoutCam?.center[1]]);
+  }, [groups, cx, xMax, layoutCam?.R, layoutCam?.cy, layoutCam?.center[0], layoutCam?.center[1]]);
 
   const arcPaths = investors.map((inv, i) => {
     if (!company) return null;
     const t = Math.max(0, Math.min(1, arcs[i] ?? 0));
     if (t <= 0) return null;
-    const interp = geoInterpolate(ll(inv.city), ll(company.city));
+    const interp = outward ? geoInterpolate(ll(company.city), ll(inv.city)) : geoInterpolate(ll(inv.city), ll(company.city));
     const n = 48;
     const coords: [number, number][] = [];
     for (let k = 0; k <= Math.ceil(n * t); k++) coords.push(interp(Math.min(t, k / n)) as [number, number]);
@@ -161,8 +176,8 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
 
   return (
     <>
-      <Earth center={center} R={R} cy={cy} height={H} />
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+      <Earth center={center} R={R} cy={cy} height={H} width={width} cx={cx} />
+      <svg width={width} height={H} style={{ position: "absolute", inset: 0 }}>
         <defs>
           <radialGradient id="atmo" cx="50%" cy="50%" r="50%">
             <stop offset="88%" stopColor="#5FA8FF" stopOpacity={0} />
@@ -179,7 +194,13 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
             <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#000" floodOpacity="0.6" />
           </filter>
         </defs>
-        <circle cx={W / 2} cy={cy} r={R * 1.04} fill="url(#atmo)" />
+        <circle cx={cx} cy={cy} r={R * 1.04} fill="url(#atmo)" />
+        {vector > 0 && (
+          <g opacity={vector}>
+            <path d={path({ type: "Sphere" }) ?? ""} fill="#0A1A2E" />
+            <path d={path(LAND) ?? ""} fill="#1A2B3F" />
+          </g>
+        )}
         {fills.map(({ f, color }, i) => (
           <path key={i} d={path(f) ?? ""} fill={color} fillOpacity={0.16} stroke={color} strokeOpacity={0.9} strokeWidth={stroke * 1.6} />
         ))}
@@ -209,9 +230,9 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
               const p = proj(ll(g.city))!;
               const off = offsets[gi];
               const fl = flagFor(g.city);
-              const tx = Math.max(16, Math.min(W - 16 - g.w, p[0] + off.dx));
+              const tx = Math.max(16, Math.min(xMax - 16 - g.w, p[0] + off.dx));
               // Flags sit above the pin; skip them where the caption line runs, or where the tag itself sits.
-              const showFlag = fl && off.side !== "above" && p[1] - 112 > 340 && !g.hideFlag;
+              const showFlag = flags && fl && off.side !== "above" && p[1] - 112 > 340 && !g.hideFlag;
               return (
                 <g key={`g${gi}`} filter="url(#shadow)">
                   {showFlag && <Flag id={fl!} x={p[0] - 30} y={p[1] - 112} />}
@@ -223,13 +244,13 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           </g>
         )}
 
-        {dim > 0 && <rect x={0} y={0} width={W} height={H} fill={C.bg0} opacity={dim} />}
+        {dim > 0 && <rect x={0} y={0} width={width} height={H} fill={C.bg0} opacity={dim} />}
 
         {/* Callout card: the company's logo, framed like a newsroom portrait, top right during the deal scene. */}
         {callout > 0 && company?.logo && (() => {
           const size = 170;
           // Top right, beside the deal number (which shrinks to leave room for it).
-          const x = W - size - 70;
+          const x = width - size - 70;
           const y = 390;
           return (
             <g opacity={callout} transform={`translate(0, ${(1 - callout) * 30})`} filter="url(#shadow)">

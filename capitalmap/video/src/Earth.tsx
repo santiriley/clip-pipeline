@@ -32,12 +32,14 @@ const D2R = Math.PI / 180;
  * A satellite-imagery globe: orthographic projection of the Blue Marble texture, darkened for a night-desk look,
  * with limb shading. Same camera inputs as the vector Globe so the two line up exactly.
  */
-export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; height: number; darken?: number }> = ({
+export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; height: number; darken?: number; width?: number; cx?: number }> = ({
   center,
   R,
   cy,
   height,
   darken = 0.62,
+  width = W,
+  cx: cxProp,
 }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const [tex, setTex] = useState<Tex | null>(null);
@@ -54,7 +56,7 @@ export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; 
 
   useLayoutEffect(() => {
     if (!tex || !ref.current) return;
-    const cw = W / SCALE;
+    const cw = width / SCALE;
     const ch = Math.ceil(height / SCALE);
     const ctx = ref.current.getContext("2d")!;
     const out = ctx.createImageData(cw, ch);
@@ -64,7 +66,7 @@ export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; 
     const s0 = Math.sin(lat0);
     const c0 = Math.cos(lat0);
     const { data, w, h } = tex;
-    const cx = W / 2;
+    const cx = cxProp ?? width / 2;
     for (let j = 0; j < ch; j++) {
       const py = (cy - (j * SCALE + SCALE / 2)) / R;
       for (let i = 0; i < cw; i++) {
@@ -103,14 +105,14 @@ export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; 
       }
     }
     ctx.putImageData(out, 0, 0);
-  }, [tex, center[0], center[1], R, cy, height, darken]);
+  }, [tex, center[0], center[1], R, cy, cxProp, width, height, darken]);
 
   return (
     <canvas
       ref={ref}
-      width={W / SCALE}
+      width={width / SCALE}
       height={Math.ceil(height / SCALE)}
-      style={{ position: "absolute", left: 0, top: 0, width: W, height, imageRendering: "auto" }}
+      style={{ position: "absolute", left: 0, top: 0, width, height, imageRendering: "auto" }}
     />
   );
 };
