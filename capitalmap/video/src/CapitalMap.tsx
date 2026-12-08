@@ -1,5 +1,5 @@
 import React from "react";
-import { Audio, Easing, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { Audio, Easing, Freeze, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Captions } from "./Captions";
 import { Frame } from "./Frame";
 import { Globe } from "./Globe";
@@ -14,7 +14,24 @@ const OVERLAY: Record<SceneKind, React.FC<{ ep: Episode; words: Word[] }> | null
 const ease = Easing.inOut(Easing.cubic);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
+// The first frames are the grid cover on Instagram/TikTok: show the hook once the headline card is in (frozen,
+// silent), so the profile grid shows the headline instead of a bare map. 2 frames = 1/15 s, invisible in playback.
+const COVER_FRAMES = 2;
+const COVER_AT = Math.round(1.8 * FPS);
+
 export const CapitalMap: React.FC<Episode> = (ep) => {
+  const frame = useCurrentFrame();
+  if (frame < COVER_FRAMES) {
+    return (
+      <Freeze frame={COVER_AT}>
+        <Body ep={ep} silent />
+      </Freeze>
+    );
+  }
+  return <Body ep={ep} />;
+};
+
+const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   const frame = useCurrentFrame();
   const { timed, total } = layout(ep);
   const fit = fitCamera([ep.company.city, ...ep.investors.map((i) => i.city)]);
@@ -83,8 +100,8 @@ export const CapitalMap: React.FC<Episode> = (ep) => {
         return (
           <Sequence key={index} from={from} durationInFrames={last ? total - from : frames} layout="none">
             {O && <O ep={ep} words={sceneWords(scene)} />}
-            {scene.audio && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} />}
-            <Captions words={sceneWords(scene)} keywords={keywords} />
+            {scene.audio && !silent && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} />}
+            {!silent && <Captions words={sceneWords(scene)} keywords={keywords} />}
           </Sequence>
         );
       })}
