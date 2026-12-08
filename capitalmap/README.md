@@ -7,7 +7,7 @@ Instagram Reels, TikTok, X and Facebook.
 Everything runs in the cloud (GitHub Actions + Postiz Cloud). Your only step is one comment on GitHub each morning.
 
 ```
-feeds + news search  >  Claude picks and writes the best 2 deals  >  GitHub issue  >  you comment "approve 1 2"
+feeds + news search  >  Claude picks and writes the best deal + the daily reel  >  GitHub issue  >  you comment "approve 1 2"
   >  ElevenLabs narration  >  Remotion render  >  Postiz schedules both slots on 5 channels
 ```
 
@@ -16,7 +16,7 @@ feeds + news search  >  Claude picks and writes the best 2 deals  >  GitHub issu
 | Time (Costa Rica) | What happens |
 |---|---|
 | ~5:47 AM | `capmap-daily` opens an issue titled **Capital Map drafts YYYY-MM-DD** with 2 numbered drafts (script, sources, review notes). |
-| When you're up | Comment `approve 1 2 3` (both deals and the 24h reel), any subset, or `skip`. Only the repo owner's comment counts. |
+| When you're up | Comment `approve 1 2` (the deal and the daily reel), any subset, or `skip`. Only the repo owner's comment counts. |
 | ~10 min later | `capmap-approve` renders the videos, schedules them in Postiz, comments on the issue with a ▶️ preview link per video, and closes the issue. |
 | 7:30 AM / 11:30 AM | Postiz publishes (08:30 and 12:30 ET). Approvals after a slot has passed roll to the next free slot. |
 
@@ -52,16 +52,20 @@ That pool is the fallback: it's only drafted when fresh news can't fill both slo
 was announced. A picked company found in a snapshot gets a "portfolio check" note for the writer.
 `python -m capmap check-funds` shows which pages work.
 
-**Picking the best 2:** Claude ranks about 6 candidates from the last 30 hours and writes them best first until 2 pass
-every check. If fewer than 2 pass, the window widens to 54, then 78 hours, then the portfolio pool. The checks never loosen; on a very slow
-day you may get 1.
+**Picking the best deal:** Claude ranks about 6 candidates from the last 30 hours for a mainstream audience and writes
+them best first until `writer.target_drafts` (1) pass every check. If none pass, the window widens to 54, then 78 hours, then the portfolio pool. The checks never loosen; on a very slow
+day you may get none.
 
 ## Formats
 
-- **Deal video** (2 a day, 08:30 and 12:30 ET): one round explained on the globe, 62 to 78 seconds.
-- **Last 24 hours in venture** (1 a day, 17:30 ET): every notable US/European round from the last day on one globe,
-  one pin and card per deal. Drafted with the morning drafts and listed as the last number on the issue. Each amount
-  must be quoted from that deal's own article or the deal is dropped; under 4 deals means no reel that day.
+- **The last 24 hours in venture** (the main post, 1 a day, 17:30 ET, same cover every day): 8 to 10 US/European
+  rounds from the last day on one globe, 70 to 90 seconds, a big red "24" on the cover, and a caption of flag bullets
+  (one per deal) ending on a question, no hashtags. Sundays it becomes **The last 7 days in venture**; Wednesdays a
+  **themed special** ("THE AI BUBBLE") built from the week's rounds, falling back to the 24-hour reel if no theme has
+  5 real rounds. It draws on tier 1-3 outlets and press wires, but each amount must be quoted from that deal's own
+  text or the deal is dropped; under 5 deals means no reel that day.
+- **Deal video** (1 a day, 08:30 ET): one round explained on the globe, 62 to 78 seconds, with a big on-screen hook.
+  Picked for a mainstream audience (appeal score 1-10 on the issue).
 - **Carousel** (10:30 and 15:30 ET): every approved deal also becomes 4 slides (cover, the news, the deal sheet, the
   take) for Instagram, Facebook and X. No narration, so no ElevenLabs cost. Turn off with `posting.carousels: false`.
 

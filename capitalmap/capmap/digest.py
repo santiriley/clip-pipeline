@@ -84,7 +84,8 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
     if ru:
         ep = ru["episode"]
         words = sum(len(s["narration"].split()) for s in ep["scenes"])
-        out += [f"## {len(drafts) + 1}. Last 24 hours in venture ({len(ep['deals'])} deals, ~{round(words / 2.8)}s)", ""]
+        from .roundup import nice
+        out += [f"## {len(drafts) + 1}. {nice(ep.get('title') or 'The last 24 hours in venture')} ({len(ep['deals'])} deals, ~{round(words / 2.8)}s)", ""]
         out += [f"- {x['company']}: {x['amount']} {x['round']}" + (f", led by {x['lead']}" if x["lead"] else "")
                 + f" ([{x['source']}]({x.get('url', '')}))" for x in ep["deals"]]
         out += ["", "**Check:** amounts per source: " + "; ".join(f"{k}: \"{v}\"" for k, v in ru["review"]["amount_evidence"].items()),

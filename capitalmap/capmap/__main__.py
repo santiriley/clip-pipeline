@@ -103,7 +103,8 @@ def cmd_post(cfg, ep: dict, video: Path) -> None:
     posting = cfg["posting"]
     if ep.get("format") == "roundup":
         from .roundup import caption as roundup_caption
-        title = f"Last 24 hours in venture: {ep['date']}"
+        from .roundup import nice
+        title = f"{nice(ep.get('title') or 'The last 24 hours in venture')} ({ep['date']})"
         caption = roundup_caption(cfg, ep)
         slots, label = posting.get("roundup_slots", ["17:30"]), "Last 24 hours"
     else:
