@@ -117,6 +117,7 @@ class Draft(BaseModel):
 class PickItem(BaseModel):
     id: str
     company: str = Field(description="The company that raised, exactly as named in the headline")
+    lead_investor: str = Field(default="", description="The lead investor if the headline or summary names one, else empty")
     reason: str
 
 
@@ -141,12 +142,15 @@ def covered(cfg) -> set[str]:
     return names
 
 
-def pick(cfg, log=print, n=None, lookback=None) -> list[dict]:
-    """Rank up to n candidate stories from the last `lookback` hours, best first."""
+def pick(cfg, log=print, n=None, lookback=None, leads=False) -> list[dict]:
+    """Rank up to n candidate stories from the last `lookback` hours, best first. leads=True picks only from the
+    portfolio-research pool (older rounds at top funds' companies), which is the fallback after fresh news."""
     w = cfg.get("writer", {})
     since = datetime.now(timezone.utc) - timedelta(hours=lookback or w.get("lookback_hours", 30))
     max_tier = w.get("max_tier", 2)
-    pool = [i for i in load_inbox(cfg) if i["status"] == "new" and datetime.fromisoformat(i["published"]) > since
+    # Portfolio leads count from when we found them ("found"): an older round at a top fund's company still qualifies.
+    pool = [i for i in load_inbox(cfg) if i["status"] == "new" and bool(i.get("lead_from")) == leads
+            and datetime.fromisoformat(i.get("found") or i["published"]) > since
             and i.get("tier", 3) <= max_tier]
     if not pool:
         return []
@@ -176,6 +180,7 @@ def pick(cfg, log=print, n=None, lookback=None) -> list[dict]:
     for c, p in zip(chosen, msg.parsed_output.picks):
         c["pick_reason"] = p.reason
         c["company"] = p.company
+        c["lead_investor"] = p.lead_investor
     return chosen
 
 
@@ -200,17 +205,26 @@ def meta_lines(d) -> list[str]:
 
 def write_one(cfg, item: dict, log=print) -> dict | None:
     text = article_text(cfg, item["url"])
-    extra = corroborate(cfg, item, item.get("company", ""), log=log)
+    extra = corroborate(cfg, item, item.get("company", ""), investor=item.get("lead_investor", ""), log=log)
     full = [t for t in [text] if len(t or "") >= MIN_TEXT] + [e["text"] for e in extra]
     if not full:
         log(f"  {item['title'][:60]}: skipped (no open source with a full article: {len(text or '')} chars from "
             f"{item['source']}, {len(extra)} others)")
         return None
     others = "".join(f"\n\nALSO REPORTED BY {e['source']} ({e['url']}):\n{e['text']}" for e in extra)
+    from .fetch import company_site
+    from .portfolio import in_portfolios
+    funds_listing = in_portfolios(cfg, item.get("company", ""), company_site(cfg, item.get("company", ""), [item["url"]]))
+    if funds_listing:
+        others += ("\n\nPORTFOLIO CHECK: " + item.get("company", "") + " is listed on the public portfolio page of: "
+                   + ", ".join(funds_listing) + ". Supporting context only: it confirms a relationship, not this round.")
     paywall_note = "This outlet is partly paywalled; if the body looks cut off, rely on what is there and flag gaps." if item.get("paywall") != "none" else ""
     messages = [{"role": "user", "content": (
         f"Write a Capital Map episode for this story. {paywall_note}\n\n"
-        f"SOURCE: {item['source']}\nURL: {item['url']}\nHEADLINE: {item['title']}\nRSS SUMMARY: {item['summary']}\n\n"
+        f"SOURCE: {item['source']}\nURL: {item['url']}\nPUBLISHED: {item['published'][:10]}\nHEADLINE: {item['title']}\n"
+        f"RSS SUMMARY: {item['summary']}\n\n"
+        + (f"This came from tracking {item['lead_from']}'s portfolio and the round may be a few weeks old: say when it "
+           "was announced, never call it today's news.\n\n" if item.get("lead_from") else "") +
         f"ARTICLE TEXT:\n{text}{others}\n\n"
         "Facts may come from any of these articles. Where they disagree, use the primary source's figure or leave "
         "the fact out. The primary outlet stays the on-screen source.")}]
@@ -352,11 +366,12 @@ def draft_day(cfg, log=print) -> list[dict]:
     base = w.get("lookback_hours", 30)
     windows = w.get("widen_lookback_hours", [base, 54, 78])
     out = []
-    for hours in windows:
+    # Fresh news first, widening the window; then the portfolio pool (2025-26 rounds at top funds' companies).
+    for hours, leads in [(h, False) for h in windows] + [(24 * 7, True)]:
         if len(out) >= target:
             break
-        chosen = pick(cfg, log, n=max(6, 3 * (target - len(out))), lookback=hours)
-        log(f"  window {hours}h: {len(chosen)} candidates, need {target - len(out)} more")
+        chosen = pick(cfg, log, n=max(6, 3 * (target - len(out))), lookback=hours, leads=leads)
+        log(f"  {'portfolio pool' if leads else f'window {hours}h'}: {len(chosen)} candidates, need {target - len(out)} more")
         for item in chosen:
             if len(out) >= target:
                 break
@@ -371,5 +386,5 @@ def draft_day(cfg, log=print) -> list[dict]:
             if ep:
                 out.append(ep)
     if len(out) < target:
-        log(f"  only {len(out)} of {target} deals passed the checks after widening to {windows[-1]}h")
+        log(f"  only {len(out)} of {target} deals passed the checks, after {windows[-1]}h of news and the portfolio pool")
     return out

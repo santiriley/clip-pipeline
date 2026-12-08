@@ -37,7 +37,7 @@ jobs:
     needs: guard
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: capitalmap
@@ -49,6 +49,8 @@ jobs:
           cache: pip
           cache-dependency-path: capitalmap/requirements.txt
       - run: pip install -r requirements.txt
+      - name: "Headless browser for fund pages that need JavaScript (funds.yaml render: js)"
+        run: pip install playwright && python -m playwright install --with-deps chromium
       - run: ci/data.sh restore
       - run: cp config.example.yaml config.yaml
       - name: Fetch and draft

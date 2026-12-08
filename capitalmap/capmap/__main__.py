@@ -4,7 +4,8 @@
   python -m capmap fetch              # pull new funding stories into data/inbox.jsonl
   python -m capmap add URL            # put one story you found yourself in the inbox
   python -m capmap draft              # pick today's best stories and write episode drafts
-  python -m capmap daily              # fetch + draft (what the morning schedule runs)
+  python -m capmap daily              # fetch + portfolio snapshots + draft (what the morning schedule runs)
+  python -m capmap check-funds        # which fund portfolio pages answer, and how many companies each lists
   python -m capmap list               # drafts and their status
   python -m capmap show ID            # rewrite the review file after you edit a draft's JSON
   python -m capmap approve ID         # mark a draft ready
@@ -120,7 +121,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(prog="capmap", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=None)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("check-feeds", "fetch", "draft", "daily", "list", "sample"):
+    for name in ("check-feeds", "check-funds", "portfolios", "fetch", "draft", "daily", "list", "sample"):
         sub.add_parser(name)
     a = sub.add_parser("add")
     a.add_argument("url")
@@ -140,6 +141,12 @@ def main() -> None:
 
     if args.cmd == "check-feeds":
         fetch.check_feeds(cfg, log)
+    elif args.cmd == "check-funds":
+        from . import portfolio
+        portfolio.check(cfg, log)
+    elif args.cmd == "portfolios":
+        from . import portfolio
+        log(f"{portfolio.leads(cfg, portfolio.snapshot(cfg, log), log)} leads from new portfolio companies")
     elif args.cmd == "fetch":
         log(f"{fetch.fetch(cfg, log)} new funding stories")
     elif args.cmd == "add":
@@ -147,6 +154,11 @@ def main() -> None:
     elif args.cmd in ("draft", "daily"):
         if args.cmd == "daily":
             fetch.fetch(cfg, log)
+            from . import portfolio
+            try:  # portfolio tracking is a bonus lead source; never let it stop the morning drafts
+                portfolio.leads(cfg, portfolio.snapshot(cfg, log), log)
+            except Exception as e:
+                log(f"  portfolio tracking failed: {e}")
         eps = write.draft_day(cfg, log)
         for ep in eps:
             log(f"draft ready: {cfg['work_dir'] / 'drafts' / (ep['id'] + '.md')}")
