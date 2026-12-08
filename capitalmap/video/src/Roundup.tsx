@@ -133,7 +133,7 @@ const Title: React.FC<{ title: string }> = ({ title }) => {
     const size = title.length > 18 ? 84 : 104;
     return (
       <div style={{ position: "absolute", left: 50, right: 50, top: 34, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#FFFFFF", opacity: Math.min(1, s * 1.4) * out, transform: `scale(${0.92 + 0.08 * s})`, textShadow: shadow }}>
-        <div style={{ fontFamily: MONO, fontSize: 30, letterSpacing: 6, color: C.key }}>CAPITAL MAP SPECIAL</div>
+        <div style={{ fontFamily: MONO, fontSize: 30, letterSpacing: 6, color: C.money }}>CAPITAL MAP SPECIAL</div>
         <div style={{ marginTop: 6, fontSize: size, lineHeight: 0.98, letterSpacing: -2 }}>{title}</div>
       </div>
     );
@@ -142,7 +142,7 @@ const Title: React.FC<{ title: string }> = ({ title }) => {
     <div style={{ position: "absolute", left: 0, right: 0, top: 34, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#FFFFFF", opacity: Math.min(1, s * 1.4) * out, transform: `scale(${0.92 + 0.08 * s})`, textShadow: shadow }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 22, lineHeight: 1 }}>
         <span style={{ fontSize: 62, letterSpacing: -1 }}>THE LAST</span>
-        <span style={{ fontSize: 132, color: C.key, letterSpacing: -6 }}>{series[1]}</span>
+        <span style={{ fontSize: 132, color: C.money, letterSpacing: -6 }}>{series[1]}</span>
         <span style={{ fontSize: 62, letterSpacing: -1 }}>{series[2]}</span>
       </div>
       <div style={{ marginTop: 2, fontSize: 62, letterSpacing: -1, lineHeight: 1 }}>IN VENTURE</div>
