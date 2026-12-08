@@ -22,7 +22,7 @@ export const C = {
   money: "#3DDC97", // the brand green: money, the company
   lead: "#FFC24B", // lead investors
   other: "#7FB2FF", // other investors
-  key: "#FF3B4E", // caption keywords
+  key: "#3DDC97", // caption keywords: the brand green, one accent across the whole video
   hi: "#F9A8BC", // headline highlight
 };
 
