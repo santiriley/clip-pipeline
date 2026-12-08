@@ -75,7 +75,7 @@ def build_body(media: dict, caption: str, title: str, when: datetime, posting: d
             "settings": settings,
         })
     if not posts:
-        raise RuntimeError("No platform has an integration_id. Run `python -m clipper integrations` and fill config.yaml.")
+        raise RuntimeError("No platform has an integration_id. Run `python -m capmap integrations` and fill config.yaml.")
     return {
         "type": posting.get("mode", "draft"),
         "date": when.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%S.000Z"),

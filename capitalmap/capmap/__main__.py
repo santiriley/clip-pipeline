@@ -20,13 +20,11 @@ import argparse
 import csv
 import json
 import re
-import sys
 from datetime import datetime
 from pathlib import Path
 
 from . import config, fetch, write
 
-REPO = Path(__file__).resolve().parents[2]
 
 
 def log(msg: str) -> None:
@@ -101,8 +99,7 @@ def save_for_phone(cfg, ep: dict, video: Path) -> None:
 def cmd_post(cfg, ep: dict, video: Path) -> None:
     if not cfg["posting"].get("api_key"):
         return save_for_phone(cfg, ep, video)
-    sys.path.insert(0, str(REPO))
-    from clipper.post import Postiz, build_body, build_caption, next_slot  # reuse the clip pipeline's client
+    from .postiz import Postiz, build_body, build_caption, next_slot
 
     posting = cfg["posting"]
     api = Postiz(posting["api_url"], posting["api_key"])
@@ -208,8 +205,7 @@ def main() -> None:
             make(cfg, ep_id)
         log(f"made: {', '.join(ids) or 'nothing (skipped)'}")
     elif args.cmd == "integrations":
-        sys.path.insert(0, str(REPO))
-        from clipper.post import Postiz
+        from .postiz import Postiz
         for i in Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).integrations():
             log(f"{i.get('providerIdentifier', i.get('identifier', '?')):<22} {i.get('id')}  {i.get('name', '')}")
 
