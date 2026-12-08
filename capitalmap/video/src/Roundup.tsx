@@ -24,6 +24,9 @@ export type RoundupEp = {
   format: "roundup";
   date: string;
   kicker: string;
+  /** On-screen series title: "THE LAST 24 HOURS IN VENTURE", "THE LAST 7 DAYS IN VENTURE", or a special's theme. */
+  title?: string;
+  mode?: "daily" | "week" | "special";
   deals: RoundupDeal[];
   scenes: (Omit<Scene, "kind"> & { kind: "intro" | "deal" | "outro"; deal?: number })[];
 };
@@ -90,6 +93,7 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
         const s = sc as unknown as RoundupEp["scenes"][number];
         return (
           <Sequence key={index} from={f0} durationInFrames={frames} layout="none">
+            {s.kind === "intro" && <Title title={ep.title || "THE LAST 24 HOURS IN VENTURE"} />}
             {s.kind === "intro" && <Intro ep={ep} />}
             {s.kind === "deal" && s.deal !== undefined && <DealCard ep={ep} n={s.deal} />}
             {s.kind === "outro" && <Outro ep={ep} />}
@@ -113,11 +117,41 @@ const total = (ep: RoundupEp) => {
   return usd >= 1000 ? `$${(usd / 1000).toFixed(1)}B` : `$${Math.round(usd)}M`;
 };
 
+/** The series cover, identical every day so the grid and the feed read as one daily ritual: a big red 24. */
+const Title: React.FC<{ title: string }> = ({ title }) => {
+  const f = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const s = spring({ frame: f, fps, config: { damping: 16, stiffness: 220 } });
+  const out = interpolate(f, [durationInFrames - 8, durationInFrames], [1, 0], clamp);
+  const shadow = "0 4px 18px rgba(0,0,0,0.85)";
+  const series = /^THE LAST (\d+) (\w+) IN VENTURE$/.exec(title);
+  if (!series) {
+    // A special: its theme, big, with a small series label above it.
+    const size = title.length > 18 ? 84 : 104;
+    return (
+      <div style={{ position: "absolute", left: 50, right: 50, top: 34, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#FFFFFF", opacity: Math.min(1, s * 1.4) * out, transform: `scale(${0.92 + 0.08 * s})`, textShadow: shadow }}>
+        <div style={{ fontFamily: MONO, fontSize: 30, letterSpacing: 6, color: C.key }}>CAPITAL MAP SPECIAL</div>
+        <div style={{ marginTop: 6, fontSize: size, lineHeight: 0.98, letterSpacing: -2 }}>{title}</div>
+      </div>
+    );
+  }
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 34, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#FFFFFF", opacity: Math.min(1, s * 1.4) * out, transform: `scale(${0.92 + 0.08 * s})`, textShadow: shadow }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 22, lineHeight: 1 }}>
+        <span style={{ fontSize: 62, letterSpacing: -1 }}>THE LAST</span>
+        <span style={{ fontSize: 132, color: C.key, letterSpacing: -6 }}>{series[1]}</span>
+        <span style={{ fontSize: 62, letterSpacing: -1 }}>{series[2]}</span>
+      </div>
+      <div style={{ marginTop: 2, fontSize: 62, letterSpacing: -1, lineHeight: 1 }}>IN VENTURE</div>
+    </div>
+  );
+};
+
 const Intro: React.FC<{ ep: RoundupEp }> = ({ ep }) => {
   const s = usePop(4);
   return (
     <div style={{ position: "absolute", left: 70, right: 70, top: 1130, fontFamily: FONT, color: C.text, opacity: s, transform: `translateY(${(1 - s) * 50}px)` }}>
-      <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 32, letterSpacing: 5, color: C.money }}>LAST 24 HOURS IN VENTURE</div>
+      <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 32, letterSpacing: 5, color: C.money }}>{ep.mode === "week" ? "THIS WEEK" : ep.mode === "special" ? "THE ROUNDS BEHIND IT" : "TODAY"}</div>
       <div style={{ marginTop: 18, fontWeight: 900, fontSize: 96, lineHeight: 1, letterSpacing: -2 }}>{ep.deals.length} rounds. {total(ep)}.</div>
       <div style={{ marginTop: 22, fontFamily: MONO, fontSize: 30, color: C.muted, letterSpacing: 2 }}>{ep.date.toUpperCase()} · US + EUROPE</div>
     </div>
@@ -151,11 +185,11 @@ const DealCard: React.FC<{ ep: RoundupEp; n: number }> = ({ ep, n }) => {
 const Outro: React.FC<{ ep: RoundupEp }> = ({ ep }) => {
   const s = usePop(4);
   return (
-    <div style={{ position: "absolute", left: 70, right: 70, top: 1080, fontFamily: FONT, color: C.text, opacity: s }}>
+    <div style={{ position: "absolute", left: 70, right: 70, top: ep.deals.length > 7 ? 1010 : 1080, fontFamily: FONT, color: C.text, opacity: s }}>
       <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 5, color: C.money }}>TODAY'S BOARD</div>
-      <div style={{ marginTop: 16, display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ marginTop: 16, display: "flex", flexDirection: "column", gap: ep.deals.length > 7 ? 6 : 12 }}>
         {ep.deals.map((d) => (
-          <div key={d.company} style={{ display: "flex", justifyContent: "space-between", fontSize: 40, fontWeight: 800, borderBottom: "1px solid rgba(143,166,194,0.2)", paddingBottom: 8 }}>
+          <div key={d.company} style={{ display: "flex", justifyContent: "space-between", fontSize: ep.deals.length > 7 ? 34 : 40, fontWeight: 800, borderBottom: "1px solid rgba(143,166,194,0.2)", paddingBottom: ep.deals.length > 7 ? 5 : 8 }}>
             <span>{d.company}</span>
             <span style={{ color: C.money }}>{d.amount} <span style={{ color: C.muted, fontWeight: 600, fontSize: 30 }}>{d.round}</span></span>
           </div>

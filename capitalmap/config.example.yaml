@@ -3,7 +3,7 @@ work_dir: ./data
 
 writer:
   model: claude-opus-5-5
-  target_drafts: 2            # drafts in the morning issue: the best deals that pass every check, one per slot
+  target_drafts: 1            # single-deal drafts in the morning issue (the 24h reel is the main post); one per slot
   lookback_hours: 30          # first window; widens to the values below if fewer than target_drafts pass
   widen_lookback_hours: [30, 54, 78]
   regions: [US, EU]
@@ -29,7 +29,7 @@ posting:
   mode: draft                  # draft = lands in Postiz for you to release. Keep it that way.
   timezone: America/New_York
   slots: ["08:30", "12:30"]   # ET: US morning / EU afternoon, and US lunch / EU evening
-  roundup_slots: ["17:30"]    # ET: the "Last 24 hours in venture" reel, US end of day
+  roundup_slots: ["17:30"]    # ET: the daily reel (24 hours; Sun = last 7 days, Wed = themed special), same time every day
   carousels: true             # each approved deal also posts 4 slides to Instagram, Facebook and X
   carousel_slots: ["10:30", "15:30"]
   disclosure: ""

@@ -5,8 +5,8 @@ YouTube Shorts, Instagram Reels, TikTok, X and Facebook. SF, US and European rou
 original graphics, no borrowed footage.
 
 ```
-feeds + news search + fund portfolios  >  Claude picks and writes the best 2 deals  >  GitHub issue
-  >  you comment "approve 1 2"  >  ElevenLabs narration  >  Remotion render  >  Postiz schedules both slots
+feeds + news search + fund portfolios  >  Claude picks and writes the best deal + the daily 24h reel  >  GitHub issue
+  >  you comment "approve 1 2"  >  ElevenLabs narration  >  Remotion render  >  Postiz schedules both
 ```
 
 Everything runs on GitHub Actions and Postiz Cloud. The only manual step is the approve comment on the daily issue.

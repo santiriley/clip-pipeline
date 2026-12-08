@@ -1,4 +1,5 @@
-"""The daily "Last 24 hours in venture" reel: every notable US/European round from the last day on one globe.
+"""The daily "Last 24 hours in venture" reel, the account's main post: 8-10 US/European rounds from the last day on
+one globe, same cover and same time every day (the format that carries motionmedialabs' geopolitics account).
 
 Drafted with the morning drafts, listed on the same GitHub issue as the last number, made by the same approve step.
 Facts come from the articles themselves (fetched in full where open); every amount must be quoted from them.
@@ -14,8 +15,10 @@ from .write import META, STYLE, CityRef, _client
 
 # The deal format's voice and accuracy rules, without its one-deal structure and example script.
 VOICE = STYLE.split("Structure,")[0] + "Sound like" + STYLE.split("Sound like", 1)[1].split("The bar:")[0]
-MIN_DEALS = 4
-MAX_DEALS = 6
+MIN_DEALS = 5
+TARGET_DEALS = 8
+MAX_DEALS = 10
+POOL = 26  # stories handed to the writer
 
 
 class RoundupDeal(BaseModel):
@@ -23,28 +26,36 @@ class RoundupDeal(BaseModel):
     company: str
     what: str = Field(description="What the company does, under 8 words")
     city: CityRef
+    country_code: str = Field(description="ISO 3166 alpha-2 code of the company's country, e.g. 'US', 'GB', 'DE'")
     amount_display: str = Field(description="e.g. '$40M', '€12M'")
     amount_usd_millions: float = Field(description="USD millions if the source gives USD, else 0")
     round: str = Field(description="e.g. 'Series B', 'Seed'")
     lead: str = Field(description="Lead investor, or empty if not stated")
     amount_evidence: str = Field(description="Exact quote from that deal's text stating the amount")
-    narration: str = Field(description="What the narrator says over this deal: 20 to 32 words")
+    narration: str = Field(description="What the narrator says over this deal: 14 to 22 words")
 
 
 class RoundupDraft(BaseModel):
     usable: bool = Field(description=f"False if fewer than {MIN_DEALS} solid, distinct US/European rounds are in the list")
     skip_reason: str
-    intro: str = Field(description="Opening line, under 22 words: the total or the striking pattern of the day")
-    deals: list[RoundupDeal] = Field(description=f"{MIN_DEALS} to {MAX_DEALS} deals, biggest or most interesting first")
-    outro: str = Field(description="Closing line, 18 to 30 words: the pattern across the day as a market thesis, ending in a question")
+    intro: str = Field(description="Opening line, under 18 words: the striking pattern or total of the day, as a hook")
+    deals: list[RoundupDeal] = Field(description=f"{TARGET_DEALS} to {MAX_DEALS} deals when the list has them (at least "
+                                     f"{MIN_DEALS}), the one a non-investor would care about most first")
+    outro: str = Field(description="Closing line, 15 to 28 words: the pattern across the day as a market thesis, ending in a short question")
     title_note: str = Field(description="UPPERCASE kicker under 32 chars, e.g. '$1.2B ACROSS 6 ROUNDS'")
+    theme_title: str = Field(default="", description="Special episodes only: the theme as a 2-4 word UPPERCASE title, "
+                             "e.g. 'THE AI BUBBLE', 'EUROPE'S DEFENSE RUSH'. Empty otherwise.")
 
 
 ROUNDUP_RULES = """
-This is the daily "Last 24 hours in venture" reel: one globe, one pin per deal, about 65 seconds, 180 to 210 words in
-total (intro + every deal line + outro). The narrator reads ~2.8 words a second.
+This is the daily "Last 24 hours in venture" reel, the account's flagship: one globe, one pin per deal, 70 to 90
+seconds, 200 to 250 words in total (intro + every deal line + outro). The narrator reads ~2.8 words a second.
+Aim for 8 to 10 deals: the bundle is the point, every viewer should find one deal that hits them.
 - Only companies based in the US or Europe. No fund closes, acquisitions, layoffs or IPOs. One entry per company.
-- Each deal line: who, what they do, how much, which round, who led, and one sharp detail. Plain words.
+- Order for a mainstream audience: defense, AI people use or worry about, consumer brands, famous investors and
+  big jumps first; B2B infrastructure later.
+- Each deal line, staccato: who, what they do in plain words, how much, which round, who led, plus one sharp detail
+  if there's room. No filler between deals ("next up", "meanwhile").
 - The intro names the day's pattern or total, not "here are today's deals". The outro is a market thesis that ends in
   a question for the comments. Never a verdict on a company, round or price.
 - Every amount must be quoted exactly from that deal's own text (amount_evidence). If a deal's text doesn't state it,
@@ -52,10 +63,38 @@ total (intro + every deal line + outro). The narrator reads ~2.8 words a second.
 """
 
 
+WEEK_RULES = """
+Today is the Sunday edition, "The last 7 days in venture": the week's 8 to 10 biggest or most talked-about US and
+European rounds from the list below, not just today's. Same length and rules. The intro names the week's pattern.
+"""
+
+SPECIAL_RULES = """
+Today is the weekly special: find the single strongest theme in this week's rounds that a non-investor cares about
+(AI spending, defense, a country's breakout, robots, a famous investor's spree...) and build the episode around it.
+Give it a 2-4 word UPPERCASE theme_title with stakes ("THE AI BUBBLE", "EUROPE'S DEFENSE RUSH", "THE ROBOT GOLD
+RUSH"). Pick 5 to 8 rounds from the list that genuinely fit the theme, biggest first. The intro states the stakes, the
+outro the thesis and a question. Every fact still comes from the deals' own texts. If no theme has 5 real rounds
+behind it, set usable to false.
+"""
+
+MODES = {  # mode: (window hours, extra rules, on-screen title)
+    "daily": (26, "", "THE LAST 24 HOURS IN VENTURE"),
+    "week": (7 * 24, WEEK_RULES, "THE LAST 7 DAYS IN VENTURE"),
+    "special": (7 * 24, SPECIAL_RULES, ""),
+}
+
+
+def mode_for(day: datetime) -> str:
+    """Sunday is the 7-day recap, Wednesday the themed special, every other day the 24-hour reel."""
+    return {6: "week", 2: "special"}.get(day.weekday(), "daily")
+
+
 def window(cfg, hours=26) -> list[dict]:
+    """Funding stories from the last `hours`. Unlike the single-deal videos (tier 1-2 only, a full open article each),
+    the roundup also takes tier 3 outlets and press wires, because each deal is one line whose amount must still be
+    quoted from its own text."""
     since = datetime.now(timezone.utc) - timedelta(hours=hours)
-    max_tier = cfg.get("writer", {}).get("max_tier", 2)
-    return [i for i in load_inbox(cfg) if not i.get("lead_from") and i.get("tier", 3) <= max_tier
+    return [i for i in load_inbox(cfg) if not i.get("lead_from") and i.get("tier", 3) <= 3
             and datetime.fromisoformat(i["published"]) > since]
 
 
@@ -76,23 +115,37 @@ def save(cfg, ep: dict, review: dict) -> None:
     j, md = paths(cfg, ep["id"])
     j.write_text(json.dumps({"episode": ep, "review": review}, indent=2))
     words = sum(len(s["narration"].split()) for s in ep["scenes"])
-    lines = [f"# Last 24 hours in venture: {ep['date']}", "", f"Status: **{review['status']}** · {words} words", ""]
+    lines = [f"# {nice(ep.get('title') or 'The last 24 hours in venture')}: {ep['date']}", "", f"Status: **{review['status']}** · {words} words", ""]
     for s in ep["scenes"]:
         lines.append(f"**{s['kind'].upper()}:** {s['narration']}  ")
     md.write_text("\n".join(lines) + "\n")
 
 
-def draft(cfg, log=print) -> dict | None:
-    pool = window(cfg)
-    if len(pool) < MIN_DEALS:
+def draft(cfg, log=print, mode: str | None = None) -> dict | None:
+    """Today's episode; a Sunday recap or Wednesday special that can't be built falls back to the 24-hour reel."""
+    mode = mode or mode_for(datetime.now())
+    ep = _draft(cfg, log, mode)
+    if ep is None and mode != "daily":
+        log(f"  roundup: no {mode} episode, falling back to the 24-hour reel")
+        ep = _draft(cfg, log, "daily")
+    return ep
+
+
+def _draft(cfg, log, mode: str) -> dict | None:
+    hours, extra, title = MODES[mode]
+    pool = window(cfg, hours)
+    if mode == "daily" and len(pool) < TARGET_DEALS * 2:
         pool = window(cfg, 40)
+    if mode != "daily":  # a week of stories: the better outlets first
+        pool = [i for i in pool if i.get("tier", 3) <= 2] or pool
     if len(pool) < MIN_DEALS:
         log(f"  roundup: only {len(pool)} stories in the window, no reel today")
         return None
-    pool = sorted(pool, key=lambda i: (i.get("tier", 3), i["published"]))[:14]
+    size = POOL if mode == "daily" else 40
+    pool = sorted(pool, key=lambda i: (i.get("tier", 3), -datetime.fromisoformat(i["published"]).timestamp()))[:size]
     blocks = []
     for i in pool:
-        text = "" if LOCKED.search(i["url"]) else article_text(cfg, i["url"], limit=3500)
+        text = "" if LOCKED.search(i["url"]) else article_text(cfg, i["url"], limit=2400 if mode == "daily" else 1500)
         if text.startswith("[could not fetch"):
             text = ""
         blocks.append(f"ID {i['id']} | {i['source']} | {i['published'][:10]}\nHEADLINE: {i['title']}\n"
@@ -101,8 +154,8 @@ def draft(cfg, log=print) -> dict | None:
         model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
         max_tokens=12000,
         output_config={"effort": "high"},
-        system=VOICE + "\n" + ROUNDUP_RULES,
-        messages=[{"role": "user", "content": "Write today's roundup from these stories.\n\n" + "\n\n---\n\n".join(blocks)}],
+        system=VOICE + "\n" + ROUNDUP_RULES + extra,
+        messages=[{"role": "user", "content": "Write today's episode from these stories.\n\n" + "\n\n---\n\n".join(blocks)}],
         output_format=RoundupDraft,
     )
     d = msg.parsed_output
@@ -127,7 +180,11 @@ def draft(cfg, log=print) -> dict | None:
         seen.add(x.company.lower())
         deals.append({"company": x.company, "what": x.what, "amount": x.amount_display, "amountValue": x.amount_usd_millions,
                       "round": x.round, "lead": x.lead, "source": src[0]["source"], "url": src[0]["url"],
+                      "country": x.country_code.upper()[:2],
                       "city": {"name": x.city.name, "lat": ll[0], "lon": ll[1]}, "narration": x.narration})
+    if mode == "special" and not d.theme_title.strip():
+        log("  roundup: special has no theme title, no reel today")
+        return None
     if len(deals) < MIN_DEALS or META.search(d.intro + " " + d.outro):
         log(f"  roundup: only {len(deals)} deals survived the checks, no reel today")
         return None
@@ -137,20 +194,42 @@ def draft(cfg, log=print) -> dict | None:
         "format": "roundup",
         "date": f"{today:%b} {today.day}, {today.year}",
         "kicker": d.title_note.upper()[:32],
+        "mode": mode,
+        "title": title or d.theme_title.strip().upper()[:32],
         "deals": [{k: v for k, v in x.items() if k != "narration"} for x in deals],
         "scenes": [{"kind": "intro", "narration": d.intro}]
         + [{"kind": "deal", "deal": n, "narration": x["narration"]} for n, x in enumerate(deals)]
         + [{"kind": "outro", "narration": d.outro}],
     }
     save(cfg, ep, {"status": "draft", "amount_evidence": {x.company: x.amount_evidence for x in d.deals}})
-    log(f"  roundup drafted: {len(deals)} deals")
+    log(f"  roundup ({mode}) drafted: {len(deals)} deals")
     return ep
 
 
+def nice(title: str) -> str:
+    """'EUROPE'S DEFENSE RUSH' -> "Europe's Defense Rush" (str.title() would give "Europe'S")."""
+    return " ".join(w.capitalize() for w in title.lower().split())
+
+
+def flag(code: str) -> str:
+    code = (code or "").upper()
+    if code == "UK":
+        code = "GB"
+    return "".join(chr(0x1F1E6 + ord(c) - 65) for c in code) if len(code) == 2 and code.isalpha() else "🌍"
+
+
 def caption(cfg, ep: dict) -> str:
-    lines = [f"Last 24 hours in venture · {ep['date']}", ""]
+    """motionmedialabs-style: what the format is, one flag bullet per deal, the closing question. No hashtags."""
+    secs = round(sum(len(s["narration"].split()) for s in ep["scenes"]) / 2.8 / 10) * 10
+    mode = ep.get("mode", "daily")
+    head = {"daily": "Breaking down the last 24 hours in venture", "week": "Breaking down the last 7 days in venture"}.get(
+        mode, f"{nice(ep.get('title', ''))}: the rounds behind it")
+    lines = [f"{head} in {secs} seconds 🌍", ""]
     for x in ep["deals"]:
         lead = f", led by {x['lead']}" if x["lead"] else ""
-        lines.append(f"{x['company']}: {x['amount']} {x['round']}{lead} ({x['source'].split(' (')[0]})")
-    tags = " ".join(cfg["posting"].get("hashtags", []))
-    return "\n".join(lines) + f"\n\n{ep['scenes'][-1]['narration']}\n\nNot investment advice. AI voice.\n\n{tags}"
+        lines.append(f"{flag(x.get('country', ''))} {x['company']} ({x['what']}) raised {x['amount']} {x['round']}{lead}")
+    outro = ep["scenes"][-1]["narration"]
+    q = re.findall(r"[^.!?]*\?", outro)
+    sources = sorted({x["source"].split(" (")[0] for x in ep["deals"]})
+    return ("\n".join(lines) + (f"\n\n{q[-1].strip()}" if q else "")
+            + f"\n\nSources: {', '.join(sources)}. Not investment advice. AI voice.")
