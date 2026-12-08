@@ -29,6 +29,9 @@ posting:
   mode: draft                  # draft = lands in Postiz for you to release. Keep it that way.
   timezone: America/New_York
   slots: ["08:30", "12:30"]   # ET: US morning / EU afternoon, and US lunch / EU evening
+  roundup_slots: ["17:30"]    # ET: the "Last 24 hours in venture" reel, US end of day
+  carousels: true             # each approved deal also posts 4 slides to Instagram, Facebook and X
+  carousel_slots: ["10:30", "15:30"]
   disclosure: ""
   hashtags: ["#venturecapital", "#startups", "#funding", "#tech"]
   platforms:
