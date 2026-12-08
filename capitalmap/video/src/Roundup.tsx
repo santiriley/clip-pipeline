@@ -130,22 +130,24 @@ const Title: React.FC<{ title: string }> = ({ title }) => {
   const series = /^THE LAST (\d+) (\w+) IN VENTURE$/.exec(title);
   if (!series) {
     // A special: its theme, big, with a small series label above it.
-    const size = title.length > 16 ? 80 : 104; // two lines at 80 still end above the captions (top 250)
+    // One line at up to 96px if it fits the width (~0.62em per capital), else two lines at 72px: either way the
+    // title ends above the captions line (top 250).
+    const size = title.length * 0.62 * 96 <= 960 ? 96 : 72;
     return (
-      <div style={{ position: "absolute", left: 50, right: 50, top: 34, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#FFFFFF", opacity: Math.min(1, s * 1.4) * out, transform: `scale(${0.92 + 0.08 * s})`, textShadow: shadow }}>
+      <div style={{ position: "absolute", left: 50, right: 50, top: 24, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#FFFFFF", opacity: Math.min(1, s * 1.4) * out, transform: `scale(${0.92 + 0.08 * s})`, textShadow: shadow }}>
         <div style={{ fontFamily: MONO, fontSize: 30, letterSpacing: 6, color: C.money }}>CAPITAL MAP SPECIAL</div>
         <div style={{ marginTop: 6, fontSize: size, lineHeight: 0.98, letterSpacing: -2 }}>{title}</div>
       </div>
     );
   }
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 34, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#FFFFFF", opacity: Math.min(1, s * 1.4) * out, transform: `scale(${0.92 + 0.08 * s})`, textShadow: shadow }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 24, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#FFFFFF", opacity: Math.min(1, s * 1.4) * out, transform: `scale(${0.92 + 0.08 * s})`, textShadow: shadow }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 22, lineHeight: 1 }}>
-        <span style={{ fontSize: 62, letterSpacing: -1 }}>THE LAST</span>
-        <span style={{ fontSize: 132, color: C.money, letterSpacing: -6 }}>{series[1]}</span>
-        <span style={{ fontSize: 62, letterSpacing: -1 }}>{series[2]}</span>
+        <span style={{ fontSize: 58, letterSpacing: -1 }}>THE LAST</span>
+        <span style={{ fontSize: 116, color: C.money, letterSpacing: -5 }}>{series[1]}</span>
+        <span style={{ fontSize: 58, letterSpacing: -1 }}>{series[2]}</span>
       </div>
-      <div style={{ marginTop: 2, fontSize: 62, letterSpacing: -1, lineHeight: 1 }}>IN VENTURE</div>
+      <div style={{ marginTop: 0, fontSize: 58, letterSpacing: -1, lineHeight: 1 }}>IN VENTURE</div>
     </div>
   );
 };
