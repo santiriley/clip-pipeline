@@ -7,8 +7,10 @@ Postiz's public API allows 30 requests an hour (shared with uploads and scheduli
 small budget and refreshes posts by age: new ones daily, older ones less often. Needs POSTIZ_API_KEY.
 """
 import argparse
+import html
 import json
 import os
+import re
 import sys
 import time
 from collections import defaultdict
@@ -18,10 +20,18 @@ from pathlib import Path
 import requests
 
 FIRST_DAY = "2026-12-04"  # first Capital Map posts
-PLATFORMS = {"youtube": "YT", "instagram": "IG", "instagram-standalone": "IG", "tiktok": "TT", "x": "X",
+PLATFORMS = {"youtube": "YT", "instagram": "IG", "instagram-standalone": "IG", "tiktok": "TT", "tiktok-business": "TT", "x": "X",
              "facebook": "FB", "linkedin-page": "LI", "threads": "TH"}
 ORDER = ["YT", "IG", "TT", "X", "FB", "LI", "TH"]
 VIEW_LABELS = ("views", "video views", "plays", "impressions", "reach")  # first match wins
+
+
+def clean_title(content: str) -> str:
+    """First line of a caption, without HTML or the trailing 'Source: ...'."""
+    text = html.unescape(re.sub(r"</p>|<br\s*/?>", "\n", content or ""))
+    text = re.sub(r"<[^>]+>", "", text)
+    first = next((line.strip() for line in text.splitlines() if line.strip()), "")
+    return re.split(r"\s+Source:", first)[0][:90]
 
 
 def now() -> datetime:
@@ -123,8 +133,7 @@ def update(state: Path, budget: int, log=print) -> None:
             "publishDate": p.get("publishDate"),
             "state": p.get("state"),
             "url": p.get("releaseURL") or rec.get("url", ""),
-            "group": p.get("group") or rec.get("group", ""),
-            "title": (p.get("content") or "").strip().splitlines()[0][:90] if p.get("content") else rec.get("title", ""),
+            "title": clean_title(p.get("content", "")) or rec.get("title", ""),
             "deleted": False,
         })
     seen = {p["id"] for p in listed.get("posts", [])} if isinstance(listed, dict) else set()
@@ -171,7 +180,8 @@ def report(state: Path, out: Path, tz: str = "America/Costa_Rica") -> None:
     zone = ZoneInfo(tz)
     groups = defaultdict(list)
     for p in posts:
-        key = p.get("group") or f"{p['publishDate'][:13]}|{p.get('title', '')[:40]}"
+        # Postiz gives each channel's copy its own group, so one video = same minute + same first line
+        key = f"{p['publishDate'][:16]}|{p.get('title', '')[:40]}"
         groups[key].append(p)
     rows, by_platform = [], defaultdict(int)
     for g in groups.values():
@@ -180,7 +190,8 @@ def report(state: Path, out: Path, tz: str = "America/Costa_Rica") -> None:
         total = sum(v for v in cells.values() if v)
         for k, v in cells.items():
             by_platform[k] += v or 0
-        rows.append((first["publishDate"], first.get("title", ""), cells, total, g))
+        if any(p.get("state") == "PUBLISHED" for p in g):
+            rows.append((first["publishDate"], first.get("title", ""), cells, total, g))
     rows.sort(key=lambda r: r[0], reverse=True)
     cols = [c for c in ORDER if any(c in r[2] for r in rows)]
     stamp = now().astimezone(zone).strftime("%b %d, %I:%M %p")
@@ -194,7 +205,7 @@ def report(state: Path, out: Path, tz: str = "America/Costa_Rica") -> None:
         d = _dt(when).astimezone(zone).strftime("%b %d")
         url = next((p["url"] for p in g if p["platform"] == "YT" and p.get("url")), "") or \
             next((p["url"] for p in g if p.get("url")), "")
-        name = title.replace("|", "/")[:48]
+        name = title.replace("|", "/")[:48] + ("" if {"YT", "TT"} & set(cells) else " (slides)")
         name = f"[{name}]({url})" if url else name
         lines.append(f"| {d} | {name} | " + " | ".join(_fmt(cells.get(c)) if c in cells else " " for c in cols)
                      + f" | **{_fmt(total)}** |")
