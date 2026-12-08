@@ -187,7 +187,8 @@ def report(state: Path, out: Path, tz: str = "America/Costa_Rica") -> None:
     for g in groups.values():
         first = min(g, key=lambda p: p["publishDate"])
         cells = {p["platform"]: p.get("views") for p in g}
-        total = sum(v for v in cells.values() if v)
+        read = [v for v in cells.values() if v is not None]
+        total = sum(read) if read else None
         for k, v in cells.items():
             by_platform[k] += v or 0
         if any(p.get("state") == "PUBLISHED" for p in g):
