@@ -256,7 +256,9 @@ def news_search(cfg, query: str, n: int = 12) -> list[dict]:
         link = e.get("link", "")
         q = parse_qs(urlparse(link).query)
         link = unquote(q["url"][0]) if "url" in q else link
-        out.append({"title": _clean(e.get("title", "")), "url": link})
+        t = e.get("published_parsed")
+        out.append({"title": _clean(e.get("title", "")), "url": link, "summary": _clean(e.get("summary", ""))[:1500],
+                    "published": datetime(*t[:6], tzinfo=timezone.utc).isoformat() if t else ""})
     return out
 
 

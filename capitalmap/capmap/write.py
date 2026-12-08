@@ -209,6 +209,11 @@ def write_one(cfg, item: dict, log=print) -> dict | None:
             f"{item['source']}, {len(extra)} others)")
         return None
     others = "".join(f"\n\nALSO REPORTED BY {e['source']} ({e['url']}):\n{e['text']}" for e in extra)
+    from .portfolio import in_portfolios
+    funds_listing = in_portfolios(cfg, item.get("company", ""))
+    if funds_listing:
+        others += ("\n\nPORTFOLIO CHECK: " + item.get("company", "") + " is listed on the public portfolio page of: "
+                   + ", ".join(funds_listing) + ". Supporting context only: it confirms a relationship, not this round.")
     paywall_note = "This outlet is partly paywalled; if the body looks cut off, rely on what is there and flag gaps." if item.get("paywall") != "none" else ""
     messages = [{"role": "user", "content": (
         f"Write a Capital Map episode for this story. {paywall_note}\n\n"

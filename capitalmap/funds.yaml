@@ -1,0 +1,37 @@
+# Top funds whose public portfolio pages Capital Map snapshots every morning (capmap/portfolio.py).
+# New names since the last snapshot become deal leads (searched for a funding story from a tier 1-2 outlet), and a
+# picked company that appears on a fund's page gets that fact passed to the writer as an investor check.
+# type: html = every outbound company link on the page; yc = Y Combinator's public company directory (JSON).
+# Run `python -m capmap check-funds` to see which pages answer and how many companies each lists.
+# LatAm funds are tracked, but the writer still only drafts US- and Europe-based companies.
+funds:
+  # --- US ---
+  - {name: Andreessen Horowitz, url: "https://a16z.com/portfolio/", region: US}
+  - {name: Y Combinator, url: "https://yc-oss.github.io/api/companies/all.json", type: yc, region: US}
+  - {name: Sequoia Capital, url: "https://sequoiacap.com/our-companies/", region: US}
+  - {name: Accel, url: "https://www.accel.com/relationships", region: US/EU}
+  - {name: Lightspeed, url: "https://lsvp.com/portfolio/", region: US}
+  - {name: General Catalyst, url: "https://www.generalcatalyst.com/portfolio", region: US}
+  - {name: Kleiner Perkins, url: "https://www.kleinerperkins.com/partnerships/", region: US}
+  - {name: Greylock, url: "https://greylock.com/portfolio/", region: US}
+  - {name: Founders Fund, url: "https://foundersfund.com/portfolio/", region: US}
+  - {name: Khosla Ventures, url: "https://www.khoslaventures.com/portfolio", region: US}
+  - {name: Bessemer Venture Partners, url: "https://www.bvp.com/companies", region: US}
+  - {name: IVP, url: "https://www.ivp.com/portfolio/", region: US}
+  - {name: Thrive Capital, url: "https://thrivecap.com/companies", region: US}
+  - {name: First Round, url: "https://www.firstround.com/companies", region: US}
+  - {name: Redpoint, url: "https://www.redpoint.com/companies/", region: US}
+  - {name: Insight Partners, url: "https://www.insightpartners.com/portfolio/", region: US}
+  # --- Europe ---
+  - {name: Index Ventures, url: "https://www.indexventures.com/companies/", region: EU}
+  - {name: Balderton, url: "https://www.balderton.com/portfolio/", region: EU}
+  - {name: Atomico, url: "https://atomico.com/portfolio", region: EU}
+  - {name: Northzone, url: "https://northzone.com/portfolio/", region: EU}
+  - {name: Creandum, url: "https://creandum.com/portfolio/", region: EU}
+  - {name: Lakestar, url: "https://www.lakestar.com/portfolio", region: EU}
+  - {name: Point Nine, url: "https://www.pointnine.com/portfolio", region: EU}
+  - {name: LocalGlobe, url: "https://localglobe.vc/portfolio/", region: EU}
+  # --- LatAm ---
+  - {name: Kaszek, url: "https://www.kaszek.com/portfolio", region: LatAm}
+  - {name: Monashees, url: "https://www.monashees.com/portfolio", region: LatAm}
+  - {name: QED Investors, url: "https://www.qedinvestors.com/portfolio", region: US/LatAm}
