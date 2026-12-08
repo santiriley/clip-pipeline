@@ -1,38 +1,44 @@
-# Top funds whose public portfolio pages Capital Map snapshots every morning (capmap/portfolio.py).
-# New names since the last snapshot become deal leads (searched for a funding story from a tier 1-2 outlet), and a
-# picked company that appears on a fund's page gets that fact passed to the writer as an investor check.
-# type: html (default) = company links on the page; yc = Y Combinator's public company directory (JSON).
-# render: js = open in headless Chromium first (lists built by JavaScript). selector: CSS for company-name elements.
-# Run `python -m capmap check-funds` to see which pages answer and how many companies each lists.
+# Top funds whose public portfolios Capital Map snapshots every morning (capmap/portfolio.py).
+# The companies are a research pool: each day some get a news search, and a 2025-26 funding story from a tier 1-2
+# outlet becomes a fallback lead. A picked company that appears in a fund's list gets that fact passed to the writer.
+# How each list is read:
+#   type: html (default) = company links on the page; selector: CSS for company-name elements (attr: alt reads a
+#     logo's alt text instead of the element's text).
+#   type: regex = the first group of `pattern` over the raw page: a sitemap, a markdown list or a JSON feed
+#     (slug: true turns "isomorphic-labs" into "Isomorphic Labs").
+#   type: yc = Y Combinator's public company directory (JSON).
+#   render: js = open in headless Chromium first (lists built by JavaScript); scrolls: how far to scroll.
+#   A url with {page} is read page by page (up to `pages`) until a page adds nothing new.
+# Run `python -m capmap check-funds` to see which lists answer and how many companies each has (~5 min).
 # LatAm funds are tracked, but the writer still only drafts US- and Europe-based companies.
+# Not tracked: Thrive Capital and Lakestar publish no portfolio list on their sites. First Round shows only featured
+# companies. Monashees depends on Framer class names; if it drops under 5 names the old snapshot is kept.
 funds:
   # --- US ---
-  - {name: Andreessen Horowitz, url: "https://a16z.com/portfolio/", region: US}
+  - {name: Andreessen Horowitz, url: "https://a16z.com/portfolio/", render: js, selector: '[class*="group/card"] img', attr: alt, region: US}
   - {name: Y Combinator, url: "https://yc-oss.github.io/api/companies/all.json", type: yc, region: US}
-  - {name: Sequoia Capital, url: "https://sequoiacap.com/our-companies/", region: US}
-  - {name: Accel, url: "https://www.accel.com/relationships", region: US/EU}
-  - {name: Lightspeed, url: "https://lsvp.com/portfolio/", region: US}
-  - {name: General Catalyst, url: "https://www.generalcatalyst.com/portfolio", region: US}
-  - {name: Kleiner Perkins, url: "https://www.kleinerperkins.com/partnerships/", region: US}
-  - {name: Greylock, url: "https://greylock.com/portfolio/", region: US}
-  - {name: Founders Fund, url: "https://foundersfund.com/portfolio/", region: US}
-  - {name: Khosla Ventures, url: "https://www.khoslaventures.com/portfolio", region: US}
-  - {name: Bessemer Venture Partners, url: "https://www.bvp.com/companies", region: US}
-  - {name: IVP, url: "https://www.ivp.com/portfolio/", region: US}
-  - {name: Thrive Capital, url: "https://thrivecap.com/companies", region: US}
-  - {name: First Round, url: "https://www.firstround.com/companies", region: US}
-  - {name: Redpoint, url: "https://www.redpoint.com/companies/", region: US}
-  - {name: Insight Partners, url: "https://www.insightpartners.com/portfolio/", region: US}
+  - {name: Sequoia Capital, url: "https://sequoiacap.com/sitemap.xml", type: regex, pattern: 'sequoiacap\.com/companies/([^</]+)/?</loc>', slug: true, region: US}
+  - {name: Accel, url: "https://www.accel.com/sitemap.xml", type: regex, pattern: 'accel\.com/companies/([^</]+)/?</loc>', slug: true, region: US/EU}
+  - {name: Lightspeed, url: "https://www.lsvp.com/companies.md", type: regex, pattern: '(?m)^- \[([^\]]+)\]\(https://www\.lsvp\.com/companies/', region: US}
+  - {name: General Catalyst, url: "https://www.generalcatalyst.com/sitemap.xml", type: regex, pattern: 'generalcatalyst\.com/companies/([^</]+)/?</loc>', slug: true, region: US}
+  - {name: Kleiner Perkins, url: "https://www.kleinerperkins.com/company-sitemap.xml", type: regex, pattern: 'kleinerperkins\.com/company/([^</]+)/?</loc>', slug: true, region: US}
+  - {name: Greylock, url: "https://greylock.com/portfolio-sitemap.xml", type: regex, pattern: 'greylock\.com/portfolio/(?!(?:applications|consumer|cybersecurity|deep-tech|fintech|infrastructure)/)([^</]+)/?</loc>', slug: true, region: US}
+  - {name: Founders Fund, url: "https://foundersfund.com/portfolio/", selector: h2.tile-heading, region: US}
+  - {name: Khosla Ventures, url: "https://www.khoslaventures.com/portfolio", selector: div.back-company-title, region: US}
+  - {name: Bessemer Venture Partners, url: "https://www.bvp.com/sitemap.xml", type: regex, pattern: 'bvp\.com/portfolio/([^</]+)/?</loc>', slug: true, region: US}
+  - {name: IVP, url: "https://www.ivp.com/sitemap.xml", type: regex, pattern: '/portfolio/([^</]+)/?</loc>', slug: true, region: US}
+  - {name: First Round, url: "https://www.firstround.com/companies", selector: div.company-list-card-medium-large__name, region: US}
+  - {name: Redpoint, url: "https://www.redpoint.com/page-data/companies/page-data.json", type: regex, pattern: '"node":\{"title":"((?:[^"\\]|\\.)+)"', region: US}
+  - {name: Insight Partners, url: "https://www.insightpartners.com/wp-json/insight/v1/get-companies?page={page}", type: regex, pattern: '\{\\"id\\":\d+,\\"slug\\":\\"[^\\]*\\",\\"name\\":\\"(.*?)\\"', pages: 100, region: US}
   # --- Europe ---
-  - {name: Index Ventures, url: "https://www.indexventures.com/companies/", region: EU}
-  - {name: Balderton, url: "https://www.balderton.com/portfolio/", region: EU}
-  - {name: Atomico, url: "https://atomico.com/portfolio", region: EU}
-  - {name: Northzone, url: "https://northzone.com/portfolio/", region: EU}
-  - {name: Creandum, url: "https://creandum.com/portfolio/", region: EU}
-  - {name: Lakestar, url: "https://www.lakestar.com/portfolio", region: EU}
-  - {name: Point Nine, url: "https://www.pointnine.com/portfolio", region: EU}
-  - {name: LocalGlobe, url: "https://localglobe.vc/portfolio/", region: EU}
+  - {name: Index Ventures, url: "https://www.indexventures.com/companies/", type: regex, pattern: 'companies__relationships__list__item__link">\s*([^<]+?)\s*<', region: EU}
+  - {name: Balderton, url: "https://www.balderton.com/companies/?_paged={page}", render: js, selector: div.card.company h3, pages: 15, region: EU}
+  - {name: Atomico, url: "https://atomico.com/partners?page={page}", pages: 10, render: js, type: regex, pattern: 'href="/partners/([^"/?#]+)"', slug: true, region: EU}
+  - {name: Northzone, url: "https://northzone.com/sitemap.xml", type: regex, pattern: 'northzone\.com/portfolio/([^</]+)/?</loc>', slug: true, region: EU}
+  - {name: Creandum, url: "https://creandum.com/sitemap.xml", type: regex, pattern: 'creandum\.com/commitments/([^</]+)/?</loc>', slug: true, region: EU}
+  - {name: Point Nine, url: "https://www.pointnine.com/companies?f34b63bd_page={page}", selector: div.company_flex-block.is-name, pages: 20, region: EU}
+  - {name: LocalGlobe, url: "https://www.phoenixcourt.vc/sitemap.xml", type: regex, pattern: 'phoenixcourt\.vc/companies/([^</]+)/?</loc>', slug: true, region: EU}
   # --- LatAm ---
-  - {name: Kaszek, url: "https://www.kaszek.com/portfolio", region: LatAm}
-  - {name: Monashees, url: "https://www.monashees.com/portfolio", region: LatAm}
-  - {name: QED Investors, url: "https://www.qedinvestors.com/portfolio", region: US/LatAm}
+  - {name: Kaszek, url: "https://www.kaszek.com/wp-json/wp/v2/company?per_page=100&page={page}&_fields=title", type: regex, pattern: '"rendered":"((?:[^"\\]|\\.)*)"', region: LatAm}
+  - {name: Monashees, url: "https://www.monashees.com/portfolio", render: js, selector: a.framer-CmkL5 div.framer-1d8zuwr p, scrolls: 12, region: LatAm}
+  - {name: QED Investors, url: "https://www.qedinvestors.com/companies?4afc0179_page={page}", selector: div.grid-companies img, attr: alt, region: US/LatAm}

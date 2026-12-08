@@ -4,6 +4,7 @@ Each morning: snapshot every fund in funds.yaml into data/portfolios/<fund>.json
 newly listed companies into deal leads (a funding story from a tier 1-2 outlet found by news search goes into the
 inbox). The stored snapshots also answer "is this company really in X's portfolio?" for the writer.
 """
+import html
 import json
 import re
 from datetime import datetime, timedelta, timezone
@@ -63,9 +64,42 @@ def _key(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
+def _unescape(name: str) -> str:
+    """Undo JSON (\\u00e9, \\/) and HTML (&amp;) escapes in a name cut out of raw page text."""
+    name = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), name).replace("\\/", "/")
+    return html.unescape(name).strip()
+
+
 def scrape(cfg, fund: dict) -> dict[str, dict]:
-    """{company key: {name, url}} for one fund's portfolio page."""
+    """{company key: {name, url}} for one fund's portfolio. A url with {page} is fetched page by page (up to
+    `pages`, default 50) until a page adds no new company or answers with an error."""
+    if "{page}" not in fund["url"]:
+        return _scrape_one(cfg, fund)
+    out: dict[str, dict] = {}
+    for n in range(1, int(fund.get("pages", 50)) + 1):
+        try:
+            got = _scrape_one(cfg, {**fund, "url": fund["url"].replace("{page}", str(n))})
+        except requests.HTTPError:
+            if n == 1:
+                raise
+            break
+        new = {k: v for k, v in got.items() if k not in out}
+        if not new:
+            break
+        out = {**out, **new}
+    return out
+
+
+def _scrape_one(cfg, fund: dict) -> dict[str, dict]:
     out = {}
+    if fund.get("type") == "regex":  # raw text (sitemap XML, markdown, JSON): a name is the pattern's first group
+        for m in re.finditer(fund["pattern"], _page(cfg, fund)):
+            name = _unescape(m.group(1))
+            if fund.get("slug"):  # a URL slug such as "isomorphic-labs" -> "Isomorphic Labs"
+                name = name.strip("/").replace("-", " ").replace("_", " ").title()
+            if 1 < len(name) <= 40 and not JUNK.match(name):
+                out.setdefault(_key(name), {"name": name, "url": ""})
+        return out
     if fund.get("type") == "yc":
         r = requests.get(fund["url"], headers={"User-Agent": "Mozilla/5.0 " + user_agent(cfg)}, timeout=60)
         r.raise_for_status()
@@ -78,7 +112,8 @@ def scrape(cfg, fund: dict) -> dict[str, dict]:
     home = _domain(fund["url"])
     if fund.get("selector"):  # per-fund CSS selector for company-name elements
         for el in soup.select(fund["selector"]):
-            name = el.get_text(" ", strip=True)
+            # attr: read the name from an attribute (a logo's alt text) instead of the element's text
+            name = (el.get(fund["attr"]) or "").strip() if fund.get("attr") else el.get_text(" ", strip=True)
             if not (1 < len(name) <= 40) or JUNK.match(name):
                 continue
             a = el if el.name == "a" else (el.find_parent("a") or el.find("a"))
