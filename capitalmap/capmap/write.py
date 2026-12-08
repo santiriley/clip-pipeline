@@ -24,10 +24,16 @@ fact, leave it out. Never guess a valuation. "Reportedly" when the source says r
 
 Structure, 180 to 210 words of narration in total. The narrator reads about 2.8 words a second, and the video must
 land between 62 and 78 seconds (TikTok pays only on 60+; longer loses viewers), so stay inside that range:
-1. hook: one or two sentences, under 18 words, that make someone stop scrolling: the surprising number or contrast.
-   The source article's headline is on screen during the hook, so don't repeat it word for word.
-   Lead with the non-obvious angle (what most coverage misses), not a recap, and name a company or investor people
-   already have opinions about when the story involves one (OpenAI, Sequoia, a16z, NVIDIA...).
+1. hook: two to four short, punchy sentences, under 25 words in total, built as a curiosity loop where each line
+   makes the viewer need the next one:
+   a. Lean-in: set the context in a line a non-investor gets at once, through something people already know (a brand,
+      a famous investor, a product they use: OpenAI, a16z, NVIDIA, Ray-Ban...), a pain point, or a surprising number.
+   b. Turn: a contrast word ("But", "Yet", "Except") that sets up the reveal.
+   c. Snapback: the non-obvious angle, in the opposite direction from the lean-in (what most coverage misses).
+   Give a first real payoff (the number or the twist) within about four seconds. Short sentences first; let them get
+   longer later in the script. The source article's headline is on screen during the hook, so don't repeat it word for word.
+   Example shape: "NVIDIA sells the shovels of the AI gold rush. But the fastest-growing shovel company just raised
+   from someone else."
 2. map: who raised, from where, how much, and who wrote the lead checks (the video shows arcs from each investor's city).
    Name one or two notable other investors if the text lists them.
 3. deal: the round terms that matter, what the company actually does in plain language, and one concrete customer
@@ -106,6 +112,9 @@ class Draft(BaseModel):
     investors: list[InvestorOut] = Field(description="Leads first, at most 5 in total")
     kicker: str = Field(description="UPPERCASE label, e.g. 'SERIES B · FINTECH', under 32 characters")
     headline: str = Field(description="On-screen hook card, under 40 characters")
+    hook_text: str = Field(description="Big bold on-screen text for the first seconds: 3 to 6 words, the spoken hook "
+                           "distilled into a question or contrast a non-investor gets, e.g. 'WHY IS A16Z HUNTING AI TEXT?' or "
+                           "'BROKE IN MARCH. $2B NOW.' No company jargon.")
     chart_title: str
     chart_points: list[ChartPointOut]
     chart_footnote: str
@@ -116,6 +125,7 @@ class Draft(BaseModel):
 
 class PickItem(BaseModel):
     id: str
+    appeal: int = Field(default=5, description="1-10: would someone who doesn't work in venture stop scrolling for this?")
     company: str = Field(description="The company that raised, exactly as named in the headline")
     lead_investor: str = Field(default="", description="The lead investor if the headline or summary names one, else empty")
     reason: str
@@ -165,8 +175,13 @@ def pick(cfg, log=print, n=None, lookback=None, leads=False) -> list[dict]:
         system=STYLE,
         messages=[{"role": "user", "content": (
             f"Here are recent funding headlines (id | source | title | summary). Pick up to {n} stories for Capital "
-            "Map, ranked best first (later ones are backups if an earlier one can't be sourced). Only deals by companies based in the US or Europe. Prefer: big or surprising rounds, well-known "
-            "investors, a clear trend, a story that explains well on a map. Skip fund closes, acquisitions, layoffs, "
+            "Map, ranked best first (later ones are backups if an earlier one can't be sourced). Only deals by companies based in the US or Europe. Rank for a mainstream audience, not for "
+            "VCs: would someone who doesn't work in venture stop scrolling? What wins on this account (our own numbers): "
+            "defense and national security, AI that people use or worry about, consumer brands and products people know, "
+            "famous investors or founders (a16z, Sequoia, NVIDIA, OpenAI alumni), wild valuation jumps or comebacks, a "
+            "fight or a controversy. What stalls: B2B infrastructure, developer tools, niche enterprise software, "
+            "unless the number or the twist is extraordinary. Score each pick's appeal from 1 to 10. Then prefer big or "
+            "surprising rounds and a story that explains well on a map. Skip fund closes, acquisitions, layoffs, "
             "and duplicates (the same deal from two outlets: pick the tier 1 outlet, or the free, fuller one). "
             "Every video shows its source on screen, so prefer tier 1. Return ids from the list.\n\n"
             + skip_note + listing)}],
@@ -176,8 +191,11 @@ def pick(cfg, log=print, n=None, lookback=None, leads=False) -> list[dict]:
         log("picker declined; no picks today")
         return []
     by_id = {i["id"]: i for i in pool}
-    chosen = [by_id[p.id] for p in msg.parsed_output.picks if p.id in by_id][:n]
-    for c, p in zip(chosen, msg.parsed_output.picks):
+    ranked = [p for p in msg.parsed_output.picks if p.id in by_id]
+    ranked.sort(key=lambda p: -p.appeal)  # stable: ties keep the picker's order
+    chosen = [by_id[p.id] for p in ranked][:n]
+    for c, p in zip(chosen, ranked):
+        c["appeal"] = p.appeal
         c["pick_reason"] = p.reason
         c["company"] = p.company
         c["lead_investor"] = p.lead_investor
@@ -292,6 +310,7 @@ def assemble(cfg, item: dict, d: Draft, log=print) -> dict | None:
         "date": f"{today:%b} {today.day}, {today.year}",
         "kicker": d.kicker.upper(),
         "headline": d.headline,
+        "hookText": d.hook_text.strip().upper()[:44],
         "company": {"name": d.company_name, "what": d.company_what, "city": company_city, **({"site": d.company_site} if d.company_site else {})},
         "deal": {"amount": d.amount_display, "amountValue": d.amount_usd_millions, "round": d.round,
                  **({"valuation": d.valuation_display} if d.valuation_display else {})},
@@ -307,6 +326,7 @@ def assemble(cfg, item: dict, d: Draft, log=print) -> dict | None:
         "status": "draft",
         "inbox_id": item["id"],
         "pick_reason": item.get("pick_reason", ""),
+        "appeal": item.get("appeal"),
         "amount_evidence": d.amount_evidence,
         "chart_evidence": [p.evidence for p in d.chart_points],
         "facts_to_check": d.facts_to_check + problems,

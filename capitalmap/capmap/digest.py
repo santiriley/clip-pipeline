@@ -67,8 +67,10 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
         out += [
             f"## {n}. {ep['company']['name']}: {terms}",
             f"{ep['company']['what']} · {ep['company']['city']['name']} · led by {leads}",
-            f"Source: [{ep['source']['name']}]({ep['source']['url']}) · {words} words (~{round(words / 2.8)}s)",
+            f"Source: [{ep['source']['name']}]({ep['source']['url']}) · {words} words (~{round(words / 2.8)}s)"
+            + (f" · appeal {rv['appeal']}/10" if rv.get("appeal") else ""),
             "",
+            *([f"> **On screen:** {ep['hookText']}"] if ep.get("hookText") else []),
             f"> **Hook:** {ep['scenes'][0]['narration']}",
             f"> **Take:** {ep['take']}",
             "",
