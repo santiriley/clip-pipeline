@@ -23,7 +23,7 @@ export const C = {
   lead: "#FFC24B", // lead investors
   other: "#7FB2FF", // other investors
   key: "#3DDC97", // caption keywords: the brand green, one accent across the whole video
-  hi: "#F9A8BC", // headline highlight
+  hi: "#7FEBBB", // headline highlight: a lighter brand green so the black headline text stays readable
 };
 
 export const W = 1080;
