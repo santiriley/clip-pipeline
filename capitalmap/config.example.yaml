@@ -15,6 +15,7 @@ voice:
   # Sarah EXAVITQu4vr4xnSDxMaL (American, news), Liam TX3LPaxmHKxFdv7VOQHJ (American, narration).
   voice_id: nPczCjzI2devNBz1zQrb
   model_id: eleven_multilingual_v2
+  speed: 1.12                 # narration pace (ElevenLabs 0.7-1.2; 1.0 felt slow). Writer targets ~2.8 words/s to match.
 
 render:
   # Where the Remotion template lives (relative to this file).

@@ -53,6 +53,8 @@ def narrate(cfg, ep: dict, log=print) -> dict:
             json={
                 "text": s["narration"],
                 "model_id": v.get("model_id", "eleven_multilingual_v2"),
+                # 1.0 is ElevenLabs' default pace; Santi found it slow. Range 0.7-1.2.
+                "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "speed": float(v.get("speed", 1.12))},
                 # Neighbouring scenes as context keeps the read sounding like one take.
                 "previous_text": " ".join(narrations[:i])[-500:] or None,
                 "next_text": " ".join(narrations[i + 1:])[:500] or None,
