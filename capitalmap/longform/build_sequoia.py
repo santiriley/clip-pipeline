@@ -29,6 +29,11 @@ pins = {
     "peakxv": {"name": "Peak XV", "city": city("Bangalore", 12.9716, 77.5946)},
     "ftx": {"name": "FTX", "city": city("Nassau", 25.0443, -77.3504)},
     "london": {"name": "Sequoia Europe", "city": city("London", 51.5072, -0.1276)},
+    "paypal": {"name": "X.com / PayPal", "city": city("Palo Alto", 37.4419, -122.1430)},
+    "webvan": {"name": "Webvan", "city": city("Foster City", 37.5585, -122.2711)},
+    "instagram": {"name": "Instagram", "city": SF},
+    "zoom": {"name": "Zoom", "city": city("San Jose", 37.3382, -121.8863)},
+    "uber": {"name": "Uber", "city": SF},
 }
 cams = {
     "bay": {"center": [-122.2, 37.5], "R": 45000},
@@ -61,10 +66,10 @@ sc("Atari. Apple. Cisco. Oracle. Nvidia. Google. YouTube. Airbnb. WhatsApp. Stri
    cam="bayw", pins=BAY_ALL, year=2026, labels=False,
    panel={"type": "list", "kicker": "BACKED BY SEQUOIA", "items": ["Atari", "Apple", "Cisco", "Oracle", "Nvidia", "Google", "YouTube", "Airbnb", "WhatsApp", "Stripe", "OpenAI"]})
 sc("What most people miss: Sequoia's real skill was never picking one company. It was catching every platform shift, chips, then computers, then networks, then the internet, then phones, now AI, and surviving its own mistakes in between.",
-   panel={"type": "list", "kicker": "EVERY PLATFORM SHIFT", "items": ["Chips", "Computers", "Networks", "The internet", "Phones", "AI"]})
+   labels=False, panel={"type": "list", "kicker": "EVERY PLATFORM SHIFT", "items": ["Chips", "Computers", "Networks", "The internet", "Phones", "AI"]})
 sc("That's the loop. Spot the inflection point. Back the team. Nearly blow it. Do it again.",
-   panel={"type": "list", "kicker": "THE LOOP", "items": ["Spot the inflection point", "Back the team", "Nearly blow it", "Do it again"]})
-sc("So how did one salesman's three-million-dollar fund end up steering the last fifty years of technology? Let's go back to the beginning.",
+   labels=False, panel={"type": "list", "kicker": "THE LOOP", "items": ["Spot the inflection point", "Back the team", "Nearly blow it", "Do it again"]})
+sc("So how did one salesman's three-million-dollar fund end up steering the last fifty years of technology? And why, in November 2026, did it start tearing down half of what it had built? Let's go back to the beginning.",
    cam="space", pins=[], year=1972)
 
 # 1. The salesman
@@ -95,7 +100,7 @@ sc("On paper it was a forty-times return in roughly a year. In hindsight, it's o
    year=1980, panel={"type": "card", "kicker": "IN HINDSIGHT", "big": "40x in a year. Then sold.", "small": "Apple went public in 1980 and kept growing for four decades."})
 sc("It's worth sitting with that for a second. The firm that would become the most famous name in venture capital started its legend by selling too early.",
    dim=0.4)
-sc("The lesson stuck. Sequoia's later history is a story of holding on longer, of staying with companies well past the point where a normal fund would have cashed out. Years later, it would rebuild its entire fund structure around that one idea.",
+sc("The lesson stuck. Sequoia's later history is a story of holding on longer, of staying with companies well past the point where a normal fund would have cashed out. Decades later, it would rebuild its entire fund structure around that one idea.",
    panel={"type": "card", "kicker": "THE LESSON", "big": "Hold on longer.", "small": "Decades later, it would rebuild its funds around this."})
 sc("But first, the internet needed pipes.", cam="bayw")
 
@@ -104,10 +109,18 @@ sc("In the mid-eighties, a husband and wife who ran computer systems at Stanford
    chapter={"n": 3, "title": "Packets at light speed", "year": "1987"}, year=1984, cam="bay", pins=["atari", "apple", "cisco"],
    panel={"type": "duo", "kicker": "CISCO FOUNDERS", "items": [{"name": "Len Bosack", "role": "Stanford computer systems"}, {"name": "Sandy Lerner", "role": "Stanford computer systems"}]})
 sc("That's the shortest arc on this map. It's a few minutes from Sand Hill Road.")
-sc("Sequoia partnered with Cisco in 1987, and Valentine joined the board. He later described the product in the simplest possible terms: it routed a packet of data, quote, at light speed to the right destination.",
-   year=1987, panel={"type": "card", "kicker": "1987", "big": "\"At light speed to the right destination.\"", "small": "Don Valentine on what Cisco did"})
-sc("Cisco went public around 1990. In 2000, it became the first company in the world to reach a five-hundred-billion-dollar market value. The plumbing of the internet had become the most valuable company on the planet.",
-   year=2000, panel={"type": "counter", "from": 0, "to": 500, "prefix": "$", "suffix": "B", "label": "Cisco, 2000: first company worth $500B"})
+sc("Cisco had been turned down by dozens of investors. Valentine said yes. In 1987, Sequoia put in about two million dollars, and Valentine joined the board. He described the product in the simplest possible terms: it routed a packet of data, quote, at light speed to the right destination.",
+   year=1987, panel={"type": "card", "kicker": "1987 · ~$2M FROM SEQUOIA", "big": "\"At light speed to the right destination.\"", "small": "Don Valentine on what Cisco did"})
+sc("But Valentine's money came with Valentine's rules. Almost right away, he brought in a professional chief executive, John Morgridge, who had run a laptop company called GRiD.",
+   panel={"type": "duo", "kicker": "NEW CEO", "items": [{"name": "John Morgridge", "role": "Brought in by Valentine. Formerly ran GRiD."}]})
+sc("The founders and the new boss did not get along. When Lerner first met Morgridge, she reportedly told him: I hear that you're everything that's wrong with Cisco.",
+   panel={"type": "card", "big": "\"I hear that you're everything that's wrong with Cisco.\"", "small": "Sandy Lerner to John Morgridge, as reported"})
+sc("On February 16, 1990, Cisco went public, valued at about two hundred twenty-four million dollars. That same year, the board sided with Morgridge. Lerner was pushed out, and Bosack quit with her. The couple sold their stake for about one hundred seventy million dollars and walked away.",
+   year=1990, panel={"type": "card", "kicker": "FEB 16, 1990 · IPO AT ~$224M", "big": "The founders are out.", "small": "Lerner pushed out, Bosack quits. They sell their stake for about $170M."})
+sc("Ten years later, in 2000, Cisco became the first company in the world worth five hundred billion dollars. The plumbing of the internet had become the most valuable company on the planet, and the people who invented it were long gone.",
+   year=2000, panel={"type": "bars", "title": "CISCO MARKET VALUE", "bars": [{"label": "IPO, 1990", "value": 0.224, "display": "~$224M", "dim": True}, {"label": "2000", "value": 500, "display": "$500B"}], "note": "Square-root scale"})
+sc("This is the uncomfortable side of the loop. Back the team, yes. But at Sequoia, backing the team never meant backing it forever.",
+   dim=0.4)
 sc("That same decade, Sequoia backed Oracle, the database company that would run the back offices of half the world's banks.",
    year=1990, pins=["atari", "apple", "cisco", "oracle"])
 sc("And in 1993, three engineers, Jensen Huang, Chris Malachowsky and Curtis Priem, started a graphics chip company in Sunnyvale with forty thousand dollars in the bank. Sequoia, Sutter Hill Ventures and others put in twenty million dollars.",
@@ -124,23 +137,48 @@ sc("In 1996, leadership passed to two partners: Doug Leone, an engineer-turned-s
    panel={"type": "duo", "kicker": "1996 · NEW LEADERS", "items": [{"name": "Doug Leone", "role": "Engineer turned salesman"}, {"name": "Michael Moritz", "role": "Former Time journalist who covered Apple"}]})
 sc("It was an unusual pair. One read people like a sales manager. The other read companies like a reporter. Together, they would run Sequoia through its biggest expansion.",
    panel={"type": "card", "big": "One read people. One read companies.", "small": "Together they ran Sequoia's biggest expansion."})
-sc("Three years later, in 1999, Sequoia did something few Silicon Valley firms were doing yet: it set up a dedicated fund for Israel. The map was starting to grow.",
+sc("Moritz soon found himself in the middle of one of the strangest fights in Silicon Valley. Sequoia had made the first investment in X.com, an online bank started by a young Elon Musk, and Moritz sat on its board. Down the street, a rival called Confinity had a payments product called PayPal.",
+   year=1999, pins=["cisco", "oracle", "nvidia", "paypal"],
+   panel={"type": "card", "kicker": "1999", "big": "X.com vs. Confinity", "small": "Sequoia made the first investment in X.com. Moritz took the board seat."})
+sc("The two companies were burning cash fighting each other. In early 2000, they merged, fifty-fifty. A few months later, in August, while Musk was away on his honeymoon, the board removed him as CEO.",
+   year=2000, panel={"type": "card", "kicker": "2000", "big": "X.com + Confinity = PayPal", "small": "A 50-50 merger. By August, the board had removed Musk as CEO."})
+sc("In 2002, eBay bought PayPal for one and a half billion dollars. And the people who left PayPal went on to start or fund Tesla, YouTube, LinkedIn and Yelp. Keep the YouTube one in mind.",
+   year=2002, panel={"type": "counter", "from": 0, "to": 1.5, "prefix": "$", "suffix": "B", "decimals": 1, "label": "eBay buys PayPal, 2002"})
+sc("Back in 1999, Sequoia had also done something few Silicon Valley firms were doing yet: it set up a dedicated fund for Israel. The map was starting to grow.",
    year=1999, cam="israel", pins=["israel"])
 
 # 5. The search engine
 sc("Also in 1999, two Stanford students were running a search engine that ranked web pages by how many other pages linked to them.",
-   chapter={"n": 5, "title": "The search engine", "year": "1999"}, cam="bay", pins=["cisco", "oracle", "nvidia", "google"])
+   chapter={"n": 5, "title": "The search engine", "year": "1999"}, cam="bay", pins=["cisco", "oracle", "nvidia", "paypal", "google"])
 sc("Sequoia co-led its Series B, alongside Kleiner Perkins. Sequoia's check: twelve and a half million dollars.",
    panel={"type": "counter", "from": 0, "to": 12.5, "prefix": "$", "suffix": "M", "decimals": 1, "label": "Google, 1999, co-led with Kleiner Perkins"})
 sc("When Google went public in 2004, that stake was worth about four point three billion dollars. Roughly three hundred times the money.",
-   year=2004, panel={"type": "bars", "title": "GOOGLE: IN VS. OUT", "bars": [{"label": "Invested, 1999", "value": 12.5, "display": "$12.5M", "dim": True}, {"label": "Worth at IPO, 2004", "value": 4300, "display": "$4.3B"}], "note": "Bars on a square-root scale"})
+   year=2004, panel={"type": "bars", "title": "GOOGLE: IN VS. OUT", "bars": [{"label": "Invested, 1999", "value": 12.5, "display": "$12.5M", "dim": True}, {"label": "Worth at IPO, 2004", "value": 4300, "display": "$4.3B"}], "note": "Square-root scale"})
 sc("Twenty-five years after selling Apple too early, Sequoia had held on to Google all the way to the public market.",
    panel={"type": "bars", "title": "SELL EARLY VS. HOLD", "bars": [{"label": "Apple, sold 1979", "value": 6, "display": "~$6M", "dim": True}, {"label": "Google, held to 2004", "value": 4300, "display": "~$4.3B"}]})
 sc("The loop had come back around: a new inflection point, the web, and this time Sequoia stayed in.")
+sc("But between that check and that IPO, the whole industry nearly went off a cliff.", year=2000, dim=0.5)
 
-# 6. Going global
+# 6. The crash
+sc("In the late nineties, every startup with a website looked like the next Google. One of the boldest was Webvan, an online grocery store founded in 1996 by Louis Borders, who had co-founded the Borders bookstore chain.",
+   chapter={"n": 6, "title": "The crash", "year": "2000-2001"}, year=1996, pins=["google", "webvan"], dim=0.2)
+sc("In 1997, Sequoia and Benchmark each put in three and a half million dollars. Sequoia later added fifty million more. In total, venture investors put in over three hundred ninety-six million dollars.",
+   year=1997, dim=0.2, panel={"type": "bars", "title": "WEBVAN FUNDING", "bars": [{"label": "Sequoia, Series A 1997", "value": 3.5, "display": "$3.5M", "dim": True}, {"label": "Sequoia, later", "value": 50, "display": "$50M", "dim": True}, {"label": "All venture investors", "value": 396, "display": "$396M+"}]})
+sc("In November 1999, Webvan went public. The market valued a grocery delivery company that had barely started delivering at more than four point eight billion dollars.",
+   year=1999, dim=0.2, panel={"type": "counter", "from": 0, "to": 4.8, "prefix": "$", "suffix": "B", "decimals": 1, "label": "Webvan at its IPO, November 1999"})
+sc("Then the bubble popped. Webvan was building giant warehouses faster than customers showed up. In 2001, it shut down. About two thousand people lost their jobs.",
+   year=2001, dim=0.4, panel={"type": "counter", "from": 4.8, "to": 0, "prefix": "$", "suffix": "B", "decimals": 1, "label": "Shut down, 2001. About 2,000 jobs gone."})
+sc("Webvan became the textbook case of the dot-com crash. Too much money, too early, building too big before the customers were there.",
+   dim=0.4, cut=["webvan"])
+sc("And this is the part of the loop most histories skip. Sequoia didn't only catch waves. Sometimes the wave caught it. It survived the crash because its winners, Google and PayPal and Cisco, were bigger than its losers. That's how venture math works: one Google pays for a lot of Webvans.",
+   pins=["cisco", "paypal", "google"],
+   panel={"type": "card", "kicker": "VENTURE MATH", "big": "One Google pays for a lot of Webvans.", "small": "Winners bigger than the losers: Google, PayPal, Cisco."})
+sc("Years later, when grocery delivery came back as Instacart, Sequoia invested again. Moritz had to answer the obvious question in public. Instacart, he said, was not Webvan two point oh.",
+   year=2013, panel={"type": "card", "kicker": "2013", "big": "\"Instacart is not Webvan 2.0\"", "small": "Michael Moritz"})
+
+# 7. Going global
 sc("By the mid-2000s, the most exciting growth in the world wasn't only in California.",
-   chapter={"n": 6, "title": "Going global", "year": "2005"}, year=2005, cam="world", pins=["israel"])
+   chapter={"n": 7, "title": "Going global", "year": "2005"}, year=2005, cam="world", pins=["israel"])
 sc("In 2005, Sequoia launched Sequoia Capital China, led by Neil Shen.",
    cam="asia", pins=["israel", "china"])
 sc("In 2006, India.", year=2006, pins=["israel", "china", "india"])
@@ -148,57 +186,89 @@ sc("For the next fifteen years, this was the model: one brand, several partnersh
    year=2019, panel={"type": "card", "kicker": "THE MODEL", "big": "One brand, local partnerships.", "small": "By 2019 Sequoia was India's most active venture fund."})
 sc("It looked like a global empire. Keep an eye on those arcs.", year=2019)
 
-# 7. The internet's second act
+# 8. The internet's second act
 sc("Back home, the web was turning into something new: video, sharing, phones.",
-   chapter={"n": 7, "title": "The internet's second act", "year": "2005-2014"}, year=2005, cam="bay", pins=["google"])
-sc("In 2005, Sequoia put three and a half million dollars into a tiny video site called YouTube, and later more, about eleven and a half million in total. A year later, Google bought YouTube for one point six five billion dollars in stock. Sequoia's share was estimated at around four hundred eighty million dollars. Roughly forty times its money, in about a year.",
+   chapter={"n": 8, "title": "The internet's second act", "year": "2005-2007"}, year=2005, cam="bay", pins=["google"])
+sc("Remember the PayPal alumni? Three of them started a tiny video site called YouTube. In 2005, Sequoia put in three and a half million dollars, and later more, about eleven and a half million in total. The partner on the deal was another PayPal veteran, Roelof Botha. A year later, Google bought YouTube for one point six five billion dollars in stock. Sequoia's share was estimated at around four hundred eighty million dollars. Roughly forty times its money, in about a year.",
    pins=["google", "youtube"], year=2006,
    panel={"type": "counter", "from": 11.5, "to": 480, "prefix": "$", "suffix": "M", "label": "YouTube: $11.5M in, ~$480M out, 2006"})
 sc("It backed a cloud storage company called Dropbox with a one point two million dollar seed check. When Dropbox went public, that stake was worth about two billion dollars.",
-   pins=["google", "youtube", "dropbox"], year=2008,
+   pins=["google", "youtube", "dropbox"], year=2007,
    panel={"type": "counter", "from": 1.2, "to": 2000, "prefix": "$", "suffix": "M", "label": "Dropbox: $1.2M seed, ~$2B at IPO"})
-sc("In April 2009, in the middle of the financial crisis, it put about five hundred eighty-five thousand dollars into a company renting air mattresses on strangers' floors. That's about one cent a share. Airbnb.",
-   pins=["google", "youtube", "dropbox", "airbnb"], year=2009,
-   panel={"type": "card", "kicker": "APRIL 2009", "big": "~$585K at about 1¢ a share", "small": "Airbnb's seed, in the middle of the financial crisis."})
+sc("Then, in the fall of 2008, the floor fell out of the economy.", year=2008, dim=0.5)
+
+# 9. R.I.P. Good Times
+sc("On October 9, 2008, Sequoia called the founders and CEOs of its companies to Menlo Park. Not their deputies. The CEOs themselves. About sixty people showed up.",
+   chapter={"n": 9, "title": "R.I.P. Good Times", "year": "2008"}, year=2008, pins=[], dim=0.3,
+   panel={"type": "card", "kicker": "OCTOBER 9, 2008 · MENLO PARK", "big": "CEOs only. About 60 in the room."})
+sc("The partners walked them through a presentation that would become famous. Its title slide said R.I.P. Good Times. The message was blunt: the downturn would be long, money would dry up, and companies should cut costs and get to profit before they ran out of cash.",
+   dim=0.85, panel={"type": "card", "kicker": "THE DECK", "big": "R.I.P. GOOD TIMES", "small": "Cut costs. Get to profit. Don't run out of cash.", "center": True})
+sc("The deck leaked within days. Some people called it alarmist. Roelof Botha said later it was no mistake: many companies cut early, and some that could have died from bad timing survived.",
+   dim=0.3, panel={"type": "card", "kicker": "ROELOF BOTHA, LATER", "big": "\"No mistake.\"", "small": "Companies that cut early survived the bad timing."})
+sc("And here's the twist. Six months after telling everyone to brace for the worst, in April 2009, in the middle of the financial crisis, Sequoia put about five hundred eighty-five thousand dollars into a company renting air mattresses on strangers' floors. That's about one cent a share. Airbnb.",
+   year=2009, pins=["airbnb"],
+   panel={"type": "card", "kicker": "APRIL 2009", "big": "~$585K at about 1¢ a share", "small": "Airbnb's seed, six months after R.I.P. Good Times."})
 sc("Sequoia kept investing round after round, about two hundred eighty million dollars in total. When Airbnb went public in December 2020, Sequoia's stake was worth close to twelve billion dollars.",
    panel={"type": "bars", "title": "AIRBNB", "bars": [{"label": "Invested over the years", "value": 280, "display": "~$280M", "dim": True}, {"label": "Worth at IPO, Dec 2020", "value": 12000, "display": "~$12B"}]})
+sc("Warn everyone to be careful. Then make the boldest bet of the downturn. That's the loop in one year.")
+sc("Around the same time, Sequoia started a quiet experiment called Scouts. It gave founders and operators small checks to invest in startups on its behalf, and a share of the profits. The scouts could see deals before the partners did.",
+   panel={"type": "card", "kicker": "~2009", "big": "Sequoia Scouts", "small": "Founders and operators with small checks to invest on Sequoia's behalf."})
+sc("One early scout was a young founder named Sam Altman. His scout check went into two Irish brothers building a payments company in San Francisco. It was called Stripe. That check alone was later reported to be worth about twenty-five million dollars. Another scout, Jason Calacanis, brought in Uber with a two-word memo: cabs suck.",
+   pins=["airbnb", "stripe", "uber"],
+   panel={"type": "duo", "kicker": "WHAT THE SCOUTS FOUND", "items": [{"name": "Stripe", "role": "Sam Altman's scout check, later ~$25M"}, {"name": "Uber", "role": "Jason Calacanis: \"Cabs suck.\""}]})
+
+# 10. The phone in your pocket
+sc("By 2010, the next inflection point was obvious. Everyone had a computer in their pocket.",
+   chapter={"n": 10, "title": "The phone in your pocket", "year": "2012-2014"}, year=2010, pins=["airbnb", "stripe"])
+sc("In April 2012, Sequoia led a fifty-million-dollar round in a photo app called Instagram, at a five-hundred-million-dollar valuation. The money was wired on a Thursday. Days later, Facebook announced it was buying Instagram for one billion dollars. Sequoia doubled its money before the ink was dry.",
+   year=2012, pins=["airbnb", "stripe", "instagram"],
+   panel={"type": "bars", "title": "INSTAGRAM, APRIL 2012", "bars": [{"label": "Sequoia-led round valuation", "value": 500, "display": "$500M", "dim": True}, {"label": "Facebook's price, days later", "value": 1000, "display": "$1B"}]})
 sc("And then there was WhatsApp. Sequoia led its Series A, and over the years invested about sixty million dollars. In 2014, Facebook bought WhatsApp for nineteen billion dollars. Sequoia's stake was worth about three billion, roughly fifty times its money, from a single company.",
-   pins=["google", "youtube", "dropbox", "airbnb", "whatsapp"], year=2014,
+   year=2014, pins=["airbnb", "stripe", "instagram", "whatsapp"],
    panel={"type": "counter", "from": 60, "to": 3000, "prefix": "$", "suffix": "M", "label": "WhatsApp: ~$60M in, ~$3B out, 2014"})
 sc("Look at the pattern. Small checks, early. Then a lot of patience. The lesson from Apple, applied again and again.",
    panel={"type": "bars", "title": "WHAT THE STAKE WAS WORTH", "bars": [{"label": "YouTube (2006)", "value": 480, "display": "~$480M"}, {"label": "Dropbox (IPO)", "value": 2000, "display": "~$2B"}, {"label": "WhatsApp (2014)", "value": 3000, "display": "~$3B"}, {"label": "Airbnb (IPO)", "value": 12000, "display": "~$12B"}]})
+sc("In the middle of that run, in May 2012, Michael Moritz stepped back from running the firm, citing an illness. He stayed involved for another decade, and Leone carried on as the senior steward.",
+   year=2012, panel={"type": "card", "kicker": "MAY 2012", "big": "Moritz steps back.", "small": "Doug Leone carries on as senior steward."})
 
-# 8. Rewriting the rules
-sc("Venture funds are built on a clock. Investors give a fund money, and roughly ten years later the fund is supposed to return it. That clock forces firms to sell. Sometimes at exactly the wrong moment. Like Apple in 1979.",
-   chapter={"n": 8, "title": "Rewriting the rules", "year": "2021"}, year=2021, cam="usa", pins=[],
-   panel={"type": "card", "kicker": "THE OLD CLOCK", "big": "10 years, then sell.", "small": "A normal venture fund has to return its money on a timer."})
+# 11. Breaking the clock
+sc("On March 5, 2020, Sequoia sent another warning, this one titled \"Coronavirus: The Black Swan of 2020.\" Question every assumption, it told founders. Check your cash. It might take several quarters before the virus was contained.",
+   chapter={"n": 11, "title": "Breaking the clock", "year": "2020-2022"}, year=2020, pins=[], dim=0.3,
+   panel={"type": "card", "kicker": "MARCH 5, 2020", "big": "\"The Black Swan of 2020\"", "small": "Question every assumption. Check your cash."})
+sc("The irony came fast. In 2017, Sequoia had put about one hundred million dollars into a video calling company called Zoom. Within weeks of the Black Swan memo, the whole world was on Zoom. By March 2020, Sequoia had taken home about two point three billion dollars from it, roughly twenty-two times its money.",
+   pins=["zoom"], panel={"type": "bars", "title": "ZOOM", "bars": [{"label": "Invested, mostly 2017", "value": 100, "display": "~$100M", "dim": True}, {"label": "Taken home by March 2020", "value": 2300, "display": "~$2.3B"}]})
+sc("The memo was right that it would take a long time. It was wrong about what would happen to startups. Instead of drying up, money flooded in.")
+sc("Which brings us back to Apple in 1979. Venture funds are built on a clock. Investors give a fund money, and roughly ten years later the fund is supposed to return it. That clock forces firms to sell. Sometimes at exactly the wrong moment.",
+   cam="usa", pins=[], panel={"type": "card", "kicker": "THE OLD CLOCK", "big": "10 years, then sell.", "small": "A normal venture fund has to return its money on a timer."})
 sc("In October 2021, Sequoia announced it was breaking the clock in the US and Europe. A new structure, the Sequoia Capital Fund, would be evergreen: no ten-year cycle, and returns get recycled back in. The idea was to hold great companies for decades, even after they go public.",
-   panel={"type": "card", "kicker": "OCTOBER 2021", "big": "Evergreen.", "small": "The Sequoia Capital Fund: no ten-year cycle, returns recycled back in."})
+   year=2021, panel={"type": "card", "kicker": "OCTOBER 2021", "big": "Evergreen.", "small": "The Sequoia Capital Fund: no ten-year cycle, returns recycled back in."})
 sc("By early 2023, that fund held thirteen point six billion dollars.",
    panel={"type": "counter", "from": 0, "to": 13.6, "prefix": "$", "suffix": "B", "decimals": 1, "label": "Sequoia Capital Fund, early 2023"})
+sc("In April 2022, Doug Leone stepped aside as senior steward. Roelof Botha, the partner who had backed YouTube, became the head of the whole firm.",
+   year=2022, panel={"type": "duo", "kicker": "APRIL 2022", "items": [{"name": "Doug Leone", "role": "Steps aside as senior steward"}, {"name": "Roelof Botha", "role": "Becomes head of the firm"}]})
 sc("Around the same time, Sequoia leaned into the hottest market of the moment. In February 2022 it raised a six-hundred-million-dollar crypto fund.",
-   year=2022, panel={"type": "card", "kicker": "FEBRUARY 2022", "big": "$600M crypto fund"})
+   panel={"type": "card", "kicker": "FEBRUARY 2022", "big": "$600M crypto fund"})
 sc("You can probably guess where this goes.")
 
-# 9. The bad year
+# 12. The bad year
 sc("Sequoia had invested in FTX, the crypto exchange run by Sam Bankman-Fried. The firm had even published a glowing profile of him on its own website.",
-   chapter={"n": 9, "title": "The bad year", "year": "2022-2023"}, year=2022, cam="atl", pins=["ftx"])
+   chapter={"n": 12, "title": "The bad year", "year": "2022-2023"}, year=2022, cam="atl", pins=["ftx"])
 sc("In November 2022, FTX collapsed. Sequoia wrote its investment, about two hundred fourteen million dollars, down to zero, and took the profile down.",
    dim=0.3, panel={"type": "counter", "from": 214, "to": 0, "prefix": "$", "suffix": "M", "label": "FTX, written down in November 2022"})
 sc("Then came the map.", cam="world", pins=["london", "israel", "china", "india"], year=2023)
 sc("In June 2023, Sequoia announced it would split into three separate firms. The China business became HongShan, still led by Neil Shen. India and Southeast Asia became Peak XV Partners. Only the US and Europe business kept the name Sequoia.",
    cut=["china", "india"],
    panel={"type": "list", "kicker": "JUNE 2023 · ONE FIRM BECOMES THREE", "items": ["HongShan (China)", "Peak XV (India + SE Asia)", "Sequoia (US + Europe)"]})
-sc("The global empire from chapter six was now three companies. In October 2023, a US House committee opened a probe into its China investments.",
+sc("The global empire from chapter seven was now three companies. In October 2023, a US House committee opened a probe into its China investments.",
    pins=["london", "israel"])
 sc("The firm that had survived the dot-com crash had now lost a crypto bet in public and given up most of its map.",
    cam="atl", dim=0.3)
 
-# 10. The AI bet
-sc("In November 2025, Roelof Botha, the partner who had led Sequoia's US business since 2017 and backed YouTube two decades earlier, stepped aside. Two longtime partners, Alfred Lin and Pat Grady, took over as the firm's new stewards.",
-   chapter={"n": 10, "title": "The AI bet", "year": "2025-2026"}, year=2025, cam="usa", pins=[],
+# 13. The AI bet
+sc("In November 2025, Roelof Botha stepped aside. Two longtime partners, Alfred Lin and Pat Grady, took over as the firm's new stewards.",
+   chapter={"n": 13, "title": "The AI bet", "year": "2025-2026"}, year=2025, cam="usa", pins=[],
    panel={"type": "duo", "kicker": "NOVEMBER 2025 · NEW STEWARDS", "items": [{"name": "Alfred Lin", "role": "Longtime partner"}, {"name": "Pat Grady", "role": "Longtime partner"}]})
-sc("Sequoia had already backed OpenAI. It had backed Elon Musk's xAI. And in January 2026, it was reported to be joining a round in Anthropic, the company behind Claude, at a three-hundred-fifty-billion-dollar valuation. Backing three rival AI labs at once is not how venture capital usually works.",
+sc("Sequoia had already backed OpenAI. It had backed Elon Musk's xAI, a quarter century after its partner had sat on the board that removed Musk at PayPal. And in January 2026, it was reported to be joining a round in Anthropic, the company behind Claude, at a three-hundred-fifty-billion-dollar valuation. Backing three rival AI labs at once is not how venture capital usually works.",
    year=2026, cam="bay", pins=["openai", "xai", "anthropic"])
 sc("In April 2026, Sequoia raised about seven billion dollars for its late-stage expansion fund, nearly double its previous one, aimed squarely at AI.",
    panel={"type": "counter", "from": 0, "to": 7, "prefix": "$", "suffix": "B", "label": "Expansion fund, April 2026, aimed at AI"})
@@ -207,18 +277,33 @@ sc("And remember that graphics chip company from 1993? The one thirty days from 
 sc("On October 29, 2025, Nvidia became the first company in history worth five trillion dollars. The chips Sequoia backed with twenty million dollars between several investors now power almost every AI model on Earth.",
    year=2025, panel={"type": "bars", "title": "NVIDIA", "bars": [{"label": "Raised from Sequoia and others, 1993", "value": 0.02, "display": "$20M", "dim": True}, {"label": "Market value, Oct 29, 2025", "value": 5000, "display": "$5 trillion"}], "note": "Square-root scale; at true scale the first bar is invisible"})
 
-# 11. The loop
+# 14. The rewind
+sc("Which brings us to last month.",
+   chapter={"n": 14, "title": "The rewind", "year": "November 2026"}, year=2026, cam="atl", pins=["london"])
+sc("On November 4, 2026, Sequoia posted a memo on X. It said the firm had raised about ten billion dollars in new funds. And then it started taking things apart.",
+   panel={"type": "counter", "from": 0, "to": 10, "prefix": "~$", "suffix": "B", "label": "New funds, announced Nov 4, 2026"})
+sc("It closed its London office, which had opened only in 2020. \"We simply don't see the need for a local presence,\" the memo said.",
+   cut=["london"], panel={"type": "card", "kicker": "LONDON · OPENED 2020", "big": "Closed.", "small": "\"We simply don't see the need for a local presence.\""})
+sc("It shut down Arc, its accelerator for first-time founders. It shut down Scouts, the program that had found Stripe and Uber.",
+   pins=[], panel={"type": "list", "kicker": "SHUT DOWN", "items": ["Arc", "Scouts", "The London office"]})
+sc("It merged its early-stage and growth teams into one. And it scrapped its Monday partner meeting.",
+   panel={"type": "list", "kicker": "MERGED AND SCRAPPED", "items": ["Early + Growth: one team", "No Monday partner meeting"]})
+sc("The firm is now run by seven general partners, betting on fewer companies with more conviction. In its own words: it is scary to break something that's already working just fine.",
+   panel={"type": "card", "kicker": "SEVEN GENERAL PARTNERS", "big": "Fewer, bigger bets.", "small": "\"It is scary to break something that's already working just fine.\""})
+sc("Look at the map now. Fifty years after one salesman started a fund on Sand Hill Road, Sequoia is back to one office, on one road, making a small number of very big bets. Just like Valentine did.",
+   cam="bay")
+
+# 15. The loop
 sc("So here's the loop, one more time.",
-   chapter={"n": 11, "title": "The loop", "year": "1972-2026"}, cam="world", pins=["london", "israel", "ftx", "nvidia"], year=2026)
-sc("A salesman spots an inflection point: chips. He sells Apple too early. His firm learns to hold on: Cisco, Google, Airbnb, WhatsApp. It goes global, then gets burned and shrinks back. And now, fifty years in, it's making the biggest bet in its history on the next inflection point: artificial intelligence.",
-   cam="bayw", pins=BAY_ALL + ["dropbox", "xai", "anthropic"], labels=False,
-   panel={"type": "list", "kicker": "THE LOOP", "items": ["Chips", "Apple, sold early", "Cisco", "Google", "Airbnb", "WhatsApp", "Going global", "Burned", "AI"]})
+   chapter={"n": 15, "title": "The loop", "year": "1972-2026"}, cam="bayw", pins=BAY_ALL + ["dropbox", "xai", "anthropic"], labels=False)
+sc("A salesman spots an inflection point: chips. He sells Apple too early. He backs Cisco, and pushes out its founders. His successors bet on the web, get crushed in the crash, and come back with Google. They write the most famous doom deck in tech history, then seed Airbnb six months later. They go global, get burned, and shrink back. And now, fifty years in, they're making the biggest bet in the firm's history on the next inflection point: artificial intelligence.",
+   labels=False, panel={"type": "list", "kicker": "THE LOOP", "items": ["Chips", "Apple, sold early", "Cisco", "Founders out", "The crash", "Google", "R.I.P. Good Times", "Airbnb", "Going global", "Burned", "AI"]})
 sc("From a three-million-dollar fund in 1972 to about fifty-six billion dollars in assets by 2025.",
-   panel={"type": "bars", "title": "SEQUOIA, THEN AND NOW", "bars": [{"label": "First fund, 1972", "value": 3, "display": "$3M", "dim": True}, {"label": "Assets, 2025", "value": 56000, "display": "~$56B"}]})
+   labels=False, panel={"type": "bars", "title": "SEQUOIA, THEN AND NOW", "bars": [{"label": "First fund, 1972", "value": 3, "display": "$3M", "dim": True}, {"label": "Assets, 2025", "value": 56000, "display": "~$56B"}]})
 sc("Sequoia's history says two things at once. The best firms don't just pick winners. They catch every wave. And every wave they catch nearly breaks them first.",
-   cam="space")
-sc("So is the AI bet Sequoia's next Google, or its next FTX?",
-   dim=0.5, panel={"type": "card", "big": "The next Google, or the next FTX?", "center": True})
+   cam="space", labels=False)
+sc("So is the AI bet Sequoia's next Google, or its next Webvan?",
+   dim=0.5, panel={"type": "card", "big": "The next Google, or the next Webvan?", "center": True})
 sc("Tell me in the comments. And if you want the deals that are shaping the next fifty years, mapped every day, that's what this channel is for.",
    dim=0.85, panel={"type": "brand", "next": "The entire history of Y Combinator", "center": True})
 

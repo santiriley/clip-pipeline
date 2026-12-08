@@ -1,0 +1,74 @@
+# Long-form YouTube episode: narrate (ElevenLabs), render 16:9, upload to Postiz for a preview link.
+# Runs by hand (Actions > Capital Map long-form > Run workflow), or on a push whose commit message has [render].
+name: Capital Map long-form
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Episode JSON under capitalmap/, e.g. longform/sequoia.json"
+        default: longform/sequoia.json
+      silent:
+        description: "Render without narration (no ElevenLabs credits)"
+        type: boolean
+        default: false
+  push:
+    paths: ["capitalmap/longform/**"]
+
+permissions:
+  contents: read
+
+concurrency: capmap-longform
+
+jobs:
+  render:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults:
+      run:
+        working-directory: capitalmap
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: capitalmap/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: capitalmap/video/package-lock.json
+      - run: pip install -r requirements.txt
+      - run: npm ci --no-fund --no-audit && npx remotion browser ensure
+        working-directory: capitalmap/video
+      - run: cp config.example.yaml config.yaml
+      - name: Narrate, render, upload
+        env:
+          EPISODE: ${{ inputs.episode || 'longform/sequoia.json' }}
+          SILENT: ${{ inputs.silent && '--silent' || '' }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_URL: https://api.postiz.com/public/v1
+        run: |
+          set -o pipefail
+          python -m capmap.longform "$EPISODE" $SILENT 2>&1 | tee "$RUNNER_TEMP/longform.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capital-map-longform
+          path: |
+            capitalmap/data/videos/*.mp4
+            capitalmap/data/episodes/*.narrated.json
+            capitalmap/video/public/episodes/longform-*/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo '```'
+            grep -E "made:|preview|credits|narration:|chapters|^[0-9]+:[0-9]{2} |Error|error|failed" "$RUNNER_TEMP/longform.log" | tail -40 || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
