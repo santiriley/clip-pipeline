@@ -10,7 +10,13 @@ on:
     - cron: "17 12 * * *"
     - cron: "43 12 * * *"
     - cron: "13 13 * * *"
+  # The main trigger is an outside timer (cron-job.org, 5:35 AM CR) that calls this with source=timer,
+  # because GitHub's own schedule is best effort. The crons above stay as backups.
   workflow_dispatch:
+    inputs:
+      source:
+        description: "manual = start now and replace today's issue; timer = only if today's issue doesn't exist yet"
+        default: manual
 
 permissions:
   contents: write
@@ -29,9 +35,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           EVENT: ${{ github.event_name }}
+          SOURCE: ${{ inputs.source }}
         run: |
           # A run started by hand always goes ahead (it replaces any open issue for the day).
-          if [ "$EVENT" = "workflow_dispatch" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$SOURCE" != "timer" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           # GitHub sometimes fires a schedule hours late. A late one after midnight UTC would draft "tomorrow" the
           # evening before (Dec 8's issue was opened at 6:50 PM CR on Dec 7), so scheduled runs only count 11:00-15:59 UTC.
           h=$(date -u +%H)
