@@ -41,8 +41,19 @@ can be the on-screen source (`writer.max_tier: 2`).
 the inbox and two Bing News searches (`"Company" raises`, `"Company" funding`, English only). The primary outlet's
 numbers win if sources disagree.
 
+**Company and investor pages (per picked deal):** the company's own site is found from links in the articles, then
+its /blog, /news, /newsroom and /press pages are checked for the funding post. The lead investor's news page is
+checked when it's on the list in `fetch.py`.
+
+**Fund portfolio pool (`funds.yaml`, daily):** public portfolio pages of top US, European and LatAm funds (a16z, YC,
+Sequoia, Kaszek, Monashees...) are snapshotted to `data/portfolios/`. Each day ~20 of their companies (newly listed
+first, then a rotation) get a news search; a 2025-26 funding story from a tier 1-2 outlet goes into a separate pool.
+That pool is the fallback: it's only drafted when fresh news can't fill both slots, and the script says when the round
+was announced. A picked company found in a snapshot gets a "portfolio check" note for the writer.
+`python -m capmap check-funds` shows which pages work.
+
 **Picking the best 2:** Claude ranks about 6 candidates from the last 30 hours and writes them best first until 2 pass
-every check. If fewer than 2 pass, the window widens to 54, then 78 hours. The checks never loosen; on a very slow
+every check. If fewer than 2 pass, the window widens to 54, then 78 hours, then the portfolio pool. The checks never loosen; on a very slow
 day you may get 1.
 
 ## Guards
