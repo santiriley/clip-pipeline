@@ -1,0 +1,141 @@
+{
+  "episode": {
+    "id": "2026-12-08-viktor",
+    "date": "Dec 8, 2026",
+    "kicker": "SERIES B \u00b7 AI AGENTS",
+    "headline": "$450M to $2B in seven months",
+    "company": {
+      "name": "Viktor",
+      "what": "AI employee that works inside team chat apps",
+      "city": {
+        "name": "Warsaw",
+        "lat": 52.2297,
+        "lon": 21.0122
+      },
+      "site": "viktor.com"
+    },
+    "deal": {
+      "amount": "$100M",
+      "amountValue": 100.0,
+      "round": "Series B",
+      "valuation": "$2B"
+    },
+    "investors": [
+      {
+        "name": "DST Global",
+        "lead": true,
+        "city": {
+          "name": "London",
+          "lat": 51.5074,
+          "lon": -0.1278
+        }
+      },
+      {
+        "name": "Accel",
+        "lead": false,
+        "city": {
+          "name": "Palo Alto",
+          "lat": 37.4419,
+          "lon": -122.143
+        }
+      },
+      {
+        "name": "Balderton",
+        "lead": false,
+        "city": {
+          "name": "London",
+          "lat": 51.5074,
+          "lon": -0.1278
+        }
+      },
+      {
+        "name": "QuantumLight",
+        "lead": false,
+        "city": {
+          "name": "London",
+          "lat": 51.5074,
+          "lon": -0.1278
+        }
+      }
+    ],
+    "chart": {
+      "title": "Recent AI agent raises",
+      "footnote": "Round sizes. Sierra raised in November 2026. Source: Sifted, The Next Web.",
+      "points": [
+        {
+          "label": "SIERRA",
+          "value": 1750.0,
+          "display": "$1.75B",
+          "highlight": false
+        },
+        {
+          "label": "MODEL ML",
+          "value": 250.0,
+          "display": "$250M",
+          "highlight": false
+        },
+        {
+          "label": "VIKTOR",
+          "value": 100.0,
+          "display": "$100M",
+          "highlight": true
+        }
+      ]
+    },
+    "take": "Headcount is the wrong way to size a company now. Viktor: $50M run rate, just over 50 people.",
+    "source": {
+      "name": "Sifted",
+      "url": "https://sifted.eu/articles/viktor-ai-startup-funding-round/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "This startup was running out of cash this year. Now it's worth two billion."
+      },
+      {
+        "kind": "map",
+        "narration": "Viktor, out of Warsaw, just closed a one hundred million dollar Series B at a two billion dollar valuation. DST Global led. Accel, which led the Series A in May, came back, with Balderton and QuantumLight."
+      },
+      {
+        "kind": "deal",
+        "narration": "The product is an AI employee, also named Viktor, that lives in your team's chat. It began as an email assistant whose per-message costs broke the economics. Its new Viktor Jobs feature takes a goal like selling out an event and works it for days, asking before it spends money. Apparel brand True Classic says competitor research went from five days to under an hour."
+      },
+      {
+        "kind": "chart",
+        "narration": "Agent deals keep coming. Model ML raised two hundred fifty million for banker agents. Sierra raised one point seven five billion in November."
+      },
+      {
+        "kind": "take",
+        "narration": "Headcount is becoming the wrong way to size a company. Viktor says it hit fifty million in annualized revenue with just over fifty people, and its agent writes the code. The next org chart is mostly agents. How small can a two billion dollar company get?"
+      }
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "989455d285ca",
+    "pick_reason": "Tier 1 Sifted, a single European AI deal: a one hundred million dollar Series B at a two billion dollar valuation. A big headline number that works on a map.",
+    "amount_evidence": "Warsaw-based AI startup Viktor has raised $100m in Series B funding led by DST Global, in a round which values the company at $2bn",
+    "chart_evidence": [
+      "Sierra raised $1.75B at a $30B valuation in November.",
+      "Model ML raised $250m for AI agents for bankers .",
+      "viktor.com, the company behind the AI employee Viktor, has raised $100M at a $2B valuation."
+    ],
+    "facts_to_check": [
+      "DST Global HQ city (London used) is from general knowledge; DST also has a major Hong Kong presence. Confirm which city the map arc should start from.",
+      "Accel HQ city (Palo Alto used) is from general knowledge; the Series A and B may have been led by Accel's London team.",
+      "Balderton and QuantumLight HQ (London) taken from general knowledge.",
+      "Sifted body appears cut off after the first paragraph; most details come from cryptobriefing, securities.io and The Next Web.",
+      "Cryptobriefing says the Series B came '10 months after its founding'; Sifted and The Next Web say 10 months after launching the product. Script avoids the claim.",
+      "Hook says the company was running out of cash 'this year'; securities.io says 'By 2026, the company was running out of money' before the mid-February 2026 launch. Confirm timing wording.",
+      "$50M annualized revenue: The Next Web says company-stated as of September; cryptobriefing calls it 'estimated'. Script attributes it to the company ('Viktor says').",
+      "Viktor Jobs duration: securities.io says 'multiple days', The Next Web says 'for weeks if necessary'. Script uses 'days'.",
+      "$450M post-money Series A valuation (headline) comes only from cryptobriefing; not in Sifted text.",
+      "Accel 'came back': confirm Accel participated in the Series B as stated by securities.io and The Next Web.",
+      "Model ML raise date is only 'recent weeks' per The Next Web; Sierra raise was November 2026.",
+      "DST Global HQ (London) is from the model's knowledge, not the article",
+      "Accel HQ (Palo Alto) is from the model's knowledge, not the article",
+      "Balderton HQ (London) is from the model's knowledge, not the article",
+      "QuantumLight HQ (London) is from the model's knowledge, not the article"
+    ]
+  }
+}
