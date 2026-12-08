@@ -130,7 +130,7 @@ const Title: React.FC<{ title: string }> = ({ title }) => {
   const series = /^THE LAST (\d+) (\w+) IN VENTURE$/.exec(title);
   if (!series) {
     // A special: its theme, big, with a small series label above it.
-    const size = title.length > 18 ? 84 : 104;
+    const size = title.length > 16 ? 80 : 104; // two lines at 80 still end above the captions (top 250)
     return (
       <div style={{ position: "absolute", left: 50, right: 50, top: 34, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#FFFFFF", opacity: Math.min(1, s * 1.4) * out, transform: `scale(${0.92 + 0.08 * s})`, textShadow: shadow }}>
         <div style={{ fontFamily: MONO, fontSize: 30, letterSpacing: 6, color: C.money }}>CAPITAL MAP SPECIAL</div>
