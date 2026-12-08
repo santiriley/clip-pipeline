@@ -1,7 +1,8 @@
 # Top funds whose public portfolio pages Capital Map snapshots every morning (capmap/portfolio.py).
 # New names since the last snapshot become deal leads (searched for a funding story from a tier 1-2 outlet), and a
 # picked company that appears on a fund's page gets that fact passed to the writer as an investor check.
-# type: html = every outbound company link on the page; yc = Y Combinator's public company directory (JSON).
+# type: html (default) = company links on the page; yc = Y Combinator's public company directory (JSON).
+# render: js = open in headless Chromium first (lists built by JavaScript). selector: CSS for company-name elements.
 # Run `python -m capmap check-funds` to see which pages answer and how many companies each lists.
 # LatAm funds are tracked, but the writer still only drafts US- and Europe-based companies.
 funds:

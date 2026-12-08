@@ -15,13 +15,37 @@ import yaml
 from bs4 import BeautifulSoup
 
 from .config import HERE, user_agent
-from .fetch import _clean, _domain, _id, _slug, is_funding, load_inbox, news_search, _save
+from .fetch import _domain, _id, is_funding, load_inbox, news_search, _save
 
 NOT_COMPANIES = re.compile(
     r"(twitter|x|linkedin|facebook|instagram|youtube|medium|github|google|apple|tiktok|substack|spotify|crunchbase|"
     r"bloomberg|techcrunch|wikipedia|vimeo|calendly|greenhouse|lever|notion|typeform|hubspot|wordpress|cloudflare|"
     r"onetrust|cookiebot|gstatic|googleapis|w3|schema|apps\.apple|play\.google)\.", re.I)
+# Link texts that are site furniture, not company names.
+JUNK = re.compile(r"^(website|web|site|app|apps|visit|visit site|learn more|read more|more|view|view all|see all|link|"
+                  r"lp login|lp portal|login|log in|sign in|portal|investor login|go login|credits|careers|jobs|press|"
+                  r"news|blog|contact|about|team|home|menu|privacy|terms|cookies|co|inc|frontier|forge|not optional|"
+                  r"portfolio|companies|subscribe|podcast|download|watch|listen|share|next|previous|back)$", re.I)
 MAX_LEADS = 15  # news searches per run
+
+
+def _page(cfg, fund: dict) -> str:
+    """Page HTML. render: js pages are opened in headless Chromium (Playwright) and scrolled so lazy lists load."""
+    if fund.get("render") != "js":
+        r = requests.get(fund["url"], headers={"User-Agent": "Mozilla/5.0 " + user_agent(cfg)}, timeout=40)
+        r.raise_for_status()
+        return r.text
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page(user_agent="Mozilla/5.0 " + user_agent(cfg))
+        pg.goto(fund["url"], wait_until="networkidle", timeout=60000)
+        for _ in range(int(fund.get("scrolls", 6))):
+            pg.mouse.wheel(0, 4000)
+            pg.wait_for_timeout(700)
+        html = pg.content()
+        b.close()
+    return html
 
 
 def funds(cfg) -> list[dict]:
@@ -40,25 +64,38 @@ def _key(name: str) -> str:
 
 def scrape(cfg, fund: dict) -> dict[str, dict]:
     """{company key: {name, url}} for one fund's portfolio page."""
-    r = requests.get(fund["url"], headers={"User-Agent": "Mozilla/5.0 " + user_agent(cfg)}, timeout=40)
-    r.raise_for_status()
     out = {}
     if fund.get("type") == "yc":
+        r = requests.get(fund["url"], headers={"User-Agent": "Mozilla/5.0 " + user_agent(cfg)}, timeout=60)
+        r.raise_for_status()
         for c in r.json():
             name, site = c.get("name", ""), c.get("website", "") or ""
             if name:
                 out[_key(name)] = {"name": name, "url": site, "batch": c.get("batch", "")}
         return out
-    soup = BeautifulSoup(r.text, "html.parser")
+    soup = BeautifulSoup(_page(cfg, fund), "html.parser")
     home = _domain(fund["url"])
+    if fund.get("selector"):  # per-fund CSS selector for company-name elements
+        for el in soup.select(fund["selector"]):
+            name = el.get_text(" ", strip=True)
+            if not (1 < len(name) <= 40) or JUNK.match(name):
+                continue
+            a = el if el.name == "a" else (el.find_parent("a") or el.find("a"))
+            href = urljoin(fund["url"], a["href"]) if a and a.get("href") else ""
+            url = f"https://{urlparse(href).netloc}" if href and _domain(href) != home else ""
+            out.setdefault(_key(name), {"name": name, "url": url})
+        return out
     for a in soup.find_all("a", href=True):
         href = urljoin(fund["url"], a["href"])
         d = _domain(href)
         if not d or d == home or d.endswith("." + home) or NOT_COMPANIES.search(d + "."):
             continue
         text = a.get_text(" ", strip=True)
-        name = text if 1 < len(text) <= 40 else d.split(".")[0].replace("-", " ").title()
-        out.setdefault(_key(d.split(".")[0]), {"name": name, "url": f"https://{urlparse(href).netloc}"})
+        stem = d.split(".")[0].replace("-", " ").title()
+        name = text if 1 < len(text) <= 40 and not JUNK.match(text) else stem
+        if JUNK.match(name) or len(name) < 2:
+            continue
+        out.setdefault(_key(name), {"name": name, "url": f"https://{urlparse(href).netloc}"})
     return out
 
 
@@ -126,15 +163,22 @@ def leads(cfg, new: dict[str, list[dict]], log=print) -> int:
     return added
 
 
-def in_portfolios(cfg, company: str) -> list[str]:
-    """Which tracked funds list this company on their portfolio page (by name or domain stem)."""
-    keys = {_key(company), _slug(company)} - {""}
+def in_portfolios(cfg, company: str, site: str = "") -> list[str]:
+    """Which tracked funds list this company on their portfolio page. Whole-name match only; when both the company's
+    site and the fund's link are known they must be the same domain (two companies can share a name)."""
+    key = _key(company)
+    want = _domain(site) if site else ""
     out = []
     for p in _dir(cfg).glob("*.json"):
         snap = json.loads(p.read_text())
-        comps = snap.get("companies", {})
-        if any(k in comps for k in keys) or any(_key(v.get("name", "")) in keys for v in comps.values()):
+        for k, v in snap.get("companies", {}).items():
+            if key not in (k, _key(v.get("name", ""))):
+                continue
+            have = _domain(v.get("url", "")) if v.get("url") else ""
+            if want and have and want != have:
+                continue
             out.append(snap["fund"])
+            break
     return sorted(out)
 
 

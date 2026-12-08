@@ -209,8 +209,9 @@ def write_one(cfg, item: dict, log=print) -> dict | None:
             f"{item['source']}, {len(extra)} others)")
         return None
     others = "".join(f"\n\nALSO REPORTED BY {e['source']} ({e['url']}):\n{e['text']}" for e in extra)
+    from .fetch import company_site
     from .portfolio import in_portfolios
-    funds_listing = in_portfolios(cfg, item.get("company", ""))
+    funds_listing = in_portfolios(cfg, item.get("company", ""), company_site(cfg, item.get("company", ""), [item["url"]]))
     if funds_listing:
         others += ("\n\nPORTFOLIO CHECK: " + item.get("company", "") + " is listed on the public portfolio page of: "
                    + ", ".join(funds_listing) + ". Supporting context only: it confirms a relationship, not this round.")
