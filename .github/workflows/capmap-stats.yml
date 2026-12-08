@@ -1,0 +1,71 @@
+# Views per post across YouTube, Instagram, TikTok, X and Facebook, from Postiz analytics.
+# Updates the "Capital Map stats" issue (assigned to the owner). Postiz allows 30 API calls an hour, shared with posting,
+# so this runs at night Costa Rica time (away from the morning approve) and spends ~20 calls a run.
+name: Capital Map stats
+
+on:
+  schedule:
+    - cron: "20 1,3,5,7,9 * * *"
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "Postiz analytics calls to spend (max ~25 an hour)"
+        default: "20"
+  pull_request:
+    paths:
+      - .github/workflows/capmap-stats.yml
+      - capitalmap/capmap/stats.py
+
+permissions:
+  contents: write
+  issues: write
+
+# Its own group and branch: it never queues behind, or cancels, a pending approve run.
+concurrency: capmap-stats
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Check out the stats branch
+        run: |
+          if git fetch --depth=1 origin capmap-stats:capmap-stats 2>/dev/null; then
+            git worktree add "$RUNNER_TEMP/stats" capmap-stats
+          else
+            git worktree add --orphan -b capmap-stats "$RUNNER_TEMP/stats"
+          fi
+      - name: Read views from Postiz
+        working-directory: capitalmap
+        env:
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_URL: https://api.postiz.com/public/v1
+          STATS_DEBUG: ${{ github.event_name != 'schedule' && '1' || '' }}
+        run: |
+          python -m capmap.stats update "$RUNNER_TEMP/stats" --budget "${{ inputs.budget || (github.event_name == 'pull_request' && '10') || '20' }}"
+          python -m capmap.stats report "$RUNNER_TEMP/stats" "$RUNNER_TEMP/stats.md"
+      - name: Save
+        working-directory: ${{ runner.temp }}/stats
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name="capmap-bot" -c user.email="capmap-bot@users.noreply.github.com" commit -qm "stats $(date -u +%FT%H:%MZ)"
+          git push -q origin capmap-stats
+      - name: Update the stats issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          T="Capital Map stats"
+          n=$(gh issue list --state open --search "in:title \"$T\"" --json number,title --jq ".[] | select(.title == \"$T\") | .number" | head -1)
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --body-file "$RUNNER_TEMP/stats.md"
+          else
+            gh issue create --title "$T" --assignee "${{ github.repository_owner }}" --body-file "$RUNNER_TEMP/stats.md"
+          fi
+          cat "$RUNNER_TEMP/stats.md" >> "$GITHUB_STEP_SUMMARY"

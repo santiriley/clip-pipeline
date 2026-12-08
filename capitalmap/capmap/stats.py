@@ -1,0 +1,240 @@
+"""Views per post across platforms, read from Postiz analytics, kept in stats/posts.json.
+
+    python -m capmap.stats update STATE_DIR [--budget 20]   refresh the posts that are due
+    python -m capmap.stats report STATE_DIR OUT.md          markdown table for the stats issue
+
+Postiz's public API allows 30 requests an hour (shared with uploads and scheduling), so each run spends a
+small budget and refreshes posts by age: new ones daily, older ones less often. Needs POSTIZ_API_KEY.
+"""
+import argparse
+import html
+import json
+import os
+import re
+import sys
+import time
+from collections import defaultdict
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import requests
+
+FIRST_DAY = "2026-12-04"  # first Capital Map posts
+PLATFORMS = {"youtube": "YT", "instagram": "IG", "instagram-standalone": "IG", "tiktok": "TT", "tiktok-business": "TT", "x": "X",
+             "facebook": "FB", "linkedin-page": "LI", "threads": "TH"}
+ORDER = ["YT", "IG", "TT", "X", "FB", "LI", "TH"]
+VIEW_LABELS = ("views", "video views", "plays", "impressions", "reach")  # first match wins
+
+
+def clean_title(content: str) -> str:
+    """First line of a caption, without HTML or the trailing 'Source: ...'."""
+    text = html.unescape(re.sub(r"</p>|<br\s*/?>", "\n", content or ""))
+    text = re.sub(r"<[^>]+>", "", text)
+    first = next((line.strip() for line in text.splitlines() if line.strip()), "")
+    return re.split(r"\s+Source:", first)[0][:90]
+
+
+def now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _dt(s: str) -> datetime:
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+class Api:
+    def __init__(self):
+        key = os.getenv("POSTIZ_API_KEY", "")
+        if not key:
+            sys.exit("POSTIZ_API_KEY is empty")
+        self.url = os.getenv("POSTIZ_API_URL", "https://api.postiz.com/public/v1").rstrip("/")
+        self.s = requests.Session()
+        self.s.headers["Authorization"] = key
+        self.calls = 0
+
+    def get(self, path: str, **params):
+        self.calls += 1
+        r = self.s.get(f"{self.url}{path}", params=params, timeout=60)
+        if r.status_code == 429:
+            raise RateLimited(r.text[:200])
+        if r.status_code >= 400:
+            raise RuntimeError(f"{r.status_code}: {r.text[:300]}")
+        return r.json()
+
+
+class RateLimited(Exception):
+    pass
+
+
+def load(state: Path) -> dict:
+    f = state / "posts.json"
+    return json.loads(f.read_text()) if f.exists() else {}
+
+
+def save(state: Path, posts: dict) -> None:
+    state.mkdir(parents=True, exist_ok=True)
+    (state / "posts.json").write_text(json.dumps(posts, indent=1, sort_keys=True))
+
+
+def views_of(metrics: list) -> tuple[int | None, dict]:
+    """(views, {label: latest value}) from a Postiz analytics answer."""
+    flat = {}
+    for m in metrics or []:
+        label = str(m.get("label", "")).strip()
+        if not label:
+            continue
+        val = m.get("total")
+        if val is None:
+            pts = [p for p in m.get("data") or [] if p.get("total") not in (None, "")]
+            if not pts:
+                continue
+            nums = [float(p["total"]) for p in pts]
+            # a cumulative series only grows; a daily series goes up and down, so add it up
+            val = nums[-1] if m.get("aggregation") in ("latest",) or nums == sorted(nums) else sum(nums)
+            if m.get("aggregation") == "sum":
+                val = sum(nums)
+        try:
+            flat[label] = int(float(val))
+        except (TypeError, ValueError):
+            continue
+    low = {k.lower(): v for k, v in flat.items()}
+    for want in VIEW_LABELS:
+        if want in low:
+            return low[want], flat
+    for k, v in low.items():
+        if "view" in k or "play" in k or "impression" in k:
+            return v, flat
+    return None, flat
+
+
+def due(p: dict, t: datetime) -> bool:
+    if not p.get("checked"):
+        return True
+    age = t - _dt(p["publishDate"])
+    since = t - _dt(p["checked"])
+    if age < timedelta(days=3):
+        return since > timedelta(hours=20)
+    if age < timedelta(days=14):
+        return since > timedelta(hours=68)
+    if age < timedelta(days=90):
+        return since > timedelta(days=7)
+    return False
+
+
+def update(state: Path, budget: int, log=print) -> None:
+    api, posts, t = Api(), load(state), now()
+    listed = api.get("/posts", startDate=f"{FIRST_DAY}T00:00:00.000Z",
+                     endDate=(t + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
+    for p in listed.get("posts", listed if isinstance(listed, list) else []):
+        integ = p.get("integration") or {}
+        rec = posts.setdefault(p["id"], {})
+        rec.update({
+            "platform": PLATFORMS.get(integ.get("providerIdentifier", ""), integ.get("providerIdentifier", "?")),
+            "publishDate": p.get("publishDate"),
+            "state": p.get("state"),
+            "url": p.get("releaseURL") or rec.get("url", ""),
+            "title": clean_title(p.get("content", "")) or rec.get("title", ""),
+            "deleted": False,
+        })
+    seen = {p["id"] for p in listed.get("posts", [])} if isinstance(listed, dict) else set()
+    for pid, rec in posts.items():
+        if seen and pid not in seen and rec.get("publishDate", "") >= FIRST_DAY:
+            rec["deleted"] = True
+    todo = [(pid, r) for pid, r in posts.items()
+            if r.get("state") == "PUBLISHED" and not r.get("deleted") and _dt(r["publishDate"]) < t and due(r, t)]
+    todo.sort(key=lambda x: (bool(x[1].get("checked")), x[1].get("checked", ""), x[1]["publishDate"]))
+    log(f"{len(listed.get('posts', []))} posts in Postiz, {len(todo)} due, budget {budget}")
+    shown = set()
+    for pid, rec in todo[:budget]:
+        days = max(7, min(90, (t - _dt(rec["publishDate"])).days + 2))
+        try:
+            raw = api.get(f"/analytics/post/{pid}", date=str(days))
+        except RateLimited as e:
+            log(f"rate limited, stopping: {e}")
+            break
+        except Exception as e:
+            rec["error"], rec["checked"] = str(e)[:200], t.isoformat()
+            log(f"  {rec['platform']} {rec['title'][:40]}: {e}")
+            continue
+        v, flat = views_of(raw if isinstance(raw, list) else raw.get("data", []))
+        rec.update({"views": v, "metrics": flat, "checked": t.isoformat(), "error": ""})
+        if v is not None:
+            rec.setdefault("history", {})[t.strftime("%Y-%m-%d")] = v
+        if os.getenv("STATS_DEBUG") and rec["platform"] not in shown:
+            shown.add(rec["platform"])
+            log(f"  raw {rec['platform']}: {json.dumps(raw)[:600]}")
+        log(f"  {rec['platform']} {rec['title'][:40]}: views={v} {flat}")
+        time.sleep(1)
+    save(state, posts)
+
+
+def _fmt(n) -> str:
+    if n is None:
+        return "–"
+    return f"{n / 1000:.1f}k" if n >= 10000 else f"{n:,}"
+
+
+def report(state: Path, out: Path, tz: str = "America/Costa_Rica") -> None:
+    from zoneinfo import ZoneInfo
+    posts = [p for p in load(state).values() if p.get("state") == "PUBLISHED" and not p.get("deleted")]
+    zone = ZoneInfo(tz)
+    groups = defaultdict(list)
+    for p in posts:
+        # Postiz gives each channel's copy its own group, so one video = same minute + same first line
+        key = f"{p['publishDate'][:16]}|{p.get('title', '')[:40]}"
+        groups[key].append(p)
+    rows, by_platform = [], defaultdict(int)
+    for g in groups.values():
+        first = min(g, key=lambda p: p["publishDate"])
+        cells = {p["platform"]: p.get("views") for p in g}
+        read = [v for v in cells.values() if v is not None]
+        total = sum(read) if read else None
+        for k, v in cells.items():
+            by_platform[k] += v or 0
+        if any(p.get("state") == "PUBLISHED" for p in g):
+            rows.append((first["publishDate"], first.get("title", ""), cells, total, g))
+    rows.sort(key=lambda r: r[0], reverse=True)
+    cols = [c for c in ORDER if any(c in r[2] for r in rows)]
+    stamp = now().astimezone(zone).strftime("%b %d, %I:%M %p")
+    lines = [f"Views per post, from Postiz analytics. Updated {stamp} Costa Rica time. Newest first; – = not read yet "
+             "or the platform gave no view count.", "",
+             f"**All posts:** {_fmt(sum(by_platform.values()))} views · " +
+             " · ".join(f"{c} {_fmt(by_platform[c])}" for c in cols), "",
+             "| Date | Post | " + " | ".join(cols) + " | Total |",
+             "|---|---|" + "---|" * len(cols) + "---|"]
+    for when, title, cells, total, g in rows:
+        d = _dt(when).astimezone(zone).strftime("%b %d")
+        url = next((p["url"] for p in g if p["platform"] == "YT" and p.get("url")), "") or \
+            next((p["url"] for p in g if p.get("url")), "")
+        name = title.replace("|", "/")[:48] + ("" if {"YT", "TT"} & set(cells) else " (slides)")
+        name = f"[{name}]({url})" if url else name
+        lines.append(f"| {d} | {name} | " + " | ".join(_fmt(cells.get(c)) if c in cells else " " for c in cols)
+                     + f" | **{_fmt(total)}** |")
+    errs = [p for p in posts if p.get("error")]
+    if errs:
+        lines += ["", f"<details><summary>{len(errs)} posts Postiz couldn't read</summary>", ""]
+        lines += [f"- {p['platform']} {p.get('title', '')[:50]}: {p['error'][:120]}" for p in errs[:30]]
+        lines += ["", "</details>"]
+    lines += ["", "Posted by hand outside Postiz (the first Narrative and Riverlane videos, some early IG posts) "
+              "can't be tracked here."]
+    out.write_text("\n".join(lines) + "\n")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    u = sub.add_parser("update")
+    u.add_argument("state")
+    u.add_argument("--budget", type=int, default=20)
+    r = sub.add_parser("report")
+    r.add_argument("state")
+    r.add_argument("out")
+    a = ap.parse_args()
+    if a.cmd == "update":
+        update(Path(a.state), a.budget)
+    else:
+        report(Path(a.state), Path(a.out))
+
+
+if __name__ == "__main__":
+    main()
