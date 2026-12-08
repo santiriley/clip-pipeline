@@ -28,7 +28,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
         run: |
+          # A run started by hand always goes ahead (it replaces any open issue for the day).
+          if [ "$EVENT" = "workflow_dispatch" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # GitHub sometimes fires a schedule hours late. A late one after midnight UTC would draft "tomorrow" the
+          # evening before (Dec 8's issue was opened at 6:50 PM CR on Dec 7), so scheduled runs only count 11:00-15:59 UTC.
+          h=$(date -u +%H)
+          if [ "$h" -lt 11 ] || [ "$h" -gt 15 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Outside the morning window ($h UTC)."; exit 0; fi
           n=$(gh issue list --state all --search "in:title \"Capital Map drafts $(date -u +%F)\"" --json number --jq length)
           echo "skip=$([ "$n" != "0" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
           [ "$n" != "0" ] && echo "Today's issue already exists; nothing to do." || true
@@ -64,6 +71,11 @@ jobs:
       - name: Open the review issue
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           gh label create capmap --color 3DDC97 --description "Capital Map daily drafts" --force
-          gh issue create --title "Capital Map drafts $(date -u +%F)" --label capmap --body-file "$RUNNER_TEMP/digest.md"
+          T="Capital Map drafts $(date -u +%F)"
+          old=$(gh issue list --state open --search "in:title \"$T\"" --json number --jq '.[].number')
+          # Assigned to the owner so it shows under "Assigned to me" in the GitHub app (bot issues don't show as "Created by me").
+          url=$(gh issue create --title "$T" --label capmap --assignee "${{ github.repository_owner }}" --body-file "$RUNNER_TEMP/digest.md")
+          for n in $old; do gh issue close "$n" --comment "Replaced by $url (the drafts are renumbered there)."; done
