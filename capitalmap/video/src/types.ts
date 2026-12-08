@@ -26,6 +26,8 @@ export type Episode = {
   date: string; // display date, e.g. "Dec 4, 2026"
   kicker: string; // e.g. "SERIES G · AI INFRASTRUCTURE"
   headline: string; // hook card text
+  /** Big on-screen hook for the first seconds, 3-6 words (a question or contrast). Drawn above the captions. */
+  hookText?: string;
   company: {
     name: string;
     what: string;

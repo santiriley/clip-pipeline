@@ -12,9 +12,44 @@ export const Hook: React.FC<{ ep: Episode; words: Word[] }> = ({ ep, words }) =>
   const withImage = !!ep.source.image;
   return (
     <>
+      {ep.hookText && <HookBanner text={ep.hookText} />}
       <HeadlineCard ep={ep} words={words} top={withImage ? 690 : 820} />
       {withImage && <MediaInset ep={ep} top={1040} />}
     </>
+  );
+};
+
+/** The hook distilled to 3-6 words, big and bold above the captions from the first frame (and on the grid cover). */
+const HookBanner: React.FC<{ text: string }> = ({ text }) => {
+  const f = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const s = spring({ frame: f, fps, config: { damping: 16, stiffness: 220 } });
+  const out = interpolate(f, [durationInFrames - 8, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // At most two lines, always clear of the captions line (top 250): ~0.6em per uppercase character, 900px wide.
+  const fits = (px: number, lines: number) => text.length * 0.6 * px <= 900 * lines * 0.92;
+  const size = fits(88, 1) ? 88 : fits(72, 2) ? 72 : 58;
+  return (
+    <div style={{ position: "absolute", left: 60, right: 60, top: 46, display: "flex", justifyContent: "center", opacity: Math.min(1, s * 1.4) * out }}>
+      <div
+        style={{
+          transform: `scale(${0.9 + 0.1 * s})`,
+          background: "#FFFFFF",
+          color: "#05080D",
+          fontFamily: FONT,
+          fontWeight: 900,
+          fontSize: size,
+          lineHeight: 1.02,
+          letterSpacing: -1.5,
+          textAlign: "center",
+          padding: "10px 28px 14px",
+          borderRadius: 14,
+          boxShadow: "0 10px 40px rgba(0,0,0,0.55)",
+          maxWidth: 960,
+        }}
+      >
+        {text}
+      </div>
+    </div>
   );
 };
 
