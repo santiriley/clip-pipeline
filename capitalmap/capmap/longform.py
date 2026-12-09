@@ -14,6 +14,7 @@ import json
 import os
 import re
 import subprocess
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -81,7 +82,7 @@ def _strip(x: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", x or ""))).strip()
 
 
-def portrait(title: str, out_stem: Path) -> tuple[Path, str] | None:
+def portrait(title: str, out_stem: Path, why: list) -> tuple[Path, str] | None:
     """Wikipedia's lead photo for a person, only if the file lives on Wikimedia Commons (so it is free-licensed)."""
     try:
         r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA, timeout=30, params={
@@ -89,16 +90,19 @@ def portrait(title: str, out_stem: Path) -> tuple[Path, str] | None:
         page = next(iter(r.json()["query"]["pages"].values()))
         name = page.get("pageimage")
         if not name:
+            why.append("no lead image")
             return None
         r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
             "action": "query", "titles": f"File:{name}", "prop": "imageinfo", "iiprop": "url|extmetadata",
             "iiurlwidth": 700, "format": "json"})
         info = next(iter(r.json()["query"]["pages"].values())).get("imageinfo")
         if not info:
+            why.append(f"{name} not on Commons")
             return None  # not on Commons: a local (often non-free) file, so leave it out
         meta = info[0].get("extmetadata", {})
         lic = _strip(meta.get("LicenseShortName", {}).get("value", ""))
         if not lic or re.search(r"fair use|non-free", lic, re.I):
+            why.append(f"licence {lic or '?'}")
             return None
         artist = _strip(meta.get("Artist", {}).get("value", ""))[:60]
         img = requests.get(info[0].get("thumburl") or info[0]["url"], headers=UA, timeout=60)
@@ -107,7 +111,8 @@ def portrait(title: str, out_stem: Path) -> tuple[Path, str] | None:
         out = out_stem.with_suffix(ext)
         out.write_bytes(img.content)
         return out, f"Photo: {artist}, {lic}, via Wikimedia Commons" if artist else f"Photo: {lic}, via Wikimedia Commons"
-    except Exception:  # noqa: BLE001 - a missing portrait just means no card
+    except Exception as e:  # noqa: BLE001 - a missing portrait just means no card
+        why.append(f"{type(e).__name__}: {str(e)[:80]}")
         return None
 
 
@@ -135,10 +140,18 @@ def assets(cfg, ep: dict) -> dict:
     log(f"logos: {got}/{sum(1 for p in ep['pins'].values() if p.get('site'))}")
     have = []
     for key, person in (ep.get("people") or {}).items():
-        res = portrait(person.get("wiki", ""), folder / "people" / key)
+        why: list = []
+        res = None
+        for attempt in range(3):  # Wikimedia rate-limits bursts: go slowly and retry
+            time.sleep(1.5 * (attempt + 1))
+            res = portrait(person.get("wiki", ""), folder / "people" / key, why)
+            if res or (why and not why[-1].startswith(("HTTPError", "JSONDecodeError", "ConnectionError", "ReadTimeout", "KeyError"))):
+                break
         if res:
             person["image"], person["credit"] = rel(res[0]), res[1]
             have.append(person["name"])
+        else:
+            log(f"  no portrait for {person['name']}: {'; '.join(why[-2:])}")
     log(f"portraits ({len(have)}): {', '.join(have) or 'none'}")
     return ep
 

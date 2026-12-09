@@ -2,9 +2,8 @@
 Content ID to claim. Soft sine-based pads (no harsh edges) that change mood per chapter, plus a whoosh, a hit
 and a tick for the graphics.
 
-score(ep, out_dir) writes music.mp3, whoosh.wav, hit.wav and tick.wav, and returns their paths under public/.
+score(ep, out_dir) writes music.wav, whoosh.wav, hit.wav and tick.wav, and returns their paths under public/.
 """
-import subprocess
 import wave
 from pathlib import Path
 
@@ -147,15 +146,12 @@ def score(ep: dict, public: Path, log=print) -> dict:
     folder.mkdir(parents=True, exist_ok=True)
     spans = [(t, ch.get("mood", "neutral")) for t, ch in chapter_starts(ep)] or [(0.0, "neutral")]
     total = total_seconds(ep)
-    wav = folder / "music.wav"
-    _wav(wav, _music(total, spans))
-    mp3 = folder / "music.mp3"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-b:a", "96k", str(mp3)], check=True)
-    wav.unlink()
+    # WAV, not MP3: the render reads it locally, and GitHub's runners have no ffmpeg on the PATH.
+    _wav(folder / "music.wav", _music(total, spans))
     for name, fn in (("whoosh", _whoosh), ("hit", _hit), ("tick", _tick)):
         _wav(folder / f"{name}.wav", fn())
     rel = f"episodes/{ep['id']}"
-    ep["music"] = f"{rel}/music.mp3"
+    ep["music"] = f"{rel}/music.wav"
     ep["sfx"] = {k: f"{rel}/{k}.wav" for k in ("whoosh", "hit", "tick")}
     log(f"score: {total / 60:.1f} min bed, moods {[m for _, m in spans]}")
     return ep
