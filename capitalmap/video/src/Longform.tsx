@@ -3,6 +3,7 @@ import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, static
 import { Globe } from "./Globe";
 import { lerpLonLat, ll } from "./geo";
 import { C, FONT, FPS, MONO, SERIF } from "./theme";
+import { ILLOS } from "./scenes/Illustrations";
 import { layout } from "./timing";
 import { City, Episode, Investor, Scene, Word } from "./types";
 
@@ -38,7 +39,9 @@ export type Panel =
   /** A spoken line, revealed word by word, attributed (with the person's portrait when there is one). */
   | { type: "quote"; text: string; who: string; person?: string; center?: boolean }
   /** Big portrait panel: made automatically for a beat that is about people and has no other panel. */
-  | { type: "person"; ids: string[]; center?: boolean };
+  | { type: "person"; ids: string[]; center?: boolean }
+  /** An animated house illustration (scenes/Illustrations.tsx), full frame, with an optional caption. */
+  | { type: "illo"; scene: string; caption?: string; props?: Record<string, unknown>; center?: boolean };
 
 /** House look for every photo: black-and-white, shadows lifted to navy, a faint green cast. One style for all sources. */
 const Duo: React.FC<{ src: string; style: React.CSSProperties; imgStyle?: React.CSSProperties }> = ({ src, style, imgStyle }) => (
@@ -50,7 +53,7 @@ const Duo: React.FC<{ src: string; style: React.CSSProperties; imgStyle?: React.
 );
 
 /** Full-frame panels cover the globe; side panels push it left. */
-const FULL = new Set(["photo", "headline", "memo", "quote"]);
+const FULL = new Set(["photo", "headline", "memo", "quote", "illo"]);
 const isFull = (pn?: Panel) => !!pn && (FULL.has(pn.type) || !!pn.center);
 
 export type LongScene = Omit<Scene, "kind"> & {
@@ -563,6 +566,20 @@ const PanelView: React.FC<{ ep: LongEp; panel: Panel; delay: number; words?: Wor
           );
         })}
       </div>
+    );
+  }
+  if (panel.type === "illo") {
+    const Scene = ILLOS[panel.scene];
+    if (!Scene) return null;
+    return (
+      <AbsoluteFill style={{ opacity: interpolate(f, [0, 10], [0, 1], clamp) * out }}>
+        <Scene {...(panel.props ?? {})} />
+        {panel.caption && (
+          <div style={{ position: "absolute", left: 90, bottom: 120, background: "#0A0A0A", borderLeft: `10px solid ${C.money}`, padding: "14px 26px", fontFamily: MONO, fontWeight: 800, fontSize: 40, color: "#FFF", letterSpacing: 1, opacity: interpolate(t, [6, 16], [0, 1], clamp) }}>
+            {panel.caption.toUpperCase()}
+          </div>
+        )}
+      </AbsoluteFill>
     );
   }
   if (panel.type === "photo") {

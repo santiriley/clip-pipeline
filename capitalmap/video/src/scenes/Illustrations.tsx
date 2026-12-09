@@ -149,3 +149,310 @@ export const Garage: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* ---------------------------------------------------------------- shared bits */
+
+const useT = () => {
+  const f = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  return { f, t: f / fps, fps, k: f / Math.max(1, durationInFrames) };
+};
+
+/** Every scene sits in the same frame: slow push-in, vignette. */
+const Stage: React.FC<{ bg: string; origin?: string; children: React.ReactNode }> = ({ bg, origin = "50% 55%", children }) => {
+  const { k } = useT();
+  return (
+    <AbsoluteFill style={{ background: bg, overflow: "hidden" }}>
+      <svg viewBox="0 0 1920 1080" width="100%" height="100%" style={{ transform: `scale(${1.04 + 0.12 * k})`, transformOrigin: origin }}>
+        {children}
+      </svg>
+      <AbsoluteFill style={{ background: "radial-gradient(80% 80% at 50% 55%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)" }} />
+    </AbsoluteFill>
+  );
+};
+
+/** A plain standing figure, front-on but faceless (a head shape, no features). */
+const Person: React.FC<{ x: number; y: number; s?: number; c: string; hair?: string; armUp?: number }> = ({ x, y, s = 1, c, hair = "#1E1510", armUp = 0 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M -55 0 Q -60 -130 0 -140 Q 60 -130 55 0 Z" fill={c} />
+    <g transform={`rotate(${-armUp} -45 -110)`}><rect x={-62} y={-115} width={24} height={95} rx={12} fill={c} /></g>
+    <g transform={`rotate(${armUp} 45 -110)`}><rect x={38} y={-115} width={24} height={95} rx={12} fill={c} /></g>
+    <ellipse cx={0} cy={-178} rx={34} ry={40} fill={P.skin} />
+    <path d="M -36 -182 Q -34 -226 0 -224 Q 36 -226 36 -182 Q 20 -204 0 -204 Q -20 -204 -36 -182 Z" fill={hair} />
+  </g>
+);
+
+/* ---------------------------------------------------------------- scenes */
+
+/** 1972: a small office on Sand Hill Road, golden hills through the window, the founder looking out. */
+export const Office1972: React.FC = () => {
+  const { t } = useT();
+  const fan = (t * 240) % 360;
+  return (
+    <Stage bg="#2A1F14" origin="45% 50%">
+      <rect width={1920} height={1080} fill="#3A2C1E" />
+      {/* window */}
+      <rect x={300} y={150} width={1000} height={560} fill="#F2C46B" />
+      <path d="M 300 520 Q 520 430 760 500 T 1300 470 L 1300 710 L 300 710 Z" fill="#D49A4A" />
+      <path d="M 300 600 Q 600 540 900 600 T 1300 590 L 1300 710 L 300 710 Z" fill="#B87A36" />
+      {[380, 470, 1150, 1230].map((x, i) => (
+        <g key={i} transform={`translate(${x} ${520 + (i % 2) * 30})`}>
+          <rect x={-5} y={0} width={10} height={70} fill="#5B4024" />
+          <circle cx={0} cy={-10} r={36 + (i % 2) * 8} fill="#7A6A2E" />
+        </g>
+      ))}
+      <circle cx={1120 - 30 * Math.min(1, t / 8)} cy={260 + 20 * Math.min(1, t / 8)} r={60} fill="#FFE2A0" opacity={0.85} />
+      <rect x={300} y={150} width={1000} height={560} fill="none" stroke="#5B4024" strokeWidth={26} />
+      <rect x={787} y={150} width={26} height={560} fill="#5B4024" />
+      {/* light falling on the floor */}
+      <path d="M 300 710 L 1300 710 L 1500 1080 L 200 1080 Z" fill="#F2C46B" opacity={0.18} />
+      {/* desk */}
+      <rect x={1150} y={760} width={620} height={40} fill="#6B4630" />
+      <rect x={1180} y={800} width={560} height={200} fill="#5A3A28" />
+      <rect x={1260} y={712} width={150} height={48} fill={P.cream} opacity={0.85} />
+      <rect x={1440} y={700} width={90} height={60} rx={10} fill="#1E1E1E" />
+      <circle cx={1485} cy={724} r={16} fill="#3A3A3A" />
+      {/* ceiling fan */}
+      <g transform="translate(960 40)">
+        <rect x={-4} y={0} width={8} height={40} fill="#1E140C" />
+        <ellipse cx={0} cy={48} rx={150 * Math.abs(Math.cos((fan * Math.PI) / 180)) + 20} ry={10} fill="#1E140C" opacity={0.8} />
+        <ellipse cx={0} cy={48} rx={150 * Math.abs(Math.sin((fan * Math.PI) / 180)) + 20} ry={10} fill="#1E140C" opacity={0.8} />
+      </g>
+      {/* the founder at the window, from behind, in a suit */}
+      <g transform={`translate(${700} 1000)`}>
+        <path d="M -90 80 Q -110 -170 0 -200 Q 110 -170 90 80 Z" fill="#20252E" />
+        <rect x={-16} y={-226} width={32} height={30} fill={P.skin} />
+        <ellipse cx={0} cy={-262} rx={46} ry={52} fill="#8A8F96" />
+        <ellipse cx={-46} cy={-256} rx={9} ry={14} fill={P.skin} />
+        <ellipse cx={46} cy={-256} rx={9} ry={14} fill={P.skin} />
+      </g>
+    </Stage>
+  );
+};
+
+/** 1999: a server room, racks blinking, two engineers. */
+export const ServerRoom: React.FC = () => {
+  const { t, k } = useT();
+  return (
+    <Stage bg="#06131F" origin="50% 50%">
+      <rect width={1920} height={1080} fill="#071827" />
+      <path d="M 0 820 L 1920 820 L 1920 1080 L 0 1080 Z" fill="#0B2236" />
+      {Array.from({ length: 12 }).map((_, i) => (
+        <rect key={i} x={0} y={840 + i * 20} width={1920} height={2} fill={P.teal} opacity={0.2} />
+      ))}
+      <g transform={`translate(${-80 * k} 0)`}>
+        {Array.from({ length: 8 }).map((_, r) => {
+          const x = 60 + r * 250;
+          return (
+            <g key={r}>
+              <rect x={x} y={180} width={200} height={640} fill="#0F2C44" stroke="#1E4A6A" strokeWidth={4} />
+              {Array.from({ length: 16 }).map((__, u) => (
+                <g key={u}>
+                  <rect x={x + 14} y={196 + u * 38} width={172} height={30} fill="#0A1F33" />
+                  {Array.from({ length: 5 }).map((___, l) => {
+                    const on = Math.sin(t * (3 + ((r * 7 + u * 3 + l) % 5)) + r + u * 1.7 + l) > 0.2;
+                    const col = (r + u + l) % 9 === 0 ? P.lamp : P.green;
+                    return <circle key={l} cx={x + 30 + l * 14} cy={211 + u * 38} r={4} fill={col} opacity={on ? 1 : 0.15} />;
+                  })}
+                  <rect x={x + 110} y={204 + u * 38} width={66} height={14} fill="#123552" />
+                </g>
+              ))}
+            </g>
+          );
+        })}
+        {/* cables overhead */}
+        {Array.from({ length: 6 }).map((_, i) => (
+          <path key={i} d={`M 0 ${130 + i * 8} Q 960 ${200 + i * 10} 1920 ${120 + i * 9}`} stroke={["#3DDC97", "#FFC24B", "#7FB2FF"][i % 3]} strokeWidth={6} fill="none" opacity={0.55} />
+        ))}
+      </g>
+      <Person x={760} y={1000} s={1.25} c="#2F6E8E" hair="#3A2618" armUp={20 + 10 * Math.sin(t * 2)} />
+      <Person x={1160} y={1010} s={1.3} c="#5C6B7A" hair="#141414" />
+      <rect x={1330} y={760} width={150} height={100} rx={8} fill="#1B1B1B" />
+      <rect x={1342} y={772} width={126} height={74} fill="#06210F" />
+      <rect x={1350} y={782} width={(80 + 30 * Math.sin(t * 4)) | 0} height={8} fill={P.green} />
+      <rect x={1350} y={800} width={60} height={8} fill={P.green} opacity={0.7} />
+    </Stage>
+  );
+};
+
+/** 2001: an empty grocery warehouse after the crash; the lights go out row by row. */
+export const CrashWarehouse: React.FC = () => {
+  const { t } = useT();
+  const lit = (i: number) => (t < 1.5 + i * 0.9 ? 1 : Math.max(0, 1 - (t - 1.5 - i * 0.9) * 3));
+  return (
+    <Stage bg="#070D16" origin="50% 60%">
+      <rect width={1920} height={1080} fill="#0B1522" />
+      <path d="M 0 700 L 1920 700 L 1920 1080 L 0 1080 Z" fill="#101D2D" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i} opacity={0.25 + 0.75 * lit(i)}>
+          <rect x={180 + i * 340} y={110} width={220} height={16} fill={P.cream} />
+          <path d={`M ${180 + i * 340} 126 L ${400 + i * 340} 126 L ${520 + i * 340} 700 L ${60 + i * 340} 700 Z`} fill={P.cream} opacity={0.07 * lit(i)} />
+        </g>
+      ))}
+      {/* shelving with a few crates left */}
+      {[0, 1, 2].map((r) => (
+        <g key={r}>
+          {[0, 1, 2, 3].map((lvl) => (
+            <rect key={lvl} x={150 + r * 600} y={360 + lvl * 110} width={480} height={12} fill="#2A3B52" />
+          ))}
+          <rect x={150 + r * 600} y={350} width={12} height={360} fill="#2A3B52" />
+          <rect x={618 + r * 600} y={350} width={12} height={360} fill="#2A3B52" />
+          {[0, 1, 2].map((c) => ((r + c) % 2 === 0 ? <rect key={c} x={190 + r * 600 + c * 140} y={300 + ((r + c) % 3) * 110} width={90} height={60} fill="#6B4E2E" /> : null))}
+        </g>
+      ))}
+      {/* a delivery van, parked, and a CLOSED sign */}
+      <g transform="translate(1340 890)">
+        <rect x={0} y={-150} width={360} height={150} rx={14} fill="#2F7A55" opacity={0.75} />
+        <rect x={260} y={-120} width={80} height={60} fill="#0B1522" />
+        <circle cx={70} cy={0} r={34} fill="#05090F" />
+        <circle cx={290} cy={0} r={34} fill="#05090F" />
+      </g>
+      <g transform={`translate(260 830) rotate(${-4 + 2 * Math.sin(t * 1.5)})`}>
+        <rect x={0} y={0} width={300} height={110} fill={P.cream} />
+        <text x={150} y={74} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight={800} fontSize={58} fill="#111">CLOSED</text>
+      </g>
+    </Stage>
+  );
+};
+
+/** October 2008: a boardroom watching one slide. */
+export const Boardroom2008: React.FC<{ slide?: string }> = ({ slide = "R.I.P. GOOD TIMES" }) => {
+  const { t } = useT();
+  const drop = Math.min(1, t / 4);
+  return (
+    <Stage bg="#060B12" origin="50% 40%">
+      <rect width={1920} height={1080} fill="#0A1220" />
+      {/* projector beam + screen */}
+      <path d="M 960 1080 L 520 120 L 1400 120 Z" fill={P.cream} opacity={0.05} />
+      <rect x={520} y={110} width={880} height={470} fill="#EDEAE2" />
+      <text x={960} y={250} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={900} fontSize={70} fill="#111">{slide}</text>
+      <polyline
+        points={Array.from({ length: 12 }).map((_, i) => `${600 + i * 66},${300 + (i < 5 ? i * 6 : 30 + (i - 5) * 30 * drop)}`).join(" ")}
+        fill="none" stroke="#B23B3B" strokeWidth={8} />
+      {/* table */}
+      <path d="M 300 1080 L 760 700 L 1160 700 L 1620 1080 Z" fill="#3B2A1E" />
+      <path d="M 330 1080 L 770 712 L 1150 712 L 1590 1080 Z" fill="#4A3526" />
+      {/* executives along both sides, heads turned to the screen */}
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i}>
+          <g transform={`translate(${700 - i * 95} ${760 + i * 70}) scale(${0.7 + i * 0.12})`}>
+            <path d="M -70 60 Q -80 -100 0 -120 Q 80 -100 70 60 Z" fill="#1B2330" />
+            <ellipse cx={0} cy={-150} rx={36} ry={42} fill={["#1E1510", "#3A2618", "#8A8F96", "#141414", "#5A4030"][i]} />
+          </g>
+          <g transform={`translate(${1220 + i * 95} ${760 + i * 70}) scale(${0.7 + i * 0.12})`}>
+            <path d="M -70 60 Q -80 -100 0 -120 Q 80 -100 70 60 Z" fill="#1B2330" />
+            <ellipse cx={0} cy={-150} rx={36} ry={42} fill={["#141414", "#8A8F96", "#3A2618", "#1E1510", "#5A4030"][i]} />
+          </g>
+        </g>
+      ))}
+    </Stage>
+  );
+};
+
+/** IPO day: a bell, confetti, a crowd with arms up, a ticker running. */
+export const IpoBell: React.FC<{ ticker?: string }> = ({ ticker = "GOOG  +18%   ·   IPO DAY   ·   " }) => {
+  const { t, f } = useT();
+  const swing = 12 * Math.sin(t * 6) * Math.max(0, 1 - t / 5);
+  return (
+    <Stage bg="#071426" origin="50% 40%">
+      <rect width={1920} height={1080} fill="#0B1E36" />
+      <rect x={0} y={640} width={1920} height={440} fill="#0F2740" />
+      {/* balcony + bell */}
+      <rect x={560} y={330} width={800} height={60} fill="#1F4A73" />
+      <g transform={`translate(960 140) rotate(${swing})`}>
+        <rect x={-6} y={0} width={12} height={60} fill="#C99A2E" />
+        <path d="M -90 170 Q -80 60 0 56 Q 80 60 90 170 Z" fill="#E2B23F" />
+        <circle cx={0} cy={182} r={16} fill="#C99A2E" />
+      </g>
+      {/* confetti */}
+      {Array.from({ length: 70 }).map((_, i) => {
+        const x = (i * 211) % 1920;
+        const y = ((i * 97 + f * (3 + (i % 4))) % 1200) - 100;
+        const col = [P.green, P.lamp, P.cream, "#7FB2FF"][i % 4];
+        return <rect key={i} x={x + 20 * Math.sin(t * 2 + i)} y={y} width={14} height={8} fill={col} transform={`rotate(${(f * 7 + i * 40) % 360} ${x} ${y})`} />;
+      })}
+      {/* crowd */}
+      {Array.from({ length: 11 }).map((_, i) => (
+        <Person key={i} x={120 + i * 170} y={1040 + (i % 2) * 30} s={1.05 + (i % 3) * 0.08} c={["#2F6E8E", "#5C6B7A", "#7A4E3A", "#2F7A55"][i % 4]} hair={["#1E1510", "#3A2618", "#8A8F96"][i % 3]} armUp={i % 2 ? 150 + 10 * Math.sin(t * 4 + i) : 30} />
+      ))}
+      {/* ticker */}
+      <rect x={0} y={560} width={1920} height={70} fill="#050B14" />
+      <text x={1920 - ((f * 6) % 2400)} y={608} fontFamily="JetBrains Mono, monospace" fontWeight={800} fontSize={40} fill={P.green}>
+        {ticker.repeat(6)}
+      </text>
+    </Stage>
+  );
+};
+
+/** Venture math: one fund (left) sends money to many startups; most fade, one grows huge. */
+export const MoneyFlow: React.FC = () => {
+  const { t } = useT();
+  const targets = [[1200, 250], [1450, 380], [1250, 560], [1550, 640], [1300, 850]];
+  return (
+    <Stage bg="#071426" origin="50% 50%">
+      <rect width={1920} height={1080} fill="#0B1E36" />
+      {/* fund building */}
+      <g transform="translate(330 820)">
+        <rect x={-150} y={-380} width={300} height={380} fill="#1F4A73" />
+        <path d="M -180 -380 L 0 -470 L 180 -380 Z" fill="#2A5A86" />
+        {[0, 1, 2, 3].map((c) => <rect key={c} x={-120 + c * 66} y={-330} width={36} height={300} fill="#173A5C" />)}
+      </g>
+      {targets.map(([x, y], i) => {
+        const winner = i === 2;
+        const grow = winner ? 1 + 2.2 * Math.max(0, Math.min(1, (t - 3) / 2.5)) : Math.max(0.15, 1 - Math.max(0, t - 3.5 - i * 0.3) * 0.5);
+        return (
+          <g key={i}>
+            <path d={`M 480 560 Q ${(480 + x) / 2} ${y - 120} ${x} ${y}`} stroke={P.green} strokeOpacity={0.25} strokeWidth={4} fill="none" strokeDasharray="10 12" />
+            {[0, 1, 2].map((d) => {
+              const p = ((t * 0.5 + d / 3 + i * 0.13) % 1);
+              const bx = (1 - p) * (1 - p) * 480 + 2 * (1 - p) * p * ((480 + x) / 2) + p * p * x;
+              const by = (1 - p) * (1 - p) * 560 + 2 * (1 - p) * p * (y - 120) + p * p * y;
+              return t < 3.5 ? <circle key={d} cx={bx} cy={by} r={12} fill={P.green} /> : null;
+            })}
+            <g transform={`translate(${x} ${y}) scale(${grow})`} opacity={winner ? 1 : Math.min(1, grow + 0.2)}>
+              <rect x={-50} y={-60} width={100} height={60} fill={winner ? P.green : "#2A5A86"} />
+              <rect x={-38} y={-48} width={22} height={18} fill="#0B1E36" opacity={0.4} />
+              <rect x={10} y={-48} width={22} height={18} fill="#0B1E36" opacity={0.4} />
+            </g>
+          </g>
+        );
+      })}
+    </Stage>
+  );
+};
+
+/** One disc splits into three that drift apart (Sequoia, 2023). */
+export const SplitThree: React.FC<{ labels?: string[] }> = ({ labels = ["HONGSHAN", "SEQUOIA", "PEAK XV"] }) => {
+  const { t } = useT();
+  const sp = Math.max(0, Math.min(1, (t - 1.2) / 2.2));
+  const e = sp * sp * (3 - 2 * sp);
+  const pieces = [-1, 0, 1];
+  return (
+    <Stage bg="#060B12" origin="50% 50%">
+      <rect width={1920} height={1080} fill="#081322" />
+      <defs>
+        <clipPath id="disc"><circle cx={960} cy={500} r={300} /></clipPath>
+      </defs>
+      {pieces.map((d, i) => (
+        <g key={i} transform={`translate(${d * 520 * e} ${Math.abs(d) * 60 * e})`}>
+          <g clipPath="url(#disc)">
+            <rect x={660 + i * 200} y={200} width={200} height={600} fill={i === 1 ? P.green : "#2A5A86"} />
+            {[0, 1, 2, 3, 4].map((b) => <rect key={b} x={660 + i * 200} y={200 + b * 120 + 56} width={200} height={8} fill="#081322" />)}
+          </g>
+          <text x={760 + i * 200} y={900} textAnchor="middle" fontFamily="JetBrains Mono, monospace" fontWeight={800} fontSize={40} fill={P.cream} opacity={e}>{labels[i]}</text>
+        </g>
+      ))}
+    </Stage>
+  );
+};
+
+export const ILLOS: Record<string, React.FC<Record<string, unknown>>> = {
+  garage: Garage as React.FC<Record<string, unknown>>,
+  office1972: Office1972 as React.FC<Record<string, unknown>>,
+  serverRoom: ServerRoom as React.FC<Record<string, unknown>>,
+  crash: CrashWarehouse as React.FC<Record<string, unknown>>,
+  boardroom: Boardroom2008 as React.FC<Record<string, unknown>>,
+  ipo: IpoBell as React.FC<Record<string, unknown>>,
+  money: MoneyFlow as React.FC<Record<string, unknown>>,
+  split: SplitThree as React.FC<Record<string, unknown>>,
+};

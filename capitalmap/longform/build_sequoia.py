@@ -317,6 +317,9 @@ def photo(wiki, caption=None, pan="in"):
 def headline(date, text, mark=None, deck=None):
     return {"type": "headline", "outlet": "THE HEADLINES", "date": date, "headline": text, "mark": mark, "deck": deck}
 
+def illo(scene, caption=None, **props):
+    return {"type": "illo", "scene": scene, "caption": caption, "props": props}
+
 def quote(text, who, person=None):
     return {"type": "quote", "text": text, "who": who, "person": person}
 
@@ -331,6 +334,7 @@ BEATS = {
     "Selling chips taught him something": [
         {"at": "He", "people": ["valentine"]}],
     "In 1972 he started his own firm": [
+        {"at": "In", "panel": illo("office1972", "Sand Hill Road, 1972")},
         {"at": "giant", "panel": photo("Sequoiadendron giganteum", "The giant sequoia", "in")},
         {"at": "Sequoia.", "panel": {"type": "card", "kicker": "1972", "big": "Sequoia Capital", "small": "Named for California's giant trees."}}],
     "The money mostly came from institutions": [
@@ -340,10 +344,11 @@ BEATS = {
     "Atari was chaotic and wildly creative": [
         {"at": "Steve", "people": ["jobs"]}],
     "Jobs and Steve Wozniak were building": [
-        {"at": "garage.", "panel": photo("Apple I", "The Apple I, 1976", "in")},
+        {"at": "garage.", "panel": illo("garage", "A garage in Los Altos, 1976")},
         {"at": "But", "panel": {"type": "counter", "from": 0, "to": 150000, "prefix": "$", "label": "Sequoia into Apple, 1978"}}],
     "On paper it was a forty-times return": [
-        {"at": "Apple", "panel": photo("Apple II", "The Apple II", "left")}],
+        {"at": "Apple", "panel": photo("Apple I", "The Apple I, 1976", "in")},
+        {"at": "kept", "panel": photo("Apple II", "The Apple II", "left")}],
     "In the mid-eighties, a husband and wife": [
         {"at": "Stanford,", "panel": photo("Stanford University", "Stanford University", "right")},
         {"at": "Cisco.", "panel": photo("Router (computing)", "A network router", "in")}],
@@ -353,6 +358,8 @@ BEATS = {
     "The founders and the new boss did not get along": [
         {"at": "I", "panel": quote("I hear that you're everything that's wrong with Cisco.", "Sandy Lerner, as reported", "lerner")}],
     "On February 16, 1990, Cisco went public": [
+        {"at": "Cisco", "panel": illo("ipo", "Cisco goes public, 1990", ticker="CSCO   ·   IPO DAY   ·   FEB 16, 1990   ·   ")},
+        {"at": "That", "panel": {"type": "card", "kicker": "FEB 16, 1990 · IPO AT ~$224M", "big": "The founders are out.", "small": "Lerner pushed out, Bosack quits. They sell their stake for about $170M."}},
         {"at": "Lerner", "people": ["lerner", "bosack"]}],
     "That same decade, Sequoia backed Oracle": [
         {"at": "database", "panel": photo("Oracle Corporation", "Oracle, Redwood Shores", "right")}],
@@ -374,7 +381,7 @@ BEATS = {
     "Back in 1999, Sequoia had also done": [
         {"at": "Israel.", "panel": photo("Tel Aviv", "Tel Aviv", "right")}],
     "Also in 1999, two Stanford students": [
-        {"at": "ranked", "panel": photo("Google data centers", "Google's early servers", "in")}],
+        {"at": "ranked", "panel": illo("serverRoom", "1999")}],
     "When Google went public in 2004": [
         {"at": "Roughly", "panel": {"type": "card", "big": "~300x", "small": "Sequoia's Google stake at the 2004 IPO", "center": True}}],
     "In the late nineties, every startup": [
@@ -383,7 +390,8 @@ BEATS = {
     "Then the bubble popped. Webvan": [
         {"at": "In", "panel": headline("JULY 2001", "Webvan shuts down; about 2,000 jobs lost", "shuts down")}],
     "Webvan became the textbook case": [
-        {"at": "Webvan", "panel": photo("Dot-com bubble", "The Nasdaq, 1995-2002", "right")}],
+        {"at": "Webvan", "panel": illo("crash", "Webvan, 2001")},
+        {"at": "Too", "panel": photo("Dot-com bubble", "The Nasdaq, 1995-2002", "right")}],
     "Years later, when grocery delivery came back": [
         {"at": "Instacart,", "people": ["moritz"]},
         {"at": "was", "panel": quote("Instacart is not Webvan 2.0.", "Michael Moritz, 2013", "moritz")}],
@@ -400,6 +408,10 @@ BEATS = {
         {"at": "A", "panel": headline("OCTOBER 2006", "Google buys YouTube for $1.65 billion in stock", "$1.65 billion")}],
     "Then, in the fall of 2008, the floor": [
         {"at": "floor", "panel": photo("Financial crisis of 2007–2008", "Fall 2008", "in")}],
+    "On October 9, 2008, Sequoia called the founders": [
+        {"at": "About", "panel": illo("boardroom", "Menlo Park, October 9, 2008")}],
+    "And this is the part of the loop most histories skip": [
+        {"at": "That's", "panel": illo("money", "One Google pays for a lot of Webvans")}],
     "The partners walked them through a presentation": [
         {"at": "The", "panel": {"type": "memo", "from": "Sequoia Capital · October 9, 2008", "title": "R.I.P. Good Times", "lines": ["The downturn will be long", "Money will dry up", "Cut costs now", "Get to profit before the cash runs out"], "mark": 3}}],
     "The deck leaked within days": [
@@ -432,7 +444,8 @@ BEATS = {
         {"at": "Sam", "people": ["sbf"]},
         {"at": "The", "panel": photo("Nassau, Bahamas", "Nassau, Bahamas: FTX's base", "right")}],
     "In June 2023, Sequoia announced it would split": [
-        {"at": "The", "people": ["shen"]}],
+        {"at": "split", "panel": illo("split", "June 2023")},
+        {"at": "Only", "panel": {"type": "list", "kicker": "JUNE 2023 · ONE FIRM BECOMES THREE", "items": ["HongShan (China)", "Peak XV (India + SE Asia)", "Sequoia (US + Europe)"]}}],
     "The global empire from chapter seven": [
         {"at": "In", "panel": photo("United States Capitol", "A US House committee opens a probe", "in")}],
     "In November 2025, Roelof Botha stepped aside": [

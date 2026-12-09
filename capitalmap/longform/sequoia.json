@@ -677,6 +677,15 @@
    },
    "beats": [
     {
+     "at": "In",
+     "panel": {
+      "type": "illo",
+      "scene": "office1972",
+      "caption": "Sand Hill Road, 1972",
+      "props": {}
+     }
+    },
+    {
      "at": "giant",
      "panel": {
       "type": "photo",
@@ -796,10 +805,10 @@
     {
      "at": "garage.",
      "panel": {
-      "type": "photo",
-      "wiki": "Apple I",
-      "caption": "The Apple I, 1976",
-      "pan": "in"
+      "type": "illo",
+      "scene": "garage",
+      "caption": "A garage in Los Altos, 1976",
+      "props": {}
      }
     },
     {
@@ -845,6 +854,15 @@
    "beats": [
     {
      "at": "Apple",
+     "panel": {
+      "type": "photo",
+      "wiki": "Apple I",
+      "caption": "The Apple I, 1976",
+      "pan": "in"
+     }
+    },
+    {
+     "at": "kept",
      "panel": {
       "type": "photo",
       "wiki": "Apple II",
@@ -1017,6 +1035,26 @@
     "small": "Lerner pushed out, Bosack quits. They sell their stake for about $170M."
    },
    "beats": [
+    {
+     "at": "Cisco",
+     "panel": {
+      "type": "illo",
+      "scene": "ipo",
+      "caption": "Cisco goes public, 1990",
+      "props": {
+       "ticker": "CSCO   ·   IPO DAY   ·   FEB 16, 1990   ·   "
+      }
+     }
+    },
+    {
+     "at": "That",
+     "panel": {
+      "type": "card",
+      "kicker": "FEB 16, 1990 · IPO AT ~$224M",
+      "big": "The founders are out.",
+      "small": "Lerner pushed out, Bosack quits. They sell their stake for about $170M."
+     }
+    },
     {
      "at": "Lerner",
      "people": [
@@ -1348,10 +1386,10 @@
     {
      "at": "ranked",
      "panel": {
-      "type": "photo",
-      "wiki": "Google data centers",
-      "caption": "Google's early servers",
-      "pan": "in"
+      "type": "illo",
+      "scene": "serverRoom",
+      "caption": "1999",
+      "props": {}
      }
     }
    ]
@@ -1558,6 +1596,15 @@
     {
      "at": "Webvan",
      "panel": {
+      "type": "illo",
+      "scene": "crash",
+      "caption": "Webvan, 2001",
+      "props": {}
+     }
+    },
+    {
+     "at": "Too",
+     "panel": {
       "type": "photo",
       "wiki": "Dot-com bubble",
       "caption": "The Nasdaq, 1995-2002",
@@ -1579,7 +1626,18 @@
     "kicker": "VENTURE MATH",
     "big": "One Google pays for a lot of Webvans.",
     "small": "Winners bigger than the losers: Google, PayPal, Cisco."
-   }
+   },
+   "beats": [
+    {
+     "at": "That's",
+     "panel": {
+      "type": "illo",
+      "scene": "money",
+      "caption": "One Google pays for a lot of Webvans",
+      "props": {}
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1811,7 +1869,18 @@
     "type": "card",
     "kicker": "OCTOBER 9, 2008 · MENLO PARK",
     "big": "CEOs only. About 60 in the room."
-   }
+   },
+   "beats": [
+    {
+     "at": "About",
+     "panel": {
+      "type": "illo",
+      "scene": "boardroom",
+      "caption": "Menlo Park, October 9, 2008",
+      "props": {}
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -2380,10 +2449,25 @@
    },
    "beats": [
     {
-     "at": "The",
-     "people": [
-      "shen"
-     ]
+     "at": "split",
+     "panel": {
+      "type": "illo",
+      "scene": "split",
+      "caption": "June 2023",
+      "props": {}
+     }
+    },
+    {
+     "at": "Only",
+     "panel": {
+      "type": "list",
+      "kicker": "JUNE 2023 · ONE FIRM BECOMES THREE",
+      "items": [
+       "HongShan (China)",
+       "Peak XV (India + SE Asia)",
+       "Sequoia (US + Europe)"
+      ]
+     }
     }
    ],
    "people": [
