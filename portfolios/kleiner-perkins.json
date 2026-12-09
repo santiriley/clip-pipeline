@@ -2,7 +2,7 @@
  "fund": "Kleiner Perkins",
  "url": "https://www.kleinerperkins.com/company-sitemap.xml",
  "region": "US",
- "updated": "2026-12-08T12:58:14.564443+00:00",
+ "updated": "2026-12-09T11:35:56.486279+00:00",
  "companies": {
   "bedrock-systems": {
    "name": "Bedrock Systems",
@@ -2123,6 +2123,16 @@
    "name": "Chai Discovery",
    "url": "",
    "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "litellm": {
+   "name": "Litellm",
+   "url": "",
+   "first_seen": "2026-12-09T11:35:56.486279+00:00"
+  },
+  "brain-co": {
+   "name": "Brain Co",
+   "url": "",
+   "first_seen": "2026-12-09T11:35:56.486279+00:00"
   }
  }
 }

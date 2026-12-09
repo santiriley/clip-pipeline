@@ -2,7 +2,7 @@
  "fund": "Greylock",
  "url": "https://greylock.com/portfolio-sitemap.xml",
  "region": "US",
- "updated": "2026-12-08T12:58:14.564443+00:00",
+ "updated": "2026-12-09T11:35:56.486279+00:00",
  "companies": {
   "parallax": {
    "name": "Parallax",
@@ -813,6 +813,11 @@
    "name": "Oak",
    "url": "",
    "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "tacit": {
+   "name": "Tacit",
+   "url": "",
+   "first_seen": "2026-12-09T11:35:56.486279+00:00"
   }
  }
 }

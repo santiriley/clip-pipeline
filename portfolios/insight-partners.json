@@ -2,7 +2,7 @@
  "fund": "Insight Partners",
  "url": "https://www.insightpartners.com/wp-json/insight/v1/get-companies?page={page}",
  "region": "US",
- "updated": "2026-12-08T12:58:14.564443+00:00",
+ "updated": "2026-12-09T11:35:56.486279+00:00",
  "companies": {
   "customer-analytics": {
    "name": "Customer Analytics",
@@ -903,6 +903,36 @@
    "name": "Rasgo",
    "url": "",
    "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "builder-ai": {
+   "name": "Builder.ai",
+   "url": "",
+   "first_seen": "2026-12-09T11:35:56.486279+00:00"
+  },
+  "kasten": {
+   "name": "Kasten",
+   "url": "",
+   "first_seen": "2026-12-09T11:35:56.486279+00:00"
+  },
+  "engie-insight-services": {
+   "name": "ENGIE Insight Services",
+   "url": "",
+   "first_seen": "2026-12-09T11:35:56.486279+00:00"
+  },
+  "compliancequest": {
+   "name": "ComplianceQuest",
+   "url": "",
+   "first_seen": "2026-12-09T11:35:56.486279+00:00"
+  },
+  "qonto": {
+   "name": "Qonto",
+   "url": "",
+   "first_seen": "2026-12-09T11:35:56.486279+00:00"
+  },
+  "stormforge": {
+   "name": "StormForge",
+   "url": "",
+   "first_seen": "2026-12-09T11:35:56.486279+00:00"
   }
  }
 }

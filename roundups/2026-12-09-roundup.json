@@ -1,0 +1,181 @@
+{
+  "episode": {
+    "id": "2026-12-09-roundup",
+    "format": "roundup",
+    "date": "Dec 9, 2026",
+    "kicker": "$6.3B+ ACROSS 7 AI ROUNDS",
+    "mode": "special",
+    "title": "THE AI SPENDING SPREE",
+    "deals": [
+      {
+        "company": "Cognition",
+        "what": "AI agents that automate enterprise coding",
+        "amount": "$3B+",
+        "amountValue": 3000.0,
+        "round": "Funding round",
+        "lead": "Founders Fund, General Catalyst, Lightspeed, Khosla Ventures, Avenir",
+        "source": "Crunchbase News",
+        "url": "https://news.crunchbase.com/venture/biggest-startup-rounds-cognition-baseten/",
+        "country": "US",
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "company": "Baseten",
+        "what": "Infrastructure for running AI models",
+        "amount": "$3B",
+        "amountValue": 3000.0,
+        "round": "Series G",
+        "lead": "Sands Capital and Altimeter Capital",
+        "source": "Crunchbase News",
+        "url": "https://news.crunchbase.com/venture/biggest-startup-rounds-cognition-baseten/",
+        "country": "US",
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "company": "Method Security",
+        "what": "AI-driven security testing and threat hunting",
+        "amount": "$140M",
+        "amountValue": 140.0,
+        "round": "Series B",
+        "lead": "Elad Gil and Thrive Capital",
+        "source": "AlleyWatch (NYC daily funding report)",
+        "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-3-2026/",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "Reflexivity",
+        "what": "AI market research for institutional investors",
+        "amount": "$52M",
+        "amountValue": 52.0,
+        "round": "Series C",
+        "lead": "London Stock Exchange Group",
+        "source": "AlleyWatch (NYC daily funding report)",
+        "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "Pangram Labs",
+        "what": "Detects AI-generated text and images",
+        "amount": "$50M",
+        "amountValue": 50.0,
+        "round": "Series A",
+        "lead": "Andreessen Horowitz",
+        "source": "AlleyWatch (NYC daily funding report)",
+        "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-3-2026/",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "Obin AI",
+        "what": "AI agents for financial institution workflows",
+        "amount": "$28M",
+        "amountValue": 28.0,
+        "round": "Series A",
+        "lead": "Peak XV Partners",
+        "source": "AlleyWatch (NYC daily funding report)",
+        "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "Narrative",
+        "what": "AI compliance judgment for banks and fintechs",
+        "amount": "$25M",
+        "amountValue": 25.0,
+        "round": "Funding round",
+        "lead": "",
+        "source": "AlleyWatch (NYC daily funding report)",
+        "url": "https://www.alleywatch.com/2026/12/narrative-ai-risk-bank-compliance-automaton-fintech-platform-jeff-silver/",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      }
+    ],
+    "scenes": [
+      {
+        "kind": "intro",
+        "narration": "Two AI companies raised over six billion dollars this week. The smaller checks chased AI too."
+      },
+      {
+        "kind": "deal",
+        "deal": 0,
+        "narration": "Cognition sells AI agents that automate enterprise coding. Over three billion dollars at a seventy eight billion valuation. Founded in 2023."
+      },
+      {
+        "kind": "deal",
+        "deal": 1,
+        "narration": "Baseten runs AI infrastructure. Three billion dollar Series G at a thirty billion valuation, led by Sands Capital and Altimeter."
+      },
+      {
+        "kind": "deal",
+        "deal": 2,
+        "narration": "Method Security uses AI to test defenses and hunt threats. A hundred forty million, Series B, led by Elad Gil and Thrive."
+      },
+      {
+        "kind": "deal",
+        "deal": 3,
+        "narration": "Reflexivity helps investors analyze markets with AI. Fifty two million, Series C, led by London Stock Exchange Group. Stanley Druckenmiller joined."
+      },
+      {
+        "kind": "deal",
+        "deal": 4,
+        "narration": "Pangram Labs spots AI-generated text and images. Fifty million dollar Series A, led by Andreessen Horowitz. Menlo Ventures and FirstMark joined."
+      },
+      {
+        "kind": "deal",
+        "deal": 5,
+        "narration": "Obin AI deploys agents for financial institutions' workflows. Twenty eight million, Series A, led by Peak XV. New York Life joined."
+      },
+      {
+        "kind": "deal",
+        "deal": 6,
+        "narration": "Narrative trains AI on how banks actually apply their compliance policies. Twenty five million dollars. Rain and Lead Bank already run it."
+      },
+      {
+        "kind": "outro",
+        "narration": "Billions went to the companies building AI. Tens of millions went to putting it to work in finance, security and compliance. Where does the value land?"
+      }
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "amount_evidence": {
+      "Cognition": "has raised over $3 billion at a $78 billion valuation",
+      "Baseten": "AI infrastructure unicorn Baseten secured $3 billion in Series G funding at a $30 billion valuation.",
+      "Method Security": "has raised $140M in Series B funding led by Elad Gil and Thrive Capital",
+      "Reflexivity": "has raised $52M in Series C funding led by London Stock Exchange Group",
+      "Pangram Labs": "has raised $50M in Series A funding led by Andreessen Horowitz",
+      "Obin AI": "has raised $28M in Series A funding led by Peak XV Partners",
+      "Narrative": "Narrative just raised $25M, bringing total funding to $30M."
+    }
+  }
+}

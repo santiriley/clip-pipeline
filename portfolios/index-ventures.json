@@ -2,7 +2,7 @@
  "fund": "Index Ventures",
  "url": "https://www.indexventures.com/companies/",
  "region": "EU",
- "updated": "2026-12-08T12:58:14.564443+00:00",
+ "updated": "2026-12-09T11:35:56.486279+00:00",
  "companies": {
   "1stdibs": {
    "name": "1stdibs",
@@ -1668,6 +1668,11 @@
    "name": "Xata",
    "url": "",
    "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "perfect": {
+   "name": "Perfect",
+   "url": "",
+   "first_seen": "2026-12-09T11:35:56.486279+00:00"
   }
  }
 }
