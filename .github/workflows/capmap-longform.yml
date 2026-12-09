@@ -1,4 +1,6 @@
 # Long-form YouTube episode: narrate (ElevenLabs), render 16:9, upload to Postiz for a preview link.
+# Prep (narration, assets, music, thumbnail) runs once; the frames render as parallel chunks on separate runners
+# (h264 + PCM audio in .mkv, so the joins are seamless), then one job joins them and uploads.
 # Runs by hand (Actions > Capital Map long-form > Run workflow), or on a push whose commit message has [render].
 name: Capital Map long-form
 
@@ -29,13 +31,17 @@ permissions:
 concurrency: capmap-longform
 
 jobs:
-  render:
+  prep:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[render')
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: capitalmap
+    outputs:
+      id: ${{ steps.prep.outputs.id }}
+      chunks: ${{ steps.chunks.outputs.chunks }}
+      publish: ${{ steps.opt.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,12 +49,12 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: capitalmap/requirements.txt
+      - run: pip install -r requirements.txt
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
           cache: npm
           cache-dependency-path: capitalmap/video/package-lock.json
-      - run: pip install -r requirements.txt
       - run: npm ci --no-fund --no-audit && npx remotion browser ensure
         working-directory: capitalmap/video
       - run: cp config.example.yaml config.yaml
@@ -73,22 +79,122 @@ jobs:
           run-id: ${{ steps.opt.outputs.audio }}
           github-token: ${{ github.token }}
           path: capitalmap
-      - name: Narrate, render, upload
+      - name: Narrate, assets, music, thumbnail
+        id: prep
         env:
           EPISODE: ${{ inputs.episode || 'longform/sequoia.json' }}
           SILENT: ${{ inputs.silent && '--silent' || '' }}
           AUDIO_RUN: ${{ steps.opt.outputs.audio }}
-          PUBLISH: ${{ steps.opt.outputs.publish == 'true' && '--publish' || '' }}
-          POSTIZ_YOUTUBE_ID: ${{ vars.POSTIZ_YOUTUBE_ID }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
-          POSTIZ_API_URL: https://api.postiz.com/public/v1
         run: |
           set -o pipefail
           ID=$(python -c "import json,sys; print(json.load(open(sys.argv[1]))['id'])" "$EPISODE")
           REUSE=""
           if [ -n "$AUDIO_RUN" ]; then REUSE="--audio-from data/episodes/$ID.narrated.json"; fi
-          python -m capmap.longform "$EPISODE" $SILENT $REUSE $PUBLISH 2>&1 | tee "$RUNNER_TEMP/longform.log"
+          python -m capmap.longform "$EPISODE" $SILENT $REUSE --stage prep 2>&1 | tee "$RUNNER_TEMP/prep.log"
+      - name: Split into chunks
+        id: chunks
+        env:
+          FRAMES: ${{ steps.prep.outputs.frames }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          n, k = int(os.environ["FRAMES"]), 10
+          step = -(-n // k)
+          print("chunks=" + json.dumps([f"{a}-{min(a + step, n) - 1}" for a in range(0, n, step)]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: longform-prep
+          path: |
+            capitalmap/data/episodes/
+            capitalmap/data/videos/*-thumb.png
+            capitalmap/video/public/episodes/longform-*/
+          retention-days: 3
+      - name: Summary
+        if: always()
+        run: |
+          { echo '```'; grep -E "portraits|logos|score|credits|narration:|frames:|thumbnail|Error|error|failed" "$RUNNER_TEMP/prep.log" | tail -30 || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix:
+        frames: ${{ fromJSON(needs.prep.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: capitalmap/video/package-lock.json
+      - run: npm ci --no-fund --no-audit && npx remotion browser ensure
+        working-directory: capitalmap/video
+      - uses: actions/download-artifact@v4
+        with:
+          name: longform-prep
+          path: capitalmap
+      # Same encoder settings in every chunk; PCM audio so the joins have no AAC gaps.
+      - name: Render frames ${{ matrix.frames }}
+        working-directory: capitalmap/video
+        env:
+          ID: ${{ needs.prep.outputs.id }}
+          RANGE: ${{ matrix.frames }}
+        run: |
+          mkdir -p ../chunks
+          START=$(printf '%08d' "${RANGE%-*}")
+          npx remotion render Longform "../chunks/$START.mkv" --props="../data/episodes/$ID.json" \
+            --frames="$RANGE" --codec=h264-mkv --enforce-audio-track --crf=21 --timeout=120000 --log=warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.frames }}
+          path: capitalmap/chunks/*.mkv
+          retention-days: 2
+
+  join:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: capitalmap
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: capitalmap/requirements.txt
+      - run: pip install -r requirements.txt && cp config.example.yaml config.yaml
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          name: longform-prep
+          path: capitalmap
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: capitalmap/chunks
+      - name: Join, describe, upload
+        env:
+          EPISODE: ${{ inputs.episode || 'longform/sequoia.json' }}
+          ID: ${{ needs.prep.outputs.id }}
+          PUBLISH: ${{ needs.prep.outputs.publish == 'true' && '--publish' || '' }}
+          POSTIZ_YOUTUBE_ID: ${{ vars.POSTIZ_YOUTUBE_ID }}
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_URL: https://api.postiz.com/public/v1
+        run: |
+          set -o pipefail
+          mkdir -p data/videos
+          ls chunks/*.mkv | sort | sed "s|^chunks/|file '|; s|$|'|" > chunks/list.txt
+          cat chunks/list.txt
+          ffmpeg -v error -f concat -safe 0 -i chunks/list.txt -c:v copy -c:a aac -b:a 256k -movflags +faststart "data/videos/$ID.mp4"
+          ffprobe -v error -show_entries format=duration -of csv=p=0 "data/videos/$ID.mp4"
+          python -m capmap.longform "$EPISODE" --stage finish $PUBLISH 2>&1 | tee "$RUNNER_TEMP/longform.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -104,8 +210,4 @@ jobs:
       - name: Summary
         if: always()
         run: |
-          {
-            echo '```'
-            grep -E "made:|preview|thumbnail|published|logos|portraits|score|credits|narration:|chapters|^[0-9]+:[0-9]{2} |Error|error|failed" "$RUNNER_TEMP/longform.log" | tail -40 || true
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+          { echo '```'; grep -E "made:|preview|thumbnail|published|Error|error|failed" "$RUNNER_TEMP/longform.log" | tail -20 || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

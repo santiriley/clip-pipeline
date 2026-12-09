@@ -5,6 +5,9 @@
   python -m capmap.longform longform/sequoia.json --silent              # layout check, no narration
   python -m capmap.longform longform/sequoia.json --publish             # also post it on YouTube through Postiz
 
+GitHub splits the work: --stage prep (narration, assets, music, thumbnail, frame count), a matrix of
+`remotion render --frames=a-b` chunks plus one audio-only render, an ffmpeg join, then --stage finish.
+
 Every long-form goes through the packaging and script skills (.claude/skills) before narration: see longform/README.md.
 """
 import argparse
@@ -157,6 +160,12 @@ def assets(cfg, ep: dict) -> dict:
     return ep
 
 
+def total_frames(ep: dict) -> int:
+    """Same arithmetic as timing.ts layout(): JS Math.round on each scene, plus the 0.8 s tail."""
+    jsround = lambda x: int(x + 0.5)  # noqa: E731
+    return sum(jsround(scene_seconds(s) * FPS) for s in ep["scenes"]) + jsround(0.8 * FPS)
+
+
 def thumbnail(cfg, ep: dict) -> Path:
     vd, props = _prep(cfg, ep)
     out = cfg["work_dir"] / "videos" / f"{ep['id']}-thumb.png"
@@ -217,10 +226,19 @@ def main() -> None:
     ap.add_argument("--voice", default=GEORGE, help="ElevenLabs voice id (default George, British)")
     ap.add_argument("--no-upload", action="store_true")
     ap.add_argument("--publish", action="store_true", help="post on YouTube now through Postiz")
+    ap.add_argument("--stage", choices=["all", "prep", "finish"], default="all",
+                    help="prep: everything before the render; finish: description + upload of a joined video")
     a = ap.parse_args()
 
     cfg = config.load()
     ep = json.loads(Path(a.episode).read_text())
+    prepared = cfg["work_dir"] / "episodes" / f"{ep['id']}.prepared.json"
+    if a.stage == "finish":
+        ep = json.loads(prepared.read_text())
+        thumb = cfg["work_dir"] / "videos" / f"{ep['id']}-thumb.png"
+        video = cfg["work_dir"] / "videos" / f"{ep['id']}.mp4"
+        log(f"made: {video} ({video.stat().st_size / 1e6:.0f} MB)")
+        return deliver(cfg, ep, a, video, thumb if thumb.exists() else None)
     chars = sum(len(s["narration"]) for s in ep["scenes"])
     log(f"{ep['title']}: {len(ep['scenes'])} scenes, {chars:,} characters of narration")
 
@@ -253,8 +271,21 @@ def main() -> None:
         log(f"thumbnail made: {thumb}")
     except subprocess.CalledProcessError as e:
         log(f"thumbnail failed ({e}); publishing without a custom one")
+    if a.stage == "prep":
+        _prep(cfg, ep)  # writes the render props
+        prepared.write_text(json.dumps(ep, indent=1))
+        frames = total_frames(ep)
+        log(f"frames: {frames}")
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write(f"id={ep['id']}\nframes={frames}\n")
+        return
     video = render(cfg, ep, log)
     log(f"made: {video} ({video.stat().st_size / 1e6:.0f} MB)")
+    deliver(cfg, ep, a, video, thumb)
+
+
+def deliver(cfg, ep: dict, a, video: Path, thumb: Path | None) -> None:
     (cfg["work_dir"] / "episodes" / f"{ep['id']}.description.txt").write_text(description(ep))
 
     if a.no_upload or not cfg["posting"].get("api_key"):
