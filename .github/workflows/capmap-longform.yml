@@ -22,6 +22,8 @@ on:
         type: boolean
         default: false
   push:
+    # Never on main: a squash merge copies the branch's [render]/[publish] tags into its message.
+    branches-ignore: [main]
     paths: ["capitalmap/longform/**"]
 
 permissions:
