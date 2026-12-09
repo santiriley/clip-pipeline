@@ -65,7 +65,7 @@ sc("Look at this map. That pin is Menlo Park, California. A short stretch of roa
 sc("Atari. Apple. Cisco. Oracle. Nvidia. Google. YouTube. Airbnb. WhatsApp. Stripe. OpenAI.",
    cam="bayw", pins=BAY_ALL, year=2026, labels=False,
    panel={"type": "list", "kicker": "BACKED BY SEQUOIA", "items": ["Atari", "Apple", "Cisco", "Oracle", "Nvidia", "Google", "YouTube", "Airbnb", "WhatsApp", "Stripe", "OpenAI"]})
-sc("What most people miss: Sequoia's real skill was never picking one company. It was catching every platform shift, chips, then computers, then networks, then the internet, then phones, now AI, and surviving its own mistakes in between.",
+sc("Sequoia's real skill was never picking one company. It was catching every platform shift, chips, then computers, then networks, then the internet, then phones, now AI, and surviving its own mistakes in between.",
    labels=False, panel={"type": "list", "kicker": "EVERY PLATFORM SHIFT", "items": ["Chips", "Computers", "Networks", "The internet", "Phones", "AI"]})
 sc("That's the loop. Spot the inflection point. Back the team. Nearly blow it. Do it again.",
    labels=False, panel={"type": "list", "kicker": "THE LOOP", "items": ["Spot the inflection point", "Back the team", "Nearly blow it", "Do it again"]})
@@ -98,7 +98,7 @@ sc("In 1979, Sequoia sold the position for about six million dollars.",
    year=1979, panel={"type": "counter", "from": 0.15, "to": 6, "prefix": "$", "suffix": "M", "decimals": 2, "label": "Apple stake: bought 1978, sold 1979"})
 sc("On paper it was a forty-times return in roughly a year. In hindsight, it's one of the most expensive sales in the history of the business, because the Apple IPO came the very next year and the company kept growing for the next four decades.",
    year=1980, panel={"type": "card", "kicker": "IN HINDSIGHT", "big": "40x in a year. Then sold.", "small": "Apple went public in 1980 and kept growing for four decades."})
-sc("It's worth sitting with that for a second. The firm that would become the most famous name in venture capital started its legend by selling too early.",
+sc("The firm that would become the most famous name in venture capital started its legend by selling too early.",
    dim=0.4)
 sc("The lesson stuck. Sequoia's later history is a story of holding on longer, of staying with companies well past the point where a normal fund would have cashed out. Decades later, it would rebuild its entire fund structure around that one idea.",
    panel={"type": "card", "kicker": "THE LESSON", "big": "Hold on longer.", "small": "Decades later, it would rebuild its funds around this."})
@@ -144,7 +144,7 @@ sc("The two companies were burning cash fighting each other. In early 2000, they
    year=2000, panel={"type": "card", "kicker": "2000", "big": "X.com + Confinity = PayPal", "small": "A 50-50 merger. By August, the board had removed Musk as CEO."})
 sc("In 2002, eBay bought PayPal for one and a half billion dollars. And the people who left PayPal went on to start or fund Tesla, YouTube, LinkedIn and Yelp. Keep the YouTube one in mind.",
    year=2002, panel={"type": "counter", "from": 0, "to": 1.5, "prefix": "$", "suffix": "B", "decimals": 1, "label": "eBay buys PayPal, 2002"})
-sc("Back in 1999, Sequoia had also done something few Silicon Valley firms were doing yet: it set up a dedicated fund for Israel. The map was starting to grow.",
+sc("Back in 1999, Sequoia had also done something few Silicon Valley firms were doing yet: it set up a dedicated fund for Israel. The map was starting to grow. And the next pin would change the firm for good.",
    year=1999, cam="israel", pins=["israel"])
 
 # 5. The search engine
@@ -158,6 +158,7 @@ sc("Twenty-five years after selling Apple too early, Sequoia had held on to Goog
    panel={"type": "bars", "title": "SELL EARLY VS. HOLD", "bars": [{"label": "Apple, sold 1979", "value": 6, "display": "~$6M", "dim": True}, {"label": "Google, held to 2004", "value": 4300, "display": "~$4.3B"}]})
 sc("The loop had come back around: a new inflection point, the web, and this time Sequoia stayed in.")
 sc("But between that check and that IPO, the whole industry nearly went off a cliff.", year=2000, dim=0.5)
+sc("Quick one: if this story is keeping you here, subscribing is how the next one gets made. Now, the crash.", dim=0.6)
 
 # 6. The crash
 sc("In the late nineties, every startup with a website looked like the next Google. One of the boldest was Webvan, an online grocery store founded in 1996 by Louis Borders, who had co-founded the Borders bookstore chain.",
@@ -173,7 +174,7 @@ sc("Webvan became the textbook case of the dot-com crash. Too much money, too ea
 sc("And this is the part of the loop most histories skip. Sequoia didn't only catch waves. Sometimes the wave caught it. It survived the crash because its winners, Google and PayPal and Cisco, were bigger than its losers. That's how venture math works: one Google pays for a lot of Webvans.",
    pins=["cisco", "paypal", "google"],
    panel={"type": "card", "kicker": "VENTURE MATH", "big": "One Google pays for a lot of Webvans.", "small": "Winners bigger than the losers: Google, PayPal, Cisco."})
-sc("Years later, when grocery delivery came back as Instacart, Sequoia invested again. Moritz had to answer the obvious question in public. Instacart, he said, was not Webvan two point oh.",
+sc("Years later, when grocery delivery came back as Instacart, Sequoia invested again. Moritz had to answer the obvious question in public. Instacart, he said, was not Webvan two point oh. But by then, Sequoia had stopped thinking about one road. It was thinking about the whole map.",
    year=2013, panel={"type": "card", "kicker": "2013", "big": "\"Instacart is not Webvan 2.0\"", "small": "Michael Moritz"})
 
 # 7. Going global
@@ -228,7 +229,7 @@ sc("And then there was WhatsApp. Sequoia led its Series A, and over the years in
    panel={"type": "counter", "from": 60, "to": 3000, "prefix": "$", "suffix": "M", "label": "WhatsApp: ~$60M in, ~$3B out, 2014"})
 sc("Look at the pattern. Small checks, early. Then a lot of patience. The lesson from Apple, applied again and again.",
    panel={"type": "bars", "title": "WHAT THE STAKE WAS WORTH", "bars": [{"label": "YouTube (2006)", "value": 480, "display": "~$480M"}, {"label": "Dropbox (IPO)", "value": 2000, "display": "~$2B"}, {"label": "WhatsApp (2014)", "value": 3000, "display": "~$3B"}, {"label": "Airbnb (IPO)", "value": 12000, "display": "~$12B"}]})
-sc("In the middle of that run, in May 2012, Michael Moritz stepped back from running the firm, citing an illness. He stayed involved for another decade, and Leone carried on as the senior steward.",
+sc("In the middle of that run, in May 2012, Michael Moritz stepped back from running the firm, citing an illness. He stayed involved for another decade, and Leone carried on as the senior steward. And the next decade would test the oldest rule in venture: the clock.",
    year=2012, panel={"type": "card", "kicker": "MAY 2012", "big": "Moritz steps back.", "small": "Doug Leone carries on as senior steward."})
 
 # 11. Breaking the clock
@@ -261,7 +262,7 @@ sc("In June 2023, Sequoia announced it would split into three separate firms. Th
    panel={"type": "list", "kicker": "JUNE 2023 · ONE FIRM BECOMES THREE", "items": ["HongShan (China)", "Peak XV (India + SE Asia)", "Sequoia (US + Europe)"]})
 sc("The global empire from chapter seven was now three companies. In October 2023, a US House committee opened a probe into its China investments.",
    pins=["london", "israel"])
-sc("The firm that had survived the dot-com crash had now lost a crypto bet in public and given up most of its map.",
+sc("The firm that had survived the dot-com crash had now lost a crypto bet in public and given up most of its map. But the next wave was already starting.",
    cam="atl", dim=0.3)
 
 # 13. The AI bet
@@ -294,8 +295,9 @@ sc("Look at the map now. Fifty years after one salesman started a fund on Sand H
    cam="bay")
 
 # 15. The loop
-sc("So here's the loop, one more time.",
-   chapter={"n": 15, "title": "The loop", "year": "1972-2026"}, cam="bayw", pins=BAY_ALL + ["dropbox", "xai", "anthropic"], labels=False)
+sc("Fifty years ago, Sequoia sold Apple for six million dollars and called it a great trade. So here's the loop, one more time.",
+   chapter={"n": 15, "title": "The loop", "year": "1972-2026"}, cam="bayw", pins=BAY_ALL + ["dropbox", "xai", "anthropic"], labels=False,
+   panel={"type": "counter", "from": 0, "to": 150000, "prefix": "$", "label": "Apple, 1978. Sold for ~$6M in 1979."})
 sc("A salesman spots an inflection point: chips. He sells Apple too early. He backs Cisco, and pushes out its founders. His successors bet on the web, get crushed in the crash, and come back with Google. They write the most famous doom deck in tech history, then seed Airbnb six months later. They go global, get burned, and shrink back. And now, fifty years in, they're making the biggest bet in the firm's history on the next inflection point: artificial intelligence.",
    labels=False, panel={"type": "list", "kicker": "THE LOOP", "items": ["Chips", "Apple, sold early", "Cisco", "Founders out", "The crash", "Google", "R.I.P. Good Times", "Airbnb", "Going global", "Burned", "AI"]})
 sc("From a three-million-dollar fund in 1972 to about fifty-six billion dollars in assets by 2025.",
@@ -304,7 +306,7 @@ sc("Sequoia's history says two things at once. The best firms don't just pick wi
    cam="space", labels=False)
 sc("So is the AI bet Sequoia's next Google, or its next Webvan?",
    dim=0.5, panel={"type": "card", "big": "The next Google, or the next Webvan?", "center": True})
-sc("Tell me in the comments. And if you want the deals that are shaping the next fifty years, mapped every day, that's what this channel is for.",
+sc("Tell me in the comments. And for the deals shaping the next fifty years, mapped every day, subscribe.",
    dim=0.85, panel={"type": "brand", "next": "The entire history of Y Combinator", "center": True})
 
 
@@ -387,7 +389,7 @@ SOURCES = [
 ]
 
 ep = {
-    "id": "longform-sequoia",
+    "id": "longform-sequoia-v3",
     "format": "longform",
     "title": "The Entire History of Sequoia Capital",
     "home": {"name": "Sequoia", "city": MP},
