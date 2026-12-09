@@ -86,18 +86,43 @@ def _strip(x: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", x or ""))).strip()
 
 
+_last = [0.0]
+
+
+def _wm(url: str, params: dict | None = None, timeout: int = 30) -> requests.Response:
+    """Polite Wikimedia GET: at most one call every 3 s, and on 429 wait as long as asked (or 30 s), 4 tries."""
+    for attempt in range(4):
+        wait = _last[0] + 3.0 - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        _last[0] = time.time()
+        r = requests.get(url, headers=UA, params=params, timeout=timeout)
+        if r.status_code != 429:
+            r.raise_for_status()
+            return r
+        time.sleep(min(120, int(r.headers.get("Retry-After") or 30) * (attempt + 1)))
+    r.raise_for_status()
+    return r
+
+
+def _cached(stem: Path) -> tuple[Path, str] | None:
+    """A file fetched by an earlier run (restored with its narration): reuse it instead of asking Wikimedia again."""
+    for ext in (".jpg", ".png"):
+        f, c = stem.with_suffix(ext), stem.with_suffix(ext + ".credit")
+        if f.exists() and c.exists():
+            return f, c.read_text()
+    return None
+
+
 def _lead_image(title: str, why: list) -> str | None:
     """The file name of an article's lead image: the action API, else the REST summary (different rate limits)."""
     try:
-        r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA, timeout=30, params={
+        r = _wm("https://en.wikipedia.org/w/api.php", {
             "action": "query", "titles": title, "prop": "pageimages", "piprop": "name", "format": "json", "redirects": 1})
-        r.raise_for_status()
         return next(iter(r.json()["query"]["pages"].values())).get("pageimage")
     except Exception as e:  # noqa: BLE001
         why.append(f"api {type(e).__name__} {getattr(getattr(e, 'response', None), 'status_code', '')}".strip())
-    r = requests.get(f"https://en.wikipedia.org/api/rest_v1/page/summary/{requests.utils.quote(title.replace(' ', '_'))}",
-                     headers=UA, timeout=30)
-    r.raise_for_status()
+    r = _wm(f"https://en.wikipedia.org/api/rest_v1/page/summary/{requests.utils.quote(title.replace(' ', '_'))}")
     src = (r.json().get("originalimage") or {}).get("source", "")
     if not src:
         return None
@@ -109,12 +134,15 @@ def _lead_image(title: str, why: list) -> str | None:
 
 def portrait(title: str, out_stem: Path, why: list, width: int = 700) -> tuple[Path, str] | None:
     """Wikipedia's lead image for an article, only if the file lives on Wikimedia Commons (so it is free-licensed)."""
+    hit = _cached(out_stem)
+    if hit:
+        return hit
     try:
         name = _lead_image(title, why)
         if not name:
             why.append("no lead image")
             return None
-        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
+        r = _wm("https://commons.wikimedia.org/w/api.php", {
             "action": "query", "titles": f"File:{name}", "prop": "imageinfo", "iiprop": "url|extmetadata",
             "iiurlwidth": width, "format": "json"})
         info = next(iter(r.json()["query"]["pages"].values())).get("imageinfo")
@@ -127,12 +155,13 @@ def portrait(title: str, out_stem: Path, why: list, width: int = 700) -> tuple[P
             why.append(f"licence {lic or '?'}")
             return None
         artist = _strip(meta.get("Artist", {}).get("value", ""))[:60]
-        img = requests.get(info[0].get("thumburl") or info[0]["url"], headers=UA, timeout=60)
-        img.raise_for_status()
+        img = _wm(info[0].get("thumburl") or info[0]["url"], timeout=60)
         ext = ".png" if "png" in img.headers.get("content-type", "") else ".jpg"
         out = out_stem.with_suffix(ext)
         out.write_bytes(img.content)
-        return out, f"Photo: {artist}, {lic}, via Wikimedia Commons" if artist else f"Photo: {lic}, via Wikimedia Commons"
+        credit = f"Photo: {artist}, {lic}, via Wikimedia Commons" if artist else f"Photo: {lic}, via Wikimedia Commons"
+        out.with_suffix(ext + ".credit").write_text(credit)
+        return out, credit
     except Exception as e:  # noqa: BLE001 - a missing portrait just means no card
         why.append(f"{type(e).__name__}: {str(e)[:80]}")
         return None
@@ -164,11 +193,7 @@ def assets(cfg, ep: dict) -> dict:
     for key, person in (ep.get("people") or {}).items():
         why: list = []
         res = None
-        for attempt in range(3):  # Wikimedia rate-limits bursts: go slowly and retry
-            time.sleep(1.5 * (attempt + 1))
-            res = portrait(person.get("wiki", ""), folder / "people" / key, why)
-            if res or (why and not why[-1].startswith(("HTTPError", "JSONDecodeError", "ConnectionError", "ReadTimeout", "KeyError"))):
-                break
+        res = portrait(person.get("wiki", ""), folder / "people" / key, why)
         if res:
             person["image"], person["credit"] = rel(res[0]), res[1]
             have.append(person["name"])
@@ -184,12 +209,7 @@ def assets(cfg, ep: dict) -> dict:
         title = pn["wiki"]
         if title not in cache:
             why = []
-            res = None
-            for attempt in range(3):
-                time.sleep(1.5 * (attempt + 1))
-                res = portrait(title, folder / "photos" / re.sub(r"[^a-z0-9]+", "-", title.lower()), why, 1920)
-                if res:
-                    break
+            res = portrait(title, folder / "photos" / re.sub(r"[^a-z0-9]+", "-", title.lower()), why, 1920)
             cache[title] = res
             if not res:
                 log(f"  no photo for {title}: {'; '.join(why[-2:])}")
