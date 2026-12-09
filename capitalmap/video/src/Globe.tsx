@@ -36,6 +36,8 @@ type Props = {
   groupRad?: number;
   /** 0..1: cover the satellite image with a flat vector map (street-level zoom, where the texture is a blur). */
   vector?: number;
+  /** Fill strength of the countries in the story (0.16 default; lower on street maps where one country fills the frame). */
+  tint?: number;
 };
 
 const H = 1920;
@@ -77,7 +79,7 @@ const Pin: React.FC<{ x: number; y: number; color: string; s?: number }> = ({ x,
   </g>
 );
 
-export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0 }) => {
+export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0, tint = 0.16 }) => {
   const cx = cxProp ?? width / 2;
   const xMax = tagMax ?? width;
   const proj = useMemo(
@@ -197,12 +199,12 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
         <circle cx={cx} cy={cy} r={R * 1.04} fill="url(#atmo)" />
         {vector > 0 && (
           <g opacity={vector}>
-            <path d={path({ type: "Sphere" }) ?? ""} fill="#0A1A2E" />
-            <path d={path(LAND) ?? ""} fill="#1A2B3F" />
+            <path d={path({ type: "Sphere" }) ?? ""} fill="#0D3A66" />
+            <path d={path(LAND) ?? ""} fill="#2A3D52" />
           </g>
         )}
         {fills.map(({ f, color }, i) => (
-          <path key={i} d={path(f) ?? ""} fill={color} fillOpacity={0.16} stroke={color} strokeOpacity={0.9} strokeWidth={stroke * 1.6} />
+          <path key={i} d={path(f) ?? ""} fill={color} fillOpacity={tint} stroke={color} strokeOpacity={0.9} strokeWidth={stroke * 1.6} />
         ))}
         <path d={path(BORDERS) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={stroke} />
         {showStates && <path d={path(US_STATES) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={stroke * 0.7} />}

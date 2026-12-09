@@ -17,7 +17,8 @@
     "name": "Los Gatos",
     "lat": 37.2358,
     "lon": -121.9624
-   }
+   },
+   "site": "atari.com"
   },
   "apple": {
    "name": "Apple",
@@ -25,7 +26,8 @@
     "name": "Los Altos",
     "lat": 37.3852,
     "lon": -122.1141
-   }
+   },
+   "site": "apple.com"
   },
   "cisco": {
    "name": "Cisco",
@@ -33,7 +35,8 @@
     "name": "Atherton",
     "lat": 37.4613,
     "lon": -122.1977
-   }
+   },
+   "site": "cisco.com"
   },
   "oracle": {
    "name": "Oracle",
@@ -41,7 +44,8 @@
     "name": "Redwood City",
     "lat": 37.4852,
     "lon": -122.2364
-   }
+   },
+   "site": "oracle.com"
   },
   "nvidia": {
    "name": "Nvidia",
@@ -49,7 +53,8 @@
     "name": "Sunnyvale",
     "lat": 37.3688,
     "lon": -122.0363
-   }
+   },
+   "site": "nvidia.com"
   },
   "google": {
    "name": "Google",
@@ -57,7 +62,8 @@
     "name": "Mountain View",
     "lat": 37.3861,
     "lon": -122.0839
-   }
+   },
+   "site": "google.com"
   },
   "youtube": {
    "name": "YouTube",
@@ -65,7 +71,8 @@
     "name": "San Mateo",
     "lat": 37.563,
     "lon": -122.3255
-   }
+   },
+   "site": "youtube.com"
   },
   "dropbox": {
    "name": "Dropbox",
@@ -73,7 +80,8 @@
     "name": "San Francisco",
     "lat": 37.7749,
     "lon": -122.4194
-   }
+   },
+   "site": "dropbox.com"
   },
   "airbnb": {
    "name": "Airbnb",
@@ -81,7 +89,8 @@
     "name": "San Francisco",
     "lat": 37.7749,
     "lon": -122.4194
-   }
+   },
+   "site": "airbnb.com"
   },
   "whatsapp": {
    "name": "WhatsApp",
@@ -89,7 +98,8 @@
     "name": "Mountain View",
     "lat": 37.3861,
     "lon": -122.0839
-   }
+   },
+   "site": "whatsapp.com"
   },
   "stripe": {
    "name": "Stripe",
@@ -97,7 +107,8 @@
     "name": "San Francisco",
     "lat": 37.7749,
     "lon": -122.4194
-   }
+   },
+   "site": "stripe.com"
   },
   "openai": {
    "name": "OpenAI",
@@ -105,7 +116,8 @@
     "name": "San Francisco",
     "lat": 37.7749,
     "lon": -122.4194
-   }
+   },
+   "site": "openai.com"
   },
   "anthropic": {
    "name": "Anthropic",
@@ -113,7 +125,8 @@
     "name": "San Francisco",
     "lat": 37.7749,
     "lon": -122.4194
-   }
+   },
+   "site": "anthropic.com"
   },
   "xai": {
    "name": "xAI",
@@ -121,7 +134,8 @@
     "name": "Palo Alto",
     "lat": 37.4419,
     "lon": -122.143
-   }
+   },
+   "site": "x.ai"
   },
   "israel": {
    "name": "Sequoia Israel",
@@ -185,7 +199,8 @@
     "name": "Palo Alto",
     "lat": 37.4419,
     "lon": -122.143
-   }
+   },
+   "site": "paypal.com"
   },
   "webvan": {
    "name": "Webvan",
@@ -201,7 +216,8 @@
     "name": "San Francisco",
     "lat": 37.7749,
     "lon": -122.4194
-   }
+   },
+   "site": "instagram.com"
   },
   "zoom": {
    "name": "Zoom",
@@ -209,7 +225,8 @@
     "name": "San Jose",
     "lat": 37.3382,
     "lon": -121.8863
-   }
+   },
+   "site": "zoom.us"
   },
   "uber": {
    "name": "Uber",
@@ -217,7 +234,8 @@
     "name": "San Francisco",
     "lat": 37.7749,
     "lon": -122.4194
-   }
+   },
+   "site": "uber.com"
   }
  },
  "cams": {
@@ -282,6 +300,123 @@
   1972,
   2026
  ],
+ "people": {
+  "valentine": {
+   "name": "Don Valentine",
+   "wiki": "Don_Valentine"
+  },
+  "jobs": {
+   "name": "Steve Jobs",
+   "wiki": "Steve_Jobs"
+  },
+  "wozniak": {
+   "name": "Steve Wozniak",
+   "wiki": "Steve_Wozniak"
+  },
+  "bushnell": {
+   "name": "Nolan Bushnell",
+   "wiki": "Nolan_Bushnell"
+  },
+  "bosack": {
+   "name": "Len Bosack",
+   "wiki": "Leonard_Bosack"
+  },
+  "lerner": {
+   "name": "Sandy Lerner",
+   "wiki": "Sandy_Lerner"
+  },
+  "morgridge": {
+   "name": "John Morgridge",
+   "wiki": "John_Morgridge"
+  },
+  "huang": {
+   "name": "Jensen Huang",
+   "wiki": "Jensen_Huang"
+  },
+  "leone": {
+   "name": "Doug Leone",
+   "wiki": "Doug_Leone"
+  },
+  "moritz": {
+   "name": "Michael Moritz",
+   "wiki": "Michael_Moritz"
+  },
+  "musk": {
+   "name": "Elon Musk",
+   "wiki": "Elon_Musk"
+  },
+  "borders": {
+   "name": "Louis Borders",
+   "wiki": "Louis_Borders"
+  },
+  "shen": {
+   "name": "Neil Shen",
+   "wiki": "Neil_Shen"
+  },
+  "botha": {
+   "name": "Roelof Botha",
+   "wiki": "Roelof_Botha"
+  },
+  "altman": {
+   "name": "Sam Altman",
+   "wiki": "Sam_Altman"
+  },
+  "calacanis": {
+   "name": "Jason Calacanis",
+   "wiki": "Jason_Calacanis"
+  },
+  "sbf": {
+   "name": "Sam Bankman-Fried",
+   "wiki": "Sam_Bankman-Fried"
+  },
+  "lin": {
+   "name": "Alfred Lin",
+   "wiki": "Alfred_Lin"
+  },
+  "grady": {
+   "name": "Pat Grady",
+   "wiki": "Pat_Grady"
+  }
+ },
+ "sources": [
+  "https://sequoiacap.com/our-history",
+  "https://en.wikipedia.org/wiki/Sequoia_Capital",
+  "https://en.wikipedia.org/wiki/Don_Valentine",
+  "https://thehustle.co/11252020-sequoia",
+  "https://articles.sequoiacap.com/cisco-story",
+  "https://www.businessinsider.in/cisco-just-turned-30-this-is-the-dramatic-story-of-how-the-founders-were-ousted/articleshow/45499648.cms",
+  "https://heritage.cisco.com/1990_ipo/",
+  "https://en.wikipedia.org/wiki/Nvidia",
+  "https://sequoiacap.com/podcast/crucible-moments-paypal",
+  "https://en.wikipedia.org/wiki/Webvan",
+  "https://fortune.com/2013/07/22/sequoias-moritz-instacart-is-not-webvan-2-0/",
+  "https://techcrunch.com/2006/10/09/sequoia-could-take-480-million-from-googleyoutube-deal",
+  "https://blog.youtube/news-and-events/youtube-receives-35m-in-funding-from",
+  "https://daltoncaldwell.com/rip-good-times-a-perspective",
+  "https://techcrunch.com/2011/05/24/sequoias-roelof-botha-r-i-p-good-times-was-no-mistake-and-yes-they-do-read-their-email",
+  "https://www.businessinsider.in/stock-market/news/a-legendary-venture-capital-firm-bought-airbnb-shares-for-1-cent-each-in-2009/articleshow/79683204.cms",
+  "https://dealroom.co/news/170262-why-sequoia-ended-scouts-the-2009-programme-that-found-uber-and-stripe/",
+  "https://techcrunch.com/2012/04/09/right-before-acquisition-instagram-closed-50m-at-a-500m-valuation-from-sequoia-thrive-greylock-and-benchmark",
+  "https://techcrunch.com/?p=960334",
+  "https://techcrunch.com/2012/05/21/venture-capitalist-michael-moritz-says-hes-stepping-back-from-sequoia-capital-because-of-illness/",
+  "https://sequoiacap.com/article/coronavirus-the-black-swan-of-2020/",
+  "https://www.axios.com/2020/12/16/sequoia-capital-letter-coronavirus",
+  "https://www.businessinsider.in/stock-market/news/as-zooms-usage-and-stock-have-soared-amid-the-coronavirus-pandemic-two-of-its-biggest-venture-backers-have-locked-in-billion-dollar-gains/articleshow/74837475.cms",
+  "https://techcrunch.com/2022/04/04/sequoia-capital-doug-leone-roelof-botha/",
+  "https://fortune.com/2022/11/10/ftx-sam-bankman-fried-sequoia-writes-down-214-million-investment-to-zero-venture-capital-crypto",
+  "https://www.axios.com/2025/11/04/sequoia-capital-roelof-botha-pat-grady-alfred-lin",
+  "https://finviz.com/news/279953/sequoia-capital-to-join-25-billion-anthropic-funding-after-openai-and-xai-report",
+  "https://techcrunch.com/2026/04/16/new-leaders-new-fund-sequoia-has-raised-7b-to-expand-its-ai-bets/",
+  "https://techcrunch.com/2026/11/04/sequoia-hits-rewind-undoing-20-years-of-expansion/"
+ ],
+ "youtube": {
+  "title": "How One Firm Funded Apple, Google and OpenAI"
+ },
+ "thumb": {
+  "number": "$150,000",
+  "text": "SOLD TOO EARLY",
+  "logo": "apple"
+ },
  "scenes": [
   {
    "kind": "scene",
@@ -289,7 +424,8 @@
    "chapter": {
     "n": 0,
     "title": "The worst trade in venture history",
-    "year": "1978"
+    "year": "1978",
+    "mood": "neutral"
    },
    "year": 1978,
    "cam": "space",
@@ -419,7 +555,8 @@
    "chapter": {
     "n": 1,
     "title": "The salesman",
-    "year": "1972"
+    "year": "1972",
+    "mood": "neutral"
    },
    "cam": "usa",
    "year": 1972,
@@ -432,7 +569,10 @@
       "role": "Born 1932, New York. A salesman, not an engineer."
      }
     ]
-   }
+   },
+   "people": [
+    "valentine"
+   ]
   },
   {
    "kind": "scene",
@@ -496,6 +636,9 @@
    "year": 1975,
    "pins": [
     "atari"
+   ],
+   "people": [
+    "bushnell"
    ]
   },
   {
@@ -507,7 +650,11 @@
     "kicker": "1976",
     "big": "Atari sold to Warner for $28M",
     "small": "Valentine's first win. And Atari is where he met Steve Jobs."
-   }
+   },
+   "people": [
+    "valentine",
+    "jobs"
+   ]
   },
   {
    "kind": "scene",
@@ -515,12 +662,17 @@
    "chapter": {
     "n": 2,
     "title": "The one that got away",
-    "year": "1978"
+    "year": "1978",
+    "mood": "neutral"
    },
    "year": 1978,
    "pins": [
     "atari",
     "apple"
+   ],
+   "people": [
+    "jobs",
+    "wozniak"
    ]
   },
   {
@@ -574,7 +726,8 @@
    "chapter": {
     "n": 3,
     "title": "Packets at light speed",
-    "year": "1987"
+    "year": "1987",
+    "mood": "neutral"
    },
    "year": 1984,
    "cam": "bay",
@@ -596,7 +749,11 @@
       "role": "Stanford computer systems"
      }
     ]
-   }
+   },
+   "people": [
+    "bosack",
+    "lerner"
+   ]
   },
   {
    "kind": "scene",
@@ -611,7 +768,10 @@
     "kicker": "1987 · ~$2M FROM SEQUOIA",
     "big": "\"At light speed to the right destination.\"",
     "small": "Don Valentine on what Cisco did"
-   }
+   },
+   "people": [
+    "valentine"
+   ]
   },
   {
    "kind": "scene",
@@ -625,7 +785,11 @@
       "role": "Brought in by Valentine. Formerly ran GRiD."
      }
     ]
-   }
+   },
+   "people": [
+    "valentine",
+    "morgridge"
+   ]
   },
   {
    "kind": "scene",
@@ -634,7 +798,11 @@
     "type": "card",
     "big": "\"I hear that you're everything that's wrong with Cisco.\"",
     "small": "Sandy Lerner to John Morgridge, as reported"
-   }
+   },
+   "people": [
+    "lerner",
+    "morgridge"
+   ]
   },
   {
    "kind": "scene",
@@ -645,7 +813,11 @@
     "kicker": "FEB 16, 1990 · IPO AT ~$224M",
     "big": "The founders are out.",
     "small": "Lerner pushed out, Bosack quits. They sell their stake for about $170M."
-   }
+   },
+   "people": [
+    "morgridge",
+    "lerner"
+   ]
   },
   {
    "kind": "scene",
@@ -702,7 +874,10 @@
     "kicker": "1993 · NVIDIA",
     "big": "$20M",
     "small": "From Sequoia, Sutter Hill Ventures and others. The founders had $40,000 in the bank."
-   }
+   },
+   "people": [
+    "huang"
+   ]
   },
   {
    "kind": "scene",
@@ -726,9 +901,13 @@
    "chapter": {
     "n": 4,
     "title": "The handoff",
-    "year": "1996"
+    "year": "1996",
+    "mood": "neutral"
    },
-   "year": 1996
+   "year": 1996,
+   "people": [
+    "valentine"
+   ]
   },
   {
    "kind": "scene",
@@ -746,7 +925,11 @@
       "role": "Former Time journalist who covered Apple"
      }
     ]
-   }
+   },
+   "people": [
+    "leone",
+    "moritz"
+   ]
   },
   {
    "kind": "scene",
@@ -772,7 +955,11 @@
     "kicker": "1999",
     "big": "X.com vs. Confinity",
     "small": "Sequoia made the first investment in X.com. Moritz took the board seat."
-   }
+   },
+   "people": [
+    "moritz",
+    "musk"
+   ]
   },
   {
    "kind": "scene",
@@ -783,7 +970,10 @@
     "kicker": "2000",
     "big": "X.com + Confinity = PayPal",
     "small": "A 50-50 merger. By August, the board had removed Musk as CEO."
-   }
+   },
+   "people": [
+    "musk"
+   ]
   },
   {
    "kind": "scene",
@@ -814,7 +1004,8 @@
    "chapter": {
     "n": 5,
     "title": "The search engine",
-    "year": "1999"
+    "year": "1999",
+    "mood": "up"
    },
    "cam": "bay",
    "pins": [
@@ -898,14 +1089,18 @@
    "chapter": {
     "n": 6,
     "title": "The crash",
-    "year": "2000-2001"
+    "year": "2000-2001",
+    "mood": "tense"
    },
    "year": 1996,
    "pins": [
     "google",
     "webvan"
    ],
-   "dim": 0.2
+   "dim": 0.2,
+   "people": [
+    "borders"
+   ]
   },
   {
    "kind": "scene",
@@ -998,7 +1193,10 @@
     "kicker": "2013",
     "big": "\"Instacart is not Webvan 2.0\"",
     "small": "Michael Moritz"
-   }
+   },
+   "people": [
+    "moritz"
+   ]
   },
   {
    "kind": "scene",
@@ -1006,7 +1204,8 @@
    "chapter": {
     "n": 7,
     "title": "Going global",
-    "year": "2005"
+    "year": "2005",
+    "mood": "up"
    },
    "year": 2005,
    "cam": "world",
@@ -1021,6 +1220,9 @@
    "pins": [
     "israel",
     "china"
+   ],
+   "people": [
+    "shen"
    ]
   },
   {
@@ -1055,7 +1257,8 @@
    "chapter": {
     "n": 8,
     "title": "The internet's second act",
-    "year": "2005-2007"
+    "year": "2005-2007",
+    "mood": "up"
    },
    "year": 2005,
    "cam": "bay",
@@ -1078,7 +1281,10 @@
     "prefix": "$",
     "suffix": "M",
     "label": "YouTube: $11.5M in, ~$480M out, 2006"
-   }
+   },
+   "people": [
+    "botha"
+   ]
   },
   {
    "kind": "scene",
@@ -1110,7 +1316,8 @@
    "chapter": {
     "n": 9,
     "title": "R.I.P. Good Times",
-    "year": "2008"
+    "year": "2008",
+    "mood": "tense"
    },
    "year": 2008,
    "pins": [],
@@ -1142,7 +1349,10 @@
     "kicker": "ROELOF BOTHA, LATER",
     "big": "\"No mistake.\"",
     "small": "Companies that cut early survived the bad timing."
-   }
+   },
+   "people": [
+    "botha"
+   ]
   },
   {
    "kind": "scene",
@@ -1214,7 +1424,11 @@
       "role": "Jason Calacanis: \"Cabs suck.\""
      }
     ]
-   }
+   },
+   "people": [
+    "altman",
+    "calacanis"
+   ]
   },
   {
    "kind": "scene",
@@ -1222,7 +1436,8 @@
    "chapter": {
     "n": 10,
     "title": "The phone in your pocket",
-    "year": "2012-2014"
+    "year": "2012-2014",
+    "mood": "up"
    },
    "year": 2010,
    "pins": [
@@ -1315,7 +1530,11 @@
     "kicker": "MAY 2012",
     "big": "Moritz steps back.",
     "small": "Doug Leone carries on as senior steward."
-   }
+   },
+   "people": [
+    "moritz",
+    "leone"
+   ]
   },
   {
    "kind": "scene",
@@ -1323,7 +1542,8 @@
    "chapter": {
     "n": 11,
     "title": "Breaking the clock",
-    "year": "2020-2022"
+    "year": "2020-2022",
+    "mood": "neutral"
    },
    "year": 2020,
    "pins": [],
@@ -1416,7 +1636,11 @@
       "role": "Becomes head of the firm"
      }
     ]
-   }
+   },
+   "people": [
+    "leone",
+    "botha"
+   ]
   },
   {
    "kind": "scene",
@@ -1437,12 +1661,16 @@
    "chapter": {
     "n": 12,
     "title": "The bad year",
-    "year": "2022-2023"
+    "year": "2022-2023",
+    "mood": "tense"
    },
    "year": 2022,
    "cam": "atl",
    "pins": [
     "ftx"
+   ],
+   "people": [
+    "sbf"
    ]
   },
   {
@@ -1485,7 +1713,10 @@
      "Peak XV (India + SE Asia)",
      "Sequoia (US + Europe)"
     ]
-   }
+   },
+   "people": [
+    "shen"
+   ]
   },
   {
    "kind": "scene",
@@ -1507,7 +1738,8 @@
    "chapter": {
     "n": 13,
     "title": "The AI bet",
-    "year": "2025-2026"
+    "year": "2025-2026",
+    "mood": "up"
    },
    "year": 2025,
    "cam": "usa",
@@ -1525,7 +1757,11 @@
       "role": "Longtime partner"
      }
     ]
-   }
+   },
+   "people": [
+    "botha",
+    "lin"
+   ]
   },
   {
    "kind": "scene",
@@ -1536,6 +1772,9 @@
     "openai",
     "xai",
     "anthropic"
+   ],
+   "people": [
+    "musk"
    ]
   },
   {
@@ -1590,7 +1829,8 @@
    "chapter": {
     "n": 14,
     "title": "The rewind",
-    "year": "November 2026"
+    "year": "November 2026",
+    "mood": "tense"
    },
    "year": 2026,
    "cam": "atl",
@@ -1662,7 +1902,10 @@
   {
    "kind": "scene",
    "narration": "Look at the map now. Fifty years after one salesman started a fund on Sand Hill Road, Sequoia is back to one office, on one road, making a small number of very big bets. Just like Valentine did.",
-   "cam": "bay"
+   "cam": "bay",
+   "people": [
+    "valentine"
+   ]
   },
   {
    "kind": "scene",
@@ -1670,7 +1913,8 @@
    "chapter": {
     "n": 15,
     "title": "The loop",
-    "year": "1972-2026"
+    "year": "1972-2026",
+    "mood": "neutral"
    },
    "cam": "bayw",
    "pins": [

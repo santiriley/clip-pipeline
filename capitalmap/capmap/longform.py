@@ -1,23 +1,33 @@
-"""Long-form (16:9) episodes: narrate, render, list YouTube chapters, and put the file on Postiz for a phone link.
+"""Long-form (16:9) episodes: narrate, add logos/portraits/music, render, make the thumbnail, and hand it to Postiz.
 
-  python -m capmap.longform longform/sequoia.json            # narrate + render + upload
-  python -m capmap.longform longform/sequoia.json --silent   # render without narration (layout check, no credits)
+  python -m capmap.longform longform/sequoia.json                       # narrate + render + preview link
+  python -m capmap.longform longform/sequoia.json --audio-from FILE     # reuse a narrated JSON (no ElevenLabs credits)
+  python -m capmap.longform longform/sequoia.json --silent              # layout check, no narration
+  python -m capmap.longform longform/sequoia.json --publish             # also post it on YouTube through Postiz
+
+Every long-form goes through the packaging and script skills (.claude/skills) before narration: see longform/README.md.
 """
 import argparse
 import copy
+import html
 import json
 import os
+import re
+import subprocess
+from datetime import datetime, timezone
 from pathlib import Path
 
 import requests
 
-from . import config
-from .render import render
+from . import config, score, sourceshot
+from .render import _prep, _run, render
 from .tts import narrate
 
 FPS = 30
 PAD = 0.35  # must match timing.ts
 WPS = 2.8
+UA = {"User-Agent": "CapitalMapBot/1.0 (faceless YouTube documentary; portraits from Wikimedia Commons)"}
+AUDIO_KEYS = ("audio", "durationSec", "audioOffsetSec", "words")
 
 
 def log(msg: str) -> None:
@@ -53,12 +63,145 @@ def credits_left() -> int | None:
         return None
 
 
+def reuse_audio(ep: dict, narrated: dict) -> dict:
+    """Copy narration audio and timings from an earlier run, scene by scene; the words must be identical."""
+    old = narrated["scenes"]
+    if len(old) != len(ep["scenes"]):
+        raise SystemExit(f"Narrated file has {len(old)} scenes, the episode has {len(ep['scenes'])}. Re-narrate instead.")
+    for i, (s, o) in enumerate(zip(ep["scenes"], old)):
+        if " ".join(s["narration"].split()) != " ".join(o["narration"].split()):
+            raise SystemExit(f"Scene {i} narration changed since the recording. Re-narrate instead.")
+        for k in AUDIO_KEYS:
+            if k in o:
+                s[k] = o[k]
+    return ep
+
+
+def _strip(x: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", x or ""))).strip()
+
+
+def portrait(title: str, out_stem: Path) -> tuple[Path, str] | None:
+    """Wikipedia's lead photo for a person, only if the file lives on Wikimedia Commons (so it is free-licensed)."""
+    try:
+        r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA, timeout=30, params={
+            "action": "query", "titles": title, "prop": "pageimages", "piprop": "name", "format": "json", "redirects": 1})
+        page = next(iter(r.json()["query"]["pages"].values()))
+        name = page.get("pageimage")
+        if not name:
+            return None
+        r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
+            "action": "query", "titles": f"File:{name}", "prop": "imageinfo", "iiprop": "url|extmetadata",
+            "iiurlwidth": 700, "format": "json"})
+        info = next(iter(r.json()["query"]["pages"].values())).get("imageinfo")
+        if not info:
+            return None  # not on Commons: a local (often non-free) file, so leave it out
+        meta = info[0].get("extmetadata", {})
+        lic = _strip(meta.get("LicenseShortName", {}).get("value", ""))
+        if not lic or re.search(r"fair use|non-free", lic, re.I):
+            return None
+        artist = _strip(meta.get("Artist", {}).get("value", ""))[:60]
+        img = requests.get(info[0].get("thumburl") or info[0]["url"], headers=UA, timeout=60)
+        img.raise_for_status()
+        ext = ".png" if "png" in img.headers.get("content-type", "") else ".jpg"
+        out = out_stem.with_suffix(ext)
+        out.write_bytes(img.content)
+        return out, f"Photo: {artist}, {lic}, via Wikimedia Commons" if artist else f"Photo: {lic}, via Wikimedia Commons"
+    except Exception:  # noqa: BLE001 - a missing portrait just means no card
+        return None
+
+
+def assets(cfg, ep: dict) -> dict:
+    """Company logos and portraits into public/episodes/<id>/."""
+    public = Path(cfg["render"]["video_dir"]) / "public"
+    folder = public / "episodes" / ep["id"]
+    (folder / "logos").mkdir(parents=True, exist_ok=True)
+    (folder / "people").mkdir(parents=True, exist_ok=True)
+    rel = lambda p: p.relative_to(public).as_posix()  # noqa: E731
+    got = 0
+    for pid, pin in ep["pins"].items():
+        site = pin.get("site")
+        if not site:
+            continue
+        base = f"https://{site}"
+        soup, final = sourceshot._soup(cfg, base)
+        icon = sourceshot._icon(soup, final) if soup else f"{base}/apple-touch-icon.png"
+        p = sourceshot.download(cfg, icon, folder / "logos" / pid, 600)
+        if not p and icon != f"{base}/apple-touch-icon.png":
+            p = sourceshot.download(cfg, f"{base}/apple-touch-icon.png", folder / "logos" / pid, 600)
+        if p:
+            pin["logo"] = rel(p)
+            got += 1
+    log(f"logos: {got}/{sum(1 for p in ep['pins'].values() if p.get('site'))}")
+    have = []
+    for key, person in (ep.get("people") or {}).items():
+        res = portrait(person.get("wiki", ""), folder / "people" / key)
+        if res:
+            person["image"], person["credit"] = rel(res[0]), res[1]
+            have.append(person["name"])
+    log(f"portraits ({len(have)}): {', '.join(have) or 'none'}")
+    return ep
+
+
+def thumbnail(cfg, ep: dict) -> Path:
+    vd, props = _prep(cfg, ep)
+    out = cfg["work_dir"] / "videos" / f"{ep['id']}-thumb.png"
+    _run(cfg, vd, ["npx", "remotion", "still", "LongThumb", str(out), f"--props={props}", "--timeout=120000"])
+    return out
+
+
+def description(ep: dict) -> str:
+    lines = [ep.get("youtube", {}).get("hook") or
+             "How did one firm on Sand Hill Road end up behind Apple, Google, Nvidia, Airbnb, WhatsApp, Stripe and "
+             "OpenAI? Fifty years of Sequoia Capital: the trades it got wrong, the bets it got right, and why it "
+             "just tore down half of what it built.",
+             "", "Chapters", *chapters(ep), ""]
+    credits = sorted({p["credit"] for p in (ep.get("people") or {}).values() if p.get("credit")})
+    if credits:
+        lines += ["Photos", *credits, ""]
+    if ep.get("sources"):
+        lines += ["Sources", *ep["sources"], ""]
+    lines += ["Narration is an AI voice (ElevenLabs). Script researched and written for Capital Map; every figure is "
+              "sourced above. Not investment advice.", "", "Daily venture deals, mapped: @capitalmapdaily"]
+    return "\n".join(lines)[:4900]
+
+
+def publish(cfg, ep: dict, video: Path, thumb: Path | None) -> None:
+    from .postiz import Postiz
+
+    yt = os.getenv("POSTIZ_YOUTUBE_ID", "") or cfg["posting"].get("platforms", {}).get("youtube", {}).get("integration_id", "")
+    if not yt:
+        raise SystemExit("No YouTube channel id (POSTIZ_YOUTUBE_ID).")
+    pz = Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"])
+    media = pz.upload(video)
+    log(f"preview {ep['youtube']['title']}: {media.get('path')}")
+    settings = {"__type": "youtube", "title": ep["youtube"]["title"][:100], "type": "public",
+                "selfDeclaredMadeForKids": "no",
+                "tags": [{"value": t, "label": t} for t in ("Sequoia Capital", "venture capital", "startups", "Silicon Valley")]}
+    if thumb:
+        tm = pz.upload(thumb)
+        settings["thumbnail"] = {"id": tm["id"], "path": tm["path"]}
+        log(f"thumbnail: {tm.get('path')}")
+    body = {
+        "type": "now",
+        "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+        "shortLink": False,
+        "tags": [],
+        "posts": [{"integration": {"id": yt}, "value": [{"content": description(ep), "image": [{"id": media["id"], "path": media["path"]}]}],
+                   "settings": settings}],
+    }
+    res = pz.create(body)
+    log(f"published to YouTube via Postiz: {json.dumps(res)[:300]}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("episode")
     ap.add_argument("--silent", action="store_true", help="skip narration (estimated timings, no audio)")
+    ap.add_argument("--audio-from", default="", help="narrated JSON from an earlier run: reuse its audio, no credits")
     ap.add_argument("--speed", type=float, default=1.04, help="narration pace; long-form reads calmer than Shorts")
     ap.add_argument("--no-upload", action="store_true")
+    ap.add_argument("--publish", action="store_true", help="post on YouTube now through Postiz")
     a = ap.parse_args()
 
     cfg = config.load()
@@ -66,7 +209,13 @@ def main() -> None:
     chars = sum(len(s["narration"]) for s in ep["scenes"])
     log(f"{ep['title']}: {len(ep['scenes'])} scenes, {chars:,} characters of narration")
 
-    if not a.silent:
+    if a.audio_from:
+        ep = reuse_audio(ep, json.loads(Path(a.audio_from).read_text()))
+        missing = [s["audio"] for s in ep["scenes"] if s.get("audio") and not (Path(cfg["render"]["video_dir"]) / "public" / s["audio"]).exists()]
+        if missing:
+            raise SystemExit(f"{len(missing)} narration files missing, e.g. {missing[0]}")
+        log(f"narration: reused from {a.audio_from} (no ElevenLabs credits)")
+    elif not a.silent:
         left = credits_left()
         if left is not None:
             log(f"ElevenLabs credits left: {left:,} (this needs about {chars:,})")
@@ -75,23 +224,35 @@ def main() -> None:
         vcfg = copy.deepcopy(cfg)
         vcfg.setdefault("voice", {})["speed"] = a.speed
         ep = narrate(vcfg, ep, log)
-        spoken = sum(s["durationSec"] for s in ep["scenes"])
-        log(f"narration: {spoken / 60:.1f} min spoken")
         (cfg["work_dir"] / "episodes" / f"{ep['id']}.narrated.json").write_text(json.dumps(ep, indent=1))
+    if ep["scenes"][0].get("durationSec"):
+        log(f"narration: {sum(s['durationSec'] for s in ep['scenes']) / 60:.1f} min spoken")
 
-    ch = chapters(ep)
-    log("YouTube chapters:\n" + "\n".join(ch))
+    ep = assets(cfg, ep)
+    ep = score.score(ep, Path(cfg["render"]["video_dir"]) / "public", log)
+    log("YouTube chapters:\n" + "\n".join(chapters(ep)))
+    thumb = None
+    try:
+        thumb = thumbnail(cfg, ep)
+        log(f"thumbnail made: {thumb}")
+    except subprocess.CalledProcessError as e:
+        log(f"thumbnail failed ({e}); publishing without a custom one")
     video = render(cfg, ep, log)
-    mb = video.stat().st_size / 1e6
-    log(f"made: {video} ({mb:.0f} MB)")
+    log(f"made: {video} ({video.stat().st_size / 1e6:.0f} MB)")
+    (cfg["work_dir"] / "episodes" / f"{ep['id']}.description.txt").write_text(description(ep))
 
     if a.no_upload or not cfg["posting"].get("api_key"):
+        return
+    if a.publish:
+        publish(cfg, ep, video, thumb)
         return
     try:
         from .postiz import Postiz
 
-        media = Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).upload(video)
-        log(f"preview {ep['title']}: {media.get('path')}")
+        pz = Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"])
+        log(f"preview {ep['title']}: {pz.upload(video).get('path')}")
+        if thumb:
+            log(f"thumbnail: {pz.upload(thumb).get('path')}")
     except Exception as e:  # noqa: BLE001 - the GitHub artifact still has the file
         log(f"Postiz upload failed ({e}); the video is in the run's artifacts.")
 

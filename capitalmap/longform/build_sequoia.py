@@ -307,6 +307,85 @@ sc("So is the AI bet Sequoia's next Google, or its next Webvan?",
 sc("Tell me in the comments. And if you want the deals that are shaping the next fifty years, mapped every day, that's what this channel is for.",
    dim=0.85, panel={"type": "brand", "next": "The entire history of Y Combinator", "center": True})
 
+
+# Logos: each pin's own site (fetched at render time by capmap.longform; pins without one show no logo).
+SITES = {"atari": "atari.com", "apple": "apple.com", "cisco": "cisco.com", "oracle": "oracle.com", "nvidia": "nvidia.com",
+         "google": "google.com", "youtube": "youtube.com", "dropbox": "dropbox.com", "airbnb": "airbnb.com",
+         "whatsapp": "whatsapp.com", "stripe": "stripe.com", "openai": "openai.com", "anthropic": "anthropic.com",
+         "xai": "x.ai", "paypal": "paypal.com", "instagram": "instagram.com", "zoom": "zoom.us", "uber": "uber.com"}
+for k, site in SITES.items():
+    pins[k]["site"] = site
+
+# People: portraits from Wikipedia's lead image, used only when the file is free-licensed on Wikimedia Commons.
+PEOPLE = {
+    "valentine": ("Don Valentine", "Don_Valentine", r"\bValentine\b"),
+    "jobs": ("Steve Jobs", "Steve_Jobs", r"\bJobs\b"),
+    "wozniak": ("Steve Wozniak", "Steve_Wozniak", r"\bWozniak\b"),
+    "bushnell": ("Nolan Bushnell", "Nolan_Bushnell", r"\bBushnell\b"),
+    "bosack": ("Len Bosack", "Leonard_Bosack", r"\bBosack\b"),
+    "lerner": ("Sandy Lerner", "Sandy_Lerner", r"\bLerner\b"),
+    "morgridge": ("John Morgridge", "John_Morgridge", r"\bMorgridge\b"),
+    "huang": ("Jensen Huang", "Jensen_Huang", r"\bJensen Huang\b"),
+    "leone": ("Doug Leone", "Doug_Leone", r"\bLeone\b"),
+    "moritz": ("Michael Moritz", "Michael_Moritz", r"\bMoritz\b"),
+    "musk": ("Elon Musk", "Elon_Musk", r"\bMusk\b"),
+    "borders": ("Louis Borders", "Louis_Borders", r"\bLouis Borders\b"),
+    "shen": ("Neil Shen", "Neil_Shen", r"\bNeil Shen\b"),
+    "botha": ("Roelof Botha", "Roelof_Botha", r"\bBotha\b"),
+    "altman": ("Sam Altman", "Sam_Altman", r"\bAltman\b"),
+    "calacanis": ("Jason Calacanis", "Jason_Calacanis", r"\bCalacanis\b"),
+    "sbf": ("Sam Bankman-Fried", "Sam_Bankman-Fried", r"\bBankman-Fried\b"),
+    "lin": ("Alfred Lin", "Alfred_Lin", r"\bAlfred Lin\b"),
+    "grady": ("Pat Grady", "Pat_Grady", r"\bPat Grady\b"),
+}
+import re as _re
+people = {k: {"name": n, "wiki": w} for k, (n, w, _) in PEOPLE.items()}
+for scn in S:
+    if (scn.get("panel") or {}).get("center"):
+        continue
+    hits = [(m.start(), k) for k, (_, _, rx) in PEOPLE.items() if (m := _re.search(rx, scn["narration"]))]
+    if hits:
+        scn["people"] = [k for _, k in sorted(hits)][:2]
+
+# Music mood per chapter (capmap/score.py): neutral, up, tense.
+MOODS = {0: "neutral", 1: "neutral", 2: "neutral", 3: "neutral", 4: "neutral", 5: "up", 6: "tense", 7: "up", 8: "up",
+         9: "tense", 10: "up", 11: "neutral", 12: "tense", 13: "up", 14: "tense", 15: "neutral"}
+for scn in S:
+    if scn.get("chapter"):
+        scn["chapter"]["mood"] = MOODS.get(scn["chapter"]["n"], "neutral")
+
+SOURCES = [
+ "https://sequoiacap.com/our-history",
+ "https://en.wikipedia.org/wiki/Sequoia_Capital",
+ "https://en.wikipedia.org/wiki/Don_Valentine",
+ "https://thehustle.co/11252020-sequoia",
+ "https://articles.sequoiacap.com/cisco-story",
+ "https://www.businessinsider.in/cisco-just-turned-30-this-is-the-dramatic-story-of-how-the-founders-were-ousted/articleshow/45499648.cms",
+ "https://heritage.cisco.com/1990_ipo/",
+ "https://en.wikipedia.org/wiki/Nvidia",
+ "https://sequoiacap.com/podcast/crucible-moments-paypal",
+ "https://en.wikipedia.org/wiki/Webvan",
+ "https://fortune.com/2013/07/22/sequoias-moritz-instacart-is-not-webvan-2-0/",
+ "https://techcrunch.com/2006/10/09/sequoia-could-take-480-million-from-googleyoutube-deal",
+ "https://blog.youtube/news-and-events/youtube-receives-35m-in-funding-from",
+ "https://daltoncaldwell.com/rip-good-times-a-perspective",
+ "https://techcrunch.com/2011/05/24/sequoias-roelof-botha-r-i-p-good-times-was-no-mistake-and-yes-they-do-read-their-email",
+ "https://www.businessinsider.in/stock-market/news/a-legendary-venture-capital-firm-bought-airbnb-shares-for-1-cent-each-in-2009/articleshow/79683204.cms",
+ "https://dealroom.co/news/170262-why-sequoia-ended-scouts-the-2009-programme-that-found-uber-and-stripe/",
+ "https://techcrunch.com/2012/04/09/right-before-acquisition-instagram-closed-50m-at-a-500m-valuation-from-sequoia-thrive-greylock-and-benchmark",
+ "https://techcrunch.com/?p=960334",
+ "https://techcrunch.com/2012/05/21/venture-capitalist-michael-moritz-says-hes-stepping-back-from-sequoia-capital-because-of-illness/",
+ "https://sequoiacap.com/article/coronavirus-the-black-swan-of-2020/",
+ "https://www.axios.com/2020/12/16/sequoia-capital-letter-coronavirus",
+ "https://www.businessinsider.in/stock-market/news/as-zooms-usage-and-stock-have-soared-amid-the-coronavirus-pandemic-two-of-its-biggest-venture-backers-have-locked-in-billion-dollar-gains/articleshow/74837475.cms",
+ "https://techcrunch.com/2022/04/04/sequoia-capital-doug-leone-roelof-botha/",
+ "https://fortune.com/2022/11/10/ftx-sam-bankman-fried-sequoia-writes-down-214-million-investment-to-zero-venture-capital-crypto",
+ "https://www.axios.com/2025/11/04/sequoia-capital-roelof-botha-pat-grady-alfred-lin",
+ "https://finviz.com/news/279953/sequoia-capital-to-join-25-billion-anthropic-funding-after-openai-and-xai-report",
+ "https://techcrunch.com/2026/04/16/new-leaders-new-fund-sequoia-has-raised-7b-to-expand-its-ai-bets/",
+ "https://techcrunch.com/2026/11/04/sequoia-hits-rewind-undoing-20-years-of-expansion/"
+]
+
 ep = {
     "id": "longform-sequoia",
     "format": "longform",
@@ -315,6 +394,11 @@ ep = {
     "pins": pins,
     "cams": cams,
     "years": [1972, 2026],
+    "people": people,
+    "sources": SOURCES,
+    # Packaging from the capmap-youtube-packaging skill review (title 1 + thumbnail 1).
+    "youtube": {"title": "How One Firm Funded Apple, Google and OpenAI"},
+    "thumb": {"number": "$150,000", "text": "SOLD TOO EARLY", "logo": "apple"},
     "scenes": S,
 }
 out = Path(__file__).with_name("sequoia.json")

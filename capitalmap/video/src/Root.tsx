@@ -4,6 +4,7 @@ import { CapitalMap } from "./CapitalMap";
 import { Carousel, SLIDES } from "./Carousel";
 import { Roundup } from "./Roundup";
 import { LH, LW, Longform } from "./Longform";
+import { LongThumb, TH, TW } from "./LongThumb";
 import sampleLong from "../sample-longform.json";
 import sample from "../sample-episode.json";
 import sampleRoundup from "../sample-roundup.json";
@@ -42,6 +43,15 @@ export const RemotionRoot: React.FC = () => (
     durationInFrames={300}
     defaultProps={sampleLong as unknown as Record<string, unknown>}
     calculateMetadata={({ props }) => ({ durationInFrames: layout(props as unknown as Episode).total })}
+  />
+  <Composition
+    id="LongThumb"
+    component={LongThumb as unknown as React.FC<Record<string, unknown>>}
+    width={TW}
+    height={TH}
+    fps={FPS}
+    durationInFrames={1}
+    defaultProps={sampleLong as unknown as Record<string, unknown>}
   />
   <Composition
     id="Carousel"

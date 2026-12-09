@@ -1,15 +1,20 @@
 import React from "react";
-import { AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Globe } from "./Globe";
-import { lerpLonLat } from "./geo";
+import { lerpLonLat, ll } from "./geo";
 import { C, FONT, FPS, MONO } from "./theme";
 import { layout } from "./timing";
-import { City, Episode, Investor, Scene } from "./types";
+import { City, Episode, Investor, Scene, Word } from "./types";
 
 /**
- * Long-form (16:9, 8-15 min): one story told over the same satellite globe as the Shorts. The globe sits centre
- * frame, and slides left when a panel (a card, a counting number, a bar chart, a list) needs the right half.
- * A chapter opens with a full-frame title card, and a thin timeline along the bottom tracks the year.
+ * Long-form (16:9, 10-25 min): one story told over the same satellite globe as the Shorts.
+ *
+ * What the big faceless channels do, and how this template answers it:
+ * - Something new on screen every few seconds: the camera never stops (a slow drift), flies to each new company,
+ *   panels and portraits come and go with the narration, list items land on the word that names them.
+ * - Faces: a portrait card (free-licensed photos from Wikimedia Commons) whenever the narration is about a person.
+ * - Big type a phone can read; logos next to names; brighter map colours.
+ * - A music bed and quiet sound effects (synthesized in capmap/score.py, so nothing to license or get claimed).
  */
 
 export const LW = 1920;
@@ -27,13 +32,13 @@ export type Panel =
 
 export type LongScene = Omit<Scene, "kind"> & {
   kind?: "scene";
-  /** Opens a chapter with a full-frame title card. */
-  chapter?: { n: number; title: string; year: string };
+  /** Opens a chapter with a full-frame title card. mood sets the music under the chapter (capmap/score.py). */
+  chapter?: { n: number; title: string; year: string; mood?: string };
   /** The year the story is in, for the bottom timeline. Carried forward. */
   year?: number;
   /** Named camera from ep.cams. Carried forward. */
   cam?: string;
-  /** Pin ids on the globe. Carried forward; new ones draw their arc in. */
+  /** Pin ids on the globe. Carried forward; new ones draw their arc in and the camera flies to them. */
   pins?: string[];
   /** Pin ids whose arcs break and fade during this scene (they are gone from the next one). */
   cut?: string[];
@@ -41,19 +46,26 @@ export type LongScene = Omit<Scene, "kind"> & {
   dim?: number;
   /** false hides the pin tags for this scene (a crowded wide shot). */
   labels?: boolean;
+  /** People the narration is about: portrait cards (ep.people ids). */
+  people?: string[];
   panel?: Panel;
 };
+
+export type Person = { name: string; role?: string; image?: string; credit?: string };
 
 export type LongEp = {
   id: string;
   format: "longform";
   title: string;
   /** The firm, drawn as the green home pin. */
-  home: { name: string; city: City };
-  pins: Record<string, { name: string; city: City }>;
+  home: { name: string; city: City; logo?: string };
+  pins: Record<string, { name: string; city: City; site?: string; logo?: string }>;
+  people?: Record<string, Person & { wiki?: string }>;
   cams: Record<string, Cam>;
   /** Timeline range for the bottom bar, e.g. [1972, 2026]. */
   years?: [number, number];
+  music?: string;
+  sfx?: { whoosh?: string; hit?: string; tick?: string };
   scenes: LongScene[];
 };
 
@@ -61,18 +73,32 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.inOut(Easing.cubic);
 const GCY = 960; // the globe's centre inside its 1080x1920 drawing space
 const CHAPTER_SEC = 3.2;
+const PANEL_X = 980; // side panels start here; the globe moves left to make room
+const STREET_R = 9000; // closer than this the map is a flat street map
 
-/** Resolve carried-forward state for every scene. */
+/** Resolve carried-forward state for every scene, including where the camera looks. */
 const resolve = (ep: LongEp) => {
   let cam = Object.keys(ep.cams)[0];
   let pins: string[] = [];
   let year = ep.years?.[0] ?? 0;
-  return ep.scenes.map((s) => {
+  let focus: [number, number] | null = null;
+  return ep.scenes.map((s, i) => {
     const prevPins = pins;
+    const camChanged = !!s.cam && s.cam !== cam;
     if (s.cam) cam = s.cam;
     if (s.pins) pins = s.pins;
     if (s.year) year = s.year;
-    return { cam, pins, prevPins, year, panel: !!s.panel && !s.panel.center };
+    const base = ep.cams[cam];
+    const fresh = pins.filter((id) => !prevPins.includes(id) || i === 0);
+    if (camChanged) focus = null;
+    // On a street map, fly toward the newest company: most of the way from home to it, so both stay in frame.
+    if (base.R >= STREET_R && fresh.length && s.labels !== false) {
+      const c = ll(ep.pins[fresh[fresh.length - 1]].city);
+      const h = ll(ep.home.city);
+      focus = [h[0] + (c[0] - h[0]) * 0.6, h[1] + (c[1] - h[1]) * 0.6];
+    }
+    const view: Cam = { center: focus ?? base.center, R: base.R * (focus ? 1.15 : 1) };
+    return { cam, view, pins, fresh, prevPins, year, panel: !!s.panel && !s.panel.center };
   });
 };
 
@@ -89,36 +115,42 @@ export const Longform: React.FC<LongEp> = (ep) => {
   const sec = (frame - cur.from) / FPS;
   // Camera moves after a chapter card has had its moment, otherwise straight away.
   const camStart = sc.chapter ? CHAPTER_SEC - 0.6 : 0;
-  const z = interpolate(sec, [camStart, camStart + 2.2], [0, 1], { ...clamp, easing: ease });
-  const a = ep.cams[p.cam];
-  const b = ep.cams[s.cam];
-  const center = lerpLonLat(a.center, b.center, z);
-  const R = Math.exp(interpolate(z, [0, 1], [Math.log(a.R), Math.log(b.R)]));
+  const z = interpolate(sec, [camStart, camStart + 2.4], [0, 1], { ...clamp, easing: ease });
+  const a = p.view;
+  const b = s.view;
+  // The camera never stops: a slow breathing push and a small sideways drift on top of every shot.
+  const t = frame / FPS;
+  const breathe = 1 + 0.035 * Math.sin((2 * Math.PI * t) / 23);
+  let R = Math.exp(interpolate(z, [0, 1], [Math.log(a.R), Math.log(b.R)])) * breathe;
+  const drift = (25 / R) * (180 / Math.PI);
+  const c0 = lerpLonLat(a.center, b.center, z);
+  const center: [number, number] = [c0[0] + drift * Math.sin((2 * Math.PI * t) / 31), c0[1] + drift * 0.6 * Math.cos((2 * Math.PI * t) / 37)];
+  R = Math.max(300, R);
 
   // Globe slides left when a side panel is up.
   const slide = interpolate(sec, [0, 0.8], [p.panel ? 1 : 0, s.panel ? 1 : 0], { ...clamp, easing: ease });
-  const gcx = interpolate(slide, [0, 1], [LW / 2, 560]);
-  const tagMax = interpolate(slide, [0, 1], [LW, 1090]);
+  const gcx = interpolate(slide, [0, 1], [LW / 2, 500]);
+  const tagMax = interpolate(slide, [0, 1], [LW, PANEL_X - 10]);
 
   // Pins: the scene's set. New ones draw their arc in, staggered; cut ones shrink away.
   const ids = s.pins;
-  const fresh = ids.filter((id) => !p.pins.includes(id) || i === 0);
   const investors: Investor[] = ids.map((id) => ({ name: ep.pins[id].name, city: ep.pins[id].city, lead: false }));
   const arcs = ids.map((id) => {
     if (sc.cut?.includes(id)) return interpolate(sec, [1.2, 3], [1, 0], { ...clamp, easing: ease });
-    const k = fresh.indexOf(id);
+    const k = s.fresh.indexOf(id);
     if (k < 0) return 1;
     const t0 = camStart + 1.4 + k * 0.35;
     return interpolate(sec, [t0, t0 + 1.1], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   });
   // Tags hide under a centred panel or where a scene asks (crowded wide shots).
-  const showTags = (sc: LongScene | undefined) => !!sc && sc.labels !== false && !sc.panel?.center;
+  const showTags = (x: LongScene | undefined) => !!x && x.labels !== false && !x.panel?.center;
   const labels = interpolate(sec, [0, 0.6], [i > 0 && showTags(ep.scenes[i - 1]) ? 1 : 0, showTags(sc) ? 1 : 0], clamp);
   const prevDim = i > 0 ? ep.scenes[i - 1].dim ?? 0 : 1;
   const dim = interpolate(sec, [0, 1], [prevDim, sc.dim ?? 0], clamp);
+  const street = interpolate(R, [3000, STREET_R], [0, 1], clamp);
 
   return (
-    <AbsoluteFill style={{ background: "radial-gradient(90% 90% at 50% 50%, #0A1424 0%, #03060B 75%)", overflow: "hidden" }}>
+    <AbsoluteFill style={{ background: "radial-gradient(90% 90% at 50% 50%, #0C1A2E 0%, #03060B 75%)", overflow: "hidden" }}>
       <div style={{ position: "absolute", left: 0, top: LH / 2 - GCY, width: LW, height: 1920 }}>
         <Globe
           center={center}
@@ -129,7 +161,8 @@ export const Longform: React.FC<LongEp> = (ep) => {
           tagMax={tagMax}
           flags={R < 2500}
           groupRad={0.0003}
-          vector={interpolate(R, [3000, 9000], [0, 1], clamp)}
+          vector={street}
+          tint={interpolate(street, [0, 1], [0.22, 0.05])}
           company={{ ...ep.home, what: "" }}
           investors={investors}
           arcs={arcs}
@@ -139,16 +172,25 @@ export const Longform: React.FC<LongEp> = (ep) => {
           outward
         />
       </div>
+      {/* A soft vignette pulls the eye to the middle and makes the type pop. */}
+      <AbsoluteFill style={{ background: "radial-gradient(75% 75% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)" }} />
       {dim > 0 && <AbsoluteFill style={{ background: C.bg0, opacity: dim * 0.92 }} />}
       <Timeline ep={ep} year={interpolate(sec, [0, 1.2], [p.year, s.year], { ...clamp, easing: ease })} />
       <Brand />
+      {ep.music && <Audio src={staticFile(ep.music)} volume={0.55} />}
       {timed.map(({ from, frames, index }) => {
         const scene = ep.scenes[index];
         const last = index === timed.length - 1;
+        const delay = scene.chapter ? CHAPTER_SEC : 0.5;
+        const people = (scene.people ?? []).map((id) => ep.people?.[id]).filter((x): x is Person & { wiki?: string } => !!x && !!x.image);
+        const freshLogo = st[index].fresh.map((id) => ep.pins[id]).find((pin) => pin?.logo);
         return (
           <Sequence key={index} from={from} durationInFrames={last ? total - from : frames} layout="none">
-            {scene.panel && <PanelView panel={scene.panel} delay={scene.chapter ? CHAPTER_SEC : 0.5} />}
+            {people.length > 0 && !scene.panel?.center && <Portraits people={people} delay={delay - 0.2} />}
+            {!people.length && freshLogo && !scene.panel?.center && <LogoCallout name={freshLogo.name} logo={freshLogo.logo!} delay={delay + 1.2} />}
+            {scene.panel && <PanelView ep={ep} panel={scene.panel} delay={delay} words={scene.words} />}
             {scene.chapter && <ChapterCard {...scene.chapter} />}
+            <Sfx ep={ep} scene={scene} delay={delay} />
             {scene.audio && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} />}
           </Sequence>
         );
@@ -157,8 +199,30 @@ export const Longform: React.FC<LongEp> = (ep) => {
   );
 };
 
+/** Quiet effects: a whoosh under chapter cards, a tick as a panel lands, a soft hit when a counter finishes. */
+const Sfx: React.FC<{ ep: LongEp; scene: LongScene; delay: number }> = ({ ep, scene, delay }) => {
+  const fx = ep.sfx;
+  if (!fx) return null;
+  const at = (sec: number) => Math.max(0, Math.round(sec * FPS));
+  return (
+    <>
+      {scene.chapter && fx.whoosh && <Audio src={staticFile(fx.whoosh)} volume={0.45} />}
+      {scene.panel && fx.tick && scene.panel.type !== "brand" && (
+        <Sequence from={at(delay)} layout="none">
+          <Audio src={staticFile(fx.tick)} volume={0.35} />
+        </Sequence>
+      )}
+      {scene.panel?.type === "counter" && fx.hit && (
+        <Sequence from={at(delay) + 6 + Math.round(2.2 * FPS) - 4} layout="none">
+          <Audio src={staticFile(fx.hit)} volume={0.4} />
+        </Sequence>
+      )}
+    </>
+  );
+};
+
 /** The Latitude mark: a flat disc in five bands, the middle one green and running out past the right edge. */
-const LatMark: React.FC<{ size: number }> = ({ size }) => {
+export const LatMark: React.FC<{ size: number }> = ({ size }) => {
   const id = `lat${size}`;
   const band = 100 / 5;
   return (
@@ -179,7 +243,7 @@ const LatMark: React.FC<{ size: number }> = ({ size }) => {
 };
 
 const Brand: React.FC = () => (
-  <div style={{ position: "absolute", left: 48, top: 40, fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 5, color: C.text, opacity: 0.7, display: "flex", alignItems: "center", gap: 14 }}>
+  <div style={{ position: "absolute", right: 48, top: 40, fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 5, color: C.text, opacity: 0.7, display: "flex", alignItems: "center", gap: 14 }}>
     <LatMark size={30} />
     CAPITAL MAP
   </div>
@@ -194,20 +258,20 @@ const Timeline: React.FC<{ ep: LongEp; year: number }> = ({ ep, year }) => {
   const ticks: number[] = [];
   for (let y = Math.ceil(y0 / 10) * 10; y <= y1; y += 10) ticks.push(y);
   return (
-    <svg width={LW} height={80} style={{ position: "absolute", left: 0, bottom: 0 }}>
-      <line x1={x0} x2={x1} y1={44} y2={44} stroke={C.muted} strokeOpacity={0.35} strokeWidth={2} />
-      <line x1={x0} x2={x} y1={44} y2={44} stroke={C.money} strokeWidth={3} />
-      {ticks.map((t) => {
-        const tx = x0 + ((t - y0) / (y1 - y0)) * (x1 - x0);
+    <svg width={LW} height={90} style={{ position: "absolute", left: 0, bottom: 0 }}>
+      <line x1={x0} x2={x1} y1={50} y2={50} stroke={C.muted} strokeOpacity={0.35} strokeWidth={2} />
+      <line x1={x0} x2={x} y1={50} y2={50} stroke={C.money} strokeWidth={4} />
+      {ticks.map((tk) => {
+        const tx = x0 + ((tk - y0) / (y1 - y0)) * (x1 - x0);
         return (
-          <g key={t}>
-            <line x1={tx} x2={tx} y1={38} y2={50} stroke={C.muted} strokeOpacity={0.5} strokeWidth={2} />
-            <text x={tx} y={72} textAnchor="middle" fontFamily={MONO} fontSize={16} fill={C.muted} opacity={0.7}>{t}</text>
+          <g key={tk}>
+            <line x1={tx} x2={tx} y1={44} y2={56} stroke={C.muted} strokeOpacity={0.5} strokeWidth={2} />
+            <text x={tx} y={80} textAnchor="middle" fontFamily={MONO} fontSize={17} fill={C.muted} opacity={0.75}>{tk}</text>
           </g>
         );
       })}
-      <circle cx={x} cy={44} r={8} fill={C.money} />
-      <text x={x} y={26} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={20} fill={C.text}>{Math.round(year)}</text>
+      <circle cx={x} cy={50} r={10} fill={C.money} />
+      <text x={x} y={30} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={26} fill={C.text}>{Math.round(year)}</text>
     </svg>
   );
 };
@@ -220,54 +284,116 @@ const ChapterCard: React.FC<{ n: number; title: string; year: string }> = ({ n, 
   const bar = interpolate(f, [6, 26], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   return (
     <AbsoluteFill style={{ background: "rgba(3,6,11,0.88)", opacity: op, justifyContent: "center", alignItems: "center", fontFamily: FONT, color: C.text }}>
-      <div style={{ textAlign: "center", transform: `translateY(${(1 - s) * 30}px)` }}>
-        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 8, color: C.money }}>
-          {n > 0 ? `CHAPTER ${n}` : "PROLOGUE"} · {year}
+      <div style={{ textAlign: "center", transform: `translateY(${(1 - s) * 30}px) scale(${0.96 + 0.04 * s})` }}>
+        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 34, letterSpacing: 8, color: C.money }}>
+          {n > 0 ? `CHAPTER ${n}` : "PROLOGUE"} · {year.toUpperCase()}
         </div>
-        <div style={{ margin: "22px auto 0", width: 520 * bar, height: 4, background: C.money }} />
-        <div style={{ margin: "30px auto 0", maxWidth: 1500, fontWeight: 900, fontSize: title.length > 22 ? 104 : 128, letterSpacing: -3, lineHeight: 1 }}>{title.toUpperCase()}</div>
+        <div style={{ margin: "24px auto 0", width: 560 * bar, height: 5, background: C.money }} />
+        <div style={{ margin: "30px auto 0", maxWidth: 1600, fontWeight: 900, fontSize: title.length > 22 ? 112 : 140, letterSpacing: -3, lineHeight: 1 }}>{title.toUpperCase()}</div>
       </div>
     </AbsoluteFill>
   );
 };
 
-const fmt = (v: number, d = 0) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+/** Newsroom-style portrait cards, top left over the map, with a slow push-in. */
+const Portraits: React.FC<{ people: Person[]; delay: number }> = ({ people, delay }) => {
+  const f = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const shown = people.slice(0, 2);
+  const w = shown.length > 1 ? 290 : 360;
+  const h = Math.round(w * 1.22);
+  return (
+    <div style={{ position: "absolute", left: 60, top: 80, display: "flex", gap: 26 }}>
+      {shown.map((pp, k) => {
+        const tt = f - (delay + k * 0.4) * fps;
+        const s = spring({ frame: tt, fps, config: { damping: 15, stiffness: 120 } });
+        const out = interpolate(f, [durationInFrames - 10, durationInFrames], [1, 0], clamp);
+        const zoom = 1.02 + 0.08 * (f / Math.max(1, durationInFrames));
+        return (
+          <div key={k} style={{ opacity: Math.max(0, Math.min(1, s * 1.4)) * out, transform: `translateY(${(1 - s) * 40}px)`, filter: "drop-shadow(0 10px 24px rgba(0,0,0,0.7))" }}>
+            <div style={{ width: w, height: h, overflow: "hidden", border: "6px solid #F4F4F0", background: "#111" }}>
+              <Img src={staticFile(pp.image!)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 22%", transform: `scale(${zoom})` }} />
+            </div>
+            <div style={{ display: "inline-block", marginTop: -2, background: "#0A0A0A", borderLeft: `8px solid ${C.money}`, padding: "8px 16px", fontFamily: MONO, fontWeight: 800, fontSize: 28, color: "#FFF", letterSpacing: 1 }}>
+              {pp.name.toUpperCase()}
+            </div>
+            {pp.credit && <div style={{ marginTop: 4, fontFamily: MONO, fontSize: 13, color: "#FFFFFF", opacity: 0.55, maxWidth: w }}>{pp.credit}</div>}
+          </div>
+        );
+      })}
+    </div>
+  );
+};
 
-const PanelView: React.FC<{ panel: Panel; delay: number }> = ({ panel, delay }) => {
+/** A company's logo in a white tile with its name, top left, when its pin first lands. */
+const LogoCallout: React.FC<{ name: string; logo: string; delay: number }> = ({ name, logo, delay }) => {
+  const f = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const s = spring({ frame: f - delay * fps, fps, config: { damping: 15, stiffness: 140 } });
+  const out = interpolate(f, [durationInFrames - 10, durationInFrames], [1, 0], clamp);
+  return (
+    <div style={{ position: "absolute", left: 60, top: 80, opacity: Math.max(0, Math.min(1, s * 1.4)) * out, transform: `scale(${0.85 + 0.15 * s})`, transformOrigin: "left top", filter: "drop-shadow(0 10px 24px rgba(0,0,0,0.7))" }}>
+      <div style={{ width: 230, height: 230, background: "#FFFFFF", borderRadius: 28, display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <Img src={staticFile(logo)} style={{ width: 170, height: 170, objectFit: "contain" }} />
+      </div>
+      <div style={{ display: "inline-block", marginTop: 12, background: "#0A0A0A", borderLeft: `8px solid ${C.money}`, padding: "8px 16px", fontFamily: MONO, fontWeight: 800, fontSize: 30, color: "#FFF" }}>
+        {name.toUpperCase()}
+      </div>
+    </div>
+  );
+};
+
+const fmt = (v: number, d = 0) => v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+const norm = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/** When (seconds into the scene) the narration says an item: its first word, matched against the word timings. */
+const spokenAt = (item: string, words: Word[] | undefined, after: number): number | null => {
+  if (!words?.length) return null;
+  const key = norm(item.split(/[\s(,+]+/)[0]);
+  if (key.length < 2) return null;
+  const w = words.find((x) => x.start >= after - 0.05 && norm(x.text).startsWith(key));
+  return w ? w.start : null;
+};
+
+const PanelView: React.FC<{ ep: LongEp; panel: Panel; delay: number; words?: Word[] }> = ({ ep, panel, delay, words }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = f - delay * fps;
   const s = spring({ frame: t, fps, config: { damping: 16, stiffness: 120 } });
   const out = interpolate(f, [durationInFrames - 10, durationInFrames], [1, 0], clamp);
   const box: React.CSSProperties = panel.center
-    ? { position: "absolute", left: 260, right: 260, top: 0, bottom: 90, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center" }
-    : { position: "absolute", left: 1110, right: 90, top: 0, bottom: 90, display: "flex", flexDirection: "column", justifyContent: "center" };
+    ? { position: "absolute", left: 200, right: 200, top: 0, bottom: 100, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", textAlign: "center" }
+    : { position: "absolute", left: PANEL_X, right: 80, top: 0, bottom: 100, display: "flex", flexDirection: "column", justifyContent: "center" };
+  const shade: React.CSSProperties = { textShadow: "0 4px 18px rgba(0,0,0,0.8)" };
   const wrap = (children: React.ReactNode) => (
-    <div style={{ ...box, fontFamily: FONT, color: C.text, opacity: Math.max(0, Math.min(1, s * 1.3)) * out, transform: `translateY(${(1 - s) * 40}px)` }}>{children}</div>
+    <div style={{ ...box, ...shade, fontFamily: FONT, color: C.text, opacity: Math.max(0, Math.min(1, s * 1.3)) * out, transform: `translateY(${(1 - s) * 40}px)` }}>{children}</div>
   );
   const kicker = (k?: string) =>
-    k ? <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 26, letterSpacing: 5, color: C.money, marginBottom: 18 }}>{k}</div> : null;
+    k ? <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 32, letterSpacing: 5, color: C.money, marginBottom: 20 }}>{k}</div> : null;
+  const logoOf = (name: string) => {
+    const n = norm(name);
+    return Object.values(ep.pins).find((pin) => n === norm(pin.name) || n.startsWith(norm(pin.name).slice(0, 5)))?.logo;
+  };
 
   if (panel.type === "card") {
+    const len = panel.big.length;
     return wrap(
       <>
         {kicker(panel.kicker)}
-        <div style={{ fontWeight: 900, fontSize: panel.big.length > 26 ? 64 : 88, lineHeight: 1.02, letterSpacing: -2 }}>{panel.big}</div>
-        {panel.small && <div style={{ marginTop: 22, fontWeight: 600, fontSize: 34, lineHeight: 1.3, color: C.muted }}>{panel.small}</div>}
+        <div style={{ fontWeight: 900, fontSize: panel.center ? (len > 30 ? 110 : 150) : len > 30 ? 82 : len > 18 ? 104 : 128, lineHeight: 1.0, letterSpacing: -2.5 }}>{panel.big}</div>
+        {panel.small && <div style={{ marginTop: 24, fontWeight: 600, fontSize: 40, lineHeight: 1.28, color: "#C9D6E6" }}>{panel.small}</div>}
       </>,
     );
   }
   if (panel.type === "counter") {
     const v = interpolate(t, [6, 6 + 2.2 * fps], [panel.from, panel.to], { ...clamp, easing: Easing.out(Easing.cubic) });
+    const txt = `${panel.prefix ?? ""}${fmt(v, panel.decimals ?? 0)}${panel.suffix ?? ""}`;
+    const size = panel.center ? 240 : Math.min(230, Math.floor(820 / Math.max(4, txt.length * 0.58)));
     return wrap(
       <>
         {kicker(panel.kicker)}
-        <div style={{ fontWeight: 900, fontSize: panel.center ? 200 : 150, lineHeight: 1, letterSpacing: -6, color: C.money, fontVariantNumeric: "tabular-nums" }}>
-          {panel.prefix ?? ""}
-          {fmt(v, panel.decimals ?? 0)}
-          {panel.suffix ?? ""}
-        </div>
-        {panel.label && <div style={{ marginTop: 20, fontWeight: 700, fontSize: 36, color: C.muted }}>{panel.label}</div>}
+        <div style={{ fontWeight: 900, fontSize: size, lineHeight: 1, letterSpacing: -6, color: C.money, fontVariantNumeric: "tabular-nums" }}>{txt}</div>
+        {panel.label && <div style={{ marginTop: 22, fontWeight: 700, fontSize: 42, color: "#C9D6E6" }}>{panel.label}</div>}
       </>,
     );
   }
@@ -275,39 +401,47 @@ const PanelView: React.FC<{ panel: Panel; delay: number }> = ({ panel, delay }) 
     const max = Math.max(...panel.bars.map((b) => b.value));
     return wrap(
       <>
-        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 26, letterSpacing: 5, color: C.money, marginBottom: 28 }}>{panel.title}</div>
+        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 32, letterSpacing: 5, color: C.money, marginBottom: 30 }}>{panel.title}</div>
         {panel.bars.map((b, k) => {
-          const g = interpolate(t, [8 + k * 6, 8 + k * 6 + 30], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-          // Square-root scale so a $3M bar is still visible next to a $13.6B one; the labels carry the real numbers.
+          const g = interpolate(t, [8 + k * 8, 8 + k * 8 + 32], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+          // Square-root scale so a $3M bar is still visible next to a $56B one; the labels carry the real numbers.
           const w = Math.max(0.015, Math.sqrt(b.value / max));
           return (
-            <div key={k} style={{ marginBottom: 22 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30, fontWeight: 800 }}>
-                <span>{b.label}</span>
-                <span style={{ color: b.dim ? C.muted : C.money, opacity: g }}>{b.display}</span>
+            <div key={k} style={{ marginBottom: 26 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 20 }}>
+                <span style={{ fontSize: 38, fontWeight: 800 }}>{b.label}</span>
+                <span style={{ fontSize: 56, fontWeight: 900, color: b.dim ? "#AFC0D6" : C.money, opacity: g }}>{b.display}</span>
               </div>
-              <div style={{ marginTop: 8, height: 22, background: "rgba(143,166,194,0.14)", borderRadius: 4 }}>
-                <div style={{ width: `${w * g * 100}%`, height: "100%", background: b.dim ? C.muted : C.money, borderRadius: 4 }} />
+              <div style={{ marginTop: 10, height: 30, background: "rgba(143,166,194,0.16)", borderRadius: 5 }}>
+                <div style={{ width: `${w * g * 100}%`, height: "100%", background: b.dim ? "#8FA6C2" : C.money, borderRadius: 5 }} />
               </div>
             </div>
           );
         })}
-        {panel.note && <div style={{ marginTop: 10, fontFamily: MONO, fontSize: 20, color: C.muted }}>{panel.note}</div>}
+        {panel.note && <div style={{ marginTop: 8, fontFamily: MONO, fontSize: 20, color: C.muted }}>{panel.note}</div>}
       </>,
     );
   }
   if (panel.type === "list") {
-    // Items arrive one by one across the first ~70% of the scene, roughly as they are read out.
+    // Each item lands as the narration says it; items the voice doesn't name are staggered.
     const span = Math.max(1, durationInFrames * 0.7 - delay * fps);
+    let after = delay - 0.3;
+    const times = panel.items.map((it, k) => {
+      const w = spokenAt(it, words, after);
+      if (w !== null) after = w;
+      return w !== null ? w * fps - 3 : delay * fps + (k / panel.items.length) * span;
+    });
+    const big = panel.items.length <= 6;
     return wrap(
       <>
         {kicker(panel.kicker)}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "14px 18px", justifyContent: panel.center ? "center" : "flex-start", maxWidth: panel.center ? 1300 : undefined }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "16px 18px", justifyContent: panel.center ? "center" : "flex-start", maxWidth: panel.center ? 1400 : undefined }}>
           {panel.items.map((it, k) => {
-            const at = (k / panel.items.length) * span;
-            const o = interpolate(t, [at, at + 8], [0, 1], clamp);
+            const o = interpolate(f - times[k], [0, 7], [0, 1], clamp);
+            const logo = logoOf(it);
             return (
-              <span key={k} style={{ opacity: o, transform: `scale(${0.9 + 0.1 * o})`, background: "#F4F4F0", color: "#0A0A0A", fontFamily: MONO, fontWeight: 800, fontSize: 40, padding: "10px 22px", letterSpacing: 1 }}>
+              <span key={k} style={{ opacity: o, transform: `scale(${0.85 + 0.15 * o})`, display: "inline-flex", alignItems: "center", gap: 14, background: "#F4F4F0", color: "#0A0A0A", fontFamily: MONO, fontWeight: 800, fontSize: big ? 50 : 40, padding: big ? "12px 26px" : "10px 20px", letterSpacing: 1, textShadow: "none" }}>
+                {logo && <Img src={staticFile(logo)} style={{ width: big ? 50 : 40, height: big ? 50 : 40, objectFit: "contain" }} />}
                 {it.toUpperCase()}
               </span>
             );
@@ -320,13 +454,21 @@ const PanelView: React.FC<{ panel: Panel; delay: number }> = ({ panel, delay }) 
     return wrap(
       <>
         {kicker(panel.kicker)}
-        <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 30 }}>
           {panel.items.map((it, k) => {
             const o = interpolate(t, [k * 12, k * 12 + 12], [0, 1], clamp);
+            const logo = logoOf(it.name);
             return (
-              <div key={k} style={{ opacity: o, borderLeft: `8px solid ${C.money}`, paddingLeft: 26 }}>
-                <div style={{ fontWeight: 900, fontSize: 64, letterSpacing: -1.5 }}>{it.name}</div>
-                <div style={{ marginTop: 4, fontWeight: 600, fontSize: 32, color: C.muted }}>{it.role}</div>
+              <div key={k} style={{ opacity: o, borderLeft: `10px solid ${C.money}`, paddingLeft: 28, display: "flex", alignItems: "center", gap: 24 }}>
+                {logo && (
+                  <div style={{ width: 110, height: 110, background: "#FFF", borderRadius: 18, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    <Img src={staticFile(logo)} style={{ width: 80, height: 80, objectFit: "contain" }} />
+                  </div>
+                )}
+                <div>
+                  <div style={{ fontWeight: 900, fontSize: 80, letterSpacing: -2, lineHeight: 1 }}>{it.name}</div>
+                  <div style={{ marginTop: 8, fontWeight: 600, fontSize: 38, color: "#C9D6E6" }}>{it.role}</div>
+                </div>
               </div>
             );
           })}
@@ -337,9 +479,9 @@ const PanelView: React.FC<{ panel: Panel; delay: number }> = ({ panel, delay }) 
   // brand: the end card.
   return wrap(
     <>
-      <LatMark size={150} />
-      <div style={{ marginTop: 30, fontWeight: 900, fontSize: 80, letterSpacing: -2 }}>CAPITAL MAP</div>
-      {panel.next && <div style={{ marginTop: 26, fontFamily: MONO, fontWeight: 800, fontSize: 30, letterSpacing: 4, color: C.money }}>NEXT: {panel.next.toUpperCase()}</div>}
+      <LatMark size={160} />
+      <div style={{ marginTop: 30, fontWeight: 900, fontSize: 96, letterSpacing: -2 }}>CAPITAL MAP</div>
+      {panel.next && <div style={{ marginTop: 26, fontFamily: MONO, fontWeight: 800, fontSize: 36, letterSpacing: 4, color: C.money }}>NEXT: {panel.next.toUpperCase()}</div>}
     </>,
   );
 };
