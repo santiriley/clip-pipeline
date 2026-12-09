@@ -2,7 +2,7 @@ import React from "react";
 import { AbsoluteFill, Audio, Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Globe } from "./Globe";
 import { lerpLonLat, ll } from "./geo";
-import { C, FONT, FPS, MONO } from "./theme";
+import { C, FONT, FPS, MONO, SERIF } from "./theme";
 import { layout } from "./timing";
 import { City, Episode, Investor, Scene, Word } from "./types";
 
@@ -28,7 +28,30 @@ export type Panel =
   | { type: "bars"; title: string; bars: { label: string; value: number; display: string; dim?: boolean }[]; note?: string; center?: boolean }
   | { type: "list"; kicker?: string; items: string[]; center?: boolean }
   | { type: "duo"; kicker?: string; items: { name: string; role: string }[]; center?: boolean }
-  | { type: "brand"; next?: string; center?: boolean };
+  | { type: "brand"; next?: string; center?: boolean }
+  /** Full-frame archive photo (Wikimedia, free licence) with a slow pan. Authoring gives wiki; longform.py fills image. */
+  | { type: "photo"; wiki?: string; image?: string; caption?: string; credit?: string; pan?: "left" | "right" | "in"; center?: boolean }
+  /** A period newspaper headline, rebuilt as type (never a scan). mark is highlighted as it's read. */
+  | { type: "headline"; outlet: string; date: string; headline: string; deck?: string; mark?: string; center?: boolean }
+  /** A memo or slide page; lines type in, line `mark` gets the highlighter. */
+  | { type: "memo"; title: string; from?: string; lines: string[]; mark?: number; center?: boolean }
+  /** A spoken line, revealed word by word, attributed (with the person's portrait when there is one). */
+  | { type: "quote"; text: string; who: string; person?: string; center?: boolean }
+  /** Big portrait panel: made automatically for a beat that is about people and has no other panel. */
+  | { type: "person"; ids: string[]; center?: boolean };
+
+/** House look for every photo: black-and-white, shadows lifted to navy, a faint green cast. One style for all sources. */
+const Duo: React.FC<{ src: string; style: React.CSSProperties; imgStyle?: React.CSSProperties }> = ({ src, style, imgStyle }) => (
+  <div style={{ position: "relative", overflow: "hidden", ...style }}>
+    <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "grayscale(1) contrast(1.15) brightness(0.98)", ...imgStyle }} />
+    <div style={{ position: "absolute", inset: 0, background: "#0D3A66", mixBlendMode: "screen", opacity: 0.5 }} />
+    <div style={{ position: "absolute", inset: 0, background: "#3DDC97", mixBlendMode: "multiply", opacity: 0.22 }} />
+  </div>
+);
+
+/** Full-frame panels cover the globe; side panels push it left. */
+const FULL = new Set(["photo", "headline", "memo", "quote"]);
+const isFull = (pn?: Panel) => !!pn && (FULL.has(pn.type) || !!pn.center);
 
 export type LongScene = Omit<Scene, "kind"> & {
   kind?: "scene";
@@ -49,7 +72,31 @@ export type LongScene = Omit<Scene, "kind"> & {
   /** People the narration is about: portrait cards (ep.people ids). */
   people?: string[];
   panel?: Panel;
+  /** Later visuals inside the same narration: each starts when the voice says `at` (a word or name). */
+  beats?: { at: string; panel?: Panel; people?: string[] }[];
 };
+
+type Seg = { start: number; panel?: Panel; people: string[] };
+
+/** A scene's visuals in order: the opening one, then each beat from the moment its word is spoken. */
+const segments = (ep: LongEp, sc: LongScene, dur: number): Seg[] => {
+  const withImg = (ids?: string[]) => (ids ?? []).filter((id) => ep.people?.[id]?.image);
+  const make = (start: number, panel: Panel | undefined, people: string[]): Seg => {
+    if (!panel && people.length) panel = { type: "person", ids: people.slice(0, 2) };
+    return { start, panel, people };
+  };
+  const out: Seg[] = [make(0, sc.panel, withImg(sc.people))];
+  let after = 0.4;
+  (sc.beats ?? []).forEach((b, k, all) => {
+    const at = spokenAt(b.at, sc.words, after) ?? spokenAt(b.at, sc.words, 0);
+    let t = at !== null ? at - 0.15 : ((k + 1) / (all.length + 1)) * dur;
+    t = Math.max(after, Math.min(dur - 1.2, t));
+    after = t + 1.2;
+    out.push(make(t, b.panel, withImg(b.people)));
+  });
+  return out;
+};
+const sideOf = (sg?: Seg) => !!sg?.panel && !isFull(sg.panel);
 
 export type Person = { name: string; role?: string; image?: string; credit?: string };
 
@@ -127,8 +174,13 @@ export const Longform: React.FC<LongEp> = (ep) => {
   const center: [number, number] = [c0[0] + drift * Math.sin((2 * Math.PI * t) / 31), c0[1] + drift * 0.6 * Math.cos((2 * Math.PI * t) / 37)];
   R = Math.max(300, R);
 
-  // Globe slides left when a side panel is up.
-  const slide = interpolate(sec, [0, 0.8], [p.panel ? 1 : 0, s.panel ? 1 : 0], { ...clamp, easing: ease });
+  // Globe slides left while a side panel is up; each beat can move it.
+  const segsOf = (k: number) => segments(ep, ep.scenes[k], timed[k].frames / FPS);
+  const segs = segsOf(i);
+  let si = 0;
+  segs.forEach((g, k) => { if (sec >= g.start) si = k; });
+  const prevSide = si > 0 ? sideOf(segs[si - 1]) : i > 0 ? sideOf(segsOf(i - 1).slice(-1)[0]) : false;
+  const slide = interpolate(sec - segs[si].start, [0, 0.8], [prevSide ? 1 : 0, sideOf(segs[si]) ? 1 : 0], { ...clamp, easing: ease });
   const gcx = interpolate(slide, [0, 1], [LW / 2, 500]);
   const tagMax = interpolate(slide, [0, 1], [LW, PANEL_X - 10]);
 
@@ -162,7 +214,7 @@ export const Longform: React.FC<LongEp> = (ep) => {
           flags={R < 2500}
           groupRad={0.0003}
           vector={street}
-          tint={interpolate(street, [0, 1], [0.22, 0.05])}
+          tint={interpolate(street, [0, 1], [0.34, 0.08])}
           company={{ ...ep.home, what: "" }}
           investors={investors}
           arcs={arcs}
@@ -182,13 +234,25 @@ export const Longform: React.FC<LongEp> = (ep) => {
         const scene = ep.scenes[index];
         const last = index === timed.length - 1;
         const delay = scene.chapter ? CHAPTER_SEC : 0.5;
-        const people = (scene.people ?? []).map((id) => ep.people?.[id]).filter((x): x is Person & { wiki?: string } => !!x && !!x.image);
+        const dur = last ? total - from : frames;
+        const sg = segments(ep, scene, frames / FPS);
         const freshLogo = st[index].fresh.map((id) => ep.pins[id]).find((pin) => pin?.logo);
         return (
-          <Sequence key={index} from={from} durationInFrames={last ? total - from : frames} layout="none">
-            {people.length > 0 && !scene.panel?.center && <Portraits people={people} delay={delay - 0.2} />}
-            {!people.length && freshLogo && !scene.panel?.center && <LogoCallout name={freshLogo.name} logo={freshLogo.logo!} delay={delay + 1.2} />}
-            {scene.panel && <PanelView ep={ep} panel={scene.panel} delay={delay} words={scene.words} />}
+          <Sequence key={index} from={from} durationInFrames={dur} layout="none">
+            {sg.map((g, k) => {
+              const a0 = k === 0 ? 0 : Math.round(g.start * FPS);
+              const a1 = k < sg.length - 1 ? Math.round(sg[k + 1].start * FPS) : dur;
+              const people = g.people.map((id) => ep.people![id]);
+              const words = (scene.words ?? []).map((w) => ({ ...w, start: w.start - a0 / FPS, end: w.end - a0 / FPS }));
+              const d = k === 0 ? delay : 0.1;
+              return (
+                <Sequence key={k} from={a0} durationInFrames={Math.max(1, a1 - a0)} layout="none">
+                  {people.length > 0 && g.panel && g.panel.type !== "person" && !isFull(g.panel) && <Portraits people={people} delay={d - 0.2} />}
+                  {k === 0 && !people.length && freshLogo && !isFull(g.panel) && <LogoCallout name={freshLogo.name} logo={freshLogo.logo!} delay={delay + 1.2} />}
+                  {g.panel && <PanelView ep={ep} panel={g.panel} delay={d} words={words} />}
+                </Sequence>
+              );
+            })}
             {scene.chapter && <ChapterCard {...scene.chapter} />}
             <Sfx ep={ep} scene={scene} delay={delay} />
             {scene.audio && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} />}
@@ -474,6 +538,118 @@ const PanelView: React.FC<{ ep: LongEp; panel: Panel; delay: number; words?: Wor
           })}
         </div>
       </>,
+    );
+  }
+  if (panel.type === "person") {
+    const ppl = panel.ids.map((id) => ep.people?.[id]).filter((x): x is Person => !!x && !!x.image);
+    const two = ppl.length > 1;
+    const w = two ? 400 : 560;
+    const h = Math.round(w * (two ? 1.3 : 1.2));
+    const zoom = 1.03 + 0.1 * (f / Math.max(1, durationInFrames));
+    return (
+      <div style={{ position: "absolute", left: PANEL_X - 20, right: 60, top: 0, bottom: 110, display: "flex", gap: 30, alignItems: "center", justifyContent: "center" }}>
+        {ppl.map((pp, k) => {
+          const sk = spring({ frame: t - k * 8, fps, config: { damping: 15, stiffness: 110 } });
+          return (
+            <div key={k} style={{ opacity: Math.max(0, Math.min(1, sk * 1.4)) * out, transform: `translateX(${(1 - sk) * 120}px)`, filter: "drop-shadow(0 16px 34px rgba(0,0,0,0.75))" }}>
+              <Duo src={pp.image!} style={{ width: w, height: h, border: "7px solid #F4F4F0", background: "#111" }}
+                imgStyle={{ objectPosition: "50% 22%", transform: `scale(${zoom}) translateX(${(k ? -1 : 1) * 8 * (f / Math.max(1, durationInFrames))}px)` }} />
+              <div style={{ marginTop: -46, marginLeft: -22, position: "relative", display: "inline-block", background: "#0A0A0A", borderLeft: `10px solid ${C.money}`, padding: "12px 22px" }}>
+                <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: two ? 34 : 44, color: "#FFF", letterSpacing: 1 }}>{pp.name.toUpperCase()}</div>
+                {pp.role && <div style={{ fontFamily: FONT, fontWeight: 600, fontSize: two ? 24 : 30, color: "#C9D6E6", marginTop: 4 }}>{pp.role}</div>}
+              </div>
+              {pp.credit && <div style={{ marginTop: 6, fontFamily: MONO, fontSize: 13, color: "#FFF", opacity: 0.5, maxWidth: w }}>{pp.credit}</div>}
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+  if (panel.type === "photo") {
+    if (!panel.image) return null;
+    const k = f / Math.max(1, durationInFrames);
+    const sc0 = panel.pan === "in" ? 1.04 + 0.14 * k : 1.12;
+    const dx = panel.pan === "left" ? 40 - 80 * k : panel.pan === "right" ? -40 + 80 * k : 0;
+    const fade = interpolate(f, [0, 10], [0, 1], clamp) * out;
+    return (
+      <AbsoluteFill style={{ opacity: fade, background: "#000" }}>
+        <Duo src={panel.image} style={{ width: "100%", height: "100%" }} imgStyle={{ transform: `scale(${sc0}) translateX(${dx}px)` }} />
+        <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.75) 100%)" }} />
+        {panel.caption && (
+          <div style={{ position: "absolute", left: 90, bottom: 120, background: "#0A0A0A", borderLeft: `10px solid ${C.money}`, padding: "14px 26px", fontFamily: MONO, fontWeight: 800, fontSize: 40, color: "#FFF", letterSpacing: 1, opacity: interpolate(t, [6, 16], [0, 1], clamp) }}>
+            {panel.caption.toUpperCase()}
+          </div>
+        )}
+        {panel.credit && <div style={{ position: "absolute", right: 40, bottom: 24, fontFamily: MONO, fontSize: 14, color: "#FFF", opacity: 0.55 }}>{panel.credit}</div>}
+      </AbsoluteFill>
+    );
+  }
+  const backdrop = (children: React.ReactNode) => (
+    <AbsoluteFill style={{ background: "rgba(4,7,12,0.94)", opacity: interpolate(f, [0, 8], [0, 1], clamp) * out, display: "flex", alignItems: "center", justifyContent: "center" }}>{children}</AbsoluteFill>
+  );
+  if (panel.type === "headline") {
+    const push = 1 + 0.05 * (f / Math.max(1, durationInFrames));
+    const hl = interpolate(t, [1.0 * fps, 1.8 * fps], [0, 100], { ...clamp, easing: ease });
+    const parts = panel.mark ? panel.headline.split(panel.mark) : [panel.headline];
+    return backdrop(
+      <div style={{ width: 1320, background: "#F3EEE2", color: "#111", padding: "50px 70px 60px", transform: `rotate(-1.2deg) scale(${(0.92 + 0.08 * s) * push})`, boxShadow: "0 30px 80px rgba(0,0,0,0.7)", opacity: Math.min(1, s * 1.4) }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderBottom: "4px double #111", paddingBottom: 14 }}>
+          <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 46, letterSpacing: 1 }}>{panel.outlet}</div>
+          <div style={{ fontFamily: MONO, fontSize: 24, color: "#444" }}>{panel.date}</div>
+        </div>
+        <div style={{ marginTop: 34, fontFamily: SERIF, fontWeight: 800, fontSize: panel.headline.length > 60 ? 70 : 86, lineHeight: 1.08, letterSpacing: -1 }}>
+          {parts.length > 1 ? (
+            <>
+              {parts[0]}
+              <span style={{ background: `linear-gradient(90deg, #7FEBBB ${hl}%, transparent ${hl}%)`, padding: "0 6px" }}>{panel.mark}</span>
+              {parts.slice(1).join(panel.mark)}
+            </>
+          ) : panel.headline}
+        </div>
+        {panel.deck && <div style={{ marginTop: 24, fontFamily: SERIF, fontSize: 36, lineHeight: 1.3, color: "#333" }}>{panel.deck}</div>}
+      </div>,
+    );
+  }
+  if (panel.type === "memo") {
+    const per = Math.max(8, (durationInFrames * 0.55) / Math.max(1, panel.lines.length));
+    return backdrop(
+      <div style={{ width: 1200, background: "#FFFFFF", color: "#111", padding: "56px 76px", transform: `rotate(0.8deg) scale(${0.92 + 0.08 * s})`, boxShadow: "0 30px 80px rgba(0,0,0,0.7)", opacity: Math.min(1, s * 1.4) }}>
+        {panel.from && <div style={{ fontFamily: MONO, fontSize: 24, color: "#666", marginBottom: 10 }}>{panel.from}</div>}
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 64, letterSpacing: -1, borderBottom: "3px solid #111", paddingBottom: 16, marginBottom: 26 }}>{panel.title}</div>
+        {panel.lines.map((ln, k) => {
+          const o = interpolate(t - k * per, [0, 8], [0, 1], clamp);
+          const hl = panel.mark === k ? interpolate(t - k * per, [10, 26], [0, 100], clamp) : 0;
+          return (
+            <div key={k} style={{ opacity: o, fontFamily: FONT, fontWeight: 700, fontSize: 44, lineHeight: 1.35, marginBottom: 10 }}>
+              <span style={{ background: `linear-gradient(90deg, #7FEBBB ${hl}%, transparent ${hl}%)`, padding: "0 6px" }}>{ln}</span>
+            </div>
+          );
+        })}
+      </div>,
+    );
+  }
+  if (panel.type === "quote") {
+    const toks = panel.text.split(/\s+/);
+    const span = Math.max(10, durationInFrames * 0.7 - delay * fps);
+    const pp = panel.person ? ep.people?.[panel.person] : undefined;
+    return backdrop(
+      <div style={{ display: "flex", alignItems: "center", gap: 70, maxWidth: 1600, padding: "0 60px" }}>
+        {pp?.image && (
+          <div style={{ width: 340, height: 340, borderRadius: "50%", overflow: "hidden", border: `8px solid ${C.money}`, flexShrink: 0, transform: `scale(${0.9 + 0.1 * s})` }}>
+            <Duo src={pp.image} style={{ width: "100%", height: "100%" }} imgStyle={{ objectPosition: "50% 22%" }} />
+          </div>
+        )}
+        <div>
+          <div style={{ fontFamily: SERIF, fontStyle: "italic", fontWeight: 700, fontSize: panel.text.length > 90 ? 64 : 80, lineHeight: 1.18, color: "#FFF" }}>
+            <span style={{ color: C.money }}>“</span>
+            {toks.map((w, k) => (
+              <span key={k} style={{ opacity: interpolate(t - (k / toks.length) * span, [0, 6], [0.15, 1], clamp) }}>{w} </span>
+            ))}
+            <span style={{ color: C.money }}>”</span>
+          </div>
+          <div style={{ marginTop: 30, fontFamily: MONO, fontWeight: 800, fontSize: 34, letterSpacing: 3, color: C.money }}>— {panel.who.toUpperCase()}</div>
+        </div>
+      </div>,
     );
   }
   // brand: the end card.

@@ -86,19 +86,37 @@ def _strip(x: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", x or ""))).strip()
 
 
-def portrait(title: str, out_stem: Path, why: list) -> tuple[Path, str] | None:
-    """Wikipedia's lead photo for a person, only if the file lives on Wikimedia Commons (so it is free-licensed)."""
+def _lead_image(title: str, why: list) -> str | None:
+    """The file name of an article's lead image: the action API, else the REST summary (different rate limits)."""
     try:
         r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA, timeout=30, params={
             "action": "query", "titles": title, "prop": "pageimages", "piprop": "name", "format": "json", "redirects": 1})
-        page = next(iter(r.json()["query"]["pages"].values()))
-        name = page.get("pageimage")
+        r.raise_for_status()
+        return next(iter(r.json()["query"]["pages"].values())).get("pageimage")
+    except Exception as e:  # noqa: BLE001
+        why.append(f"api {type(e).__name__} {getattr(getattr(e, 'response', None), 'status_code', '')}".strip())
+    r = requests.get(f"https://en.wikipedia.org/api/rest_v1/page/summary/{requests.utils.quote(title.replace(' ', '_'))}",
+                     headers=UA, timeout=30)
+    r.raise_for_status()
+    src = (r.json().get("originalimage") or {}).get("source", "")
+    if not src:
+        return None
+    from urllib.parse import unquote
+    parts = src.split("/")
+    # .../commons/a/ab/Name.jpg  or  .../commons/thumb/a/ab/Name.jpg/640px-Name.jpg
+    return unquote(parts[-2] if "/thumb/" in src else parts[-1])
+
+
+def portrait(title: str, out_stem: Path, why: list, width: int = 700) -> tuple[Path, str] | None:
+    """Wikipedia's lead image for an article, only if the file lives on Wikimedia Commons (so it is free-licensed)."""
+    try:
+        name = _lead_image(title, why)
         if not name:
             why.append("no lead image")
             return None
         r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30, params={
             "action": "query", "titles": f"File:{name}", "prop": "imageinfo", "iiprop": "url|extmetadata",
-            "iiurlwidth": 700, "format": "json"})
+            "iiurlwidth": width, "format": "json"})
         info = next(iter(r.json()["query"]["pages"].values())).get("imageinfo")
         if not info:
             why.append(f"{name} not on Commons")
@@ -157,6 +175,27 @@ def assets(cfg, ep: dict) -> dict:
         else:
             log(f"  no portrait for {person['name']}: {'; '.join(why[-2:])}")
     log(f"portraits ({len(have)}): {', '.join(have) or 'none'}")
+    # Full-frame archive photos: panels of type photo, in scenes and in beats.
+    (folder / "photos").mkdir(parents=True, exist_ok=True)
+    panels = [sc.get("panel") for sc in ep["scenes"]] + [b.get("panel") for sc in ep["scenes"] for b in sc.get("beats", [])]
+    photos = [pn for pn in panels if pn and pn.get("type") == "photo" and pn.get("wiki")]
+    cache: dict = {}
+    for pn in photos:
+        title = pn["wiki"]
+        if title not in cache:
+            why = []
+            res = None
+            for attempt in range(3):
+                time.sleep(1.5 * (attempt + 1))
+                res = portrait(title, folder / "photos" / re.sub(r"[^a-z0-9]+", "-", title.lower()), why, 1920)
+                if res:
+                    break
+            cache[title] = res
+            if not res:
+                log(f"  no photo for {title}: {'; '.join(why[-2:])}")
+        if cache[title]:
+            pn["image"], pn["credit"] = rel(cache[title][0]), cache[title][1].replace("Photo: ", "")
+    log(f"photos: {sum(1 for v in cache.values() if v)}/{len(cache)}")
     return ep
 
 
@@ -180,6 +219,8 @@ def description(ep: dict) -> str:
              "just tore down half of what it built.",
              "", "Chapters", *chapters(ep), ""]
     credits = sorted({p["credit"] for p in (ep.get("people") or {}).values() if p.get("credit")})
+    panels = [sc.get("panel") for sc in ep["scenes"]] + [b.get("panel") for sc in ep["scenes"] for b in sc.get("beats", [])]
+    credits += sorted({f"{pn.get('caption') or pn['wiki']}: {pn['credit']}" for pn in panels if pn and pn.get("type") == "photo" and pn.get("credit")})
     if credits:
         lines += ["Photos", *credits, ""]
     if ep.get("sources"):

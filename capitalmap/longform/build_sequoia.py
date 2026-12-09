@@ -310,6 +310,157 @@ sc("Tell me in the comments. And for the deals shaping the next fifty years, map
    dim=0.85, panel={"type": "brand", "next": "The entire history of Y Combinator", "center": True})
 
 
+# ---- Motion pass (Santi, Dec 8): something new on screen every 4-8 s. Beats start when the voice says `at`.
+def photo(wiki, caption=None, pan="in"):
+    return {"type": "photo", "wiki": wiki, "caption": caption, "pan": pan}
+
+def headline(date, text, mark=None, deck=None):
+    return {"type": "headline", "outlet": "THE HEADLINES", "date": date, "headline": text, "mark": mark, "deck": deck}
+
+def quote(text, who, person=None):
+    return {"type": "quote", "text": text, "who": who, "person": person}
+
+BEATS = {
+    "Look at this map. That pin is Menlo Park": [
+        {"at": "Sand", "panel": photo("Sand Hill Road", "Sand Hill Road, Menlo Park", "right")},
+        {"at": "Sequoia", "panel": {"type": "card", "kicker": "FOR FIFTY YEARS", "big": "Sequoia Capital"}}],
+    "Sequoia's real skill was never picking": [
+        {"at": "chips,", "panel": photo("Integrated circuit", "Chips", "in")}],
+    "He sold chips in the early semiconductor": [
+        {"at": "Fairchild", "panel": photo("Fairchild Semiconductor", "Fairchild Semiconductor", "left")}],
+    "Selling chips taught him something": [
+        {"at": "He", "people": ["valentine"]}],
+    "In 1972 he started his own firm": [
+        {"at": "giant", "panel": photo("Sequoiadendron giganteum", "The giant sequoia", "in")},
+        {"at": "Sequoia.", "panel": {"type": "card", "kicker": "1972", "big": "Sequoia Capital", "small": "Named for California's giant trees."}}],
+    "The money mostly came from institutions": [
+        {"at": "Even", "panel": {"type": "list", "kicker": "WHO SEQUOIA INVESTS FOR", "items": ["Nonprofits", "Schools", "Ford Foundation", "Boston Children's Hospital"]}}],
+    "His first big bet, in 1975": [
+        {"at": "Atari.", "panel": photo("Atari 2600", "Atari", "in")}],
+    "Atari was chaotic and wildly creative": [
+        {"at": "Steve", "people": ["jobs"]}],
+    "Jobs and Steve Wozniak were building": [
+        {"at": "garage.", "panel": photo("Apple I", "The Apple I, 1976", "in")},
+        {"at": "But", "panel": {"type": "counter", "from": 0, "to": 150000, "prefix": "$", "label": "Sequoia into Apple, 1978"}}],
+    "On paper it was a forty-times return": [
+        {"at": "Apple", "panel": photo("Apple II", "The Apple II", "left")}],
+    "In the mid-eighties, a husband and wife": [
+        {"at": "Stanford,", "panel": photo("Stanford University", "Stanford University", "right")},
+        {"at": "Cisco.", "panel": photo("Router (computing)", "A network router", "in")}],
+    "Cisco had been turned down by dozens": [
+        {"at": "Valentine", "people": ["valentine"]},
+        {"at": "at", "panel": quote("It routed a packet of data at light speed to the right destination.", "Don Valentine on Cisco", "valentine")}],
+    "The founders and the new boss did not get along": [
+        {"at": "I", "panel": quote("I hear that you're everything that's wrong with Cisco.", "Sandy Lerner, as reported", "lerner")}],
+    "On February 16, 1990, Cisco went public": [
+        {"at": "Lerner", "people": ["lerner", "bosack"]}],
+    "That same decade, Sequoia backed Oracle": [
+        {"at": "database", "panel": photo("Oracle Corporation", "Oracle, Redwood Shores", "right")}],
+    "And in 1993, three engineers": [
+        {"at": "Jensen", "people": ["huang"]},
+        {"at": "Sequoia,", "panel": {"type": "card", "kicker": "1993 · NVIDIA", "big": "$20M", "small": "From Sequoia, Sutter Hill Ventures and others. The founders had $40,000 in the bank."}}],
+    "It almost didn't make it. By 1997": [
+        {"at": "we", "panel": quote("We are thirty days from going out of business.", "Nvidia's unofficial motto")}],
+    "In 1996, leadership passed to two partners": [
+        {"at": "Doug", "people": ["leone"]},
+        {"at": "Michael", "people": ["moritz"]}],
+    "Moritz soon found himself": [
+        {"at": "Elon", "people": ["musk", "moritz"]},
+        {"at": "Down", "panel": {"type": "duo", "kicker": "1999 · RIVALS", "items": [{"name": "X.com", "role": "Elon Musk's online bank. Sequoia's first check."}, {"name": "Confinity", "role": "Made a payments product called PayPal."}]}}],
+    "The two companies were burning cash": [
+        {"at": "while", "panel": headline("AUGUST 2000", "Board replaces Elon Musk as CEO while he is on his honeymoon", "on his honeymoon")}],
+    "In 2002, eBay bought PayPal": [
+        {"at": "And", "panel": {"type": "list", "kicker": "THE PAYPAL MAFIA STARTED OR FUNDED", "items": ["Tesla", "YouTube", "LinkedIn", "Yelp"]}}],
+    "Back in 1999, Sequoia had also done": [
+        {"at": "Israel.", "panel": photo("Tel Aviv", "Tel Aviv", "right")}],
+    "Also in 1999, two Stanford students": [
+        {"at": "ranked", "panel": photo("Google data centers", "Google's early servers", "in")}],
+    "When Google went public in 2004": [
+        {"at": "Roughly", "panel": {"type": "card", "big": "~300x", "small": "Sequoia's Google stake at the 2004 IPO", "center": True}}],
+    "In the late nineties, every startup": [
+        {"at": "Webvan,", "panel": photo("Webvan", "Webvan", "in")},
+        {"at": "Louis", "people": ["borders"]}],
+    "Then the bubble popped. Webvan": [
+        {"at": "In", "panel": headline("JULY 2001", "Webvan shuts down; about 2,000 jobs lost", "shuts down")}],
+    "Webvan became the textbook case": [
+        {"at": "Webvan", "panel": photo("Dot-com bubble", "The Nasdaq, 1995-2002", "right")}],
+    "Years later, when grocery delivery came back": [
+        {"at": "Instacart,", "people": ["moritz"]},
+        {"at": "was", "panel": quote("Instacart is not Webvan 2.0.", "Michael Moritz, 2013", "moritz")}],
+    "By the mid-2000s, the most exciting growth": [
+        {"at": "wasn't", "panel": photo("Shanghai", "Shanghai", "right")}],
+    "In 2005, Sequoia launched Sequoia Capital China": [
+        {"at": "Neil", "people": ["shen"]}],
+    "In 2006, India.": [
+        {"at": "India.", "panel": photo("Bangalore", "Bangalore", "left")}],
+    "Back home, the web was turning into something new": [
+        {"at": "phones.", "panel": photo("iPhone (1st generation)", "2007", "in")}],
+    "Remember the PayPal alumni?": [
+        {"at": "Roelof", "people": ["botha"]},
+        {"at": "A", "panel": headline("OCTOBER 2006", "Google buys YouTube for $1.65 billion in stock", "$1.65 billion")}],
+    "Then, in the fall of 2008, the floor": [
+        {"at": "floor", "panel": photo("Financial crisis of 2007–2008", "Fall 2008", "in")}],
+    "The partners walked them through a presentation": [
+        {"at": "The", "panel": {"type": "memo", "from": "Sequoia Capital · October 9, 2008", "title": "R.I.P. Good Times", "lines": ["The downturn will be long", "Money will dry up", "Cut costs now", "Get to profit before the cash runs out"], "mark": 3}}],
+    "The deck leaked within days": [
+        {"at": "Roelof", "people": ["botha"]}],
+    "And here's the twist. Six months after": [
+        {"at": "air", "panel": photo("Air mattress", "Air mattresses on strangers' floors", "in")}],
+    "One early scout was a young founder named Sam Altman": [
+        {"at": "Sam", "people": ["altman"]},
+        {"at": "Another", "people": ["calacanis"]},
+        {"at": "cabs", "panel": quote("Cabs suck.", "Jason Calacanis's memo on Uber", "calacanis")}],
+    "By 2010, the next inflection point was obvious": [
+        {"at": "Everyone", "panel": photo("Smartphone", "A computer in every pocket", "in")}],
+    "In April 2012, Sequoia led a fifty-million-dollar round": [
+        {"at": "Days", "panel": headline("APRIL 9, 2012", "Facebook to buy Instagram for $1 billion", "$1 billion")}],
+    "And then there was WhatsApp": [
+        {"at": "In", "panel": headline("FEBRUARY 19, 2014", "Facebook to buy WhatsApp for $19 billion", "$19 billion")}],
+    "In the middle of that run, in May 2012": [
+        {"at": "Michael", "people": ["moritz"]},
+        {"at": "Leone", "people": ["leone"]}],
+    "On March 5, 2020, Sequoia sent another warning": [
+        {"at": "Question", "panel": {"type": "memo", "from": "Sequoia Capital · March 5, 2020", "title": "Coronavirus: The Black Swan of 2020", "lines": ["Question every assumption", "Check your cash", "Containing the virus may take several quarters"], "mark": 1}}],
+    "The irony came fast. In 2017": [
+        {"at": "Within", "panel": photo("COVID-19 pandemic", "Spring 2020", "in")}],
+    "In October 2021, Sequoia announced it was breaking the clock": [
+        {"at": "The", "panel": {"type": "card", "kicker": "THE NEW CLOCK", "big": "No clock.", "small": "Hold great companies for decades, even after they go public."}}],
+    "In April 2022, Doug Leone stepped aside": [
+        {"at": "Doug", "people": ["leone"]},
+        {"at": "Roelof", "people": ["botha"]}],
+    "Sequoia had invested in FTX": [
+        {"at": "Sam", "people": ["sbf"]},
+        {"at": "The", "panel": photo("Nassau, Bahamas", "Nassau, Bahamas: FTX's base", "right")}],
+    "In June 2023, Sequoia announced it would split": [
+        {"at": "The", "people": ["shen"]}],
+    "The global empire from chapter seven": [
+        {"at": "In", "panel": photo("United States Capitol", "A US House committee opens a probe", "in")}],
+    "In November 2025, Roelof Botha stepped aside": [
+        {"at": "Two", "people": ["lin", "grady"]}],
+    "Sequoia had already backed OpenAI": [
+        {"at": "Elon", "people": ["musk"]},
+        {"at": "And", "panel": headline("JANUARY 2026", "Sequoia to join Anthropic round at a $350 billion valuation", "$350 billion")},
+        {"at": "Backing", "panel": {"type": "list", "kicker": "THREE RIVAL LABS", "items": ["OpenAI", "xAI", "Anthropic"]}}],
+    "On October 29, 2025, Nvidia became": [
+        {"at": "The", "panel": photo("Nvidia", "Nvidia, Santa Clara", "right")}],
+    "On November 4, 2026, Sequoia posted a memo": [
+        {"at": "And", "panel": {"type": "memo", "from": "Sequoia Capital, on X · November 4, 2026", "title": "The rewind", "lines": ["~$10B in new funds", "London office: closed", "Arc and Scouts: shut down", "Early and growth: one team"], "mark": 0}}],
+    "It closed its London office": [
+        {"at": "We", "panel": quote("We simply don't see the need for a local presence.", "Sequoia memo, November 2026")}],
+    "The firm is now run by seven general partners": [
+        {"at": "it", "panel": quote("It is scary to break something that's already working just fine.", "Sequoia, November 2026")}],
+    "Look at the map now. Fifty years after": [
+        {"at": "Just", "people": ["valentine"]}],
+    "A salesman spots an inflection point": [
+        {"at": "And", "panel": {"type": "card", "kicker": "THE NEXT INFLECTION POINT", "big": "Artificial intelligence.", "center": True}}],
+}
+for key, bl in BEATS.items():
+    hits = [scn for scn in S if scn["narration"].startswith(key)]
+    assert len(hits) == 1, f"beat key matches {len(hits)} scenes: {key}"
+    for b in bl:
+        assert b["at"].lower().strip(".,") in hits[0]["narration"].lower(), f"'{b['at']}' not in: {key}"
+    hits[0]["beats"] = bl
+
 # Logos: each pin's own site (fetched at render time by capmap.longform; pins without one show no logo).
 SITES = {"atari": "atari.com", "apple": "apple.com", "cisco": "cisco.com", "oracle": "oracle.com", "nvidia": "nvidia.com",
          "google": "google.com", "youtube": "youtube.com", "dropbox": "dropbox.com", "airbnb": "airbnb.com",
@@ -341,7 +492,14 @@ PEOPLE = {
     "grady": ("Pat Grady", "Pat_Grady", r"\bPat Grady\b"),
 }
 import re as _re
-people = {k: {"name": n, "wiki": w} for k, (n, w, _) in PEOPLE.items()}
+ROLES = {"valentine": "Founder, Sequoia Capital", "jobs": "Co-founder, Apple", "wozniak": "Co-founder, Apple",
+         "bushnell": "Founder, Atari", "bosack": "Co-founder, Cisco", "lerner": "Co-founder, Cisco",
+         "morgridge": "CEO, Cisco", "huang": "Co-founder and CEO, Nvidia", "leone": "Sequoia, senior steward 1996-2022",
+         "moritz": "Sequoia partner, ex-Time reporter", "musk": "Founder, X.com", "borders": "Founder, Webvan",
+         "shen": "Founder, Sequoia China / HongShan", "botha": "Sequoia partner, steward 2022-2025",
+         "altman": "Sequoia scout, later OpenAI CEO", "calacanis": "Sequoia scout", "sbf": "Founder, FTX",
+         "lin": "Sequoia steward, 2025-", "grady": "Sequoia steward, 2025-"}
+people = {k: {"name": n, "wiki": w, "role": ROLES.get(k)} for k, (n, w, _) in PEOPLE.items()}
 for scn in S:
     if (scn.get("panel") or {}).get("center"):
         continue

@@ -1,5 +1,5 @@
 {
- "id": "longform-sequoia",
+ "id": "longform-sequoia-v3",
  "format": "longform",
  "title": "The Entire History of Sequoia Capital",
  "home": {
@@ -303,79 +303,98 @@
  "people": {
   "valentine": {
    "name": "Don Valentine",
-   "wiki": "Don_Valentine"
+   "wiki": "Don_Valentine",
+   "role": "Founder, Sequoia Capital"
   },
   "jobs": {
    "name": "Steve Jobs",
-   "wiki": "Steve_Jobs"
+   "wiki": "Steve_Jobs",
+   "role": "Co-founder, Apple"
   },
   "wozniak": {
    "name": "Steve Wozniak",
-   "wiki": "Steve_Wozniak"
+   "wiki": "Steve_Wozniak",
+   "role": "Co-founder, Apple"
   },
   "bushnell": {
    "name": "Nolan Bushnell",
-   "wiki": "Nolan_Bushnell"
+   "wiki": "Nolan_Bushnell",
+   "role": "Founder, Atari"
   },
   "bosack": {
    "name": "Len Bosack",
-   "wiki": "Leonard_Bosack"
+   "wiki": "Leonard_Bosack",
+   "role": "Co-founder, Cisco"
   },
   "lerner": {
    "name": "Sandy Lerner",
-   "wiki": "Sandy_Lerner"
+   "wiki": "Sandy_Lerner",
+   "role": "Co-founder, Cisco"
   },
   "morgridge": {
    "name": "John Morgridge",
-   "wiki": "John_Morgridge"
+   "wiki": "John_Morgridge",
+   "role": "CEO, Cisco"
   },
   "huang": {
    "name": "Jensen Huang",
-   "wiki": "Jensen_Huang"
+   "wiki": "Jensen_Huang",
+   "role": "Co-founder and CEO, Nvidia"
   },
   "leone": {
    "name": "Doug Leone",
-   "wiki": "Doug_Leone"
+   "wiki": "Doug_Leone",
+   "role": "Sequoia, senior steward 1996-2022"
   },
   "moritz": {
    "name": "Michael Moritz",
-   "wiki": "Michael_Moritz"
+   "wiki": "Michael_Moritz",
+   "role": "Sequoia partner, ex-Time reporter"
   },
   "musk": {
    "name": "Elon Musk",
-   "wiki": "Elon_Musk"
+   "wiki": "Elon_Musk",
+   "role": "Founder, X.com"
   },
   "borders": {
    "name": "Louis Borders",
-   "wiki": "Louis_Borders"
+   "wiki": "Louis_Borders",
+   "role": "Founder, Webvan"
   },
   "shen": {
    "name": "Neil Shen",
-   "wiki": "Neil_Shen"
+   "wiki": "Neil_Shen",
+   "role": "Founder, Sequoia China / HongShan"
   },
   "botha": {
    "name": "Roelof Botha",
-   "wiki": "Roelof_Botha"
+   "wiki": "Roelof_Botha",
+   "role": "Sequoia partner, steward 2022-2025"
   },
   "altman": {
    "name": "Sam Altman",
-   "wiki": "Sam_Altman"
+   "wiki": "Sam_Altman",
+   "role": "Sequoia scout, later OpenAI CEO"
   },
   "calacanis": {
    "name": "Jason Calacanis",
-   "wiki": "Jason_Calacanis"
+   "wiki": "Jason_Calacanis",
+   "role": "Sequoia scout"
   },
   "sbf": {
    "name": "Sam Bankman-Fried",
-   "wiki": "Sam_Bankman-Fried"
+   "wiki": "Sam_Bankman-Fried",
+   "role": "Founder, FTX"
   },
   "lin": {
    "name": "Alfred Lin",
-   "wiki": "Alfred_Lin"
+   "wiki": "Alfred_Lin",
+   "role": "Sequoia steward, 2025-"
   },
   "grady": {
    "name": "Pat Grady",
-   "wiki": "Pat_Grady"
+   "wiki": "Pat_Grady",
+   "role": "Sequoia steward, 2025-"
   }
  },
  "sources": [
@@ -471,7 +490,26 @@
    "kind": "scene",
    "narration": "Look at this map. That pin is Menlo Park, California. A short stretch of road here, Sand Hill Road, holds more venture capital than most countries. And for fifty years, one firm on it has been there at almost every turn: Sequoia Capital.",
    "cam": "bay",
-   "year": 1972
+   "year": 1972,
+   "beats": [
+    {
+     "at": "Sand",
+     "panel": {
+      "type": "photo",
+      "wiki": "Sand Hill Road",
+      "caption": "Sand Hill Road, Menlo Park",
+      "pan": "right"
+     }
+    },
+    {
+     "at": "Sequoia",
+     "panel": {
+      "type": "card",
+      "kicker": "FOR FIFTY YEARS",
+      "big": "Sequoia Capital"
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -512,7 +550,7 @@
   },
   {
    "kind": "scene",
-   "narration": "What most people miss: Sequoia's real skill was never picking one company. It was catching every platform shift, chips, then computers, then networks, then the internet, then phones, now AI, and surviving its own mistakes in between.",
+   "narration": "Sequoia's real skill was never picking one company. It was catching every platform shift, chips, then computers, then networks, then the internet, then phones, now AI, and surviving its own mistakes in between.",
    "labels": false,
    "panel": {
     "type": "list",
@@ -525,7 +563,18 @@
      "Phones",
      "AI"
     ]
-   }
+   },
+   "beats": [
+    {
+     "at": "chips,",
+     "panel": {
+      "type": "photo",
+      "wiki": "Integrated circuit",
+      "caption": "Chips",
+      "pan": "in"
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -586,7 +635,18 @@
      "Fairchild Semiconductor",
      "National Semiconductor"
     ]
-   }
+   },
+   "beats": [
+    {
+     "at": "Fairchild",
+     "panel": {
+      "type": "photo",
+      "wiki": "Fairchild Semiconductor",
+      "caption": "Fairchild Semiconductor",
+      "pan": "left"
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -596,7 +656,15 @@
     "kicker": "VALENTINE'S RULE",
     "big": "Markets win, not products.",
     "small": "Back companies that arrive at an inflection point."
-   }
+   },
+   "beats": [
+    {
+     "at": "He",
+     "people": [
+      "valentine"
+     ]
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -606,7 +674,27 @@
     "kicker": "1972",
     "big": "Sequoia Capital",
     "small": "\"Silicon Valley\" was a term less than two years old."
-   }
+   },
+   "beats": [
+    {
+     "at": "giant",
+     "panel": {
+      "type": "photo",
+      "wiki": "Sequoiadendron giganteum",
+      "caption": "The giant sequoia",
+      "pan": "in"
+     }
+    },
+    {
+     "at": "Sequoia.",
+     "panel": {
+      "type": "card",
+      "kicker": "1972",
+      "big": "Sequoia Capital",
+      "small": "Named for California's giant trees."
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -628,7 +716,22 @@
     "kicker": "WHOSE MONEY",
     "big": "Endowments and foundations.",
     "small": "Investors who think in decades, not quarters."
-   }
+   },
+   "beats": [
+    {
+     "at": "Even",
+     "panel": {
+      "type": "list",
+      "kicker": "WHO SEQUOIA INVESTS FOR",
+      "items": [
+       "Nonprofits",
+       "Schools",
+       "Ford Foundation",
+       "Boston Children's Hospital"
+      ]
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -636,6 +739,17 @@
    "year": 1975,
    "pins": [
     "atari"
+   ],
+   "beats": [
+    {
+     "at": "Atari.",
+     "panel": {
+      "type": "photo",
+      "wiki": "Atari 2600",
+      "caption": "Atari",
+      "pan": "in"
+     }
+    }
    ],
    "people": [
     "bushnell"
@@ -651,6 +765,14 @@
     "big": "Atari sold to Warner for $28M",
     "small": "Valentine's first win. And Atari is where he met Steve Jobs."
    },
+   "beats": [
+    {
+     "at": "Steve",
+     "people": [
+      "jobs"
+     ]
+    }
+   ],
    "people": [
     "valentine",
     "jobs"
@@ -669,6 +791,27 @@
    "pins": [
     "atari",
     "apple"
+   ],
+   "beats": [
+    {
+     "at": "garage.",
+     "panel": {
+      "type": "photo",
+      "wiki": "Apple I",
+      "caption": "The Apple I, 1976",
+      "pan": "in"
+     }
+    },
+    {
+     "at": "But",
+     "panel": {
+      "type": "counter",
+      "from": 0,
+      "to": 150000,
+      "prefix": "$",
+      "label": "Sequoia into Apple, 1978"
+     }
+    }
    ],
    "people": [
     "jobs",
@@ -698,11 +841,22 @@
     "kicker": "IN HINDSIGHT",
     "big": "40x in a year. Then sold.",
     "small": "Apple went public in 1980 and kept growing for four decades."
-   }
+   },
+   "beats": [
+    {
+     "at": "Apple",
+     "panel": {
+      "type": "photo",
+      "wiki": "Apple II",
+      "caption": "The Apple II",
+      "pan": "left"
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
-   "narration": "It's worth sitting with that for a second. The firm that would become the most famous name in venture capital started its legend by selling too early.",
+   "narration": "The firm that would become the most famous name in venture capital started its legend by selling too early.",
    "dim": 0.4
   },
   {
@@ -750,6 +904,26 @@
      }
     ]
    },
+   "beats": [
+    {
+     "at": "Stanford,",
+     "panel": {
+      "type": "photo",
+      "wiki": "Stanford University",
+      "caption": "Stanford University",
+      "pan": "right"
+     }
+    },
+    {
+     "at": "Cisco.",
+     "panel": {
+      "type": "photo",
+      "wiki": "Router (computing)",
+      "caption": "A network router",
+      "pan": "in"
+     }
+    }
+   ],
    "people": [
     "bosack",
     "lerner"
@@ -769,6 +943,23 @@
     "big": "\"At light speed to the right destination.\"",
     "small": "Don Valentine on what Cisco did"
    },
+   "beats": [
+    {
+     "at": "Valentine",
+     "people": [
+      "valentine"
+     ]
+    },
+    {
+     "at": "at",
+     "panel": {
+      "type": "quote",
+      "text": "It routed a packet of data at light speed to the right destination.",
+      "who": "Don Valentine on Cisco",
+      "person": "valentine"
+     }
+    }
+   ],
    "people": [
     "valentine"
    ]
@@ -799,6 +990,17 @@
     "big": "\"I hear that you're everything that's wrong with Cisco.\"",
     "small": "Sandy Lerner to John Morgridge, as reported"
    },
+   "beats": [
+    {
+     "at": "I",
+     "panel": {
+      "type": "quote",
+      "text": "I hear that you're everything that's wrong with Cisco.",
+      "who": "Sandy Lerner, as reported",
+      "person": "lerner"
+     }
+    }
+   ],
    "people": [
     "lerner",
     "morgridge"
@@ -814,6 +1016,15 @@
     "big": "The founders are out.",
     "small": "Lerner pushed out, Bosack quits. They sell their stake for about $170M."
    },
+   "beats": [
+    {
+     "at": "Lerner",
+     "people": [
+      "lerner",
+      "bosack"
+     ]
+    }
+   ],
    "people": [
     "morgridge",
     "lerner"
@@ -856,6 +1067,17 @@
     "apple",
     "cisco",
     "oracle"
+   ],
+   "beats": [
+    {
+     "at": "database",
+     "panel": {
+      "type": "photo",
+      "wiki": "Oracle Corporation",
+      "caption": "Oracle, Redwood Shores",
+      "pan": "right"
+     }
+    }
    ]
   },
   {
@@ -875,6 +1097,23 @@
     "big": "$20M",
     "small": "From Sequoia, Sutter Hill Ventures and others. The founders had $40,000 in the bank."
    },
+   "beats": [
+    {
+     "at": "Jensen",
+     "people": [
+      "huang"
+     ]
+    },
+    {
+     "at": "Sequoia,",
+     "panel": {
+      "type": "card",
+      "kicker": "1993 · NVIDIA",
+      "big": "$20M",
+      "small": "From Sequoia, Sutter Hill Ventures and others. The founders had $40,000 in the bank."
+     }
+    }
+   ],
    "people": [
     "huang"
    ]
@@ -889,7 +1128,18 @@
     "to": 30,
     "suffix": " days",
     "label": "Nvidia in 1997: one month of payroll left"
-   }
+   },
+   "beats": [
+    {
+     "at": "we",
+     "panel": {
+      "type": "quote",
+      "text": "We are thirty days from going out of business.",
+      "who": "Nvidia's unofficial motto",
+      "person": null
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -926,6 +1176,20 @@
      }
     ]
    },
+   "beats": [
+    {
+     "at": "Doug",
+     "people": [
+      "leone"
+     ]
+    },
+    {
+     "at": "Michael",
+     "people": [
+      "moritz"
+     ]
+    }
+   ],
    "people": [
     "leone",
     "moritz"
@@ -956,6 +1220,32 @@
     "big": "X.com vs. Confinity",
     "small": "Sequoia made the first investment in X.com. Moritz took the board seat."
    },
+   "beats": [
+    {
+     "at": "Elon",
+     "people": [
+      "musk",
+      "moritz"
+     ]
+    },
+    {
+     "at": "Down",
+     "panel": {
+      "type": "duo",
+      "kicker": "1999 · RIVALS",
+      "items": [
+       {
+        "name": "X.com",
+        "role": "Elon Musk's online bank. Sequoia's first check."
+       },
+       {
+        "name": "Confinity",
+        "role": "Made a payments product called PayPal."
+       }
+      ]
+     }
+    }
+   ],
    "people": [
     "moritz",
     "musk"
@@ -971,6 +1261,19 @@
     "big": "X.com + Confinity = PayPal",
     "small": "A 50-50 merger. By August, the board had removed Musk as CEO."
    },
+   "beats": [
+    {
+     "at": "while",
+     "panel": {
+      "type": "headline",
+      "outlet": "THE HEADLINES",
+      "date": "AUGUST 2000",
+      "headline": "Board replaces Elon Musk as CEO while he is on his honeymoon",
+      "mark": "on his honeymoon",
+      "deck": null
+     }
+    }
+   ],
    "people": [
     "musk"
    ]
@@ -987,15 +1290,41 @@
     "suffix": "B",
     "decimals": 1,
     "label": "eBay buys PayPal, 2002"
-   }
+   },
+   "beats": [
+    {
+     "at": "And",
+     "panel": {
+      "type": "list",
+      "kicker": "THE PAYPAL MAFIA STARTED OR FUNDED",
+      "items": [
+       "Tesla",
+       "YouTube",
+       "LinkedIn",
+       "Yelp"
+      ]
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
-   "narration": "Back in 1999, Sequoia had also done something few Silicon Valley firms were doing yet: it set up a dedicated fund for Israel. The map was starting to grow.",
+   "narration": "Back in 1999, Sequoia had also done something few Silicon Valley firms were doing yet: it set up a dedicated fund for Israel. The map was starting to grow. And the next pin would change the firm for good.",
    "year": 1999,
    "cam": "israel",
    "pins": [
     "israel"
+   ],
+   "beats": [
+    {
+     "at": "Israel.",
+     "panel": {
+      "type": "photo",
+      "wiki": "Tel Aviv",
+      "caption": "Tel Aviv",
+      "pan": "right"
+     }
+    }
    ]
   },
   {
@@ -1014,6 +1343,17 @@
     "nvidia",
     "paypal",
     "google"
+   ],
+   "beats": [
+    {
+     "at": "ranked",
+     "panel": {
+      "type": "photo",
+      "wiki": "Google data centers",
+      "caption": "Google's early servers",
+      "pan": "in"
+     }
+    }
    ]
   },
   {
@@ -1050,7 +1390,18 @@
      }
     ],
     "note": "Square-root scale"
-   }
+   },
+   "beats": [
+    {
+     "at": "Roughly",
+     "panel": {
+      "type": "card",
+      "big": "~300x",
+      "small": "Sequoia's Google stake at the 2004 IPO",
+      "center": true
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1085,6 +1436,11 @@
   },
   {
    "kind": "scene",
+   "narration": "Quick one: if this story is keeping you here, subscribing is how the next one gets made. Now, the crash.",
+   "dim": 0.6
+  },
+  {
+   "kind": "scene",
    "narration": "In the late nineties, every startup with a website looked like the next Google. One of the boldest was Webvan, an online grocery store founded in 1996 by Louis Borders, who had co-founded the Borders bookstore chain.",
    "chapter": {
     "n": 6,
@@ -1098,6 +1454,23 @@
     "webvan"
    ],
    "dim": 0.2,
+   "beats": [
+    {
+     "at": "Webvan,",
+     "panel": {
+      "type": "photo",
+      "wiki": "Webvan",
+      "caption": "Webvan",
+      "pan": "in"
+     }
+    },
+    {
+     "at": "Louis",
+     "people": [
+      "borders"
+     ]
+    }
+   ],
    "people": [
     "borders"
    ]
@@ -1159,7 +1532,20 @@
     "suffix": "B",
     "decimals": 1,
     "label": "Shut down, 2001. About 2,000 jobs gone."
-   }
+   },
+   "beats": [
+    {
+     "at": "In",
+     "panel": {
+      "type": "headline",
+      "outlet": "THE HEADLINES",
+      "date": "JULY 2001",
+      "headline": "Webvan shuts down; about 2,000 jobs lost",
+      "mark": "shuts down",
+      "deck": null
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1167,6 +1553,17 @@
    "dim": 0.4,
    "cut": [
     "webvan"
+   ],
+   "beats": [
+    {
+     "at": "Webvan",
+     "panel": {
+      "type": "photo",
+      "wiki": "Dot-com bubble",
+      "caption": "The Nasdaq, 1995-2002",
+      "pan": "right"
+     }
+    }
    ]
   },
   {
@@ -1186,7 +1583,7 @@
   },
   {
    "kind": "scene",
-   "narration": "Years later, when grocery delivery came back as Instacart, Sequoia invested again. Moritz had to answer the obvious question in public. Instacart, he said, was not Webvan two point oh.",
+   "narration": "Years later, when grocery delivery came back as Instacart, Sequoia invested again. Moritz had to answer the obvious question in public. Instacart, he said, was not Webvan two point oh. But by then, Sequoia had stopped thinking about one road. It was thinking about the whole map.",
    "year": 2013,
    "panel": {
     "type": "card",
@@ -1194,6 +1591,23 @@
     "big": "\"Instacart is not Webvan 2.0\"",
     "small": "Michael Moritz"
    },
+   "beats": [
+    {
+     "at": "Instacart,",
+     "people": [
+      "moritz"
+     ]
+    },
+    {
+     "at": "was",
+     "panel": {
+      "type": "quote",
+      "text": "Instacart is not Webvan 2.0.",
+      "who": "Michael Moritz, 2013",
+      "person": "moritz"
+     }
+    }
+   ],
    "people": [
     "moritz"
    ]
@@ -1211,6 +1625,17 @@
    "cam": "world",
    "pins": [
     "israel"
+   ],
+   "beats": [
+    {
+     "at": "wasn't",
+     "panel": {
+      "type": "photo",
+      "wiki": "Shanghai",
+      "caption": "Shanghai",
+      "pan": "right"
+     }
+    }
    ]
   },
   {
@@ -1220,6 +1645,14 @@
    "pins": [
     "israel",
     "china"
+   ],
+   "beats": [
+    {
+     "at": "Neil",
+     "people": [
+      "shen"
+     ]
+    }
    ],
    "people": [
     "shen"
@@ -1233,6 +1666,17 @@
     "israel",
     "china",
     "india"
+   ],
+   "beats": [
+    {
+     "at": "India.",
+     "panel": {
+      "type": "photo",
+      "wiki": "Bangalore",
+      "caption": "Bangalore",
+      "pan": "left"
+     }
+    }
    ]
   },
   {
@@ -1264,6 +1708,17 @@
    "cam": "bay",
    "pins": [
     "google"
+   ],
+   "beats": [
+    {
+     "at": "phones.",
+     "panel": {
+      "type": "photo",
+      "wiki": "iPhone (1st generation)",
+      "caption": "2007",
+      "pan": "in"
+     }
+    }
    ]
   },
   {
@@ -1282,6 +1737,25 @@
     "suffix": "M",
     "label": "YouTube: $11.5M in, ~$480M out, 2006"
    },
+   "beats": [
+    {
+     "at": "Roelof",
+     "people": [
+      "botha"
+     ]
+    },
+    {
+     "at": "A",
+     "panel": {
+      "type": "headline",
+      "outlet": "THE HEADLINES",
+      "date": "OCTOBER 2006",
+      "headline": "Google buys YouTube for $1.65 billion in stock",
+      "mark": "$1.65 billion",
+      "deck": null
+     }
+    }
+   ],
    "people": [
     "botha"
    ]
@@ -1308,7 +1782,18 @@
    "kind": "scene",
    "narration": "Then, in the fall of 2008, the floor fell out of the economy.",
    "year": 2008,
-   "dim": 0.5
+   "dim": 0.5,
+   "beats": [
+    {
+     "at": "floor",
+     "panel": {
+      "type": "photo",
+      "wiki": "Financial crisis of 2007–2008",
+      "caption": "Fall 2008",
+      "pan": "in"
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1338,7 +1823,24 @@
     "big": "R.I.P. GOOD TIMES",
     "small": "Cut costs. Get to profit. Don't run out of cash.",
     "center": true
-   }
+   },
+   "beats": [
+    {
+     "at": "The",
+     "panel": {
+      "type": "memo",
+      "from": "Sequoia Capital · October 9, 2008",
+      "title": "R.I.P. Good Times",
+      "lines": [
+       "The downturn will be long",
+       "Money will dry up",
+       "Cut costs now",
+       "Get to profit before the cash runs out"
+      ],
+      "mark": 3
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1350,6 +1852,14 @@
     "big": "\"No mistake.\"",
     "small": "Companies that cut early survived the bad timing."
    },
+   "beats": [
+    {
+     "at": "Roelof",
+     "people": [
+      "botha"
+     ]
+    }
+   ],
    "people": [
     "botha"
    ]
@@ -1366,7 +1876,18 @@
     "kicker": "APRIL 2009",
     "big": "~$585K at about 1¢ a share",
     "small": "Airbnb's seed, six months after R.I.P. Good Times."
-   }
+   },
+   "beats": [
+    {
+     "at": "air",
+     "panel": {
+      "type": "photo",
+      "wiki": "Air mattress",
+      "caption": "Air mattresses on strangers' floors",
+      "pan": "in"
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1425,6 +1946,29 @@
      }
     ]
    },
+   "beats": [
+    {
+     "at": "Sam",
+     "people": [
+      "altman"
+     ]
+    },
+    {
+     "at": "Another",
+     "people": [
+      "calacanis"
+     ]
+    },
+    {
+     "at": "cabs",
+     "panel": {
+      "type": "quote",
+      "text": "Cabs suck.",
+      "who": "Jason Calacanis's memo on Uber",
+      "person": "calacanis"
+     }
+    }
+   ],
    "people": [
     "altman",
     "calacanis"
@@ -1443,6 +1987,17 @@
    "pins": [
     "airbnb",
     "stripe"
+   ],
+   "beats": [
+    {
+     "at": "Everyone",
+     "panel": {
+      "type": "photo",
+      "wiki": "Smartphone",
+      "caption": "A computer in every pocket",
+      "pan": "in"
+     }
+    }
    ]
   },
   {
@@ -1470,7 +2025,20 @@
       "display": "$1B"
      }
     ]
-   }
+   },
+   "beats": [
+    {
+     "at": "Days",
+     "panel": {
+      "type": "headline",
+      "outlet": "THE HEADLINES",
+      "date": "APRIL 9, 2012",
+      "headline": "Facebook to buy Instagram for $1 billion",
+      "mark": "$1 billion",
+      "deck": null
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1489,7 +2057,20 @@
     "prefix": "$",
     "suffix": "M",
     "label": "WhatsApp: ~$60M in, ~$3B out, 2014"
-   }
+   },
+   "beats": [
+    {
+     "at": "In",
+     "panel": {
+      "type": "headline",
+      "outlet": "THE HEADLINES",
+      "date": "FEBRUARY 19, 2014",
+      "headline": "Facebook to buy WhatsApp for $19 billion",
+      "mark": "$19 billion",
+      "deck": null
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1523,7 +2104,7 @@
   },
   {
    "kind": "scene",
-   "narration": "In the middle of that run, in May 2012, Michael Moritz stepped back from running the firm, citing an illness. He stayed involved for another decade, and Leone carried on as the senior steward.",
+   "narration": "In the middle of that run, in May 2012, Michael Moritz stepped back from running the firm, citing an illness. He stayed involved for another decade, and Leone carried on as the senior steward. And the next decade would test the oldest rule in venture: the clock.",
    "year": 2012,
    "panel": {
     "type": "card",
@@ -1531,6 +2112,20 @@
     "big": "Moritz steps back.",
     "small": "Doug Leone carries on as senior steward."
    },
+   "beats": [
+    {
+     "at": "Michael",
+     "people": [
+      "moritz"
+     ]
+    },
+    {
+     "at": "Leone",
+     "people": [
+      "leone"
+     ]
+    }
+   ],
    "people": [
     "moritz",
     "leone"
@@ -1553,7 +2148,23 @@
     "kicker": "MARCH 5, 2020",
     "big": "\"The Black Swan of 2020\"",
     "small": "Question every assumption. Check your cash."
-   }
+   },
+   "beats": [
+    {
+     "at": "Question",
+     "panel": {
+      "type": "memo",
+      "from": "Sequoia Capital · March 5, 2020",
+      "title": "Coronavirus: The Black Swan of 2020",
+      "lines": [
+       "Question every assumption",
+       "Check your cash",
+       "Containing the virus may take several quarters"
+      ],
+      "mark": 1
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1577,7 +2188,18 @@
       "display": "~$2.3B"
      }
     ]
-   }
+   },
+   "beats": [
+    {
+     "at": "Within",
+     "panel": {
+      "type": "photo",
+      "wiki": "COVID-19 pandemic",
+      "caption": "Spring 2020",
+      "pan": "in"
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1604,7 +2226,18 @@
     "kicker": "OCTOBER 2021",
     "big": "Evergreen.",
     "small": "The Sequoia Capital Fund: no ten-year cycle, returns recycled back in."
-   }
+   },
+   "beats": [
+    {
+     "at": "The",
+     "panel": {
+      "type": "card",
+      "kicker": "THE NEW CLOCK",
+      "big": "No clock.",
+      "small": "Hold great companies for decades, even after they go public."
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1637,6 +2270,20 @@
      }
     ]
    },
+   "beats": [
+    {
+     "at": "Doug",
+     "people": [
+      "leone"
+     ]
+    },
+    {
+     "at": "Roelof",
+     "people": [
+      "botha"
+     ]
+    }
+   ],
    "people": [
     "leone",
     "botha"
@@ -1668,6 +2315,23 @@
    "cam": "atl",
    "pins": [
     "ftx"
+   ],
+   "beats": [
+    {
+     "at": "Sam",
+     "people": [
+      "sbf"
+     ]
+    },
+    {
+     "at": "The",
+     "panel": {
+      "type": "photo",
+      "wiki": "Nassau, Bahamas",
+      "caption": "Nassau, Bahamas: FTX's base",
+      "pan": "right"
+     }
+    }
    ],
    "people": [
     "sbf"
@@ -1714,6 +2378,14 @@
      "Sequoia (US + Europe)"
     ]
    },
+   "beats": [
+    {
+     "at": "The",
+     "people": [
+      "shen"
+     ]
+    }
+   ],
    "people": [
     "shen"
    ]
@@ -1724,11 +2396,22 @@
    "pins": [
     "london",
     "israel"
+   ],
+   "beats": [
+    {
+     "at": "In",
+     "panel": {
+      "type": "photo",
+      "wiki": "United States Capitol",
+      "caption": "A US House committee opens a probe",
+      "pan": "in"
+     }
+    }
    ]
   },
   {
    "kind": "scene",
-   "narration": "The firm that had survived the dot-com crash had now lost a crypto bet in public and given up most of its map.",
+   "narration": "The firm that had survived the dot-com crash had now lost a crypto bet in public and given up most of its map. But the next wave was already starting.",
    "cam": "atl",
    "dim": 0.3
   },
@@ -1758,6 +2441,15 @@
      }
     ]
    },
+   "beats": [
+    {
+     "at": "Two",
+     "people": [
+      "lin",
+      "grady"
+     ]
+    }
+   ],
    "people": [
     "botha",
     "lin"
@@ -1772,6 +2464,37 @@
     "openai",
     "xai",
     "anthropic"
+   ],
+   "beats": [
+    {
+     "at": "Elon",
+     "people": [
+      "musk"
+     ]
+    },
+    {
+     "at": "And",
+     "panel": {
+      "type": "headline",
+      "outlet": "THE HEADLINES",
+      "date": "JANUARY 2026",
+      "headline": "Sequoia to join Anthropic round at a $350 billion valuation",
+      "mark": "$350 billion",
+      "deck": null
+     }
+    },
+    {
+     "at": "Backing",
+     "panel": {
+      "type": "list",
+      "kicker": "THREE RIVAL LABS",
+      "items": [
+       "OpenAI",
+       "xAI",
+       "Anthropic"
+      ]
+     }
+    }
    ],
    "people": [
     "musk"
@@ -1821,7 +2544,18 @@
      }
     ],
     "note": "Square-root scale; at true scale the first bar is invisible"
-   }
+   },
+   "beats": [
+    {
+     "at": "The",
+     "panel": {
+      "type": "photo",
+      "wiki": "Nvidia",
+      "caption": "Nvidia, Santa Clara",
+      "pan": "right"
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1848,7 +2582,24 @@
     "prefix": "~$",
     "suffix": "B",
     "label": "New funds, announced Nov 4, 2026"
-   }
+   },
+   "beats": [
+    {
+     "at": "And",
+     "panel": {
+      "type": "memo",
+      "from": "Sequoia Capital, on X · November 4, 2026",
+      "title": "The rewind",
+      "lines": [
+       "~$10B in new funds",
+       "London office: closed",
+       "Arc and Scouts: shut down",
+       "Early and growth: one team"
+      ],
+      "mark": 0
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1861,7 +2612,18 @@
     "kicker": "LONDON · OPENED 2020",
     "big": "Closed.",
     "small": "\"We simply don't see the need for a local presence.\""
-   }
+   },
+   "beats": [
+    {
+     "at": "We",
+     "panel": {
+      "type": "quote",
+      "text": "We simply don't see the need for a local presence.",
+      "who": "Sequoia memo, November 2026",
+      "person": null
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1897,19 +2659,38 @@
     "kicker": "SEVEN GENERAL PARTNERS",
     "big": "Fewer, bigger bets.",
     "small": "\"It is scary to break something that's already working just fine.\""
-   }
+   },
+   "beats": [
+    {
+     "at": "it",
+     "panel": {
+      "type": "quote",
+      "text": "It is scary to break something that's already working just fine.",
+      "who": "Sequoia, November 2026",
+      "person": null
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
    "narration": "Look at the map now. Fifty years after one salesman started a fund on Sand Hill Road, Sequoia is back to one office, on one road, making a small number of very big bets. Just like Valentine did.",
    "cam": "bay",
+   "beats": [
+    {
+     "at": "Just",
+     "people": [
+      "valentine"
+     ]
+    }
+   ],
    "people": [
     "valentine"
    ]
   },
   {
    "kind": "scene",
-   "narration": "So here's the loop, one more time.",
+   "narration": "Fifty years ago, Sequoia sold Apple for six million dollars and called it a great trade. So here's the loop, one more time.",
    "chapter": {
     "n": 15,
     "title": "The loop",
@@ -1933,7 +2714,14 @@
     "xai",
     "anthropic"
    ],
-   "labels": false
+   "labels": false,
+   "panel": {
+    "type": "counter",
+    "from": 0,
+    "to": 150000,
+    "prefix": "$",
+    "label": "Apple, 1978. Sold for ~$6M in 1979."
+   }
   },
   {
    "kind": "scene",
@@ -1955,7 +2743,18 @@
      "Burned",
      "AI"
     ]
-   }
+   },
+   "beats": [
+    {
+     "at": "And",
+     "panel": {
+      "type": "card",
+      "kicker": "THE NEXT INFLECTION POINT",
+      "big": "Artificial intelligence.",
+      "center": true
+     }
+    }
+   ]
   },
   {
    "kind": "scene",
@@ -1997,7 +2796,7 @@
   },
   {
    "kind": "scene",
-   "narration": "Tell me in the comments. And if you want the deals that are shaping the next fifty years, mapped every day, that's what this channel is for.",
+   "narration": "Tell me in the comments. And for the deals shaping the next fifty years, mapped every day, subscribe.",
    "dim": 0.85,
    "panel": {
     "type": "brand",
