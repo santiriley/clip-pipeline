@@ -18,3 +18,7 @@ Options for a push render go in the commit message: `[render audio=<run id> publ
 
 
 
+
+## Review notes
+
+Every new long-form must apply [sequoia-v3-review.md](sequoia-v3-review.md) before render.
