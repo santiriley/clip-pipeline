@@ -32,6 +32,11 @@ land between 62 and 78 seconds (TikTok pays only on 60+; longer loses viewers), 
    c. Snapback: the non-obvious angle, in the opposite direction from the lean-in (what most coverage misses).
    Give a first real payoff (the number or the twist) within about four seconds. Short sentences first; let them get
    longer later in the script. The source article's headline is on screen during the hook, so don't repeat it word for word.
+   Name the subject (a proper noun people know) in the first five words. Specific beats vague: "two months after its
+   last round", not "recently". No empty teasers ("something crazy just happened", "you won't believe this"): give
+   just enough that the viewer can guess, then break the guess. Urgency only when it's real (announced this week, a
+   second round within months); never invent a deadline. Tell it like you're letting a friend in on something, not
+   like a billboard announcing it.
    Example shape: "NVIDIA sells the shovels of the AI gold rush. But the fastest-growing shovel company just raised
    from someone else."
 2. map: who raised, from where, how much, and who wrote the lead checks (the video shows arcs from each investor's city).
@@ -52,7 +57,8 @@ Sound like a person who knows this market, never like a model reading a document
   "the report says", "what we can confirm", "we won't guess", "isn't spelled out", "wasn't disclosed in what we have".
   If a fact is missing, simply don't bring it up. Name the outlet only for a scoop ("Sifted reports").
 - No stock AI framing: no "Here's my read", "Here's the thing", "Let's dive in", "In a world where", "It's worth
-  noting", "The timing is the story", "So here's the question". Vary how each take opens and closes.
+  noting", "It's worth sitting with that", "What most people miss", "At the end of the day", "The timing is the
+  story", "So here's the question". Vary how each take opens and closes.
 - If the source is too thin to write 180 words of real substance (no product, no customer, no context), set usable
   to false instead of padding.
 
@@ -112,9 +118,11 @@ class Draft(BaseModel):
     investors: list[InvestorOut] = Field(description="Leads first, at most 5 in total")
     kicker: str = Field(description="UPPERCASE label, e.g. 'SERIES B · FINTECH', under 32 characters")
     headline: str = Field(description="On-screen hook card, under 40 characters")
-    hook_text: str = Field(description="Big bold on-screen text for the first seconds: 3 to 6 words, the spoken hook "
-                           "distilled into a question or contrast a non-investor gets, e.g. 'WHY IS A16Z HUNTING AI TEXT?' or "
-                           "'BROKE IN MARCH. $2B NOW.' No company jargon.")
+    hook_text: str = Field(description="Big bold on-screen text for the first seconds: 3 to 6 words that a non-investor "
+                           "gets with the sound off. The best-known name in the story (company, investor or product) plus one of: "
+                           "the stakes, the outcome, or what just changed, e.g. 'A16Z BETS ON AI TEXT' or 'BROKE IN MARCH $2B NOW'. "
+                           "It must say the same thing as the spoken hook without repeating it word for word. No punctuation "
+                           "except quotation marks or parentheses, no connector words (and, or, that, but), no company jargon.")
     chart_title: str
     chart_points: list[ChartPointOut]
     chart_footnote: str
