@@ -25,6 +25,23 @@ Script passes the skills (hook, loop thread, chapter cliffhangers, ending). The 
 - Vary layouts: alternate full-bleed, split-screen, picture-in-picture, so consecutive beats never share a layout.
 - Target: v3 was ~24% static cards, average hold 6.1 s, max 24 s. Aim for average hold <= 4 s, max 8 s.
 
+### Root causes in Longform.tsx (measured)
+
+- Photo panel: 80 px linear pan over the whole scene (`dx = 40 - 80*k`) or a 1.04 to 1.18 zoom, no easing: 5-8 px/s, reads as a still.
+- Camera "breathe" is +-3.5% on a 23 s sine; drift periods 31-37 s. Imperceptible. The map only flies when `cam` changes (~25 of 110 scenes).
+- Every panel enters with the same 40 px rise + fade; portraits are static rectangles.
+- One depth plane; every photo forced to the navy duotone; no shadow, parallax, perspective, grain or light.
+
+### Fixes to build
+
+1. 2.5D photos: cut out the subject in prep (rembg on CPU), move fg/bg at different speeds, scale 1.0 to 1.2 eased, rotate +-2 deg, push toward the face or named object.
+2. Word-timed punch-ins: 6-10% scale jump on numbers and names, with the existing hit SFX.
+3. Map moves every beat: fly/tilt to the pin the beat names, glowing money-flow arcs with amount labels, pulsing pins, slight 3D pitch.
+4. Kinetic type: word-by-word builds with spring overshoot (damping ~10), highlighter sweeps, numbers scale on landing.
+5. Portraits: slide in from the edge with overshoot + drop shadow, slow push-in, rotateY 6-8 deg, parallax against the map.
+6. Finish: vignette, grain, soft light sweep, green glow behind panels. Keep colour on modern hero photos; only archive shots go black and white.
+7. Transitions: whip pans, zoom-through map to photo, pin to logo to photo match cuts instead of fade to dark.
+
 ## Also
 
 - Subscribe beat (8:15) needs a visual.
