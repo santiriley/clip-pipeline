@@ -1,6 +1,6 @@
 # White Circle: $60M Series A
 
-Status: **draft** · 205 words (~73s) · [source](https://sifted.eu/articles/ai-safety-startup-white-circle-raises-60m-at-500m-valuation/) (Sifted)
+Status: **posted** · 205 words (~74s) · [source](https://sifted.eu/articles/ai-safety-startup-white-circle-raises-60m-at-500m-valuation/) (Sifted)
 
 Why this one: European AI safety startup, tier 1 Sifted source, sixty million at a five hundred million valuation. AI people worry about, clear number for the hook. The summary is thin, so confirm the product and investors before scripting.
 

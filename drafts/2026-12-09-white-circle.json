@@ -13,7 +13,8 @@
         "lat": 48.8566,
         "lon": 2.3522
       },
-      "site": "whitecircle.com"
+      "site": "whitecircle.com",
+      "logo": "episodes/2026-12-09-white-circle/company.ico"
     },
     "deal": {
       "amount": "$60M",
@@ -71,29 +72,1077 @@
     "take": "Agents are the new insider risk. The money is starting to chase the brakes. Should AI builders police their own AI?",
     "source": {
       "name": "Sifted",
-      "url": "https://sifted.eu/articles/ai-safety-startup-white-circle-raises-60m-at-500m-valuation/"
+      "url": "https://sifted.eu/articles/ai-safety-startup-white-circle-raises-60m-at-500m-valuation/",
+      "title": "AI safety startup White Circle raises $60m at $500m valuation",
+      "logo": "episodes/2026-12-09-white-circle/outlet.ico",
+      "image": "episodes/2026-12-09-white-circle/image.png"
     },
     "scenes": [
       {
         "kind": "hook",
-        "narration": "People from OpenAI and Anthropic backed this Paris startup. But it doesn't build AI. It polices it. And it's now worth half a billion."
+        "narration": "People from OpenAI and Anthropic backed this Paris startup. But it doesn't build AI. It polices it. And it's now worth half a billion.",
+        "audio": "episodes/2026-12-09-white-circle/0.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "People",
+            "start": 0.0,
+            "end": 0.313
+          },
+          {
+            "text": "from",
+            "start": 0.337,
+            "end": 0.476
+          },
+          {
+            "text": "OpenAI",
+            "start": 0.534,
+            "end": 1.091
+          },
+          {
+            "text": "and",
+            "start": 1.138,
+            "end": 1.219
+          },
+          {
+            "text": "Anthropic",
+            "start": 1.265,
+            "end": 1.718
+          },
+          {
+            "text": "backed",
+            "start": 1.904,
+            "end": 2.194
+          },
+          {
+            "text": "this",
+            "start": 2.229,
+            "end": 2.38
+          },
+          {
+            "text": "Paris",
+            "start": 2.438,
+            "end": 2.682
+          },
+          {
+            "text": "startup.",
+            "start": 2.717,
+            "end": 3.181
+          },
+          {
+            "text": "But",
+            "start": 3.576,
+            "end": 3.704
+          },
+          {
+            "text": "it",
+            "start": 3.738,
+            "end": 3.808
+          },
+          {
+            "text": "doesn't",
+            "start": 3.855,
+            "end": 4.156
+          },
+          {
+            "text": "build",
+            "start": 4.203,
+            "end": 4.423
+          },
+          {
+            "text": "AI.",
+            "start": 4.481,
+            "end": 4.969
+          },
+          {
+            "text": "It",
+            "start": 5.016,
+            "end": 5.166
+          },
+          {
+            "text": "polices",
+            "start": 5.213,
+            "end": 5.584
+          },
+          {
+            "text": "it.",
+            "start": 5.631,
+            "end": 5.863
+          },
+          {
+            "text": "And",
+            "start": 6.014,
+            "end": 6.165
+          },
+          {
+            "text": "it's",
+            "start": 6.211,
+            "end": 6.339
+          },
+          {
+            "text": "now",
+            "start": 6.385,
+            "end": 6.536
+          },
+          {
+            "text": "worth",
+            "start": 6.618,
+            "end": 6.885
+          },
+          {
+            "text": "half",
+            "start": 6.954,
+            "end": 7.152
+          },
+          {
+            "text": "a",
+            "start": 7.198,
+            "end": 7.221
+          },
+          {
+            "text": "billion.",
+            "start": 7.268,
+            "end": 8.173
+          }
+        ],
+        "durationSec": 8.323
       },
       {
         "kind": "map",
-        "narration": "White Circle just raised a sixty million dollar Series A at a five hundred million dollar valuation. DST Global Partners led, out of London. BOND and QuantumLight joined. Its earlier backers came back, including Hummingbird, which led an eleven million dollar seed in May. That's less than seven months from seed to Series A. Its angels include people from OpenAI, Anthropic and Mistral."
+        "narration": "White Circle just raised a sixty million dollar Series A at a five hundred million dollar valuation. DST Global Partners led, out of London. BOND and QuantumLight joined. Its earlier backers came back, including Hummingbird, which led an eleven million dollar seed in May. That's less than seven months from seed to Series A. Its angels include people from OpenAI, Anthropic and Mistral.",
+        "audio": "episodes/2026-12-09-white-circle/1.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "White",
+            "start": 0.0,
+            "end": 0.279
+          },
+          {
+            "text": "Circle",
+            "start": 0.325,
+            "end": 0.65
+          },
+          {
+            "text": "just",
+            "start": 0.708,
+            "end": 0.894
+          },
+          {
+            "text": "raised",
+            "start": 0.94,
+            "end": 1.173
+          },
+          {
+            "text": "a",
+            "start": 1.219,
+            "end": 1.254
+          },
+          {
+            "text": "sixty",
+            "start": 1.335,
+            "end": 1.66
+          },
+          {
+            "text": "million",
+            "start": 1.707,
+            "end": 1.962
+          },
+          {
+            "text": "dollar",
+            "start": 2.009,
+            "end": 2.218
+          },
+          {
+            "text": "Series",
+            "start": 2.276,
+            "end": 2.624
+          },
+          {
+            "text": "A",
+            "start": 2.694,
+            "end": 2.833
+          },
+          {
+            "text": "at",
+            "start": 3.17,
+            "end": 3.332
+          },
+          {
+            "text": "a",
+            "start": 3.367,
+            "end": 3.39
+          },
+          {
+            "text": "five",
+            "start": 3.495,
+            "end": 3.808
+          },
+          {
+            "text": "hundred",
+            "start": 3.843,
+            "end": 4.098
+          },
+          {
+            "text": "million",
+            "start": 4.145,
+            "end": 4.412
+          },
+          {
+            "text": "dollar",
+            "start": 4.458,
+            "end": 4.667
+          },
+          {
+            "text": "valuation.",
+            "start": 4.714,
+            "end": 5.387
+          },
+          {
+            "text": "DST",
+            "start": 5.921,
+            "end": 6.327
+          },
+          {
+            "text": "Global",
+            "start": 6.467,
+            "end": 6.769
+          },
+          {
+            "text": "Partners",
+            "start": 6.827,
+            "end": 7.175
+          },
+          {
+            "text": "led,",
+            "start": 7.221,
+            "end": 7.558
+          },
+          {
+            "text": "out",
+            "start": 7.697,
+            "end": 7.883
+          },
+          {
+            "text": "of",
+            "start": 7.93,
+            "end": 7.976
+          },
+          {
+            "text": "London.",
+            "start": 8.022,
+            "end": 8.429
+          },
+          {
+            "text": "BOND",
+            "start": 8.963,
+            "end": 9.311
+          },
+          {
+            "text": "and",
+            "start": 9.451,
+            "end": 9.636
+          },
+          {
+            "text": "QuantumLight",
+            "start": 9.706,
+            "end": 10.24
+          },
+          {
+            "text": "joined.",
+            "start": 10.344,
+            "end": 10.82
+          },
+          {
+            "text": "Its",
+            "start": 11.355,
+            "end": 11.517
+          },
+          {
+            "text": "earlier",
+            "start": 11.622,
+            "end": 11.924
+          },
+          {
+            "text": "backers",
+            "start": 11.97,
+            "end": 12.272
+          },
+          {
+            "text": "came",
+            "start": 12.318,
+            "end": 12.504
+          },
+          {
+            "text": "back,",
+            "start": 12.551,
+            "end": 12.876
+          },
+          {
+            "text": "including",
+            "start": 13.015,
+            "end": 13.433
+          },
+          {
+            "text": "Hummingbird,",
+            "start": 13.479,
+            "end": 14.083
+          },
+          {
+            "text": "which",
+            "start": 14.222,
+            "end": 14.42
+          },
+          {
+            "text": "led",
+            "start": 14.466,
+            "end": 14.64
+          },
+          {
+            "text": "an",
+            "start": 14.675,
+            "end": 14.745
+          },
+          {
+            "text": "eleven",
+            "start": 14.803,
+            "end": 15.082
+          },
+          {
+            "text": "million",
+            "start": 15.14,
+            "end": 15.418
+          },
+          {
+            "text": "dollar",
+            "start": 15.465,
+            "end": 15.709
+          },
+          {
+            "text": "seed",
+            "start": 15.767,
+            "end": 16.068
+          },
+          {
+            "text": "in",
+            "start": 16.173,
+            "end": 16.324
+          },
+          {
+            "text": "May.",
+            "start": 16.394,
+            "end": 16.765
+          },
+          {
+            "text": "That's",
+            "start": 17.16,
+            "end": 17.427
+          },
+          {
+            "text": "less",
+            "start": 17.496,
+            "end": 17.682
+          },
+          {
+            "text": "than",
+            "start": 17.717,
+            "end": 17.845
+          },
+          {
+            "text": "seven",
+            "start": 17.926,
+            "end": 18.181
+          },
+          {
+            "text": "months",
+            "start": 18.239,
+            "end": 18.472
+          },
+          {
+            "text": "from",
+            "start": 18.507,
+            "end": 18.646
+          },
+          {
+            "text": "seed",
+            "start": 18.727,
+            "end": 18.971
+          },
+          {
+            "text": "to",
+            "start": 19.006,
+            "end": 19.075
+          },
+          {
+            "text": "Series",
+            "start": 19.133,
+            "end": 19.447
+          },
+          {
+            "text": "A.",
+            "start": 19.493,
+            "end": 19.795
+          },
+          {
+            "text": "Its",
+            "start": 20.132,
+            "end": 20.318
+          },
+          {
+            "text": "angels",
+            "start": 20.364,
+            "end": 20.678
+          },
+          {
+            "text": "include",
+            "start": 20.724,
+            "end": 21.026
+          },
+          {
+            "text": "people",
+            "start": 21.061,
+            "end": 21.316
+          },
+          {
+            "text": "from",
+            "start": 21.351,
+            "end": 21.49
+          },
+          {
+            "text": "OpenAI,",
+            "start": 21.572,
+            "end": 22.315
+          },
+          {
+            "text": "Anthropic",
+            "start": 22.431,
+            "end": 22.918
+          },
+          {
+            "text": "and",
+            "start": 23.058,
+            "end": 23.267
+          },
+          {
+            "text": "Mistral.",
+            "start": 23.336,
+            "end": 24.103
+          }
+        ],
+        "durationSec": 24.253
       },
       {
         "kind": "deal",
-        "narration": "So what does it do? AI agents now take actions: touching data, calling tools. White Circle lets a company set the rules, then checks every step in real time, from prompts to full agent runs, and stops risky actions before they land. Lovable is a customer. Watching an agent can take a hundred to four hundred times the requests of watching the chatbots of 2023. So the money buys GPU capacity and faster models."
+        "narration": "So what does it do? AI agents now take actions: touching data, calling tools. White Circle lets a company set the rules, then checks every step in real time, from prompts to full agent runs, and stops risky actions before they land. Lovable is a customer. Watching an agent can take a hundred to four hundred times the requests of watching the chatbots of 2023. So the money buys GPU capacity and faster models.",
+        "audio": "episodes/2026-12-09-white-circle/2.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "So",
+            "start": 0.0,
+            "end": 0.163
+          },
+          {
+            "text": "what",
+            "start": 0.221,
+            "end": 0.372
+          },
+          {
+            "text": "does",
+            "start": 0.418,
+            "end": 0.546
+          },
+          {
+            "text": "it",
+            "start": 0.58,
+            "end": 0.639
+          },
+          {
+            "text": "do?",
+            "start": 0.685,
+            "end": 1.057
+          },
+          {
+            "text": "AI",
+            "start": 1.683,
+            "end": 2.113
+          },
+          {
+            "text": "agents",
+            "start": 2.159,
+            "end": 2.508
+          },
+          {
+            "text": "now",
+            "start": 2.577,
+            "end": 2.728
+          },
+          {
+            "text": "take",
+            "start": 2.786,
+            "end": 2.972
+          },
+          {
+            "text": "actions:",
+            "start": 3.019,
+            "end": 3.506
+          },
+          {
+            "text": "touching",
+            "start": 3.796,
+            "end": 4.145
+          },
+          {
+            "text": "data,",
+            "start": 4.191,
+            "end": 4.598
+          },
+          {
+            "text": "calling",
+            "start": 4.737,
+            "end": 5.05
+          },
+          {
+            "text": "tools.",
+            "start": 5.097,
+            "end": 5.596
+          },
+          {
+            "text": "White",
+            "start": 6.223,
+            "end": 6.49
+          },
+          {
+            "text": "Circle",
+            "start": 6.525,
+            "end": 6.838
+          },
+          {
+            "text": "lets",
+            "start": 6.885,
+            "end": 7.07
+          },
+          {
+            "text": "a",
+            "start": 7.105,
+            "end": 7.129
+          },
+          {
+            "text": "company",
+            "start": 7.175,
+            "end": 7.488
+          },
+          {
+            "text": "set",
+            "start": 7.546,
+            "end": 7.697
+          },
+          {
+            "text": "the",
+            "start": 7.744,
+            "end": 7.814
+          },
+          {
+            "text": "rules,",
+            "start": 7.86,
+            "end": 8.324
+          },
+          {
+            "text": "then",
+            "start": 8.475,
+            "end": 8.649
+          },
+          {
+            "text": "checks",
+            "start": 8.707,
+            "end": 8.986
+          },
+          {
+            "text": "every",
+            "start": 9.067,
+            "end": 9.346
+          },
+          {
+            "text": "step",
+            "start": 9.392,
+            "end": 9.601
+          },
+          {
+            "text": "in",
+            "start": 9.659,
+            "end": 9.718
+          },
+          {
+            "text": "real",
+            "start": 9.776,
+            "end": 9.961
+          },
+          {
+            "text": "time,",
+            "start": 10.008,
+            "end": 10.449
+          },
+          {
+            "text": "from",
+            "start": 10.786,
+            "end": 10.96
+          },
+          {
+            "text": "prompts",
+            "start": 11.029,
+            "end": 11.389
+          },
+          {
+            "text": "to",
+            "start": 11.54,
+            "end": 11.645
+          },
+          {
+            "text": "full",
+            "start": 11.714,
+            "end": 11.935
+          },
+          {
+            "text": "agent",
+            "start": 11.981,
+            "end": 12.26
+          },
+          {
+            "text": "runs,",
+            "start": 12.306,
+            "end": 12.713
+          },
+          {
+            "text": "and",
+            "start": 12.864,
+            "end": 13.003
+          },
+          {
+            "text": "stops",
+            "start": 13.073,
+            "end": 13.363
+          },
+          {
+            "text": "risky",
+            "start": 13.467,
+            "end": 13.723
+          },
+          {
+            "text": "actions",
+            "start": 13.769,
+            "end": 14.083
+          },
+          {
+            "text": "before",
+            "start": 14.234,
+            "end": 14.594
+          },
+          {
+            "text": "they",
+            "start": 14.628,
+            "end": 14.745
+          },
+          {
+            "text": "land.",
+            "start": 14.791,
+            "end": 15.197
+          },
+          {
+            "text": "Lovable",
+            "start": 15.65,
+            "end": 16.091
+          },
+          {
+            "text": "is",
+            "start": 16.138,
+            "end": 16.289
+          },
+          {
+            "text": "a",
+            "start": 16.335,
+            "end": 16.358
+          },
+          {
+            "text": "customer.",
+            "start": 16.405,
+            "end": 16.95
+          },
+          {
+            "text": "Watching",
+            "start": 17.484,
+            "end": 17.798
+          },
+          {
+            "text": "an",
+            "start": 17.844,
+            "end": 17.902
+          },
+          {
+            "text": "agent",
+            "start": 17.949,
+            "end": 18.193
+          },
+          {
+            "text": "can",
+            "start": 18.239,
+            "end": 18.355
+          },
+          {
+            "text": "take",
+            "start": 18.402,
+            "end": 18.576
+          },
+          {
+            "text": "a",
+            "start": 18.599,
+            "end": 18.622
+          },
+          {
+            "text": "hundred",
+            "start": 18.692,
+            "end": 18.971
+          },
+          {
+            "text": "to",
+            "start": 19.005,
+            "end": 19.063
+          },
+          {
+            "text": "four",
+            "start": 19.168,
+            "end": 19.389
+          },
+          {
+            "text": "hundred",
+            "start": 19.435,
+            "end": 19.679
+          },
+          {
+            "text": "times",
+            "start": 19.714,
+            "end": 19.992
+          },
+          {
+            "text": "the",
+            "start": 20.027,
+            "end": 20.097
+          },
+          {
+            "text": "requests",
+            "start": 20.143,
+            "end": 20.526
+          },
+          {
+            "text": "of",
+            "start": 20.596,
+            "end": 20.654
+          },
+          {
+            "text": "watching",
+            "start": 20.712,
+            "end": 20.979
+          },
+          {
+            "text": "the",
+            "start": 21.026,
+            "end": 21.095
+          },
+          {
+            "text": "chatbots",
+            "start": 21.13,
+            "end": 21.536
+          },
+          {
+            "text": "of",
+            "start": 21.571,
+            "end": 21.618
+          },
+          {
+            "text": "2023.",
+            "start": 21.676,
+            "end": 22.581
+          },
+          {
+            "text": "So",
+            "start": 23.208,
+            "end": 23.336
+          },
+          {
+            "text": "the",
+            "start": 23.382,
+            "end": 23.452
+          },
+          {
+            "text": "money",
+            "start": 23.498,
+            "end": 23.707
+          },
+          {
+            "text": "buys",
+            "start": 23.765,
+            "end": 23.998
+          },
+          {
+            "text": "GPU",
+            "start": 24.067,
+            "end": 24.474
+          },
+          {
+            "text": "capacity",
+            "start": 24.52,
+            "end": 24.985
+          },
+          {
+            "text": "and",
+            "start": 25.054,
+            "end": 25.217
+          },
+          {
+            "text": "faster",
+            "start": 25.286,
+            "end": 25.553
+          },
+          {
+            "text": "models.",
+            "start": 25.588,
+            "end": 26.471
+          }
+        ],
+        "durationSec": 26.621
       },
       {
         "kind": "take",
-        "narration": "Agents are the new insider risk. Every action needs a check, and that checking load is exploding. The labs build the engines. The money is starting to chase the brakes. Should the company that builds an AI also be the one that polices it?"
+        "narration": "Agents are the new insider risk. Every action needs a check, and that checking load is exploding. The labs build the engines. The money is starting to chase the brakes. Should the company that builds an AI also be the one that polices it?",
+        "audio": "episodes/2026-12-09-white-circle/3.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Agents",
+            "start": 0.0,
+            "end": 0.441
+          },
+          {
+            "text": "are",
+            "start": 0.511,
+            "end": 0.697
+          },
+          {
+            "text": "the",
+            "start": 0.731,
+            "end": 0.813
+          },
+          {
+            "text": "new",
+            "start": 0.894,
+            "end": 1.138
+          },
+          {
+            "text": "insider",
+            "start": 1.277,
+            "end": 1.776
+          },
+          {
+            "text": "risk.",
+            "start": 1.834,
+            "end": 2.218
+          },
+          {
+            "text": "Every",
+            "start": 2.937,
+            "end": 3.204
+          },
+          {
+            "text": "action",
+            "start": 3.251,
+            "end": 3.529
+          },
+          {
+            "text": "needs",
+            "start": 3.587,
+            "end": 3.808
+          },
+          {
+            "text": "a",
+            "start": 3.843,
+            "end": 3.878
+          },
+          {
+            "text": "check,",
+            "start": 3.924,
+            "end": 4.319
+          },
+          {
+            "text": "and",
+            "start": 4.47,
+            "end": 4.598
+          },
+          {
+            "text": "that",
+            "start": 4.644,
+            "end": 4.772
+          },
+          {
+            "text": "checking",
+            "start": 4.818,
+            "end": 5.132
+          },
+          {
+            "text": "load",
+            "start": 5.178,
+            "end": 5.364
+          },
+          {
+            "text": "is",
+            "start": 5.468,
+            "end": 5.573
+          },
+          {
+            "text": "exploding.",
+            "start": 5.619,
+            "end": 6.246
+          },
+          {
+            "text": "The",
+            "start": 6.78,
+            "end": 6.896
+          },
+          {
+            "text": "labs",
+            "start": 6.966,
+            "end": 7.233
+          },
+          {
+            "text": "build",
+            "start": 7.279,
+            "end": 7.512
+          },
+          {
+            "text": "the",
+            "start": 7.558,
+            "end": 7.628
+          },
+          {
+            "text": "engines.",
+            "start": 7.674,
+            "end": 8.173
+          },
+          {
+            "text": "The",
+            "start": 8.51,
+            "end": 8.626
+          },
+          {
+            "text": "money",
+            "start": 8.673,
+            "end": 8.893
+          },
+          {
+            "text": "is",
+            "start": 8.94,
+            "end": 9.021
+          },
+          {
+            "text": "starting",
+            "start": 9.056,
+            "end": 9.358
+          },
+          {
+            "text": "to",
+            "start": 9.404,
+            "end": 9.451
+          },
+          {
+            "text": "chase",
+            "start": 9.509,
+            "end": 9.729
+          },
+          {
+            "text": "the",
+            "start": 9.764,
+            "end": 9.834
+          },
+          {
+            "text": "brakes.",
+            "start": 9.868,
+            "end": 10.333
+          },
+          {
+            "text": "Should",
+            "start": 10.786,
+            "end": 11.018
+          },
+          {
+            "text": "the",
+            "start": 11.053,
+            "end": 11.122
+          },
+          {
+            "text": "company",
+            "start": 11.169,
+            "end": 11.494
+          },
+          {
+            "text": "that",
+            "start": 11.54,
+            "end": 11.668
+          },
+          {
+            "text": "builds",
+            "start": 11.714,
+            "end": 11.97
+          },
+          {
+            "text": "an",
+            "start": 12.005,
+            "end": 12.074
+          },
+          {
+            "text": "AI",
+            "start": 12.109,
+            "end": 12.469
+          },
+          {
+            "text": "also",
+            "start": 12.516,
+            "end": 12.806
+          },
+          {
+            "text": "be",
+            "start": 12.875,
+            "end": 12.957
+          },
+          {
+            "text": "the",
+            "start": 12.992,
+            "end": 13.061
+          },
+          {
+            "text": "one",
+            "start": 13.108,
+            "end": 13.224
+          },
+          {
+            "text": "that",
+            "start": 13.259,
+            "end": 13.363
+          },
+          {
+            "text": "polices",
+            "start": 13.41,
+            "end": 13.769
+          },
+          {
+            "text": "it?",
+            "start": 13.816,
+            "end": 14.164
+          }
+        ],
+        "durationSec": 14.314
       }
     ]
   },
   "review": {
-    "status": "draft",
+    "status": "posted",
     "inbox_id": "df4b78163f4d",
     "pick_reason": "European AI safety startup, tier 1 Sifted source, sixty million at a five hundred million valuation. AI people worry about, clear number for the hook. The summary is thin, so confirm the product and investors before scripting.",
     "appeal": 6,

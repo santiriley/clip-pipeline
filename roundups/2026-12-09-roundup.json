@@ -123,51 +123,1046 @@
     "scenes": [
       {
         "kind": "intro",
-        "narration": "Two AI companies raised over six billion dollars this week. The smaller checks chased AI too."
+        "narration": "Two AI companies raised over six billion dollars this week. The smaller checks chased AI too.",
+        "audio": "episodes/2026-12-09-roundup/0.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Two",
+            "start": 0.0,
+            "end": 0.197
+          },
+          {
+            "text": "AI",
+            "start": 0.244,
+            "end": 0.464
+          },
+          {
+            "text": "companies",
+            "start": 0.522,
+            "end": 0.882
+          },
+          {
+            "text": "raised",
+            "start": 0.929,
+            "end": 1.184
+          },
+          {
+            "text": "over",
+            "start": 1.219,
+            "end": 1.382
+          },
+          {
+            "text": "six",
+            "start": 1.451,
+            "end": 1.672
+          },
+          {
+            "text": "billion",
+            "start": 1.741,
+            "end": 2.043
+          },
+          {
+            "text": "dollars",
+            "start": 2.09,
+            "end": 2.368
+          },
+          {
+            "text": "this",
+            "start": 2.403,
+            "end": 2.543
+          },
+          {
+            "text": "week.",
+            "start": 2.589,
+            "end": 2.879
+          },
+          {
+            "text": "The",
+            "start": 3.17,
+            "end": 3.286
+          },
+          {
+            "text": "smaller",
+            "start": 3.332,
+            "end": 3.634
+          },
+          {
+            "text": "checks",
+            "start": 3.68,
+            "end": 3.959
+          },
+          {
+            "text": "chased",
+            "start": 4.029,
+            "end": 4.319
+          },
+          {
+            "text": "AI",
+            "start": 4.365,
+            "end": 4.598
+          },
+          {
+            "text": "too.",
+            "start": 4.656,
+            "end": 5.573
+          }
+        ],
+        "durationSec": 5.723
       },
       {
         "kind": "deal",
         "deal": 0,
-        "narration": "Cognition sells AI agents that automate enterprise coding. Over three billion dollars at a seventy eight billion valuation. Founded in 2023."
+        "narration": "Cognition sells AI agents that automate enterprise coding. Over three billion dollars at a seventy eight billion valuation. Founded in 2023.",
+        "audio": "episodes/2026-12-09-roundup/1.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Cognition",
+            "start": 0.0,
+            "end": 0.511
+          },
+          {
+            "text": "sells",
+            "start": 0.557,
+            "end": 0.836
+          },
+          {
+            "text": "AI",
+            "start": 0.906,
+            "end": 1.196
+          },
+          {
+            "text": "agents",
+            "start": 1.254,
+            "end": 1.591
+          },
+          {
+            "text": "that",
+            "start": 1.637,
+            "end": 1.765
+          },
+          {
+            "text": "automate",
+            "start": 1.8,
+            "end": 2.252
+          },
+          {
+            "text": "enterprise",
+            "start": 2.299,
+            "end": 2.728
+          },
+          {
+            "text": "coding.",
+            "start": 2.775,
+            "end": 3.204
+          },
+          {
+            "text": "Over",
+            "start": 3.924,
+            "end": 4.145
+          },
+          {
+            "text": "three",
+            "start": 4.191,
+            "end": 4.4
+          },
+          {
+            "text": "billion",
+            "start": 4.447,
+            "end": 4.76
+          },
+          {
+            "text": "dollars",
+            "start": 4.807,
+            "end": 5.143
+          },
+          {
+            "text": "at",
+            "start": 5.201,
+            "end": 5.341
+          },
+          {
+            "text": "a",
+            "start": 5.375,
+            "end": 5.399
+          },
+          {
+            "text": "seventy",
+            "start": 5.468,
+            "end": 5.805
+          },
+          {
+            "text": "eight",
+            "start": 5.851,
+            "end": 6.014
+          },
+          {
+            "text": "billion",
+            "start": 6.072,
+            "end": 6.397
+          },
+          {
+            "text": "valuation.",
+            "start": 6.444,
+            "end": 7.07
+          },
+          {
+            "text": "Founded",
+            "start": 7.314,
+            "end": 7.628
+          },
+          {
+            "text": "in",
+            "start": 7.674,
+            "end": 7.732
+          },
+          {
+            "text": "2023.",
+            "start": 7.79,
+            "end": 9.149
+          }
+        ],
+        "durationSec": 9.299
       },
       {
         "kind": "deal",
         "deal": 1,
-        "narration": "Baseten runs AI infrastructure. Three billion dollar Series G at a thirty billion valuation, led by Sands Capital and Altimeter."
+        "narration": "Baseten runs AI infrastructure. Three billion dollar Series G at a thirty billion valuation, led by Sands Capital and Altimeter.",
+        "audio": "episodes/2026-12-09-roundup/2.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Baseten",
+            "start": 0.0,
+            "end": 0.464
+          },
+          {
+            "text": "runs",
+            "start": 0.522,
+            "end": 0.778
+          },
+          {
+            "text": "AI",
+            "start": 0.882,
+            "end": 1.231
+          },
+          {
+            "text": "infrastructure.",
+            "start": 1.289,
+            "end": 1.997
+          },
+          {
+            "text": "Three",
+            "start": 2.334,
+            "end": 2.589
+          },
+          {
+            "text": "billion",
+            "start": 2.659,
+            "end": 2.984
+          },
+          {
+            "text": "dollar",
+            "start": 3.03,
+            "end": 3.274
+          },
+          {
+            "text": "Series",
+            "start": 3.32,
+            "end": 3.611
+          },
+          {
+            "text": "G",
+            "start": 3.657,
+            "end": 3.808
+          },
+          {
+            "text": "at",
+            "start": 4.029,
+            "end": 4.214
+          },
+          {
+            "text": "a",
+            "start": 4.261,
+            "end": 4.296
+          },
+          {
+            "text": "thirty",
+            "start": 4.4,
+            "end": 4.69
+          },
+          {
+            "text": "billion",
+            "start": 4.737,
+            "end": 5.004
+          },
+          {
+            "text": "valuation,",
+            "start": 5.05,
+            "end": 5.735
+          },
+          {
+            "text": "led",
+            "start": 5.875,
+            "end": 6.049
+          },
+          {
+            "text": "by",
+            "start": 6.107,
+            "end": 6.223
+          },
+          {
+            "text": "Sands",
+            "start": 6.304,
+            "end": 6.606
+          },
+          {
+            "text": "Capital",
+            "start": 6.653,
+            "end": 7.012
+          },
+          {
+            "text": "and",
+            "start": 7.082,
+            "end": 7.221
+          },
+          {
+            "text": "Altimeter.",
+            "start": 7.291,
+            "end": 8.777
+          }
+        ],
+        "durationSec": 8.927
       },
       {
         "kind": "deal",
         "deal": 2,
-        "narration": "Method Security uses AI to test defenses and hunt threats. A hundred forty million, Series B, led by Elad Gil and Thrive."
+        "narration": "Method Security uses AI to test defenses and hunt threats. A hundred forty million, Series B, led by Elad Gil and Thrive.",
+        "audio": "episodes/2026-12-09-roundup/3.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Method",
+            "start": 0.0,
+            "end": 0.313
+          },
+          {
+            "text": "Security",
+            "start": 0.36,
+            "end": 0.778
+          },
+          {
+            "text": "uses",
+            "start": 0.848,
+            "end": 1.173
+          },
+          {
+            "text": "AI",
+            "start": 1.254,
+            "end": 1.602
+          },
+          {
+            "text": "to",
+            "start": 1.66,
+            "end": 1.741
+          },
+          {
+            "text": "test",
+            "start": 1.788,
+            "end": 2.009
+          },
+          {
+            "text": "defenses",
+            "start": 2.043,
+            "end": 2.508
+          },
+          {
+            "text": "and",
+            "start": 2.566,
+            "end": 2.694
+          },
+          {
+            "text": "hunt",
+            "start": 2.752,
+            "end": 2.926
+          },
+          {
+            "text": "threats.",
+            "start": 2.972,
+            "end": 3.471
+          },
+          {
+            "text": "A",
+            "start": 4.005,
+            "end": 4.075
+          },
+          {
+            "text": "hundred",
+            "start": 4.18,
+            "end": 4.481
+          },
+          {
+            "text": "forty",
+            "start": 4.563,
+            "end": 4.783
+          },
+          {
+            "text": "million,",
+            "start": 4.83,
+            "end": 5.224
+          },
+          {
+            "text": "Series",
+            "start": 5.375,
+            "end": 5.747
+          },
+          {
+            "text": "B,",
+            "start": 5.793,
+            "end": 6.258
+          },
+          {
+            "text": "led",
+            "start": 6.502,
+            "end": 6.676
+          },
+          {
+            "text": "by",
+            "start": 6.734,
+            "end": 6.873
+          },
+          {
+            "text": "Elad",
+            "start": 7.012,
+            "end": 7.279
+          },
+          {
+            "text": "Gil",
+            "start": 7.326,
+            "end": 7.57
+          },
+          {
+            "text": "and",
+            "start": 7.651,
+            "end": 7.767
+          },
+          {
+            "text": "Thrive.",
+            "start": 7.825,
+            "end": 9.752
+          }
+        ],
+        "durationSec": 9.902
       },
       {
         "kind": "deal",
         "deal": 3,
-        "narration": "Reflexivity helps investors analyze markets with AI. Fifty two million, Series C, led by London Stock Exchange Group. Stanley Druckenmiller joined."
+        "narration": "Reflexivity helps investors analyze markets with AI. Fifty two million, Series C, led by London Stock Exchange Group. Stanley Druckenmiller joined.",
+        "audio": "episodes/2026-12-09-roundup/4.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Reflexivity",
+            "start": 0.0,
+            "end": 0.685
+          },
+          {
+            "text": "helps",
+            "start": 0.743,
+            "end": 0.952
+          },
+          {
+            "text": "investors",
+            "start": 0.998,
+            "end": 1.405
+          },
+          {
+            "text": "analyze",
+            "start": 1.486,
+            "end": 1.892
+          },
+          {
+            "text": "markets",
+            "start": 1.939,
+            "end": 2.252
+          },
+          {
+            "text": "with",
+            "start": 2.276,
+            "end": 2.415
+          },
+          {
+            "text": "AI.",
+            "start": 2.485,
+            "end": 3.123
+          },
+          {
+            "text": "Fifty",
+            "start": 3.75,
+            "end": 4.029
+          },
+          {
+            "text": "two",
+            "start": 4.075,
+            "end": 4.203
+          },
+          {
+            "text": "million,",
+            "start": 4.261,
+            "end": 4.714
+          },
+          {
+            "text": "Series",
+            "start": 4.783,
+            "end": 5.132
+          },
+          {
+            "text": "C,",
+            "start": 5.166,
+            "end": 5.561
+          },
+          {
+            "text": "led",
+            "start": 5.666,
+            "end": 5.828
+          },
+          {
+            "text": "by",
+            "start": 5.875,
+            "end": 5.979
+          },
+          {
+            "text": "London",
+            "start": 6.049,
+            "end": 6.339
+          },
+          {
+            "text": "Stock",
+            "start": 6.385,
+            "end": 6.618
+          },
+          {
+            "text": "Exchange",
+            "start": 6.664,
+            "end": 7.036
+          },
+          {
+            "text": "Group.",
+            "start": 7.07,
+            "end": 7.454
+          },
+          {
+            "text": "Stanley",
+            "start": 8.173,
+            "end": 8.557
+          },
+          {
+            "text": "Druckenmiller",
+            "start": 8.603,
+            "end": 9.114
+          },
+          {
+            "text": "joined.",
+            "start": 9.16,
+            "end": 10.17
+          }
+        ],
+        "durationSec": 10.32
       },
       {
         "kind": "deal",
         "deal": 4,
-        "narration": "Pangram Labs spots AI-generated text and images. Fifty million dollar Series A, led by Andreessen Horowitz. Menlo Ventures and FirstMark joined."
+        "narration": "Pangram Labs spots AI-generated text and images. Fifty million dollar Series A, led by Andreessen Horowitz. Menlo Ventures and FirstMark joined.",
+        "audio": "episodes/2026-12-09-roundup/5.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Pangram",
+            "start": 0.0,
+            "end": 0.418
+          },
+          {
+            "text": "Labs",
+            "start": 0.476,
+            "end": 0.697
+          },
+          {
+            "text": "spots",
+            "start": 0.72,
+            "end": 1.045
+          },
+          {
+            "text": "AI-generated",
+            "start": 1.126,
+            "end": 1.927
+          },
+          {
+            "text": "text",
+            "start": 1.974,
+            "end": 2.229
+          },
+          {
+            "text": "and",
+            "start": 2.264,
+            "end": 2.357
+          },
+          {
+            "text": "images.",
+            "start": 2.403,
+            "end": 2.972
+          },
+          {
+            "text": "Fifty",
+            "start": 3.506,
+            "end": 3.82
+          },
+          {
+            "text": "million",
+            "start": 3.901,
+            "end": 4.226
+          },
+          {
+            "text": "dollar",
+            "start": 4.272,
+            "end": 4.516
+          },
+          {
+            "text": "Series",
+            "start": 4.586,
+            "end": 4.934
+          },
+          {
+            "text": "A,",
+            "start": 4.992,
+            "end": 5.329
+          },
+          {
+            "text": "led",
+            "start": 5.468,
+            "end": 5.654
+          },
+          {
+            "text": "by",
+            "start": 5.7,
+            "end": 5.851
+          },
+          {
+            "text": "Andreessen",
+            "start": 5.933,
+            "end": 6.397
+          },
+          {
+            "text": "Horowitz.",
+            "start": 6.444,
+            "end": 7.036
+          },
+          {
+            "text": "Menlo",
+            "start": 7.663,
+            "end": 7.988
+          },
+          {
+            "text": "Ventures",
+            "start": 8.069,
+            "end": 8.464
+          },
+          {
+            "text": "and",
+            "start": 8.51,
+            "end": 8.661
+          },
+          {
+            "text": "FirstMark",
+            "start": 8.742,
+            "end": 9.207
+          },
+          {
+            "text": "joined.",
+            "start": 9.288,
+            "end": 10.542
+          }
+        ],
+        "durationSec": 10.692
       },
       {
         "kind": "deal",
         "deal": 5,
-        "narration": "Obin AI deploys agents for financial institutions' workflows. Twenty eight million, Series A, led by Peak XV. New York Life joined."
+        "narration": "Obin AI deploys agents for financial institutions' workflows. Twenty eight million, Series A, led by Peak XV. New York Life joined.",
+        "audio": "episodes/2026-12-09-roundup/6.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Obin",
+            "start": 0.0,
+            "end": 0.337
+          },
+          {
+            "text": "AI",
+            "start": 0.406,
+            "end": 0.824
+          },
+          {
+            "text": "deploys",
+            "start": 0.929,
+            "end": 1.277
+          },
+          {
+            "text": "agents",
+            "start": 1.335,
+            "end": 1.683
+          },
+          {
+            "text": "for",
+            "start": 1.707,
+            "end": 1.823
+          },
+          {
+            "text": "financial",
+            "start": 1.869,
+            "end": 2.264
+          },
+          {
+            "text": "institutions'",
+            "start": 2.31,
+            "end": 2.879
+          },
+          {
+            "text": "workflows.",
+            "start": 2.902,
+            "end": 3.564
+          },
+          {
+            "text": "Twenty",
+            "start": 3.959,
+            "end": 4.226
+          },
+          {
+            "text": "eight",
+            "start": 4.261,
+            "end": 4.412
+          },
+          {
+            "text": "million,",
+            "start": 4.447,
+            "end": 4.83
+          },
+          {
+            "text": "Series",
+            "start": 4.969,
+            "end": 5.317
+          },
+          {
+            "text": "A,",
+            "start": 5.375,
+            "end": 5.666
+          },
+          {
+            "text": "led",
+            "start": 5.851,
+            "end": 6.002
+          },
+          {
+            "text": "by",
+            "start": 6.049,
+            "end": 6.153
+          },
+          {
+            "text": "Peak",
+            "start": 6.235,
+            "end": 6.432
+          },
+          {
+            "text": "XV.",
+            "start": 6.478,
+            "end": 7.256
+          },
+          {
+            "text": "New",
+            "start": 7.976,
+            "end": 8.115
+          },
+          {
+            "text": "York",
+            "start": 8.162,
+            "end": 8.359
+          },
+          {
+            "text": "Life",
+            "start": 8.417,
+            "end": 8.626
+          },
+          {
+            "text": "joined.",
+            "start": 8.673,
+            "end": 9.752
+          }
+        ],
+        "durationSec": 9.902
       },
       {
         "kind": "deal",
         "deal": 6,
-        "narration": "Narrative trains AI on how banks actually apply their compliance policies. Twenty five million dollars. Rain and Lead Bank already run it."
+        "narration": "Narrative trains AI on how banks actually apply their compliance policies. Twenty five million dollars. Rain and Lead Bank already run it.",
+        "audio": "episodes/2026-12-09-roundup/7.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Narrative",
+            "start": 0.0,
+            "end": 0.453
+          },
+          {
+            "text": "trains",
+            "start": 0.476,
+            "end": 0.766
+          },
+          {
+            "text": "AI",
+            "start": 0.824,
+            "end": 1.184
+          },
+          {
+            "text": "on",
+            "start": 1.254,
+            "end": 1.416
+          },
+          {
+            "text": "how",
+            "start": 1.474,
+            "end": 1.614
+          },
+          {
+            "text": "banks",
+            "start": 1.683,
+            "end": 1.916
+          },
+          {
+            "text": "actually",
+            "start": 1.997,
+            "end": 2.415
+          },
+          {
+            "text": "apply",
+            "start": 2.461,
+            "end": 2.74
+          },
+          {
+            "text": "their",
+            "start": 2.798,
+            "end": 2.937
+          },
+          {
+            "text": "compliance",
+            "start": 2.984,
+            "end": 3.413
+          },
+          {
+            "text": "policies.",
+            "start": 3.448,
+            "end": 3.936
+          },
+          {
+            "text": "Twenty",
+            "start": 4.272,
+            "end": 4.551
+          },
+          {
+            "text": "five",
+            "start": 4.598,
+            "end": 4.818
+          },
+          {
+            "text": "million",
+            "start": 4.853,
+            "end": 5.097
+          },
+          {
+            "text": "dollars.",
+            "start": 5.143,
+            "end": 5.573
+          },
+          {
+            "text": "Rain",
+            "start": 5.863,
+            "end": 6.153
+          },
+          {
+            "text": "and",
+            "start": 6.258,
+            "end": 6.42
+          },
+          {
+            "text": "Lead",
+            "start": 6.525,
+            "end": 6.722
+          },
+          {
+            "text": "Bank",
+            "start": 6.769,
+            "end": 6.989
+          },
+          {
+            "text": "already",
+            "start": 7.094,
+            "end": 7.558
+          },
+          {
+            "text": "run",
+            "start": 7.616,
+            "end": 7.767
+          },
+          {
+            "text": "it.",
+            "start": 7.814,
+            "end": 8.638
+          }
+        ],
+        "durationSec": 8.788
       },
       {
         "kind": "outro",
-        "narration": "Billions went to the companies building AI. Tens of millions went to putting it to work in finance, security and compliance. Where does the value land?"
+        "narration": "Billions went to the companies building AI. Tens of millions went to putting it to work in finance, security and compliance. Where does the value land?",
+        "audio": "episodes/2026-12-09-roundup/8.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Billions",
+            "start": 0.0,
+            "end": 0.418
+          },
+          {
+            "text": "went",
+            "start": 0.464,
+            "end": 0.615
+          },
+          {
+            "text": "to",
+            "start": 0.65,
+            "end": 0.697
+          },
+          {
+            "text": "the",
+            "start": 0.743,
+            "end": 0.813
+          },
+          {
+            "text": "companies",
+            "start": 0.859,
+            "end": 1.231
+          },
+          {
+            "text": "building",
+            "start": 1.277,
+            "end": 1.579
+          },
+          {
+            "text": "AI.",
+            "start": 1.625,
+            "end": 2.125
+          },
+          {
+            "text": "Tens",
+            "start": 2.461,
+            "end": 2.775
+          },
+          {
+            "text": "of",
+            "start": 2.821,
+            "end": 2.891
+          },
+          {
+            "text": "millions",
+            "start": 2.949,
+            "end": 3.286
+          },
+          {
+            "text": "went",
+            "start": 3.332,
+            "end": 3.495
+          },
+          {
+            "text": "to",
+            "start": 3.529,
+            "end": 3.587
+          },
+          {
+            "text": "putting",
+            "start": 3.646,
+            "end": 3.889
+          },
+          {
+            "text": "it",
+            "start": 3.936,
+            "end": 3.994
+          },
+          {
+            "text": "to",
+            "start": 4.04,
+            "end": 4.11
+          },
+          {
+            "text": "work",
+            "start": 4.168,
+            "end": 4.365
+          },
+          {
+            "text": "in",
+            "start": 4.412,
+            "end": 4.47
+          },
+          {
+            "text": "finance,",
+            "start": 4.574,
+            "end": 5.178
+          },
+          {
+            "text": "security",
+            "start": 5.283,
+            "end": 5.724
+          },
+          {
+            "text": "and",
+            "start": 5.782,
+            "end": 5.933
+          },
+          {
+            "text": "compliance.",
+            "start": 5.991,
+            "end": 6.653
+          },
+          {
+            "text": "Where",
+            "start": 7.372,
+            "end": 7.593
+          },
+          {
+            "text": "does",
+            "start": 7.628,
+            "end": 7.755
+          },
+          {
+            "text": "the",
+            "start": 7.802,
+            "end": 7.872
+          },
+          {
+            "text": "value",
+            "start": 7.918,
+            "end": 8.22
+          },
+          {
+            "text": "land?",
+            "start": 8.255,
+            "end": 8.777
+          }
+        ],
+        "durationSec": 8.927
       }
     ]
   },
   "review": {
-    "status": "draft",
+    "status": "posted",
     "amount_evidence": {
       "Cognition": "has raised over $3 billion at a $78 billion valuation",
       "Baseten": "AI infrastructure unicorn Baseten secured $3 billion in Series G funding at a $30 billion valuation.",
