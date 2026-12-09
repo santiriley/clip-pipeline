@@ -29,6 +29,7 @@ PAD = 0.35  # must match timing.ts
 WPS = 2.8
 UA = {"User-Agent": "CapitalMapBot/1.0 (faceless YouTube documentary; portraits from Wikimedia Commons)"}
 AUDIO_KEYS = ("audio", "durationSec", "audioOffsetSec", "words")
+GEORGE = "JBFqnCBsd6RMkjVDRZzb"  # British storyteller: Santi's long-form voice (Dec 8, 2026). Shorts use Charlie.
 
 
 def log(msg: str) -> None:
@@ -212,7 +213,8 @@ def main() -> None:
     ap.add_argument("episode")
     ap.add_argument("--silent", action="store_true", help="skip narration (estimated timings, no audio)")
     ap.add_argument("--audio-from", default="", help="narrated JSON from an earlier run: reuse its audio, no credits")
-    ap.add_argument("--speed", type=float, default=1.04, help="narration pace; long-form reads calmer than Shorts")
+    ap.add_argument("--speed", type=float, default=1.05, help="narration pace; long-form reads calmer than Shorts")
+    ap.add_argument("--voice", default=GEORGE, help="ElevenLabs voice id (default George, British)")
     ap.add_argument("--no-upload", action="store_true")
     ap.add_argument("--publish", action="store_true", help="post on YouTube now through Postiz")
     a = ap.parse_args()
@@ -236,6 +238,7 @@ def main() -> None:
                 raise SystemExit("Not enough ElevenLabs credits for the narration. Nothing was spent.")
         vcfg = copy.deepcopy(cfg)
         vcfg.setdefault("voice", {})["speed"] = a.speed
+        vcfg["voice"]["voice_id"] = ep.get("voice_id") or a.voice
         ep = narrate(vcfg, ep, log)
         (cfg["work_dir"] / "episodes" / f"{ep['id']}.narrated.json").write_text(json.dumps(ep, indent=1))
     if ep["scenes"][0].get("durationSec"):
