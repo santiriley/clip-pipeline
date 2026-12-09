@@ -515,7 +515,7 @@
   "publishDate": "2026-12-08T17:30:00.000Z",
   "state": "PUBLISHED",
   "title": "$450M to $2B in seven months.",
-  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "url": "https://www.tiktok.com/@capitalmapdaily/video/7716986872643210517",
   "views": 39
  },
  "cmxepwudi0030mn07o1u4lnda": {
@@ -606,30 +606,98 @@
   "views": 0
  },
  "cmxepwzsq04zslv078rk0gn3q": {
+  "checked": "2026-12-09T12:57:38.204466+00:00",
   "deleted": false,
+  "error": "",
   "group": "7fc0ae5d-a02f-4107-b2aa-1fe86a7f44e5",
+  "history": {
+   "2026-12-09": 4
+  },
+  "metrics": {
+   "Comments": 0,
+   "Likes": 0,
+   "Reach": 2,
+   "Saves": 0,
+   "Shares": 0,
+   "Views": 4
+  },
   "platform": "IG",
   "publishDate": "2026-12-08T20:30:00.000Z",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "title": "$450M to $2B in seven months",
-  "url": ""
+  "url": "https://www.instagram.com/p/Dgs3cShmd6N/",
+  "views": 4
  },
  "cmxepwzt504ztlv071pwju4i2": {
+  "checked": "2026-12-09T12:57:38.204466+00:00",
   "deleted": false,
+  "error": "",
   "group": "a54ba1c8-8754-4d13-9a72-68e0f79574a8",
+  "history": {
+   "2026-12-09": 0
+  },
+  "metrics": {
+   "Bookmarks": 0,
+   "Impressions": 0,
+   "Likes": 0,
+   "Quotes": 0,
+   "Replies": 0,
+   "Retweets": 0
+  },
   "platform": "X",
   "publishDate": "2026-12-08T20:30:00.000Z",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "title": "$450M to $2B in seven months",
-  "url": ""
+  "url": "https://twitter.com/capitalmapdaily/status/2130399826843971989",
+  "views": 0
  },
  "cmxepwztk04zulv07vaw1zfjn": {
+  "checked": "2026-12-09T12:57:38.204466+00:00",
   "deleted": false,
+  "error": "",
   "group": "485f3bc3-2532-42db-b66f-77c44b06adfd",
+  "history": {
+   "2026-12-09": 0
+  },
+  "metrics": {
+   "Clicks": 0,
+   "Clicks by Type": 0,
+   "Impressions": 0,
+   "Reactions": 0
+  },
   "platform": "FB",
   "publishDate": "2026-12-08T20:30:00.000Z",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "title": "$450M to $2B in seven months",
-  "url": ""
+  "url": "https://www.facebook.com/122104093125570004/posts/122104336077570004",
+  "views": 0
+ },
+ "cmxfiad890nm5mn07fijjhsaz": {
+  "deleted": false,
+  "platform": "YT",
+  "publishDate": "2026-12-09T02:25:00.000Z",
+  "state": "ERROR",
+  "title": "How did one firm on Sand Hill Road end up behind Apple, Google, Nvidia, Airbnb, WhatsApp, ",
+  "url": "https://www.youtube.com/watch?v=YsNdDGEWHvI"
+ },
+ "cmxfn8w0x0beary077urbn4dq": {
+  "checked": "2026-12-09T12:57:38.204466+00:00",
+  "deleted": false,
+  "error": "",
+  "history": {
+   "2026-12-09": 2
+  },
+  "metrics": {
+   "Comments": 0,
+   "Favorites": 0,
+   "Likes": 0,
+   "Views": 2
+  },
+  "platform": "YT",
+  "publishDate": "2026-12-09T04:44:00.000Z",
+  "state": "PUBLISHED",
+  "title": "How did one firm on Sand Hill Road end up behind Apple, Google, Nvidia, Airbnb, WhatsApp, ",
+  "url": "https://www.youtube.com/watch?v=Q4Zgx4nLhOM",
+  "views": 2
  }
 }
