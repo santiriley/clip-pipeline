@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
+import { Garage } from "./scenes/Illustrations";
 import { CapitalMap } from "./CapitalMap";
 import { Carousel, SLIDES } from "./Carousel";
 import { Roundup } from "./Roundup";
@@ -14,6 +15,7 @@ import { Episode } from "./types";
 
 export const RemotionRoot: React.FC = () => (
   <>
+  <Composition id="IlloGarage" component={Garage} width={1920} height={1080} fps={30} durationInFrames={180} />
   <Composition
     id="CapitalMap"
     component={CapitalMap as unknown as React.FC<Record<string, unknown>>}
