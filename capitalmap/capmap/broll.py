@@ -450,7 +450,8 @@ def _plan(cfg, ep: dict, log) -> dict:
         "the leader speaking, the place); the company's own product photos and screenshots come next; a Commons photo must show the "
         "actual subject (the right aircraft, place or object), not a loose association; no logos, no text-heavy "
         "graphics, no blurry or tiny pictures, no watermarks; generic stock scenes (handshakes, people typing, "
-        "office meetings, servers, a city skyline unless the sentence is about that city) are never a match; a person only if the picture's own source makes clear "
+        "office meetings, a city skyline unless the sentence is about that city, servers unless the sentence is about "
+        "chips, GPUs or compute) are never a match; a person only if the picture's own source makes clear "
         "who it is and the sentence is about them or their company. Leave a sentence empty rather than force a bad "
         "match. Use each good picture where it fits best; the same picture may serve two sentences.")})
     msg = _client().messages.parse(model=model, max_tokens=3000, output_config={"effort": "medium"},
