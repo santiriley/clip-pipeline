@@ -38,6 +38,9 @@ posting:
   carousel_slots: ["10:30", "15:30"]
   yc_slots: ["10:30"]         # ET: "Explaining this YC startup", in the slot the carousels had
   disclosure: ""
+  # Customer deal mode (briefs/): only used with `customer render --post`. Customer videos are never posted by default.
+  customer_disclosure: "Paid partnership with {company}."
+  customer_slots: []          # empty = the deal video slots above
   hashtags: ["#venturecapital", "#startups", "#funding", "#tech"]
   platforms:
     tiktok:
