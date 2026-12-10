@@ -139,25 +139,21 @@ def test_format_tag_on_caption_stats_ledger_and_digest(tmp_path):
     assert row["format"] == "money_map"
 
 
-def test_evening_slot_does_not_collide_and_the_cap_stays_at_four():
+def test_midday_slot_does_not_collide_and_the_cap_stays_at_four():
     raw = yaml.safe_load(HERE_CFG.read_text())
     assert raw["posting"]["max_videos_per_day"] == 4
     assert raw["posting"]["deals_per_day"] == 1
     assert raw["money_map"]["enabled"] is True
     assert str(raw["money_map"]["start"]) == "2026-12-14"
     assert raw["money_map"]["per_day"] == 1
-    slot = raw["money_map"]["slots_cr"]
-    assert slot == ["23:00"]
+    assert raw["money_map"]["slots_cr"] == ["12:00"]
+    assert raw["money_map"]["slots_et"] == ["13:00"]  # 13:00 Eastern is 12:00 Costa Rica
     others = []
     for key in ("deal", "yc", "roundup", "investor-map"):
         others += raw["posting"]["time_test"][key]
-    assert "23:00" not in others
-
-    def minutes(hhmm):
-        h, m = map(int, hhmm.split(":"))
-        return h * 60 + m
-
-    assert min(abs(minutes("23:00") - minutes(s)) for s in others) >= 90
+    assert "12:00" not in others
+    assert "11:30" in raw["posting"]["time_test"]["deal"]
+    assert "12:30" in raw["posting"]["time_test"]["yc"]
     # Investor map still only Tue/Thu/Sat. 14 Dec 2026 is a Monday, so it is not due that day.
     from capmap.investor_map import due as investor_due
     assert date(2026, 12, 14).strftime("%a") == "Mon"
@@ -168,11 +164,11 @@ def test_evening_slot_does_not_collide_and_the_cap_stays_at_four():
     now = datetime(2026, 12, 14, 8, 0, tzinfo=CR)
     posting = {"max_videos_per_day": 4, "money_map_per_day": 1, "deals_per_day": 1}
     per, counts = slot_budget(posting, "money_map", {}, {day: 4})
-    assert next_slot(["23:00"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=now).date() > day
+    assert next_slot(["12:00"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=now).date() > day
     per, counts = slot_budget(posting, "money_map", {day: 1}, {day: 1})
-    assert next_slot(["23:00"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=now).date() > day
+    assert next_slot(["12:00"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=now).date() > day
     per, counts = slot_budget(posting, "money_map", {}, {day: 3})
-    assert next_slot(["23:00"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=now).date() == day
+    assert next_slot(["12:00"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=now).date() == day
     # A third deal still cannot land on a day that already has its one deal, even under the cap of 4.
     per, counts = slot_budget(posting, "deal", {day: 1}, {day: 1})
     assert next_slot(["07:30", "11:30"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=now).date() > day

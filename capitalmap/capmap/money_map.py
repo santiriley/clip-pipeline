@@ -7,7 +7,7 @@ the hook, the stake line, the payoff, the place names, and the fact sentences. N
 posted on its own. The morning issue lists the draft, and approve still renders and schedules it.
 
 Ledger and stats tag: format=money_map (the test_format value). One a day from the start date,
-on an evening Costa Rica slot, and it counts toward posting.max_videos_per_day.
+on a midday Costa Rica slot, and it counts toward posting.max_videos_per_day.
 """
 from __future__ import annotations
 
@@ -26,10 +26,10 @@ TEST_FORMAT = "money_map"
 SERIES = "MONEY MAP"
 MARKER = "Money Map"
 START = date(2026, 12, 14)
-# Costa Rica evening. 23:00 is 90 minutes after the latest other candidate (investor-map 21:30),
-# and it is not on the deal, YC, reel, or investor-map lists. When the time test is off, 23:00 Eastern.
-DEFAULT_SLOTS_CR = ["23:00"]
-DEFAULT_SLOTS_ET = ["23:00"]
+# Midday Costa Rica. 12:00 is not on the deal (11:30), YC (12:30), reel, or investor-map lists.
+# When the time test is off, 13:00 Eastern, which is 12:00 Costa Rica.
+DEFAULT_SLOTS_CR = ["12:00"]
+DEFAULT_SLOTS_ET = ["13:00"]
 PER_DAY = 1
 # Sports episodes in the rotation, by index. Consecutive daily posts then land 2 or 3 sports in each
 # full week of the 30-topic run (weeks of 7 starting at 0), and sports days are never back to back.
@@ -158,7 +158,7 @@ def _nums(text: str) -> set[str]:
 
 
 def settings(cfg) -> dict:
-    """Enabled flag, start date, one-a-day cap, and the evening slots. The money_map block wins."""
+    """Enabled flag, start date, one-a-day cap, and the midday slots. The money_map block wins."""
     block = (cfg or {}).get("money_map") or ((cfg or {}).get("writer") or {}).get("money_map") or {}
     posting = (cfg or {}).get("posting") or {}
     start = block.get("start") or START

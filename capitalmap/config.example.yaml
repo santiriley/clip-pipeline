@@ -26,8 +26,8 @@ money_map:
   enabled: true
   start: 2026-12-14
   per_day: 1
-  slots_et: ["23:00"]        # Eastern, used only when posting.time_test is off (22:00 Costa Rica)
-  slots_cr: ["23:00"]        # Costa Rica evening. 90 minutes after the 21:30 investor-map candidate, and not on any other list.
+  slots_et: ["13:00"]        # Eastern, used only when posting.time_test is off. 13:00 ET is 12:00 Costa Rica.
+  slots_cr: ["12:00"]        # Costa Rica midday. Not equal to deal 11:30 or YC 12:30, and not on any other list.
 
 voice:
   provider: elevenlabs
@@ -93,7 +93,7 @@ posting:
     yc: ["09:30", "12:30", "15:00", "19:00"]
     roundup: ["16:30", "18:00", "19:30", "21:00"]
     investor-map: ["10:15", "14:00", "21:30"]   # Costa Rica. First video tries 10:15, then the later times.
-    # Money Map is not in this list. Its evening slot is money_map.slots_cr (23:00 Costa Rica).
+    # Money Map is not in this list. Its midday slot is money_map.slots_cr (12:00 Costa Rica).
     # Optional: a platform with its own list gets its own rotated time on the same day. Each distinct time is one
     # more Postiz create call (30 calls an hour, shared with uploads and stats), so keep this to one or two platforms.
     platforms: {}
