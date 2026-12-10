@@ -1,11 +1,12 @@
-"""B-roll for the shorts: a cut every 2-3 seconds that shows what the narrator is talking about.
+"""B-roll for the shorts: a cut every 2-3 seconds that shows what the narrator is talking about, moving footage first.
 
 Santi, Dec 9 2026: "we sit there on the stats so much while talking about planes and don't show their planes".
 After narration (word timings known), each sentence of the map/deal/take scenes gets a picture of its subject:
 
 1. Claude reads the sentences and says what each one should show, with a Wikimedia Commons search for it.
-2. Candidates: the company's own site and press pages, the og:images of the source and open news articles about it,
-   and free-licensed Wikimedia Commons photos for those searches.
+2. Candidates: video clips first (free-licensed Wikimedia Commons footage for those searches, much of it public-domain
+   government footage of aircraft, leaders and places, plus videos embedded on the company's own site), cut to 4s
+   and re-encoded; then photos from the company's pages, the source and open news articles, and Commons.
 3. Claude looks at the candidates and assigns to each sentence only images that literally show what it says
    (no logos, no unrelated stock, never a person passed off as someone else).
 4. Sentences become beats of at most ~3 seconds (long ones are split across images or camera moves); the amount
@@ -18,6 +19,7 @@ import hashlib
 import io
 import re
 import shutil
+import subprocess
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -37,7 +39,7 @@ SKIP_IMG = re.compile(r"logo|icon|favicon|sprite|badge|avatar|placeholder|pixel|
 
 class ShotPlan(BaseModel):
     sentence: int
-    shows: str = Field(description="What the picture should show, concretely, in under 10 words")
+    shows: str = Field(description="What the picture should show, concretely, in under 7 words; it is also the on-screen label over the picture, e.g. 'Lockheed U-2 spy plane', 'Lovable app builder'")
     commons_query: str = Field(description="2-4 word Wikimedia Commons search for a real photo of it, e.g. "
                                "'Lockheed U-2', 'solar powered aircraft', 'data center servers'. Empty if only the "
                                "company's own images could show it (its product UI, its team)")
@@ -119,6 +121,73 @@ def _commons(cfg, query: str, n: int = 3) -> list[dict]:
     return out
 
 
+def _ffmpeg() -> str:
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def _commons_video(cfg, query: str, n: int = 2) -> list[dict]:
+    """Free-licensed video files for a search: [{url, credit, duration}]."""
+    try:
+        r = sourceshot._get(cfg, COMMONS, params={
+            "action": "query", "generator": "search", "gsrnamespace": 6, "gsrsearch": f"{query} filetype:video",
+            "gsrlimit": n * 4, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mediatype", "format": "json"})
+        pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    except Exception:
+        return []
+    out = []
+    for p in pages:
+        info = (p.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata", {})
+        lic = re.sub(r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", ""))
+        size, dur = info.get("size") or 0, float(info.get("duration") or 0)
+        if not lic or re.search(r"fair use|non-free", lic, re.I) or size > 400_000_000 or (dur and dur < 5):
+            continue
+        artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()[:40]
+        out.append({"url": info.get("url"), "duration": dur,
+                    "credit": f"{artist}, {lic}, Wikimedia Commons" if artist else f"{lic}, Wikimedia Commons"})
+        if len(out) >= n:
+            break
+    return out
+
+
+def _site_videos(cfg, page: str, limit: int = 2) -> list[str]:
+    soup, final = sourceshot._soup(cfg, page)
+    if not soup:
+        return []
+    urls = []
+    for v in soup.find_all(["video", "source"]):
+        src = v.get("src") or v.get("data-src") or ""
+        if src and re.search(r"\.(mp4|webm|mov)(\?|$)", src, re.I):
+            urls.append(urljoin(final, src))
+    return list(dict.fromkeys(urls))[:limit]
+
+
+def _clip(url: str, folder: Path, n: int, duration: float = 0):
+    """A 4-second silent H.264 cut from a quarter of the way in (skipping title cards), 1080 wide, plus a still from
+    its middle for the picker: (clip, still, w, h) or None."""
+    from PIL import Image
+    start = max(1.0, min(duration * 0.25, duration - 5)) if duration else 2.0
+    out, still = folder / f"v{n}.mp4", folder / f"v{n}.jpg"
+    try:
+        subprocess.run([_ffmpeg(), "-loglevel", "error", "-y", "-ss", f"{start:.1f}", "-i", url, "-t", "4", "-an",
+                        "-vf", "scale='min(1080,iw)':-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)],
+                       check=True, timeout=180, capture_output=True)
+        subprocess.run([_ffmpeg(), "-loglevel", "error", "-y", "-ss", "1.5", "-i", str(out), "-frames:v", "1", str(still)],
+                       check=True, timeout=60, capture_output=True)
+        w, h = Image.open(still).size
+    except Exception:
+        out.unlink(missing_ok=True)
+        still.unlink(missing_ok=True)
+        return None
+    if out.stat().st_size < 50_000 or w < 480:
+        out.unlink(missing_ok=True)
+        still.unlink(missing_ok=True)
+        return None
+    return out, still, w, h
+
+
 def _load(cfg, url: str, folder: Path, n: int):
     """Download, keep only real photos (>= 600x400), save as JPEG: (path, w, h) or None."""
     from PIL import Image
@@ -165,6 +234,20 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
     for a in news_search(cfg, f'"{ep["company"]["name"]}"')[:6]:
         if not LOCKED.search(a["url"]):
             pages.append((a["url"], f"Image: {urlparse(a['url']).netloc.replace('www.', '')}", "article"))
+    # Moving footage first: Commons video for each search, and videos on the company's own pages.
+    vids = []
+    for q in dict.fromkeys(q for q in queries if q):
+        vids += [(v["url"], "Video: " + v["credit"], "commons video", v["duration"]) for v in _commons_video(cfg, q)]
+    for page, credit, origin in pages:
+        if origin == "company":
+            vids += [(u, credit.replace("Image", "Video"), "company video", 0) for u in _site_videos(cfg, page)]
+    for u, credit, origin, dur in vids:
+        if sum(1 for c in found if c.get("video")) >= 8:
+            break
+        got = _clip(u, folder, len(found), dur)
+        if got:
+            found.append({"path": got[1], "video": got[0], "w": got[2], "h": got[3], "credit": credit, "origin": origin, "url": u})
+            log(f"    candidate {len(found) - 1}: {origin} {u[:120]}")
     urls = []
     for page, credit, origin in pages:
         for u in _img_urls(cfg, page, 6 if origin == "company" else 1):
@@ -173,7 +256,7 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
         for c in _commons(cfg, q):
             urls.append((c["url"], "Photo: " + c["credit"], "commons"))
     for u, credit, origin in urls:
-        if len(found) >= 20:
+        if len(found) >= 22:
             break
         got = _load(cfg, u, folder, len(found))
         if not got:
@@ -184,7 +267,8 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
         seen.add(digest)
         found.append({"path": got[0], "w": got[1], "h": got[2], "credit": credit, "origin": origin, "url": u})
         log(f"    candidate {len(found) - 1}: {origin} {u[:120]}")
-    log(f"  b-roll: {len(found)} candidate images ({sum(c['origin'] == 'commons' for c in found)} from Commons)")
+    log(f"  b-roll: {len(found)} candidates ({sum(1 for c in found if c.get('video'))} video clips, "
+        f"{sum(c['origin'] == 'commons' for c in found)} Commons photos)")
     return found
 
 
@@ -222,7 +306,7 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
             choice = [i for i in pool if not used_last or i != used_last[-1]] or pool
             img = choice[j % len(choice)]
             used_last.append(img)
-            beats.append({"kind": "image", "from": start + j * step, "to": start + (j + 1) * step, "img": img})
+            beats.append({"kind": "image", "from": start + j * step, "to": start + (j + 1) * step, "img": img, "sent": gi})
     # Merge neighbours of the same non-image kind; fold too-short beats into the previous one.
     merged = []
     for b in beats:
@@ -278,13 +362,15 @@ def _plan(cfg, ep: dict, log) -> dict:
         return ep
     content = []
     for i, c in enumerate(cands):
-        content += [{"type": "text", "text": f"Candidate {i} ({c['origin']}, {c['credit']}):"},
+        kind = "VIDEO CLIP, a still from it" if c.get("video") else "photo"
+        content += [{"type": "text", "text": f"Candidate {i} ({kind}; {c['origin']}, {c['credit']}):"},
                     {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": _thumb(c["path"])}}]
     content.append({"type": "text", "text": (
         f"These are candidate pictures for a short video about {who}. Narration sentences, with what each should "
         "show:\n" + "\n".join(f"{i}. {x['text']}  [show: {shots[i].shows if i in shots else '?'}]" for i, x in enumerate(flat))
-        + "\n\nFor each sentence, list up to 3 candidates that literally show what it says, best first. Rules: the "
-        "company's own product photos and screenshots beat everything when they fit; a Commons photo must show the "
+        + "\n\nFor each sentence, list up to 3 candidates that literally show what it says, best first. Rules: a "
+        "VIDEO CLIP of the right subject beats any photo (moving footage is the point: the actual aircraft flying, "
+        "the leader speaking, the place); the company's own product photos and screenshots come next; a Commons photo must show the "
         "actual subject (the right aircraft, place or object), not a loose association; no logos, no text-heavy "
         "graphics, no blurry or tiny pictures, no watermarks; a person only if the picture's own source makes clear "
         "who it is and the sentence is about them or their company. Leave a sentence empty rather than force a bad "
@@ -303,9 +389,14 @@ def _plan(cfg, ep: dict, log) -> dict:
             if b["kind"] != "image":
                 continue
             c = cands[b.pop("img")]
+            sp = shots.get(b.pop("sent", -1))
+            if sp:
+                b["label"] = sp.shows
             if c["path"] not in keep:
                 keep[c["path"]] = len(keep)
             b.update({"image": c["path"].relative_to(public).as_posix(), "w": c["w"], "h": c["h"], "credit": c["credit"]})
+            if c.get("video"):
+                b["video"] = c["video"].relative_to(public).as_posix()
             b["from"], b["to"] = round(b["from"], 3), round(b["to"], 3)
     n_img = sum(b["kind"] == "image" for s, _ in per for b in s["shots"])
     log(f"  b-roll: {n_img} image shots from {len(keep)} pictures; "
@@ -313,8 +404,10 @@ def _plan(cfg, ep: dict, log) -> dict:
     for s, _ in per:
         for b in s["shots"]:
             if b["kind"] == "image":
-                log(f"    {s['kind']} {b['from']:.1f}-{b['to']:.1f}s: {b['credit']} {b['image'].rsplit('/', 1)[-1]}")
+                log(f"    {s['kind']} {b['from']:.1f}-{b['to']:.1f}s: {'VIDEO ' if b.get('video') else ''}{b['credit']} {b['image'].rsplit('/', 1)[-1]}")
     for c in cands:
         if c["path"] not in keep:
             c["path"].unlink(missing_ok=True)
+            if c.get("video"):
+                c["video"].unlink(missing_ok=True)
     return ep

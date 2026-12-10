@@ -7,7 +7,7 @@ export type Word = { text: string; start: number; end: number };
 export type SceneKind = "hook" | "map" | "deal" | "chart" | "take";
 
 /** A shot inside a scene (seconds from the scene start): a b-roll picture, the scene's card, or the bare globe. */
-export type Beat = { kind: "image" | "card" | "globe"; from: number; to: number; image?: string; w?: number; h?: number; credit?: string };
+export type Beat = { kind: "image" | "card" | "globe"; from: number; to: number; image?: string; video?: string; label?: string; w?: number; h?: number; credit?: string };
 
 export type Scene = {
   kind: SceneKind;

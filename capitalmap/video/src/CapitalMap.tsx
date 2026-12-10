@@ -118,7 +118,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
                 const b1 = isLast ? (last ? total - from : frames) : Math.round(b.to * FPS);
                 return (
                   <Sequence key={k} from={b0} durationInFrames={Math.max(1, b1 - b0)} layout="none">
-                    {b.kind === "image" ? <Broll beat={b} index={k} /> : b.kind === "card" && O ? <O ep={ep} words={sceneWords(scene)} /> : null}
+                    {b.kind === "image" ? <Broll beat={b} index={k} prev={scene.shots![k - 1]} next={scene.shots![k + 1]} /> : b.kind === "card" && O ? <O ep={ep} words={sceneWords(scene)} /> : null}
                   </Sequence>
                 );
               })
