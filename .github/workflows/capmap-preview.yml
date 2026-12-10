@@ -78,6 +78,7 @@ jobs:
           POSTIZ_API_URL: https://api.postiz.com/public/v1
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}  # optional stock footage
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}  # optional stock footage
           WHICH: ${{ inputs.which }}
           DEAL_ID: ${{ inputs.deal_id }}
           YC_COMPANY: ${{ inputs.yc_company }}

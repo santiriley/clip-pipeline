@@ -238,6 +238,38 @@ def _youtube_search(company: str, what: str, n: int = 2) -> list[tuple[str, str,
     return out[:n]
 
 
+def _stock(query: str, n: int = 2) -> list[dict]:
+    """Stock footage of a subject from whichever free library has a key set: Pixabay, then Pexels."""
+    return (_pixabay(query, n) or _pexels(query, n))[:n]
+
+
+def _pixabay(query: str, n: int = 2) -> list[dict]:
+    """Free stock footage (Pixabay Content License: free to use, no attribution required). Needs PIXABAY_API_KEY."""
+    import os
+    import requests
+    key = os.getenv("PIXABAY_API_KEY")
+    if not key:
+        return []
+    try:
+        r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": query[:100], "per_page": max(3, n * 2),
+                                                                     "safesearch": "true", "order": "popular"}, timeout=30)
+        r.raise_for_status()
+    except Exception as e:  # noqa: BLE001
+        print(f"    pixabay '{query}' failed: {type(e).__name__}", flush=True)
+        return []
+    out = []
+    for h in r.json().get("hits", []):
+        v = h.get("videos") or {}
+        f = next((v[k] for k in ("medium", "large", "small") if (v.get(k) or {}).get("url") and 640 <= (v[k].get("width") or 0) <= 1920), None)
+        if not f or (h.get("duration") or 0) < 5:
+            continue
+        out.append({"url": f["url"], "duration": float(h.get("duration") or 0), "credit": f"Video: {h.get('user', 'Pixabay')} / Pixabay"})
+        if len(out) >= n:
+            break
+    print(f"    pixabay '{query}': {len(out)} clips", flush=True)
+    return out
+
+
 def _pexels(query: str, n: int = 2) -> list[dict]:
     """Free stock footage of a subject (Pexels license: free to use, no attribution required). Needs PEXELS_API_KEY."""
     import os
@@ -426,7 +458,7 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
     what_short = " ".join((ep["company"].get("what") or "").split()[:3])
     vids += [(u, credit, "youtube video about the company", d) for u, credit, d in _youtube_search(ep["company"]["name"], what_short)]
     for q in queries:
-        vids += [(v["url"], v["credit"], "stock video", v["duration"]) for v in _pexels(q)]
+        vids += [(v["url"], v["credit"], "stock video", v["duration"]) for v in _stock(q)]
     for q in queries:
         vids += [(v["url"], "Video: " + v["credit"], "commons video", v["duration"]) for v in _commons_video(cfg, q)]
     vids = list({v[0]: v for v in vids}.values())
@@ -688,7 +720,7 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
         queries = [q for q in sp.queries if q][:2]
         found = []
         vids = [{"url": u, "credit": c, "duration": du} for u, c, du in _youtube_search(d["company"], " ".join(d["what"].split()[:3]), n=1)]
-        vids += [v for q in queries for v in _pexels(q, n=1)]
+        vids += [v for q in queries for v in _stock(q, n=1)]
         vids += [{**v, "credit": "Video: " + v["credit"]} for q in queries for v in _commons_video(cfg, q, n=1)]
         for v in vids[:4]:
             if _throttled[0] >= 2 and "wikimedia.org" in v["url"]:
