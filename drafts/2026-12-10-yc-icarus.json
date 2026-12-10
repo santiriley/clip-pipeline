@@ -56,101 +56,101 @@
           },
           {
             "text": "Combinator",
-            "start": 0.255,
-            "end": 0.685
+            "start": 0.29,
+            "end": 0.731
           },
           {
             "text": "just",
-            "start": 0.731,
-            "end": 0.882
+            "start": 0.778,
+            "end": 0.94
           },
           {
             "text": "backed",
-            "start": 0.917,
-            "end": 1.126
+            "start": 0.987,
+            "end": 1.219
           },
           {
             "text": "a",
-            "start": 1.161,
-            "end": 1.184
+            "start": 1.254,
+            "end": 1.277
           },
           {
             "text": "cheaper",
-            "start": 1.231,
-            "end": 1.509
+            "start": 1.335,
+            "end": 1.649
           },
           {
             "text": "spy",
-            "start": 1.544,
-            "end": 1.753
+            "start": 1.683,
+            "end": 1.916
           },
           {
             "text": "plane.",
-            "start": 1.8,
-            "end": 2.183
+            "start": 1.962,
+            "end": 2.334
           },
           {
             "text": "But",
-            "start": 2.473,
-            "end": 2.612
+            "start": 2.624,
+            "end": 2.752
           },
           {
             "text": "there's",
-            "start": 2.635,
-            "end": 2.833
+            "start": 2.786,
+            "end": 2.995
           },
           {
             "text": "no",
-            "start": 2.868,
-            "end": 2.949
+            "start": 3.042,
+            "end": 3.146
           },
           {
             "text": "pilot.",
-            "start": 3.007,
-            "end": 3.46
+            "start": 3.216,
+            "end": 3.657
           },
           {
             "text": "It",
-            "start": 3.855,
-            "end": 3.971
+            "start": 3.947,
+            "end": 4.063
           },
           {
             "text": "runs",
-            "start": 4.017,
-            "end": 4.214
+            "start": 4.122,
+            "end": 4.331
           },
           {
             "text": "on",
-            "start": 4.261,
-            "end": 4.354
+            "start": 4.377,
+            "end": 4.47
           },
           {
             "text": "sunlight,",
-            "start": 4.412,
-            "end": 4.923
+            "start": 4.54,
+            "end": 5.027
           },
           {
             "text": "at",
-            "start": 5.062,
-            "end": 5.213
+            "start": 5.132,
+            "end": 5.283
           },
           {
             "text": "sixty",
-            "start": 5.283,
-            "end": 5.608
+            "start": 5.352,
+            "end": 5.666
           },
           {
             "text": "thousand",
-            "start": 5.654,
-            "end": 5.956
+            "start": 5.712,
+            "end": 6.037
           },
           {
             "text": "feet.",
-            "start": 6.002,
-            "end": 6.873
+            "start": 6.084,
+            "end": 7.059
           }
         ],
-        "durationSec": 7.023
+        "durationSec": 7.209
       },
       {
         "kind": "map",
@@ -161,130 +161,163 @@
           {
             "text": "Icarus",
             "start": 0.0,
-            "end": 0.418
+            "end": 0.406
           },
           {
             "text": "is",
-            "start": 0.464,
-            "end": 0.546
+            "start": 0.453,
+            "end": 0.534
           },
           {
             "text": "based",
-            "start": 0.604,
-            "end": 0.836
+            "start": 0.592,
+            "end": 0.824
           },
           {
             "text": "in",
-            "start": 0.871,
-            "end": 0.929
+            "start": 0.859,
+            "end": 0.917
           },
           {
             "text": "Los",
             "start": 0.975,
-            "end": 1.115
+            "end": 1.126
           },
           {
             "text": "Angeles,",
-            "start": 1.173,
+            "start": 1.184,
             "end": 1.683
           },
           {
             "text": "out",
-            "start": 1.869,
-            "end": 2.032
+            "start": 1.834,
+            "end": 1.985
           },
           {
             "text": "of",
-            "start": 2.078,
-            "end": 2.136
+            "start": 2.02,
+            "end": 2.067
           },
           {
             "text": "Y",
-            "start": 2.241,
-            "end": 2.508
+            "start": 2.148,
+            "end": 2.345
           },
           {
             "text": "Combinator's",
-            "start": 2.577,
-            "end": 3.088
+            "start": 2.415,
+            "end": 2.926
           },
           {
             "text": "Fall",
-            "start": 3.135,
-            "end": 3.367
+            "start": 2.972,
+            "end": 3.204
           },
           {
             "text": "2025",
-            "start": 3.587,
-            "end": 4.423
+            "start": 3.309,
+            "end": 4.052
           },
           {
             "text": "batch.",
-            "start": 4.481,
-            "end": 4.899
+            "start": 4.11,
+            "end": 4.54
           },
           {
             "text": "Its",
-            "start": 5.352,
-            "end": 5.503
+            "start": 4.992,
+            "end": 5.166
           },
           {
             "text": "pitch:",
-            "start": 5.55,
-            "end": 5.968
+            "start": 5.213,
+            "end": 5.631
           },
           {
             "text": "a",
-            "start": 6.258,
-            "end": 6.304
+            "start": 5.921,
+            "end": 5.979
           },
           {
             "text": "modern-day",
-            "start": 6.409,
-            "end": 6.896
+            "start": 6.084,
+            "end": 6.606
           },
           {
             "text": "U2",
-            "start": 7.001,
-            "end": 7.326
+            "start": 6.711,
+            "end": 7.047
           },
           {
             "text": "spy",
-            "start": 7.372,
-            "end": 7.605
+            "start": 7.094,
+            "end": 7.349
           },
           {
             "text": "plane,",
-            "start": 7.651,
-            "end": 8.057
+            "start": 7.396,
+            "end": 7.755
           },
           {
             "text": "made",
-            "start": 8.197,
-            "end": 8.382
+            "start": 7.895,
+            "end": 8.104
           },
           {
             "text": "autonomous,",
-            "start": 8.417,
-            "end": 9.091
+            "start": 8.127,
+            "end": 8.742
           },
           {
             "text": "solar-powered",
-            "start": 9.276,
-            "end": 9.903
+            "start": 8.882,
+            "end": 9.543
           },
           {
             "text": "and",
-            "start": 9.961,
-            "end": 10.182
+            "start": 9.601,
+            "end": 9.776
           },
           {
             "text": "low-cost.",
-            "start": 10.252,
-            "end": 11.424
+            "start": 9.845,
+            "end": 10.913
           }
         ],
-        "durationSec": 11.574
+        "durationSec": 11.063,
+        "shots": [
+          {
+            "kind": "globe",
+            "from": 0.0,
+            "to": 6.0
+          },
+          {
+            "kind": "image",
+            "from": 6.0,
+            "to": 8.532,
+            "text": "Its pitch: a modern-day U2 spy plane, made autonomous, solar-powered and low-cost.",
+            "s0": 4.992,
+            "s1": 10.913,
+            "label": "Lockheed U-2 spy plane",
+            "image": "episodes/2026-12-10-yc-icarus/broll/c5.jpg",
+            "w": 1280,
+            "h": 816,
+            "credit": "Photo: United States Air Force, Public domain, Wikimedia Commons"
+          },
+          {
+            "kind": "image",
+            "from": 8.532,
+            "to": 11.063,
+            "text": "Its pitch: a modern-day U2 spy plane, made autonomous, solar-powered and low-cost.",
+            "s0": 4.992,
+            "s1": 10.913,
+            "label": "Lockheed U-2 spy plane",
+            "image": "episodes/2026-12-10-yc-icarus/broll/c6.jpg",
+            "w": 1280,
+            "h": 853,
+            "credit": "Photo: Noah Wulf, CC BY-SA 3.0, Wikimedia Commons"
+          }
+        ]
       },
       {
         "kind": "deal",
@@ -295,300 +328,412 @@
           {
             "text": "Icarus",
             "start": 0.0,
-            "end": 0.383
+            "end": 0.395
           },
           {
             "text": "calls",
-            "start": 0.441,
-            "end": 0.662
+            "start": 0.453,
+            "end": 0.697
           },
           {
             "text": "its",
-            "start": 0.708,
-            "end": 0.836
+            "start": 0.743,
+            "end": 0.871
           },
           {
             "text": "aircraft",
-            "start": 0.882,
-            "end": 1.3
+            "start": 0.917,
+            "end": 1.312
           },
           {
             "text": "birds.",
-            "start": 1.358,
-            "end": 1.974
+            "start": 1.416,
+            "end": 1.95
           },
           {
             "text": "They",
-            "start": 2.426,
-            "end": 2.589
+            "start": 2.194,
+            "end": 2.38
           },
           {
             "text": "fly",
-            "start": 2.635,
-            "end": 2.833
+            "start": 2.426,
+            "end": 2.612
           },
           {
             "text": "at",
-            "start": 2.879,
-            "end": 2.949
+            "start": 2.659,
+            "end": 2.728
           },
           {
             "text": "sixty",
-            "start": 3.053,
-            "end": 3.344
+            "start": 2.798,
+            "end": 3.111
           },
           {
             "text": "thousand",
-            "start": 3.39,
-            "end": 3.704
+            "start": 3.158,
+            "end": 3.471
           },
           {
             "text": "feet,",
-            "start": 3.75,
-            "end": 3.994
+            "start": 3.518,
+            "end": 3.727
           },
           {
             "text": "in",
-            "start": 4.017,
-            "end": 4.075
+            "start": 3.75,
+            "end": 3.831
           },
           {
             "text": "the",
-            "start": 4.11,
-            "end": 4.18
+            "start": 3.878,
+            "end": 3.947
           },
           {
             "text": "stratosphere,",
-            "start": 4.203,
-            "end": 4.818
+            "start": 3.971,
+            "end": 4.609
           },
           {
             "text": "with",
-            "start": 4.957,
-            "end": 5.12
+            "start": 4.748,
+            "end": 4.923
           },
           {
             "text": "no",
-            "start": 5.178,
-            "end": 5.271
+            "start": 4.992,
+            "end": 5.108
           },
           {
             "text": "one",
-            "start": 5.329,
-            "end": 5.445
+            "start": 5.178,
+            "end": 5.294
           },
           {
             "text": "on",
-            "start": 5.48,
-            "end": 5.55
+            "start": 5.329,
+            "end": 5.399
           },
           {
             "text": "board.",
-            "start": 5.596,
-            "end": 5.991
+            "start": 5.445,
+            "end": 5.851
           },
           {
             "text": "From",
-            "start": 6.525,
-            "end": 6.687
+            "start": 6.304,
+            "end": 6.467
           },
           {
             "text": "up",
-            "start": 6.734,
-            "end": 6.827
+            "start": 6.513,
+            "end": 6.606
           },
           {
             "text": "there",
-            "start": 6.873,
-            "end": 7.082
+            "start": 6.664,
+            "end": 6.885
           },
           {
             "text": "they",
-            "start": 7.129,
-            "end": 7.245
+            "start": 6.931,
+            "end": 7.059
           },
           {
             "text": "deliver",
-            "start": 7.291,
-            "end": 7.581
+            "start": 7.105,
+            "end": 7.407
           },
           {
             "text": "persistent",
-            "start": 7.639,
-            "end": 8.081
+            "start": 7.454,
+            "end": 7.918
           },
           {
             "text": "intelligence",
-            "start": 8.127,
-            "end": 8.638
+            "start": 7.964,
+            "end": 8.487
           },
           {
             "text": "and",
-            "start": 8.661,
-            "end": 8.742
+            "start": 8.51,
+            "end": 8.591
           },
           {
             "text": "communications,",
-            "start": 8.789,
-            "end": 9.671
+            "start": 8.638,
+            "end": 9.485
           },
           {
             "text": "the",
-            "start": 9.961,
-            "end": 10.077
+            "start": 9.706,
+            "end": 9.822
           },
           {
             "text": "eyes",
-            "start": 10.158,
-            "end": 10.425
+            "start": 9.903,
+            "end": 10.193
           },
           {
             "text": "and",
-            "start": 10.472,
-            "end": 10.565
+            "start": 10.24,
+            "end": 10.344
           },
           {
             "text": "links",
-            "start": 10.623,
-            "end": 10.832
+            "start": 10.391,
+            "end": 10.623
           },
           {
             "text": "a",
-            "start": 10.866,
-            "end": 10.901
+            "start": 10.658,
+            "end": 10.693
           },
           {
             "text": "military",
-            "start": 10.959,
-            "end": 11.308
+            "start": 10.739,
+            "end": 11.111
           },
           {
             "text": "needs",
-            "start": 11.354,
-            "end": 11.598
+            "start": 11.157,
+            "end": 11.389
           },
           {
             "text": "to",
-            "start": 11.644,
-            "end": 11.714
+            "start": 11.436,
+            "end": 11.505
           },
           {
             "text": "stay",
-            "start": 11.76,
-            "end": 11.946
+            "start": 11.575,
+            "end": 11.807
           },
           {
             "text": "overhead,",
-            "start": 11.993,
-            "end": 12.527
+            "start": 11.854,
+            "end": 12.399
           },
           {
             "text": "not",
-            "start": 12.678,
-            "end": 12.829
+            "start": 12.55,
+            "end": 12.713
           },
           {
             "text": "just",
-            "start": 12.875,
-            "end": 13.038
+            "start": 12.759,
+            "end": 12.933
           },
           {
             "text": "pass",
-            "start": 13.084,
-            "end": 13.247
+            "start": 12.98,
+            "end": 13.177
           },
           {
             "text": "by.",
-            "start": 13.293,
-            "end": 13.676
+            "start": 13.224,
+            "end": 13.607
           },
           {
             "text": "The",
-            "start": 14.303,
-            "end": 14.419
+            "start": 14.234,
+            "end": 14.35
           },
           {
             "text": "buyer",
-            "start": 14.477,
-            "end": 14.814
+            "start": 14.408,
+            "end": 14.721
           },
           {
             "text": "is",
-            "start": 14.953,
-            "end": 15.116
+            "start": 14.907,
+            "end": 15.07
           },
           {
             "text": "the",
-            "start": 15.162,
-            "end": 15.232
+            "start": 15.116,
+            "end": 15.186
           },
           {
             "text": "military.",
-            "start": 15.278,
-            "end": 15.836
+            "start": 15.232,
+            "end": 15.789
           },
           {
             "text": "The",
-            "start": 16.23,
-            "end": 16.346
+            "start": 16.509,
+            "end": 16.637
           },
           {
             "text": "pitch",
-            "start": 16.404,
-            "end": 16.625
+            "start": 16.683,
+            "end": 16.904
           },
           {
             "text": "is",
-            "start": 16.671,
-            "end": 16.741
+            "start": 16.939,
+            "end": 17.008
           },
           {
             "text": "price:",
-            "start": 16.799,
-            "end": 17.264
+            "start": 17.055,
+            "end": 17.496
           },
           {
             "text": "a",
-            "start": 17.554,
-            "end": 17.6
+            "start": 17.786,
+            "end": 17.844
           },
           {
             "text": "fraction",
-            "start": 17.716,
-            "end": 18.088
+            "start": 17.949,
+            "end": 18.32
           },
           {
             "text": "of",
-            "start": 18.123,
-            "end": 18.169
+            "start": 18.367,
+            "end": 18.413
           },
           {
             "text": "the",
-            "start": 18.216,
-            "end": 18.285
+            "start": 18.46,
+            "end": 18.529
           },
           {
             "text": "cost",
-            "start": 18.332,
-            "end": 18.552
+            "start": 18.576,
+            "end": 18.82
           },
           {
             "text": "of",
-            "start": 18.599,
-            "end": 18.657
+            "start": 18.866,
+            "end": 18.924
           },
           {
             "text": "existing",
-            "start": 18.703,
-            "end": 19.063
+            "start": 18.97,
+            "end": 19.342
           },
           {
             "text": "systems.",
-            "start": 19.11,
-            "end": 20.294
+            "start": 19.388,
+            "end": 20.48
           }
         ],
-        "durationSec": 20.444
+        "durationSec": 20.63,
+        "shots": [
+          {
+            "kind": "card",
+            "from": 0.0,
+            "to": 2.8
+          },
+          {
+            "kind": "image",
+            "from": 2.8,
+            "to": 4.249,
+            "text": "They fly at sixty thousand feet, in the stratosphere, with no one on board.",
+            "s0": 2.194,
+            "s1": 5.851,
+            "label": "Solar aircraft in stratosphere",
+            "image": "episodes/2026-12-10-yc-icarus/broll/v1.jpg",
+            "w": 854,
+            "h": 480,
+            "credit": "Video: NASA's Scientific Visualization Studio -, Public domain, Wikimedia Commons",
+            "video": "episodes/2026-12-10-yc-icarus/broll/v1.mp4"
+          },
+          {
+            "kind": "image",
+            "from": 4.249,
+            "to": 6.304,
+            "text": "They fly at sixty thousand feet, in the stratosphere, with no one on board.",
+            "s0": 2.194,
+            "s1": 5.851,
+            "label": "Solar aircraft in stratosphere",
+            "image": "episodes/2026-12-10-yc-icarus/broll/c10.jpg",
+            "w": 1280,
+            "h": 846,
+            "credit": "Photo: NASA, Public domain, Wikimedia Commons"
+          },
+          {
+            "kind": "image",
+            "from": 6.304,
+            "to": 8.947,
+            "text": "From up there they deliver persistent intelligence and communications, the eyes and links a military needs to stay overhead, not just pass by.",
+            "s0": 6.304,
+            "s1": 13.607,
+            "label": "High-altitude solar drone overhead",
+            "image": "episodes/2026-12-10-yc-icarus/broll/c11.jpg",
+            "w": 1280,
+            "h": 843,
+            "credit": "Photo: Carla Thomas for NASA, Public domain, Wikimedia Commons"
+          },
+          {
+            "kind": "image",
+            "from": 8.947,
+            "to": 11.591,
+            "text": "From up there they deliver persistent intelligence and communications, the eyes and links a military needs to stay overhead, not just pass by.",
+            "s0": 6.304,
+            "s1": 13.607,
+            "label": "High-altitude solar drone overhead",
+            "image": "episodes/2026-12-10-yc-icarus/broll/c10.jpg",
+            "w": 1280,
+            "h": 846,
+            "credit": "Photo: NASA, Public domain, Wikimedia Commons"
+          },
+          {
+            "kind": "image",
+            "from": 11.591,
+            "to": 14.234,
+            "text": "From up there they deliver persistent intelligence and communications, the eyes and links a military needs to stay overhead, not just pass by.",
+            "s0": 6.304,
+            "s1": 13.607,
+            "label": "High-altitude solar drone overhead",
+            "image": "episodes/2026-12-10-yc-icarus/broll/c11.jpg",
+            "w": 1280,
+            "h": 843,
+            "credit": "Photo: Carla Thomas for NASA, Public domain, Wikimedia Commons"
+          },
+          {
+            "kind": "image",
+            "from": 14.234,
+            "to": 16.509,
+            "text": "The buyer is the military.",
+            "s0": 14.234,
+            "s1": 15.789,
+            "label": "Pentagon, U.S. military headquarters",
+            "image": "episodes/2026-12-10-yc-icarus/broll/c14.jpg",
+            "w": 1280,
+            "h": 808,
+            "credit": "Photo: \"DoD photo by Master Sgt. Ken Hammond, U, Public domain, Wikimedia Commons"
+          },
+          {
+            "kind": "image",
+            "from": 16.509,
+            "to": 18.569,
+            "text": "The pitch is price: a fraction of the cost of existing systems.",
+            "s0": 16.509,
+            "s1": 20.48,
+            "label": "Global Hawk, an existing system",
+            "image": "episodes/2026-12-10-yc-icarus/broll/c15.jpg",
+            "w": 1280,
+            "h": 834,
+            "credit": "Photo: Staff Sgt. Christopher Matthews, Public domain, Wikimedia Commons"
+          },
+          {
+            "kind": "image",
+            "from": 18.569,
+            "to": 20.63,
+            "text": "The pitch is price: a fraction of the cost of existing systems.",
+            "s0": 16.509,
+            "s1": 20.48,
+            "label": "Global Hawk, an existing system",
+            "image": "episodes/2026-12-10-yc-icarus/broll/c16.jpg",
+            "w": 1280,
+            "h": 854,
+            "credit": "Photo: U.S. Air Force photo by Staff Sgt. Ramon, Public domain, Wikimedia Commons"
+          }
+        ]
       },
       {
         "kind": "take",
@@ -599,210 +744,254 @@
           {
             "text": "Defense",
             "start": 0.0,
-            "end": 0.406
+            "end": 0.43
           },
           {
             "text": "is",
-            "start": 0.441,
-            "end": 0.522
+            "start": 0.464,
+            "end": 0.546
           },
           {
             "text": "shifting",
-            "start": 0.569,
-            "end": 0.882
+            "start": 0.592,
+            "end": 0.952
           },
           {
             "text": "from",
-            "start": 0.929,
-            "end": 1.068
+            "start": 0.998,
+            "end": 1.149
           },
           {
             "text": "a",
-            "start": 1.115,
-            "end": 1.138
+            "start": 1.196,
+            "end": 1.219
           },
           {
             "text": "few",
-            "start": 1.196,
-            "end": 1.37
+            "start": 1.289,
+            "end": 1.486
           },
           {
             "text": "precious",
-            "start": 1.428,
-            "end": 1.765
+            "start": 1.556,
+            "end": 1.904
           },
           {
             "text": "aircraft",
-            "start": 1.811,
-            "end": 2.229
+            "start": 1.95,
+            "end": 2.368
           },
           {
             "text": "to",
-            "start": 2.45,
-            "end": 2.554
+            "start": 2.659,
+            "end": 2.775
           },
           {
             "text": "many",
-            "start": 2.635,
-            "end": 2.821
-          },
-          {
-            "text": "cheap",
-            "start": 2.868,
+            "start": 2.879,
             "end": 3.077
           },
           {
+            "text": "cheap",
+            "start": 3.123,
+            "end": 3.332
+          },
+          {
             "text": "ones",
-            "start": 3.135,
-            "end": 3.286
+            "start": 3.402,
+            "end": 3.576
           },
           {
             "text": "you",
-            "start": 3.32,
-            "end": 3.39
+            "start": 3.622,
+            "end": 3.715
           },
           {
             "text": "can",
-            "start": 3.437,
-            "end": 3.541
+            "start": 3.762,
+            "end": 3.878
           },
           {
             "text": "keep",
-            "start": 3.587,
-            "end": 3.75
+            "start": 3.936,
+            "end": 4.122
           },
           {
             "text": "in",
-            "start": 3.796,
-            "end": 3.855
+            "start": 4.168,
+            "end": 4.226
           },
           {
             "text": "the",
-            "start": 3.889,
-            "end": 3.959
+            "start": 4.261,
+            "end": 4.331
           },
           {
             "text": "air.",
-            "start": 4.017,
-            "end": 4.342
+            "start": 4.389,
+            "end": 4.725
           },
           {
             "text": "Icarus",
-            "start": 4.876,
-            "end": 5.236
+            "start": 5.259,
+            "end": 5.631
           },
           {
             "text": "calls",
-            "start": 5.283,
-            "end": 5.503
+            "start": 5.689,
+            "end": 5.933
           },
           {
             "text": "the",
-            "start": 5.55,
-            "end": 5.619
+            "start": 5.979,
+            "end": 6.049
           },
           {
             "text": "stratosphere",
-            "start": 5.666,
-            "end": 6.258
+            "start": 6.095,
+            "end": 6.792
           },
           {
             "text": "the",
-            "start": 6.362,
-            "end": 6.467
+            "start": 6.896,
+            "end": 7.012
           },
           {
             "text": "forgotten",
-            "start": 6.513,
-            "end": 6.92
+            "start": 7.059,
+            "end": 7.523
           },
           {
             "text": "frontier.",
-            "start": 6.978,
-            "end": 7.651
+            "start": 7.581,
+            "end": 8.185
           },
           {
             "text": "It",
-            "start": 7.988,
-            "end": 8.104
+            "start": 8.719,
+            "end": 8.824
           },
           {
             "text": "won't",
-            "start": 8.15,
-            "end": 8.359
+            "start": 8.87,
+            "end": 9.067
           },
           {
             "text": "stay",
-            "start": 8.394,
-            "end": 8.557
+            "start": 9.102,
+            "end": 9.265
           },
           {
             "text": "forgotten",
-            "start": 8.603,
-            "end": 8.951
+            "start": 9.311,
+            "end": 9.648
           },
           {
             "text": "for",
-            "start": 8.998,
-            "end": 9.091
+            "start": 9.694,
+            "end": 9.799
           },
           {
             "text": "long.",
-            "start": 9.137,
-            "end": 9.485
+            "start": 9.845,
+            "end": 10.217
           },
           {
             "text": "Should",
-            "start": 9.88,
-            "end": 10.101
+            "start": 10.612,
+            "end": 10.844
           },
           {
             "text": "the",
-            "start": 10.124,
-            "end": 10.194
+            "start": 10.879,
+            "end": 10.948
           },
           {
             "text": "military's",
-            "start": 10.24,
-            "end": 10.67
+            "start": 10.995,
+            "end": 11.436
           },
           {
             "text": "eyes",
-            "start": 10.728,
-            "end": 10.902
+            "start": 11.494,
+            "end": 11.691
           },
           {
             "text": "in",
-            "start": 10.948,
-            "end": 11.018
+            "start": 11.738,
+            "end": 11.807
           },
           {
             "text": "the",
-            "start": 11.053,
-            "end": 11.122
+            "start": 11.842,
+            "end": 11.912
           },
           {
             "text": "sky",
-            "start": 11.157,
-            "end": 11.401
+            "start": 11.947,
+            "end": 12.202
           },
           {
             "text": "run",
-            "start": 11.471,
-            "end": 11.61
+            "start": 12.307,
+            "end": 12.457
           },
           {
             "text": "on",
-            "start": 11.656,
-            "end": 11.738
+            "start": 12.504,
+            "end": 12.585
           },
           {
             "text": "sunlight?",
-            "start": 11.796,
-            "end": 12.446
+            "start": 12.643,
+            "end": 13.282
           }
         ],
-        "durationSec": 12.596
+        "durationSec": 13.432,
+        "shots": [
+          {
+            "kind": "globe",
+            "from": 0.0,
+            "to": 5.259
+          },
+          {
+            "kind": "image",
+            "from": 5.259,
+            "to": 6.989,
+            "text": "Icarus calls the stratosphere the forgotten frontier.",
+            "s0": 5.259,
+            "s1": 8.185,
+            "label": "Earth's stratosphere from high altitude",
+            "image": "episodes/2026-12-10-yc-icarus/broll/v1.jpg",
+            "w": 854,
+            "h": 480,
+            "credit": "Video: NASA's Scientific Visualization Studio -, Public domain, Wikimedia Commons",
+            "video": "episodes/2026-12-10-yc-icarus/broll/v1.mp4"
+          },
+          {
+            "kind": "image",
+            "from": 6.989,
+            "to": 8.719,
+            "text": "Icarus calls the stratosphere the forgotten frontier.",
+            "s0": 5.259,
+            "s1": 8.185,
+            "label": "Earth's stratosphere from high altitude",
+            "image": "episodes/2026-12-10-yc-icarus/broll/c4.jpg",
+            "w": 1280,
+            "h": 937,
+            "credit": "Photo: Christopher Michel, CC BY 2.0, Wikimedia Commons"
+          },
+          {
+            "kind": "globe",
+            "from": 8.719,
+            "to": 10.612
+          },
+          {
+            "kind": "card",
+            "from": 10.612,
+            "to": 13.432
+          }
+        ]
       }
     ],
     "format": "yc",
