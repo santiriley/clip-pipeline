@@ -30,7 +30,8 @@ from .fetch import LOCKED, news_search
 
 MAX_BEAT = 3.0  # seconds on one shot before a cut
 MIN_BEAT = 1.2
-MAP_HOLD = 6.0  # the map scene keeps the globe while the investor arcs draw
+MAP_HOLD = 6.0
+MAX_USES = 2  # times one picture may appear in a video  # the map scene keeps the globe while the investor arcs draw
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 NUMBER = re.compile(r"\b(\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|"
                     r"forty|fifty|sixty|seventy|eighty|ninety|hundred)\b.*\b(million|billion|thousand)\b", re.I)
@@ -294,19 +295,23 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
         if kind == "take" and k == len(sents) - 1:
             beats.append({"kind": "card", "from": start, "to": end})
             continue
-        pool = [i for i in picks.get(gi, []) if i < len(cands)]
-        if not pool and beats and beats[-1]["kind"] == "image":
-            pool = [beats[-1]["img"]]  # nothing fits: stay on the last picture with a new camera move
-        if not pool:
-            beats.append({"kind": "card" if kind != "map" else "globe", "from": start, "to": end})
-            continue
+        pool = [i for i in picks.get(gi, []) if i < len(cands) and used_last.count(i) < MAX_USES]
         n = max(1, round((end - start) / MAX_BEAT + 0.49))
         step = (end - start) / n
         for j in range(n):
-            choice = [i for i in pool if not used_last or i != used_last[-1]] or pool
-            img = choice[j % len(choice)]
+            # Never the same picture twice in a row; nothing left that fits: back to the map (the box drops out).
+            choice = [i for i in pool if (not used_last or i != used_last[-1]) and used_last.count(i) < MAX_USES]
+            a, z = start + j * step, start + (j + 1) * step
+            if not choice:
+                fallback = "card" if kind == "deal" and not stat_done else "globe"
+                stat_done = stat_done or fallback == "card"
+                beats.append({"kind": fallback, "from": a, "to": z})
+                used_last.append(-1)
+                continue
+            img = choice[0]
+            pool = pool[1:] + pool[:1] if pool and pool[0] == img else pool
             used_last.append(img)
-            beats.append({"kind": "image", "from": start + j * step, "to": start + (j + 1) * step, "img": img, "sent": gi})
+            beats.append({"kind": "image", "from": a, "to": z, "img": img, "sent": gi})
     # Merge neighbours of the same non-image kind; fold too-short beats into the previous one.
     merged = []
     for b in beats:
@@ -372,7 +377,8 @@ def _plan(cfg, ep: dict, log) -> dict:
         "VIDEO CLIP of the right subject beats any photo (moving footage is the point: the actual aircraft flying, "
         "the leader speaking, the place); the company's own product photos and screenshots come next; a Commons photo must show the "
         "actual subject (the right aircraft, place or object), not a loose association; no logos, no text-heavy "
-        "graphics, no blurry or tiny pictures, no watermarks; a person only if the picture's own source makes clear "
+        "graphics, no blurry or tiny pictures, no watermarks; generic stock scenes (handshakes, people typing, "
+        "office meetings, servers, a city skyline unless the sentence is about that city) are never a match; a person only if the picture's own source makes clear "
         "who it is and the sentence is about them or their company. Leave a sentence empty rather than force a bad "
         "match. Use each good picture where it fits best; the same picture may serve two sentences.")})
     msg = _client().messages.parse(model=model, max_tokens=3000, output_config={"effort": "medium"},

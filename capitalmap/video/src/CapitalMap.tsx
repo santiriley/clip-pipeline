@@ -76,6 +76,13 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
     // Dim fast: the deal card lands within half a second and must not sit on top of busy map labels.
     dim = interpolate(frame - cur.from, [0, 0.4 * FPS], [0, 0.78], clamp);
     labels = 1 - interpolate(frame - cur.from, [0, 0.4 * FPS], [0, 1], clamp);
+    // With b-roll shots, only the deal card needs the dark map; under the footage box the map stays alive.
+    const t = (frame - cur.from) / FPS;
+    const shot = cur.scene.shots?.find((b) => t >= b.from && t < b.to);
+    if (shot && shot.kind !== "card") {
+      dim = 0.3;
+      labels = 1;
+    }
     callout = interpolate(local, [0.1, 0.2, 0.92, 1], [0, 1, 1, 0], clamp);
   } else if (kind === "chart") {
     dim = 0.9;
