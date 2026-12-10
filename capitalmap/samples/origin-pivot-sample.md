@@ -5,18 +5,20 @@ This shows the origin shape only. A real episode is drafted only when `writer.fo
 
 Variant: story-shape
 Format: origin
-hook_text: IT DIDN'T START AS A MODEL. IT PAID OFF.
+hook_text: THE PLUMBING. NOT THE PRODUCTS.
 Title: How did Baseten start?
 
 ## Script
 
-**HOOK:** Baseten didn't start as a model company. It started as the pipes.
+**HOOK:** Baseten is the plumbing underneath AI products. Not the products themselves.
 
-**MAP:** The company is in San Francisco. The checks on this round did not come from the shovel maker. They came from Arlington, Virginia, and from Menlo Park. Sands Capital led from Arlington. Altimeter Capital led from Menlo Park. Those are the only stops on the route.
+**MAP:** The company is in San Francisco. Sands Capital led from Arlington, Virginia. Altimeter Capital led from Menlo Park. The route is those three cities and no others. San Francisco is the company pin. Arlington and Menlo Park are the earlier stops.
 
-**DEAL:** What it actually does is the plumbing underneath AI products, not the products themselves. The gap between the Series F and the Series G was a matter of months. Three billion dollars went in. The valuation was thirty billion dollars. Sands Capital wrote its check from Arlington. Altimeter wrote its check from Menlo Park. Baseten took both in San Francisco. The round is a Series G.
+**DEAL:** The round is a three billion dollar Series G. The valuation is thirty billion dollars. The gap between the Series F and the Series G was a matter of months. Sands Capital wrote its check from Arlington. Altimeter Capital wrote its check from Menlo Park. Baseten took both in San Francisco. What it does is the plumbing underneath AI products, not the products themselves.
 
-**TAKE:** People file the company under the models. It sells the pipes. Apps get the headlines. Pipes get the checks. That is why the opening is true, and why the checks did not have to come from Nvidia. The payoff is the pipes, not a new model lab.
+**CHART:** It was not the only large check in the same example. Cognition, which sells AI agents that automate enterprise software work, raised over three billion, at a seventy eight billion dollar valuation. Defense startup Covenant raised five hundred million.
+
+**TAKE:** The opening was the plumbing, not the products. The round behind it is the three billion dollar Series G at thirty billion dollars, months after the Series F. Apps get the headlines. Pipes get the checks. The last line answers the first: Baseten sells the pipes.
 
 ## Route
 

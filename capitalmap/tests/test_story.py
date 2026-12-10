@@ -20,8 +20,10 @@ class P:
 
 def test_prompt_keeps_the_hook_clock_and_refuses_an_investment_verdict():
     assert "spoken by the end of the second sentence" in STYLE
-    assert "didn't" in STYLE
-    assert "IT PAID OFF" in STYLE
+    assert "source states both halves" in STYLE
+    assert "IT PAID OFF" not in STYLE
+    assert "$30B VALUATION. MONTHS AFTER ITS LAST ROUND." in STYLE
+    assert "Nvidia didn't back" not in STYLE
     assert "good or bad investment" in STYLE
     assert "Do not skip acquisitions" in PICK_RULES
     assert "Skip fund closes, acquisitions" not in PICK_RULES
@@ -104,7 +106,7 @@ def test_format_tags_reserve_investor_map_and_skip_tiktok_carousel():
     assert story.test_format_for("Tesla acquired the lab for $2 billion", "deal") == "famous-stake"
     assert story.test_format_for("a niche seed round", "deal") == "deal"
     assert story.test_format_for("OpenAI founded the lab in a garage", "origin") == "origin"
-    assert story.test_format_for("anything", "investor-map") == "deal"
+    assert story.test_format_for("anything", "investor-map") == "investor-map"
     assert story.test_format_for("anything", "tiktok-carousel") == "deal"
     ep = {"scriptVariant": "story-shape", "testFormat": "famous-stake"}
     assert story.marker_lines(ep) == ["Variant: story-shape", "Format: famous-stake"]
@@ -120,17 +122,36 @@ def test_origin_is_opt_in_and_needs_a_sourced_famous_founding():
     assert not formats.origin_candidate({"title": "Nvidia expands a data center", "summary": "no founding fact"})
 
 
+SOURCE = ("Baseten closed a $3B Series G months after its Series F, at a $30B valuation. "
+          "Sands Capital of Arlington and Altimeter Capital of Menlo Park led. "
+          "It is the plumbing underneath AI products, not the products themselves.")
+
+
+def test_hook_names_must_be_in_the_source_and_the_line_is_not_a_verdict():
+    assert story.unsourced_hook_nouns("$30B VALUATION. MONTHS AFTER ITS LAST ROUND.", SOURCE) == []
+    assert story.unsourced_hook_nouns("BASETEN. $3B SERIES G.", SOURCE) == []
+    assert story.unsourced_hook_nouns("Baseten raised three billion dollars.", SOURCE) == []
+    missing = [n.lower() for n in story.unsourced_hook_nouns("NVIDIA DIDN'T BACK IT. IT PAID OFF.", SOURCE)]
+    assert "nvidia" in missing
+    spoken = [n.lower() for n in story.unsourced_hook_nouns("Nvidia didn't back Baseten.", SOURCE)]
+    assert "nvidia" in spoken and "baseten" not in spoken
+    assert story.hook_judgment("IT PAID OFF.")
+    assert story.hook_judgment("That round paid off.")
+    assert not story.hook_judgment("$30B VALUATION. MONTHS AFTER ITS LAST ROUND.")
+    assert not story.hook_judgment("Baseten raised three billion dollars.")
+
+
 def test_titles_and_youtube_summary_and_the_name_lead():
     deal = {"format": "deal", "company": {"name": "Baseten"},
             "investors": [{"name": "Altimeter", "lead": True}],
             "deal": {"amount": "$3B"},
-            "scenes": [{"narration": "Nvidia didn't back Baseten. Altimeter did, for three billion dollars."},
-                       {"narration": "It is the plumbing under AI products. The payoff is the pipes."}]}
+            "scenes": [{"narration": "Baseten raised three billion dollars. Months after its last round."},
+                       {"narration": "It is the plumbing under AI products, not the products themselves."}]}
     assert story.curiosity_title(deal) == "Why did Altimeter back Baseten?"
-    origin = {"format": "origin", "company": {"name": "Nvidia"}, "investors": [], "hookText": "NVIDIA DIDN'T START THERE"}
+    origin = {"format": "origin", "company": {"name": "Nvidia"}, "investors": [], "hookText": "NVIDIA"}
     assert story.curiosity_title(origin) == "How did Nvidia start?"
     summary = story.youtube_description(deal)
-    assert summary.startswith("Nvidia didn't back Baseten.")
+    assert summary.startswith("Baseten raised three billion dollars.")
     assert "Send this" not in summary
     assert "Not investment advice." in summary
     named = {"format": "deal", "company": {"name": "Nvidia"}, "investors": [], "hookText": "NVIDIA"}

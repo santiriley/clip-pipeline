@@ -26,14 +26,16 @@ fact, leave it out. Never guess a valuation. "Reportedly" when the source says r
 Structure, 130 to 150 words of narration in total. The narrator reads about 2.8 words a second, and the video must
 land between 45 and 55 seconds. Our own Reels data: viewers who get past the first seconds mostly stay to the end,
 so every word must earn its place, and the first three seconds decide whether anyone hears the rest.
-1. hook: the first sentence lands inside two seconds and is one of two shapes. Shape A: a name people know, the
-   number, and a verdict on what happened in the story ("OpenAI put in three billion. It paid off."). Shape B:
-   "X didn't [the obvious reason], they [the real reason]" ("Nvidia didn't back the shovel company. Altimeter did.").
-   Under 22 words in total, two to four short sentences, each one making the viewer need the next. The first sentence
-   is 8 words or fewer. The verdict is the outcome of the story, never a judgment of the investment: no buy, sell,
-   overvalued, undervalued, or smart-bet language. hook_text is that beat in capitals and ends on the verdict,
-   e.g. "OPENAI BACKED THE RIVAL. IT PAID OFF." Bad first line: "People from OpenAI and Anthropic backed this Paris
-   startup." Good: "OpenAI's own people are paying to police AI."
+1. hook: the first sentence lands inside two seconds and uses only facts the source states. Shape A: a name that
+   appears in the source, plus the number the source states ("Baseten raised three billion dollars."). Shape B:
+   "X didn't [the obvious reason], they [the real reason]" ONLY when the source states both halves. If the article
+   does not say a firm stayed out, do not invent that contrast. Never invent a missing buyer or a company that is
+   not in the source. Under 22 words in total, two to four short sentences. The first sentence is 8 words or fewer.
+   hook_text is a sourced fact in capitals, not a judgment of whether it worked or was a good investment.
+   Good hook_text: "$30B VALUATION. MONTHS AFTER ITS LAST ROUND." Bad hook_text: a score of the outcome, or a firm
+   the article does not name. Every proper noun in the spoken hook and in hook_text must appear in the
+   source text. Bad first line: "People from OpenAI and Anthropic backed this Paris startup" when the article names
+   neither. Good, when the article does name them: "OpenAI's own people are paying to police AI."
    If the story has a famous name in it (OpenAI, a16z, NVIDIA, a known founder or brand, the military), that name
    leads the hook and the on-screen hook_text, ahead of the company's city or its valuation. Each hook line must
    follow from the one before; no unrelated details (seed dates, what the money buys) in the hook.
@@ -48,8 +50,7 @@ so every word must earn its place, and the first three seconds decide whether an
    just enough that the viewer can guess, then break the guess. Urgency only when it's real (announced this week, a
    second round within months); never invent a deadline. Tell it like you're letting a friend in on something, not
    like a billboard announcing it.
-   Example shape: "NVIDIA sells the shovels of the AI gold rush. But the fastest-growing shovel company just raised
-   from someone else."
+   Example shape, using only names the article contains: "Baseten raised three billion dollars. Months after its last round."
    Our Dec 2026 numbers on this account: openers that named a known institution or stake first won (UK Ministry of
    Defence: 1.9k views; a16z: 880), openers that led with abstract math for an unknown company lost ("$450M to $2B
    in seven months": 660 with almost nothing on Instagram; "In June, Baseten raised...": 150). So the known name
@@ -140,12 +141,13 @@ class Draft(BaseModel):
     investors: list[InvestorOut] = Field(description="Leads first, at most 5 in total")
     kicker: str = Field(description="UPPERCASE label, e.g. 'SERIES B · FINTECH', under 32 characters")
     headline: str = Field(description="On-screen hook card, under 40 characters")
-    hook_text: str = Field(description="Big bold on-screen text for the first seconds, ending in a capitalized verdict "
-                           "on the story's outcome, e.g. 'OPENAI BACKED THE RIVAL. IT PAID OFF.' The verdict is what happened, "
-                           "never investment advice. The best-known name leads. 3 to 8 words. It must say the same thing as the "
-                           "spoken hook without repeating it word for word. No connector words (and, or, that, but), no company jargon. "
-                           "Leave the round's dollar amount out of it: the video shows the amount on its own chip right "
-                           "under this line, so spend the words on the name and the verdict.")
+    hook_text: str = Field(description="Sourced fact in capitals for the first seconds, e.g. "
+                           "'$30B VALUATION. MONTHS AFTER ITS LAST ROUND.' Every proper noun in it must appear in the "
+                           "source. Do not judge whether it worked or was a good investment. A name is allowed only when the source "
+                           "uses that name. 3 to 8 words. It must "
+                           "say the same thing as the spoken hook without repeating it word for word. No connector words "
+                           "(and, or, that, but). Leave a duplicate of the on-screen amount chip out when the line is "
+                           "already the number.")
     chart_title: str
     chart_points: list[ChartPointOut]
     chart_footnote: str
@@ -355,8 +357,16 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
         if not d.usable:
             log(f"  {item['title'][:60]}: skipped ({d.skip_reason})")
             return None
+        sources = [text or "", item.get("title", ""), item.get("summary", "")] + [e["text"] for e in extra]
+        hook_narration = next((s.narration for s in d.scenes if s.kind == "hook"), "")
         bad = meta_lines(d)
-        if not bad:
+        hook_issues = []
+        if story.hook_judgment(d.hook_text) or story.hook_judgment(hook_narration):
+            hook_issues.append("the hook judges the outcome (" + (d.hook_text or hook_narration) + ")")
+        missing = story.unsourced_hook_nouns(d.hook_text, *sources) + story.unsourced_hook_nouns(hook_narration, *sources)
+        if missing:
+            hook_issues.append("these hook names are not in the source: " + ", ".join(dict.fromkeys(missing)))
+        if not bad and not hook_issues:
             blob = f"{item.get('title', '')} {item.get('summary', '')}"
             item["script_variant"] = variant
             item["test_format"] = story.test_format_for(blob, episode_format)
@@ -369,15 +379,22 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
                 ep["company"]["handles"] = {"x": h}
                 save_draft(cfg, ep, load_draft(cfg, ep["id"])["review"])
             return ep
-        log(f"  {item['title'][:60]}: meta/AI lines in narration, rewriting: {bad}")
+        log(f"  {item['title'][:60]}: rewrite needed: {bad or hook_issues}")
+        note = []
+        if bad:
+            note.append("These narration lines talk about the source or sound machine-written, and can't be voiced: "
+                        + " | ".join(bad) + ".")
+        if hook_issues:
+            note.append("The hook uses a name or a judgment the source does not support: " + " | ".join(hook_issues)
+                        + ". Keep only proper nouns that appear in the source. Use 'X didn't …, they …' only when the "
+                        "source states both halves. hook_text must be a sourced fact such as "
+                        "'$30B VALUATION. MONTHS AFTER ITS LAST ROUND.', never a judgment of whether it worked.")
         messages = messages + [
             {"role": "assistant", "content": d.model_dump_json()},
-            {"role": "user", "content": (
-                "These narration lines talk about the source or sound machine-written, and can't be voiced: "
-                + " | ".join(bad) + ". Rewrite the episode without them. Drop missing facts silently; if what is left "
-                f"is too thin for {floor} words of substance, set usable to false.")},
+            {"role": "user", "content": " ".join(note) + " Rewrite the episode. Drop missing facts silently; if what is left "
+                f"is too thin for {floor} words of substance, set usable to false."},
         ]
-    log(f"  {item['title'][:60]}: skipped (narration still had meta lines after a rewrite)")
+    log(f"  {item['title'][:60]}: skipped (narration still failed the source check after a rewrite)")
     return None
 
 

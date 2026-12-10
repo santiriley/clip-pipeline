@@ -42,13 +42,92 @@ STORY_ADDENDUM = """
 
 STORY-SHAPE VARIANT for this episode. Ignore the 130 to 150 word and 45 to 55 second targets above.
 Narration is {min_words} to {max_words} words and the video must land between {min_seconds} and {max_seconds} seconds.
-Open on one sentence: a paradox, or the hook formula (a known name, the number, and a story-outcome verdict), or
-"X didn't [the obvious reason], they [the real reason]". Then explain the cause in order: who, where, how much,
-what the company does, and the fact that makes the opening true. End on a payoff line that answers the opening.
-That payoff is the take's last sentence and the `question` field. It is not a yes/no question and it is not a
-verdict on whether the round is a good investment. Keep each scene short so the picture cuts often. If the source
-is too thin for {min_words} words of real substance, set usable to false.
+Open on one sourced sentence: a name the article actually uses, plus the number the article states. Use
+"X didn't [obvious], they [real]" only when the article states both halves. Then explain the cause in order: who,
+where, how much, what the company does, and the fact that makes the opening true. End on a payoff line that answers
+the opening with another sourced fact. That line is the take's last sentence and the `question` field. It is not a
+yes/no question and it does not say whether the round worked or was a good investment. hook_text is a sourced fact
+in capitals, for example "$30B VALUATION. MONTHS AFTER ITS LAST ROUND." Keep each scene short so the picture cuts
+often. If the source is too thin for {min_words} words of real substance, set usable to false.
 """
+
+# Ordinary words and round-words. Anything left in an all-caps hook_text is treated as a name that must be sourced.
+HOOK_STOP = {
+    "a", "an", "the", "it", "its", "it's", "their", "they", "them", "this", "that", "these", "those",
+    "after", "before", "between", "during", "about", "above", "below", "over", "under", "into", "out",
+    "from", "and", "or", "not", "no", "nor", "but", "yet", "so", "if", "than", "then", "just", "only",
+    "new", "old", "last", "next", "first", "early", "late", "ago", "later", "now", "still", "already",
+    "in", "on", "of", "to", "for", "with", "at", "by", "per", "via", "vs", "versus", "up", "down",
+    "is", "are", "was", "were", "be", "been", "has", "have", "had", "did", "didn't", "didnt", "does",
+    "do", "back", "backs", "backed", "its", "his", "her", "who", "what", "when", "where", "how", "why",
+    "months", "month", "weeks", "week", "days", "day", "years", "year", "round", "rounds", "series",
+    "valuation", "valued", "raised", "raises", "raise", "raising", "closed", "closes", "funding", "funded",
+    "seed", "growth", "check", "checks", "lead", "led", "leads", "firm", "firms", "fund", "funds",
+    "company", "companies", "startup", "startups", "capital", "ventures", "venture", "partners", "labs",
+    "group", "inc", "co", "ai", "product", "products", "plumbing", "infrastructure", "billion", "million",
+    "thousand", "dollars", "dollar", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
+    "ten", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred",
+    "paid", "off", "payoff", "worked", "smart", "bet", "bets", "good", "bad", "winner", "loser", "genius",
+}
+
+_JUDGMENT = re.compile(
+    r"\b(paid off|pays off|payoff|smart bet|good bet|bad bet|overvalued|undervalued|"
+    r"good investment|bad investment|it worked|genius move)\b",
+    re.I)
+_AMOUNT = re.compile(r"\$[\d.,]+\s*[kmb]?\b", re.I)
+_WORD = re.compile(r"[A-Za-z][A-Za-z0-9'’]*")
+
+
+def hook_judgment(text: str) -> bool:
+    """True when a hook scores whether the story worked or was a good investment."""
+    return bool(_JUDGMENT.search(text or ""))
+
+
+def _name_tokens(text: str) -> list[str]:
+    """Name-like tokens. All-caps hooks drop ordinary words. Sentence case keeps capitals that are not sentence starts."""
+    if not text:
+        return []
+    letters = [c for c in text if c.isalpha()]
+    all_caps = bool(letters) and sum(1 for c in letters if c.isupper()) / len(letters) > 0.6
+    cleaned = _AMOUNT.sub(" ", text)
+    if all_caps:
+        out = []
+        for raw in _WORD.findall(cleaned):
+            word = raw.strip("'-.")
+            if len(word) < 2 or word.lower() in HOOK_STOP:
+                continue
+            out.append(word)
+        return out
+    out = []
+    for sent in re.split(r"(?<=[.!?])\s+", cleaned.strip()):
+        words = [w.strip("'-.") for w in _WORD.findall(sent)]
+        words = [w for w in words if len(w) >= 2]
+        for i, word in enumerate(words):
+            if word.lower() in HOOK_STOP:
+                continue
+            if i == 0 and not word.isupper():
+                # A sentence-initial capital is a name when it is not an ordinary opener.
+                if word.lower() in {"in", "the", "a", "an", "this", "that", "months", "weeks", "days"}:
+                    continue
+            elif not word[0].isupper() and not word.isupper():
+                continue
+            out.append(word)
+    return out
+
+
+def unsourced_hook_nouns(text: str, *sources: str) -> list[str]:
+    """Proper nouns in a hook or hook_text that do not appear in the source facts."""
+    blob = " ".join(s or "" for s in sources).lower()
+    missing = []
+    seen = set()
+    for word in _name_tokens(text):
+        key = word.lower()
+        if key in seen:
+            continue
+        seen.add(key)
+        if key not in blob:
+            missing.append(word)
+    return missing
 
 
 def _blob(*parts) -> str:
@@ -184,11 +263,9 @@ def voice_speed(cfg: dict | None, ep: dict | None = None) -> float:
 
 
 def test_format_for(text: str, episode_format: str = "deal") -> str:
-    """Format tag for a post this branch creates. Never returns investor-map or tiktok-carousel."""
+    """Format tag for a post. investor-map is passed through; this module does not invent that episode."""
     fmt = (episode_format or "deal").strip().lower()
-    if fmt == "origin":
-        return "origin"
-    if fmt in ("yc", "roundup", "carousel"):
+    if fmt in ("origin", "investor-map", "yc", "roundup", "carousel"):
         return fmt
     if famous_stake(text or ""):
         return "famous-stake"
