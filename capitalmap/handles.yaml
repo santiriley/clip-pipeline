@@ -2,11 +2,11 @@
 # Each entry: name (as it appears in our episodes), aliases, one handle per platform, and where it was checked.
 # A missing platform means "unknown": that platform's caption simply leaves the name untagged.
 #
-# X handles below were looked up with the X API on Dec 10, 2026 (official name + bio match; verified_type noted).
-# Instagram / TikTok / YouTube / Facebook handles are left empty until someone checks them on the platform.
-# Companies are mostly tagged from their own website's social links (capmap/tags.py), so they rarely need a row.
+# X handles on the original rows were looked up with the X API on Dec 10, 2026 (official name + bio match; verified_type noted).
+# Startup and VC rows added the same day carry source_url, the page each handle was checked on.
+# A platform with no key is still unknown. Facebook stays empty. Personal founder accounts are not added.
 entities:
-  - {name: Andreessen Horowitz, aliases: [a16z, "Andreessen Horowitz (a16z)", a16z crypto], x: "@a16z", source: "x.com/a16z (business)", checked: 2026-12-10}
+  - {name: Andreessen Horowitz, aliases: [a16z, "Andreessen Horowitz (a16z)", a16z crypto], x: "@a16z", instagram: "@a16z", youtube: "@a16z", source: "x.com/a16z (business); https://a16z.com/", source_url: "https://a16z.com/", checked: 2026-12-10}
   - {name: Sequoia Capital, aliases: [Sequoia], x: "@sequoia", source: "x.com/sequoia (business)", checked: 2026-12-10}
   - {name: Y Combinator, aliases: [YC], x: "@ycombinator", source: "x.com/ycombinator (business)", checked: 2026-12-10}
   - {name: Founders Fund, x: "@foundersfund", source: "x.com/foundersfund (business)", checked: 2026-12-10}
@@ -15,7 +15,7 @@ entities:
   - {name: Khosla Ventures, x: "@khoslaventures", source: "x.com/khoslaventures (blue)", checked: 2026-12-10}
   - {name: Index Ventures, x: "@IndexVentures", source: "x.com/IndexVentures (business)", checked: 2026-12-10}
   - {name: Accel, x: "@Accel", source: "x.com/Accel (business)", checked: 2026-12-10}
-  - {name: Kleiner Perkins, x: "@kleinerperkins", source: "x.com/kleinerperkins (business)", checked: 2026-12-10}
+  - {name: Kleiner Perkins, x: "@kleinerperkins", youtube: "@KleinerPerkinsVideos", source: "x.com/kleinerperkins (business); https://www.kleinerperkins.com/", source_url: "https://www.kleinerperkins.com/", checked: 2026-12-10}
   - {name: Greylock, aliases: [Greylock Partners], x: "@GreylockVC", source: "x.com/GreylockVC (blue)", checked: 2026-12-10}
   - {name: Elad Gil, x: "@eladgil", source: "x.com/eladgil (blue)", checked: 2026-12-10}
   - {name: Menlo Ventures, x: "@MenloVentures", source: "x.com/MenloVentures (business)", checked: 2026-12-10}
@@ -25,11 +25,39 @@ entities:
   - {name: First Round Capital, aliases: [First Round], x: "@firstround", source: "x.com/firstround (business)", checked: 2026-12-10}
   - {name: IVP, aliases: [Institutional Venture Partners], x: "@IVP", source: "x.com/IVP (blue)", checked: 2026-12-10}
   - {name: Peak XV Partners, aliases: [Peak XV], x: "@peakxvpartners", source: "x.com/peakxvpartners (business)", checked: 2026-12-10}
-  - {name: Ribbit Capital, x: "@RibbitCapital", source: "x.com/RibbitCapital (blue)", checked: 2026-12-10}
-  - {name: GV, aliases: [Google Ventures], x: "@GVteam", source: "x.com/GVteam (business)", checked: 2026-12-10}
+  - {name: Ribbit Capital, x: "@RibbitCapital", source: "x.com/RibbitCapital (paid blue check, not a gold badge)", source_url: "https://x.com/RibbitCapital", checked: 2026-12-10}
+  - {name: GV, aliases: [Google Ventures], x: "@gvteam", instagram: "@googleventures", youtube: "@googleventures", source: "https://www.gv.com/", source_url: "https://www.gv.com/", checked: 2026-12-10}
   - {name: Balderton Capital, aliases: [Balderton], x: "@balderton", source: "x.com/balderton (name + bio match, not verified)", checked: 2026-12-10}
   - {name: Creandum, x: "@creandum", source: "x.com/creandum (blue)", checked: 2026-12-10}
   - {name: Point Nine, aliases: [Point Nine Capital], x: "@PointNineCap", source: "x.com/PointNineCap (blue)", checked: 2026-12-10}
   - {name: NVIDIA, x: "@nvidia", source: "x.com/nvidia (business)", checked: 2026-12-10}
   - {name: OpenAI, x: "@OpenAI", source: "x.com/OpenAI (business)", checked: 2026-12-10}
   - {name: Anthropic, x: "@AnthropicAI", source: "x.com/AnthropicAI (business)", checked: 2026-12-10}
+  # Verified startup and VC accounts, Dec 10, 2026. One source_url covers every platform on the row.
+  - {name: Arondite, x: "@Arondite", source: "https://x.com/Arondite", source_url: "https://x.com/Arondite", checked: 2026-12-10}
+  - {name: Viktor, x: "@viktor_com", youtube: "@getviktor_com", source: "https://viktor.com/", source_url: "https://viktor.com/", checked: 2026-12-10}
+  - {name: White Circle, x: "@whitecircle", source: "https://whitecircle.com/", source_url: "https://whitecircle.com/", checked: 2026-12-10}
+  - {name: Perimeter Compute, x: "@PerimeterCmpute", source: "https://www.perimetercompute.com/", source_url: "https://www.perimetercompute.com/", checked: 2026-12-10}
+  - {name: World Mechanics, x: "@world_mech_ai", source: "https://worldmechanics.ai/", source_url: "https://worldmechanics.ai/", checked: 2026-12-10}
+  - {name: Formal, x: "@formalhq", source: "https://www.formal.ai/", source_url: "https://www.formal.ai/", checked: 2026-12-10}
+  - {name: LiteLLM, x: "@litellm", youtube: "@LiteLLMAIGateway", source: "https://www.litellm.ai/", source_url: "https://www.litellm.ai/", checked: 2026-12-10}
+  - {name: Bites, instagram: "@with.bites", tiktok: "@withbites", source: "https://withbites.com/", source_url: "https://withbites.com/", checked: 2026-12-10}
+  - {name: DatologyAI, x: "@datologyai", source: "https://www.datologyai.com/", source_url: "https://www.datologyai.com/", checked: 2026-12-10}
+  - {name: Concept, x: "@conceptdotdev", source: "https://concept.dev", source_url: "https://concept.dev", checked: 2026-12-10}
+  - {name: Rivan Industries, x: "@rivanindustries", source: "https://rivan.com", source_url: "https://rivan.com", checked: 2026-12-10}
+  - {name: PinkDx, x: "@pinkdxinc", instagram: "@pinkdxinc", source: "https://www.pinkdx.com/", source_url: "https://www.pinkdx.com/", checked: 2026-12-10}
+  - {name: Blackbird Health, youtube: "@BlackbirdHealth", source: "https://blackbirdhealth.com/", source_url: "https://blackbirdhealth.com/", checked: 2026-12-10}
+  - {name: CathVision, x: "@CathVision", source: "https://cathvision.com/news/cathvision-announces-close-of-7-2-million-financing-round/", source_url: "https://cathvision.com/news/cathvision-announces-close-of-7-2-million-financing-round/", checked: 2026-12-10}
+  - {name: Bigged, x: "@bigged_ads", source: "https://www.bigged.com/", source_url: "https://www.bigged.com/", checked: 2026-12-10}
+  - {name: Baseten, x: "@baseten", source: "https://www.baseten.co/", source_url: "https://www.baseten.co/", checked: 2026-12-10}
+  - {name: Pangram, x: "@pangram", instagram: "@pangramlabs", tiktok: "@pangramlabs", source: "https://www.pangram.com/", source_url: "https://www.pangram.com/", checked: 2026-12-10}
+  - {name: Left Lane Capital, x: "@leftlanecap", source: "https://www.leftlane.com/", source_url: "https://www.leftlane.com/", checked: 2026-12-10}
+  - {name: Autotech Ventures, x: "@autotechvc", source: "https://www.autotechvc.com/connect", source_url: "https://www.autotechvc.com/connect", checked: 2026-12-10}
+  - {name: Bain Capital Ventures, x: "@BainCapVC", youtube: "@BainCapitalVentures", source: "https://baincapitalventures.com/", source_url: "https://baincapitalventures.com/", checked: 2026-12-10}
+  - {name: NEA, x: "@NEA", instagram: "@neavc", youtube: "@NEAVC", source: "https://www.nea.com/", source_url: "https://www.nea.com/", checked: 2026-12-10}
+  - {name: Catalio Capital Management, x: "@CatalioCapital", source: "https://cataliocapital.com/", source_url: "https://cataliocapital.com/", checked: 2026-12-10}
+  - {name: LiveMode, instagram: "@livemodesports", source: "https://www.livemode.com/", source_url: "https://www.livemode.com/", checked: 2026-12-10}
+  - {name: Align Ventures, instagram: "@alignventures", source: "https://align.vc/", source_url: "https://align.vc/", checked: 2026-12-10}
+  - {name: HealthCap, x: "@HealthCapVC", source: "https://www.healthcap.eu/", source_url: "https://www.healthcap.eu/", checked: 2026-12-10}
+  - {name: "super{set}", x: "@supersetstudio", youtube: "@supersetstudio", source: "https://www.superset.com/", source_url: "https://www.superset.com/", checked: 2026-12-10}
+  - {name: Hummingbird Ventures, x: "@hummingbirdvc", source: "https://hummingbird.vc/contact", source_url: "https://hummingbird.vc/contact", checked: 2026-12-10}
