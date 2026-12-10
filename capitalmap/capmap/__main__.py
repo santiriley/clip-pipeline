@@ -31,6 +31,7 @@ from datetime import datetime
 from pathlib import Path
 
 from . import config, fetch, write
+from .notes import skipped
 
 
 
@@ -441,18 +442,18 @@ def main() -> None:
                     if yc.draft(cfg, log):
                         log("YC explainer drafted")
                 except Exception as e:
-                    log(f"  YC explainer failed: {e}")
+                    skipped(f"YC explainer ({e})", log)
             from . import roundup
             try:  # the 24h reel is extra; never let it stop the deal drafts
                 roundup.draft(cfg, log)
             except Exception as e:
-                log(f"  roundup failed: {e}")
+                skipped(f"roundup ({e})", log)
             from . import investor_map
             if investor_map.due(cfg):
                 try:  # the sector map is extra; never let it stop the deal drafts
                     investor_map.draft(cfg, log)
                 except Exception as e:
-                    log(f"  investor map failed: {e}")
+                    skipped(f"investor map ({e})", log)
         for ep in eps:
             log(f"draft ready: {cfg['work_dir'] / 'drafts' / (ep['id'] + '.md')}")
         if not eps:
@@ -639,6 +640,7 @@ def make(cfg, ep_id: str) -> None:
     bad = [s for sc in d["episode"]["scenes"] for s in __import__("re").split(r"(?<=[.!?])\s+", sc["narration"])
            if write.META.search(s)]
     if bad:
+        skipped(f"{ep_id} not made: narration talks about its source or sounds machine-written: {bad[0][:160]}", log)
         raise SystemExit(f"{ep_id} not made: narration talks about its source or sounds machine-written: {bad}")
     ep = attach(cfg, narrate(cfg, d["episode"], log), log)
     from .broll import plan as broll
@@ -727,6 +729,7 @@ def make_roundup(cfg, rid: str) -> None:
     d = roundup.load(cfg, rid)
     bad = [s for sc in d["episode"]["scenes"] for s in re.split(r"(?<=[.!?])\s+", sc["narration"]) if write.META.search(s)]
     if bad:
+        skipped(f"{rid} not made: narration talks about its source or sounds machine-written: {bad[0][:160]}", log)
         raise SystemExit(f"{rid} not made: narration talks about its source or sounds machine-written: {bad}")
     ep = narrate(cfg, roundup.refresh(d["episode"]), log)
     from .broll import plan_roundup
