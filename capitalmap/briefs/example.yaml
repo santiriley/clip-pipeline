@@ -1,0 +1,35 @@
+# Example customer brief (a made-up company). Copy it to briefs/<company>-<round>.yaml for a real order.
+# The file name sets the draft id: briefs/acme-series-a.yaml -> data/drafts/customer-acme-series-a.json
+# Check it with: python -m capmap customer validate briefs/example.yaml
+company:
+  name: Northwind Robotics
+  what: Robots that unload trucks at warehouses   # optional, under 10 words
+  website: northwindrobotics.example              # optional; used for the logo and b-roll
+  hq:
+    city: Austin
+    country: US
+    # lat: 30.2672    # optional: pins the globe if the city name is ambiguous
+    # lon: -97.7431
+  # logo: https://northwindrobotics.example/logo.png   # optional: URL, or a file next to this brief (logos/northwind.png)
+round:
+  stage: Series A
+  amount: $25M          # $25M, $1.2B, $750K; for EUR/GBP also give amount_usd_millions
+  # valuation: $120M    # optional, only if the founder wants it public
+investors:              # 1 to 5, leads first
+  - name: Sequoia Capital
+    lead: true
+    city: Menlo Park    # optional; the writer fills well-known HQs and flags them for checking
+    country: US
+  - name: Y Combinator
+    city: San Francisco
+    country: US
+  - name: Lux Capital
+key_facts:              # plain sentences; the script uses only these
+  - Northwind's robots unload a 53-foot trailer in under 40 minutes, about a third of the time a crew needs.
+  - The robots run in 14 warehouses across Texas and Ohio, including two of the ten largest US grocery distributors.
+  - Revenue grew five times in 2026.
+  - The new money goes to doubling the engineering team and opening a plant in Austin to build 500 robots a year.
+  - Founded in 2023 by former Tesla Autopilot engineers Maya Chen and Luis Ortega.
+date: 2026-12-08        # optional announcement date, YYYY-MM-DD (shown on the video)
+announcement_url: ""    # optional press release or article URL: shown as the on-screen source card
+order_id: ""            # optional internal reference (Stripe payment id, etc.), never shown
