@@ -183,6 +183,7 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
             continue
         seen.add(digest)
         found.append({"path": got[0], "w": got[1], "h": got[2], "credit": credit, "origin": origin, "url": u})
+        log(f"    candidate {len(found) - 1}: {origin} {u[:120]}")
     log(f"  b-roll: {len(found)} candidate images ({sum(c['origin'] == 'commons' for c in found)} from Commons)")
     return found
 
@@ -308,7 +309,11 @@ def _plan(cfg, ep: dict, log) -> dict:
             b["from"], b["to"] = round(b["from"], 3), round(b["to"], 3)
     n_img = sum(b["kind"] == "image" for s, _ in per for b in s["shots"])
     log(f"  b-roll: {n_img} image shots from {len(keep)} pictures; "
-        + "; ".join(f"{s['kind']} {''.join('I' if b['kind'] == 'image' else b['kind'][0].upper() for b in s['beats'])}" for s, _ in per))
+        + "; ".join(f"{s['kind']} {''.join('I' if b['kind'] == 'image' else b['kind'][0].upper() for b in s['shots'])}" for s, _ in per))
+    for s, _ in per:
+        for b in s["shots"]:
+            if b["kind"] == "image":
+                log(f"    {s['kind']} {b['from']:.1f}-{b['to']:.1f}s: {b['credit']} {b['image'].rsplit('/', 1)[-1]}")
     for c in cands:
         if c["path"] not in keep:
             c["path"].unlink(missing_ok=True)
