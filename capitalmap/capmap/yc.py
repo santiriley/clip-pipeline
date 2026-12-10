@@ -37,6 +37,9 @@ length (130 to 150 words) and accuracy rules as the deal videos, but it explains
   traction signal if the texts give one. No feature lists.
 - take: the bigger market this company is a bet on, and why now; end with a yes/no question anyone can answer in one
   word ("Would you let an AI file your taxes?").
+Y Combinator's standard deal is two parts: a smaller check for a fixed stake, plus a larger uncapped SAFE. If you
+mention it, give both parts exactly as the YC DEAL PAGE text states them; never merge them into one number "for"
+one stake (wrong: "five hundred thousand dollars for seven percent"). Usually skip it: the product is the story.
 Fields: round = the batch in short form, e.g. "YC W25" (W winter, X spring, S summer, F fall). amount: the most
 recent round the texts state; if none, Y Combinator's standard deal as the YC DEAL PAGE text states it, quoted in
 amount_evidence and flagged in facts_to_check. investors: Y Combinator first (lead true, San Francisco, US), then
