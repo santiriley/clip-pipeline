@@ -1,5 +1,6 @@
 import React from "react";
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { HighlightLine } from "../HighlightLine";
 import { C, FONT, MONO, SERIF } from "../theme";
 import { Episode, Word } from "../types";
 
@@ -31,13 +32,9 @@ export const HeadlineCard: React.FC<{ ep: Episode; words: Word[]; top: number; d
   const { s, out } = useEnter(delay);
   const src = ep.source;
   const title = src.title || ep.headline;
-  const tw = title.split(/\s+/).filter(Boolean);
-
-  // Highlight progress follows the narration: by the time half the hook is spoken, half the headline is marked.
   const t = f / fps;
-  const spoken = words.filter((w) => w.start <= t).length;
-  const frac = words.length ? spoken / words.length : 0;
-  const lit = Math.round(interpolate(frac, [0.05, 0.85], [0, tw.length], clamp));
+  // Spoken words drive the fill. With no timings, nothing is marked (same as before).
+  const frac = 0;
 
   return (
     <div
@@ -69,19 +66,7 @@ export const HeadlineCard: React.FC<{ ep: Episode; words: Word[]; top: number; d
       </div>
       <div style={{ padding: "24px 30px 18px" }}>
         <div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 46, lineHeight: 1.18, color: "#111111" }}>
-          {tw.map((w, i) => (
-            <span
-              key={i}
-              style={{
-                background: i < lit ? C.hi : "transparent",
-                boxShadow: i < lit && i + 1 < lit ? `14px 0 0 ${C.hi}` : "none", // closes the gap to the next lit word
-                padding: "0 2px",
-              }}
-            >
-              {w}
-              {i < tw.length - 1 ? " " : ""}
-            </span>
-          ))}
+          <HighlightLine text={title} words={words} t={t} frac={frac} bridge="14px 0 0" litEnd={0.85} />
         </div>
         <div style={{ marginTop: 16, fontFamily: MONO, fontSize: 18, color: "#8A8A8A" }}>Headline as published</div>
       </div>

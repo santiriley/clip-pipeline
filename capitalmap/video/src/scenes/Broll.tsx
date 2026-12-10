@@ -1,5 +1,6 @@
 import React from "react";
 import { Easing, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { HighlightLine } from "../HighlightLine";
 import { C, FONT, MONO, SERIF } from "../theme";
 import { Beat, Word } from "../types";
 
@@ -26,7 +27,7 @@ export const Media: React.FC<{ beat: Beat; index: number; t: number }> = ({ beat
  * when a run of shots starts and drops out when it ends; between shots the picture wipes across inside the box and
  * the card's text changes with the sentence.
  */
-export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Beat; words: Word[]; source: { name: string; title?: string; published?: string }; headline: string }> = ({ beat, index, prev, next, source, headline }) => {
+export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Beat; words: Word[]; source: { name: string; title?: string; published?: string }; headline: string }> = ({ beat, index, prev, next, words, source, headline }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   if (!beat.image) return null;
@@ -41,10 +42,10 @@ export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Be
   // The source's headline, exactly as published (motionmedialabs keeps the story's headline up while the footage
   // changes under it). Its highlight sweeps across while the current sentence is spoken, then starts over.
   const title = source.title || headline;
-  const tw = title.split(/\s+/).filter(Boolean);
   const now = beat.from + f / fps;
+  // Fractional progress through the sentence. The line fills the current word and bridges into the next,
+  // including on the last fully lit word. No whole-word snap.
   const frac = beat.s0 !== undefined && beat.s1 !== undefined && beat.s1 > beat.s0 ? (now - beat.s0) / (beat.s1 - beat.s0) : t;
-  const lit = Math.round(interpolate(frac, [0.05, 0.9], [0, tw.length], clamp));
   const textSize = title.length > 90 ? 34 : title.length > 60 ? 38 : 42;
   const label = (beat.label || "").toUpperCase();
   const credit = (beat.credit || "").replace(/^(Photo|Image|Video): /, "");
@@ -60,12 +61,7 @@ export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Be
           <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 18, color: "#D8D8D8" }}>{(source.published || "").toUpperCase()}</div>
         </div>
         <div style={{ padding: "16px 24px 16px", fontFamily: SERIF, fontWeight: 600, fontSize: textSize, lineHeight: 1.2, color: "#111111" }}>
-          {tw.map((w, i) => (
-            <span key={i} style={{ background: i < lit ? C.hi : "transparent", boxShadow: i < lit && i + 1 < lit ? `12px 0 0 ${C.hi}` : "none", padding: "0 2px" }}>
-              {w}
-              {i < tw.length - 1 ? " " : ""}
-            </span>
-          ))}
+          <HighlightLine text={title} words={words} t={now} frac={frac} from={beat.s0} to={beat.s1} bridge="12px 0 0" />
         </div>
       </div>
       <div style={{ marginTop: 14, borderRadius: 12, overflow: "hidden", background: "#0A0A0A", boxShadow: "0 24px 60px rgba(0,0,0,0.6)" }}>
