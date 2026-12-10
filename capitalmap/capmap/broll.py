@@ -615,7 +615,9 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
 
 
 def plan(cfg, ep: dict, log=print) -> dict:
-    """Add scene beats (with b-roll images) to a narrated episode. Never fails the render."""
+    """Add scene beats (with b-roll images) to a narrated episode, plus the cover's cut-out. Never fails the render."""
+    from .punch import attach
+    ep = attach(cfg, ep, log)
     try:
         return _plan(cfg, ep, log)
     except Exception as e:  # noqa: BLE001

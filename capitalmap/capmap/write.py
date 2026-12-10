@@ -162,6 +162,13 @@ class Draft(BaseModel):
                            "say the same thing as the spoken hook without repeating it word for word. No connector words "
                            "(and, or, that, but). Leave a duplicate of the on-screen amount chip out when the line is "
                            "already the number.")
+    cover_word: str = Field(default="", description="The cover's one giant word: the whole story in ONE word, capitals, "
+                            "at most 8 characters, a full stop allowed. A verb or the stake, e.g. 'ARMED.', 'BACKED.', "
+                            "'$3B', 'BANNED.', 'HIRED.', 'DOUBLED.'. Never the company name, never a judgment.")
+    cover_face: str = Field(default="", description="The English Wikipedia article title of the single most famous PERSON "
+                            "the source text names in this story (a founder, a famous backer, a CEO people know: e.g. "
+                            "'Jensen Huang', 'Marc Andreessen'). Empty if the source names no one famous enough to have "
+                            "an article. Never a person the source doesn't name.")
     chart_title: str
     chart_points: list[ChartPointOut]
     chart_footnote: str
@@ -469,6 +476,16 @@ def _slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
 
 
+def text_of(item: dict) -> str:
+    return " ".join(str(item.get(k) or "") for k in ("title", "summary", "text", "full_text", "body"))
+
+
+def _cover_label(d: Draft) -> str:
+    """The cover's tilted strip: the amount and round ('$40M SERIES B'), the sourced fact people stop for."""
+    amt = d.amount_display.strip() if d.amount_usd_millions >= 0.95 else ""
+    return " ".join(x for x in (amt, d.round.strip().upper()) if x)[:28]
+
+
 def assemble(cfg, item: dict, d: Draft, log=print, extra: dict | None = None) -> dict | None:
     """The draft as an episode, saved for review. `extra` overrides episode keys (its "deal" is merged)."""
     geo = Geocoder(cfg)
@@ -500,6 +517,9 @@ def assemble(cfg, item: dict, d: Draft, log=print, extra: dict | None = None) ->
         "kicker": d.kicker.upper(),
         "headline": d.headline,
         "hookText": d.hook_text.strip().upper()[:64],
+        **({"punch": {"word": d.cover_word.strip().upper()[:9], "label": _cover_label(d),
+                      **({"face": d.cover_face.strip()} if d.cover_face.strip() else {})}}
+           if d.cover_word.strip() else {}),
         "company": {"name": d.company_name, "what": d.company_what, "city": company_city,
                     "country": d.company_city.country, **({"site": d.company_site} if d.company_site else {})},
         "deal": {"amount": d.amount_display, "amountValue": d.amount_usd_millions, "round": d.round,
@@ -514,6 +534,10 @@ def assemble(cfg, item: dict, d: Draft, log=print, extra: dict | None = None) ->
         "scenes": scenes,
         "visuals": [v.model_dump() for v in d.visuals],
     }
+    face = (ep.get("punch") or {}).get("face", "")
+    if face and face.split()[-1].lower() not in (json.dumps(item) + " " + (text_of(item) or "")).lower():
+        ep["punch"].pop("face")  # only a person the source names
+        problems.append(f"cover face {face} is not in the source: dropped")
     route = []
     for stop in d.route or []:
         c = city(stop)
