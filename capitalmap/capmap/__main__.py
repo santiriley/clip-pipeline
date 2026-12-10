@@ -46,13 +46,18 @@ def _set_status(cfg, ep_id: str, status: str) -> dict:
 
 
 LEDGER_FIELDS = ["logged_at", "episode", "video", "scheduled_for", "postiz_post_ids", "status",
-                 "kind", "slot_local", "platform_times", "cta"]
+                 "kind", "slot_local", "platform_times", "cta", "format"]
+
+# Videos that count toward posting.max_videos_per_day. Carousels are slides, not a video slot.
+VIDEO_KINDS = {"deal", "yc", "roundup", "investor-map"}
 
 
 def kind_of(ep_id: str) -> str:
-    """deal / yc / roundup / carousel, from the episode id (2026-12-10-yc-icarus, 2026-12-10-roundup, ...)."""
+    """deal / yc / roundup / investor-map / carousel, from the episode id."""
     if ep_id.endswith("-carousel"):
         return "carousel"
+    if "-investor-map" in ep_id:
+        return "investor-map"
     if re.search(r"(^|-)roundup$", ep_id) or "-roundup-" in ep_id:
         return "roundup"
     if re.match(r"\d{4}-\d{2}-\d{2}-yc-", ep_id):
@@ -86,7 +91,11 @@ def _ledger(cfg, row: dict) -> None:
         w = csv.DictWriter(f, fieldnames=LEDGER_FIELDS, extrasaction="ignore")
         if new:
             w.writeheader()
-        w.writerow({"logged_at": datetime.now().isoformat(timespec="seconds"), "kind": kind_of(row.get("episode", "")), **row})
+        kind = kind_of(row.get("episode", ""))
+        base = {"logged_at": datetime.now().isoformat(timespec="seconds"), "kind": kind, **row}
+        if not base.get("format") and (base.get("kind") or kind) == "investor-map":
+            base["format"] = "investor-map"
+        w.writerow(base)
 
 
 def _live(cfg) -> list[dict]:
@@ -122,6 +131,21 @@ def _taken_by_platform(cfg) -> dict[str, set[str]]:
 def _rotation(cfg, kind: str) -> int:
     """How many videos of this kind have been scheduled: the posting-time test's position for the next one."""
     return sum(1 for r in _live(cfg) if (r.get("kind") or kind_of(r.get("episode", ""))) == kind)
+
+
+def _videos_per_day(cfg, tz: str) -> dict:
+    """{local date: deal + yc + roundup + investor-map videos already scheduled that day}."""
+    from zoneinfo import ZoneInfo
+    out: dict = {}
+    for r in _live(cfg):
+        if (r.get("kind") or kind_of(r.get("episode", ""))) not in VIDEO_KINDS:
+            continue
+        try:
+            d = datetime.fromisoformat(r["scheduled_for"]).astimezone(ZoneInfo(tz)).date()
+        except ValueError:
+            continue
+        out[d] = out.get(d, 0) + 1
+    return out
 
 
 def _per_day(cfg, kind: str, tz: str) -> dict:
@@ -213,6 +237,9 @@ def save_for_phone(cfg, ep: dict, video: Path) -> None:
 
 
 def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "") -> None:
+    if ep.get("format") == "investor-map":
+        from .investor_map import publish
+        return publish(cfg, ep, video, first_comment, log, _schedule, len(_live(cfg)))
     if not cfg["posting"].get("api_key"):
         return save_for_phone(cfg, ep, video)
     posting = cfg["posting"]
@@ -259,8 +286,9 @@ def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slot
     api = Postiz(posting["api_url"], posting["api_key"])
     kind = kind_of(ep_id)
     slots, tz, rotation, lists = time_plan(cfg, kind, slots)
-    per_day = posting.get("deals_per_day") if kind == "deal" else None
-    when = next_slot(slots, tz, _taken(cfg), rotation, per_day=per_day, day_counts=_per_day(cfg, kind, tz),
+    from .investor_map import slot_budget
+    per_day, day_counts = slot_budget(posting, kind, _per_day(cfg, kind, tz), _videos_per_day(cfg, tz))
+    when = next_slot(slots, tz, _taken(cfg), rotation, per_day=per_day, day_counts=day_counts,
                      min_gap_minutes=posting.get("min_gap_minutes", 0))
     names = [n for n, p in posting.get("platforms", {}).items() if p.get("integration_id")
              and (not only or p.get("settings", {}).get("__type", n) in only)]
@@ -305,6 +333,7 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("check-feeds", "check-funds", "portfolios", "fetch", "draft", "daily", "list", "sample", "yc"):
         sub.add_parser(name)
+    sub.add_parser("investor-map", help="draft a 'Who writes the first checks' video from fetched seed and Series A deals")
     a = sub.add_parser("add")
     a.add_argument("url")
     a.add_argument("--title", default="")
@@ -368,6 +397,12 @@ def main() -> None:
                 roundup.draft(cfg, log)
             except Exception as e:
                 log(f"  roundup failed: {e}")
+            from . import investor_map
+            if investor_map.due(cfg):
+                try:  # the sector map is extra; never let it stop the deal drafts
+                    investor_map.draft(cfg, log)
+                except Exception as e:
+                    log(f"  investor map failed: {e}")
         for ep in eps:
             log(f"draft ready: {cfg['work_dir'] / 'drafts' / (ep['id'] + '.md')}")
         if not eps:
@@ -376,6 +411,10 @@ def main() -> None:
         from . import yc
         ep = yc.draft(cfg, log)
         log(f"draft ready: {cfg['work_dir'] / 'drafts' / (ep['id'] + '.md')}" if ep else "no YC explainer")
+    elif args.cmd == "investor-map":
+        from . import investor_map
+        ep = investor_map.draft(cfg, log)
+        log(f"draft ready: {cfg['work_dir'] / 'drafts' / (ep['id'] + '.md')}" if ep else "no investor map")
     elif args.cmd == "list":
         for j in sorted((cfg["work_dir"] / "drafts").glob("*.json"), reverse=True):
             d = json.loads(j.read_text())
@@ -395,7 +434,7 @@ def main() -> None:
         ep = write.load_draft(cfg, args.id)["episode"]
         if args.silent:
             ep = {**ep, "scenes": [{k: v for k, v in s.items() if k not in ("audio", "words", "durationSec")} for s in ep["scenes"]]}
-        if not ep["source"].get("logo") and not ep["source"].get("image"):
+        if ep.get("format") != "investor-map" and not ep["source"].get("logo") and not ep["source"].get("image"):
             from .sourceshot import attach
             ep = attach(cfg, ep, log)
         log(str(render(cfg, ep, log)))
@@ -518,6 +557,16 @@ def make(cfg, ep_id: str) -> None:
     from .sourceshot import attach
     from .tts import narrate
     d = write.load_draft(cfg, ep_id)
+    if d["episode"].get("format") == "investor-map":
+        if d["review"]["status"] != "approved":
+            raise SystemExit(f"{ep_id} is '{d['review']['status']}'. Approve it first: python -m capmap approve {ep_id}")
+        from .investor_map import produce
+        ep, video = produce(cfg, d, log)
+        d["review"]["status"] = "approved"
+        write.save_draft(cfg, ep, d["review"])
+        cmd_post(cfg, ep, video, first_comment=d["review"].get("first_comment", ""))
+        _set_status(cfg, ep_id, "posted")
+        return
     if d["episode"].get("customer"):
         raise SystemExit(f"{ep_id} is a customer video, delivered privately. To also post it publicly: "
                          f"python -m capmap customer render {d['episode']['customer']['brief']} --post")

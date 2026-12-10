@@ -42,3 +42,44 @@ funds:
   - {name: Kaszek, url: "https://www.kaszek.com/wp-json/wp/v2/company?per_page=100&page={page}&_fields=title", type: regex, pattern: '"rendered":"((?:[^"\\]|\\.)*)"', region: LatAm}
   - {name: Monashees, url: "https://www.monashees.com/portfolio", render: js, selector: a.framer-CmkL5 div.framer-1d8zuwr p, scrolls: 12, region: LatAm}
   - {name: QED Investors, url: "https://www.qedinvestors.com/companies?4afc0179_page={page}", selector: div.grid-companies img, attr: alt, region: US/LatAm}
+
+# Headquarters for "Who writes the first checks" (capmap/investor_map.py). portfolio.py reads only `funds` above.
+# A firm is pinned only when its city is stated at source_url (the firm's site or another primary source).
+# basis: headquarters = the page says so; office = the office the firm lists; legal_address / sec_address = the
+# address on that primary page. The map says "out of {city}". It does not add a city the source does not print.
+headquarters:
+  - name: Andreessen Horowitz
+    aliases: [a16z]
+    city: Menlo Park
+    country: US
+    source_url: https://a16z.com/offices/
+    basis: office
+    source_quote: "Menlo Park Office menlopark-info@a16z.com 2865 Sand Hill Road, Suite 101 Menlo Park, CA 94025"
+  - name: Lightspeed Venture Partners
+    aliases: [Lightspeed]
+    city: Menlo Park
+    country: US
+    source_url: https://www.lsvp.com/
+    basis: headquarters
+    source_quote: "Headquarters 2200 Sand Hill Road, Menlo Park, CA 94025, United States"
+  - name: Y Combinator
+    aliases: [YC]
+    city: Mountain View
+    country: US
+    source_url: https://www.ycombinator.com/legal
+    basis: legal_address
+    source_quote: "Y Combinator Management, LLC 335 Pioneer Way Mountain View, CA 94041"
+  - name: Decibel
+    aliases: [Decibel Partners]
+    city: Menlo Park
+    country: US
+    site: https://www.decibel.vc/
+    source_url: https://www.sec.gov/Archives/edgar/data/2054591/000123191926000302/0001231919-26-000302.txt
+    basis: sec_address
+    source_quote: "BUSINESS ADDRESS: STREET 1: 1205 BAY LAUREL DRIVE CITY: MENLO PARK STATE: CA ZIP: 94025"
+  - name: Motive Partners
+    city: New York
+    country: US
+    source_url: https://www.motivepartners.com/
+    basis: published_address
+    source_quote: "250 Greenwich Street FL47 World Trade Center New York, NY 10007"
