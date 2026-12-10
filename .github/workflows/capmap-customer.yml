@@ -76,6 +76,7 @@ jobs:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}  # optional stock footage
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}  # optional stock footage
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}  # optional: cookies.txt of a throwaway Google account
         run: python -m capmap customer script "$BRIEF"
       - name: Narrate and render
         if: inputs.stage == 'render' || inputs.stage == 'both'
@@ -86,6 +87,7 @@ jobs:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}  # optional stock footage
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}  # optional stock footage
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}  # optional: cookies.txt of a throwaway Google account
           # Only handed over when posting was asked for, so a customer video can't reach the public channels by accident.
           POSTIZ_API_KEY: ${{ inputs.post && secrets.POSTIZ_API_KEY || '' }}
           POSTIZ_API_URL: https://api.postiz.com/public/v1

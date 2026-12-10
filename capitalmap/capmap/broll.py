@@ -17,9 +17,11 @@ Any failure leaves the episode as it was: the video still renders with the globe
 import base64
 import hashlib
 import io
+import os
 import re
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -234,6 +236,21 @@ def _ytdlp() -> list[str] | None:
         return None
 
 
+_yt_blocked = [False]  # YouTube asked this runner to sign in (datacenter IPs): skip its downloads for the rest of the run
+
+
+def _yt_cookies() -> list[str]:
+    """yt-dlp --cookies from the optional YT_COOKIES secret (a Netscape cookies.txt of a throwaway Google account),
+    which gets past YouTube's 'confirm you're not a bot' wall on GitHub's runners."""
+    raw = os.environ.get("YT_COOKIES", "").strip()
+    if not raw:
+        return []
+    path = Path(tempfile.gettempdir()) / "capmap-yt-cookies.txt"
+    if not path.exists():
+        path.write_text(raw if raw.endswith("\n") else raw + "\n")
+    return ["--cookies", str(path)]
+
+
 def _youtube_search(company: str, what: str, n: int = 2) -> list[tuple[str, str, float]]:
     """The company's own videos and news segments about it on YouTube: [(url, credit, duration)], titles must name it."""
     yd = _ytdlp()
@@ -374,16 +391,20 @@ def _clip(url: str, folder: Path, n: int, duration: float = 0):
     if EMBED.search(url) or url.endswith(".m3u8"):
         # A hosted player: yt-dlp fetches only a 6-second section, from a quarter in (past intros and title cards).
         yd = _ytdlp()
-        if not yd:
+        youtube = "youtu" in url
+        if not yd or (youtube and _yt_blocked[0]):
             return None
         a = max(2.0, duration * 0.25) if duration else 8.0
         try:
-            r = subprocess.run(yd + ["--no-warnings", "--no-playlist", "-f", "bv*[height<=720][ext=mp4]/bv*[height<=720]/b[height<=720]/b",
+            r = subprocess.run(yd + (_yt_cookies() if youtube else []) + ["--no-warnings", "--no-playlist", "-f", "bv*[height<=720][ext=mp4]/bv*[height<=720]/b[height<=720]/b",
                                      "--download-sections", f"*{a:.0f}-{a + 6:.0f}", "--force-keyframes-at-cuts",
                                      "-o", str(raw) + ".%(ext)s", url], capture_output=True, text=True, timeout=240)
             got = sorted(folder.glob(f"v{n}.src.*"))
             if r.returncode or not got:
                 print(f"    yt-dlp failed {url[:90]}: {r.stderr.strip()[-160:]}", flush=True)
+                if youtube and ("not a bot" in r.stderr or "cookies" in r.stderr):
+                    _yt_blocked[0] = True
+                    print("    YouTube wants a sign-in from this runner: skipping its videos (set YT_COOKIES to fix)", flush=True)
                 for g in got:
                     g.unlink(missing_ok=True)
                 return None
