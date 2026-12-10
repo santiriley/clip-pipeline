@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 
 from .config import user_agent
 from .fetch import LOCKED, _domain, _english, article_text, news_search
+from .notes import skipped
 from .write import MIN_TEXT, STYLE, Draft, _client, _slug, assemble, covered, meta_lines
 
 YC_URL = "https://yc-oss.github.io/api/companies/all.json"
@@ -180,13 +181,13 @@ def draft(cfg, log=print, company: str = "") -> dict | None:
     else:
         chosen = pick(cfg, pool, log=log)
     if not chosen:
-        log("  YC: no candidates")
+        skipped("YC explainer: no candidates", log)
         return None
     for c, p in chosen:
         log(f"  YC writing: {c['name']} ({c.get('batch', '')}, appeal {p.appeal})")
         primary, extra = _texts(cfg, c, log)
         if len(primary) + sum(len(e["text"]) for e in extra) < MIN_TEXT or len(primary) < 200:
-            log(f"  YC: {c['name']} skipped (too little open text)")
+            skipped(f"YC {c['name']}: too little open text", log)
             continue
         others = "".join(f"\n\nALSO: {e['source']} ({e['url']}):\n{e['text']}" for e in extra)
         messages = [{"role": "user", "content": (
@@ -207,7 +208,7 @@ def draft(cfg, log=print, company: str = "") -> dict | None:
             if msg.stop_reason == "refusal" or not d:
                 break
             if not d.usable:
-                log(f"  YC: {c['name']} skipped ({d.skip_reason})")
+                skipped(f"YC {c['name']}: {d.skip_reason}", log)
                 break
             bad = meta_lines(d)
             if bad:
@@ -227,7 +228,7 @@ def draft(cfg, log=print, company: str = "") -> dict | None:
                 log(f"  YC drafted: {c['name']}")
                 return ep
             break
-    log("  YC: no usable explainer today")
+    skipped("YC explainer: no usable episode today", log)
     return None
 
 

@@ -792,16 +792,20 @@ def draft(cfg, log=print, today: date | None = None, items: list[dict] | None = 
     if items is None:
         items = collect(cfg, log)
     chosen, report = choose(items, firms, opts)
-    log(f"  {report}")
     if not chosen:
+        from .notes import skipped
+        reason = report[len("investor map skipped:"):].strip() if report.startswith("investor map skipped:") else report
+        skipped(f"investor map: {reason}", log)
         return None
+    log(f"  {report}")
     ep, review = build_episode(chosen, today)
     guard_public(cfg.get("posting") or {}, ep, caption_for(ep), youtube_text(ep))
     path = write.draft_paths(cfg, ep["id"])[0]
     if path.exists():
         old = write.load_draft(cfg, ep["id"])
         if old["review"].get("status") in ("approved", "posted"):
-            log(f"  investor map: {ep['id']} is already {old['review']['status']}")
+            from .notes import skipped
+            skipped(f"investor map: {ep['id']} is already {old['review']['status']}", log)
             return None
     write.save_draft(cfg, ep, review)
     log(f"script {ep['sector']['name']}:")

@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 from .fetch import article_text, corroborate, load_inbox, mark
 from .geocode import Geocoder
+from .notes import skipped
 
 STYLE = """You write scripts for Capital Map, a faceless short-video account (TikTok, Reels, Shorts) that explains one
 venture deal per video with an animated map and one narrator voice. Audience: founders, operators, VC-curious people.
@@ -298,8 +299,8 @@ def write_one(cfg, item: dict, log=print) -> dict | None:
     extra = corroborate(cfg, item, item.get("company", ""), investor=item.get("lead_investor", ""), log=log)
     full = [t for t in [text] if len(t or "") >= MIN_TEXT] + [e["text"] for e in extra]
     if not full:
-        log(f"  {item['title'][:60]}: skipped (no open source with a full article: {len(text or '')} chars from "
-            f"{item['source']}, {len(extra)} others)")
+        skipped(f"{item['title'][:60]}: no open source with a full article: {len(text or '')} chars from "
+                f"{item['source']}, {len(extra)} others", log)
         return None
     others = "".join(f"\n\nALSO REPORTED BY {e['source']} ({e['url']}):\n{e['text']}" for e in extra)
     from .fetch import company_site
@@ -328,11 +329,11 @@ def write_one(cfg, item: dict, log=print) -> dict | None:
             output_format=Draft,
         )
         if msg.stop_reason == "refusal" or not msg.parsed_output:
-            log(f"  {item['title'][:60]}: writer declined")
+            skipped(f"{item['title'][:60]}: writer declined", log)
             return None
         d = msg.parsed_output
         if not d.usable:
-            log(f"  {item['title'][:60]}: skipped ({d.skip_reason})")
+            skipped(f"{item['title'][:60]}: {d.skip_reason}", log)
             return None
         bad = meta_lines(d)
         if not bad:
@@ -350,7 +351,7 @@ def write_one(cfg, item: dict, log=print) -> dict | None:
                 + " | ".join(bad) + ". Rewrite the episode without them. Drop missing facts silently; if what is left "
                 "is too thin for 180 words of substance, set usable to false.")},
         ]
-    log(f"  {item['title'][:60]}: skipped (narration still had meta lines after a rewrite)")
+    skipped(f"{item['title'][:60]}: narration still had meta lines after a rewrite", log)
     return None
 
 
@@ -389,7 +390,7 @@ def assemble(cfg, item: dict, d: Draft, log=print, extra: dict | None = None) ->
         if inv.city_from_knowledge:
             problems.append(f"{inv.name} HQ ({inv.city.name}) is from the model's knowledge, not the article")
     if not company_city:
-        log(f"  {d.company_name}: no map location, skipped")
+        skipped(f"{d.company_name}: no map location", log)
         return None
     scenes = [s.model_dump() for s in d.scenes if s.kind != "chart" or len(d.chart_points) >= 3]
     today = datetime.now()
@@ -497,7 +498,7 @@ def draft_day(cfg, log=print) -> list[dict]:
             log(f"  writing: {item['title'][:80]}")
             ep = write_one(cfg, item, log)
             if ep and ep["company"]["name"].strip().lower() in covered(cfg):
-                log(f"  skipped: {ep['company']['name']} was already covered")
+                skipped(f"{ep['company']['name']} was already covered", log)
                 draft_paths(cfg, ep["id"])[0].unlink(missing_ok=True)
                 draft_paths(cfg, ep["id"])[1].unlink(missing_ok=True)
                 ep = None

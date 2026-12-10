@@ -72,7 +72,8 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: |
-          python -m capmap daily
+          set -o pipefail
+          python -m capmap daily 2>&1 | tee "$RUNNER_TEMP/daily.log"
           python -m capmap digest --out "$RUNNER_TEMP/digest.md" > /dev/null
       - run: ci/data.sh save "drafts $(date -u +%F)"
       - name: Open the review issue
@@ -85,4 +86,9 @@ jobs:
           old=$(gh issue list --state open --search "in:title \"$T\"" --json number --jq '.[].number')
           # Assigned to the owner so it shows under "Assigned to me" in the GitHub app (bot issues don't show as "Created by me").
           url=$(gh issue create --title "$T" --label capmap --assignee "${{ github.repository_owner }}" --body-file "$RUNNER_TEMP/digest.md")
+          num=${url##*/}
+          if grep -q "skipped:" "$RUNNER_TEMP/daily.log"; then
+            grep -oE "skipped:.*" "$RUNNER_TEMP/daily.log" > "$RUNNER_TEMP/skips.md"
+            gh issue comment "$num" --body-file "$RUNNER_TEMP/skips.md"
+          fi
           for n in $old; do gh issue close "$n" --comment "Replaced by $url (the drafts are renumbered there)."; done
