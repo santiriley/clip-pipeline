@@ -1,6 +1,7 @@
 """Narration with word timings, one ElevenLabs call per scene."""
 import base64
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -36,6 +37,25 @@ def duration(path: Path) -> float:
         return float(out.stdout.strip())
     except ValueError:
         return 0.0
+
+
+# How names should sound, as plain words the voice can't misread (it reads "Y Combinator" as "I Combinator").
+# Each spoken form has the same number of words as the written one, so captions keep the written spelling.
+SAY = [(re.compile(r"\bY Combinator\b"), "Why Combinator")]
+
+
+def spoken(text: str) -> str:
+    for pat, say in SAY:
+        text = pat.sub(say, text)
+    return text
+
+
+def written_words(words: list[dict], text: str) -> list[dict]:
+    """Put the script's own spelling back on the timed words (the alignment spells what the voice was given)."""
+    toks = text.split()
+    if len(toks) != len(words):
+        return words
+    return [{**w, "text": t} for w, t in zip(words, toks)]
 
 
 BREATH_GAP = 0.12  # a pause between words longer than this is where ElevenLabs puts its audible in-breaths
@@ -79,13 +99,13 @@ def narrate(cfg, ep: dict, log=print) -> dict:
         raise SystemExit("Set ELEVENLABS_API_KEY in .env and voice.voice_id in config.yaml first.")
     public = Path(cfg["render"]["video_dir"]) / "public" / "episodes" / ep["id"]
     public.mkdir(parents=True, exist_ok=True)
-    narrations = [s["narration"] for s in ep["scenes"]]
+    narrations = [spoken(s["narration"]) for s in ep["scenes"]]
     for i, s in enumerate(ep["scenes"]):
         r = requests.post(
             API.format(voice=v["voice_id"]),
             headers={"xi-api-key": key, "Content-Type": "application/json"},
             json={
-                "text": s["narration"],
+                "text": narrations[i],
                 "model_id": v.get("model_id", "eleven_multilingual_v2"),
                 # 1.0 is ElevenLabs' default pace; Santi found it slow. Range 0.7-1.2.
                 # Higher stability reads steadier, with fewer gasps and breaths (0.5 let them through).
@@ -102,6 +122,8 @@ def narrate(cfg, ep: dict, log=print) -> dict:
         f = public / f"{i}.mp3"
         f.write_bytes(base64.b64decode(data["audio_base64"]))
         words = words_from_alignment(data.get("alignment") or {"characters": [], "character_start_times_seconds": [], "character_end_times_seconds": []})
+        if narrations[i] != s["narration"]:
+            words = written_words(words, s["narration"])
         breaths = quiet_breaths(f, words) if v.get("quiet_breaths", True) else 0
         s["audio"] = f"episodes/{ep['id']}/{i}.mp3"
         file_len = duration(f)
