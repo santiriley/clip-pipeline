@@ -58,7 +58,8 @@ def written_words(words: list[dict], text: str) -> list[dict]:
     return [{**w, "text": t} for w, t in zip(words, toks)]
 
 
-BREATH_GAP = 0.08  # a pause between words longer than this is where ElevenLabs puts its audible in-breaths
+BREATH_GAP = 0.12  # only real pauses. Shorter gaps are consonants; ducking them chops the line.
+BREATH_GAIN = 0.35  # quieter than speech. 0.04 muted the pause into a hole, so the next word gasped.
 LEAD_KEEP = 0.02  # seconds of audio kept before the first word. 0.08 left the inhale in.
 
 
@@ -86,7 +87,22 @@ def breath_spans(words: list[dict]) -> list[tuple[float, float]]:
     return [(x, y) for x, y in spans if y - x > 0.04]
 
 
-def quiet_breaths(path: Path, words: list[dict], gain: float = 0.04) -> int:
+def breath_volume_expr(spans: list[tuple[float, float]], gain: float = BREATH_GAIN, fade: float = 0.04) -> str:
+    """ffmpeg volume expression. Each ducked region fades down and back up instead of a hard mute."""
+    depth = 1 - gain
+    parts = []
+    for a, b in spans:
+        down = f"min(1\\,max(0\\,(t-{a:.3f})/{fade:.3f}))"
+        if b >= 100:
+            parts.append(down)
+        else:
+            up = f"min(1\\,max(0\\,({b:.3f}-t)/{fade:.3f}))"
+            parts.append(f"{down}*{up}")
+    inner = parts[0] if len(parts) == 1 else "max(" + "\\,".join(parts) + ")"
+    return f"1-{depth:.3f}*({inner})"
+
+
+def quiet_breaths(path: Path, words: list[dict], gain: float = BREATH_GAIN) -> int:
     """Turn down the inhales (before the first word, between words, and after the last) to near silence.
     Returns how many pauses were treated; leaves the file alone if ffmpeg isn't there or fails."""
     spans = breath_spans(words)
@@ -99,7 +115,7 @@ def quiet_breaths(path: Path, words: list[dict], gain: float = 0.04) -> int:
         ff = shutil.which("ffmpeg")
     if not ff:
         return 0
-    chain = ",".join(f"volume={gain}:enable='between(t,{x:.3f},{y:.3f})'" for x, y in spans)
+    chain = "volume=volume='" + breath_volume_expr(spans, gain) + "'"
     tmp = path.with_suffix(".q.mp3")
     try:
         subprocess.run([ff, "-loglevel", "error", "-y", "-i", str(path), "-af", chain, "-c:a", "libmp3lame",

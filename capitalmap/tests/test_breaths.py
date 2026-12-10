@@ -1,5 +1,5 @@
 """Where the roundup inhales sit, and that we duck and trim them. No ElevenLabs, no ffmpeg."""
-from capmap.tts import LEAD_KEEP, breath_spans, lead_in
+from capmap.tts import BREATH_GAIN, LEAD_KEEP, breath_spans, breath_volume_expr, lead_in
 
 
 def words(*pairs):
@@ -25,5 +25,15 @@ def test_breath_spans_cover_the_clip_edge_and_a_between_word_gasp():
 
 def test_ordinary_gap_under_the_threshold_is_left_alone():
     spans = breath_spans(words((0.0, 0.30), (0.35, 0.60)))
-    # first word starts at 0, so no leading span; 50ms gap is below 0.08
+    # first word starts at 0, so no leading span; 50ms is a consonant, not a breath
     assert spans == [(0.64, 9999)]
+    # 100ms is still under the 120ms bar. Ducking it is what made the cuts gasp.
+    assert breath_spans(words((0.20, 0.40), (0.50, 0.70)))[0][0] == 0.0
+    assert len(breath_spans(words((0.20, 0.40), (0.50, 0.70)))) == 2
+
+
+def test_duck_fades_instead_of_muting_the_pause():
+    expr = breath_volume_expr([(0.50, 0.80), (1.20, 9999)])
+    assert f"1-{1 - BREATH_GAIN:.3f}*" in expr
+    assert "\\," in expr  # ffmpeg volume expressions escape commas
+    assert BREATH_GAIN >= 0.3  # 0.04 turned the pause into a hole
