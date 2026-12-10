@@ -11,11 +11,11 @@ export const SERIF = "'Source Serif 4', Georgia, serif";
 export const MONO = "'JetBrains Mono', monospace";
 
 export const C = {
-  bg0: "#07111F",
-  bg1: "#0C1B30",
-  land: "#16304F",
-  landEdge: "#2A4C74",
-  ocean: "#0A1729",
+  bg0: "#0E3A62",
+  bg1: "#14507A",
+  land: "#2E6B3A",
+  landEdge: "#3E8A48",
+  ocean: "#1A6EA8",
   grid: "rgba(120,160,210,0.10)",
   text: "#F2F6FB",
   muted: "#8FA6C2",

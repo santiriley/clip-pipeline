@@ -389,6 +389,7 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
                 beats.append({"kind": fallback, "from": a, "to": z})
                 used_last.append(-1)
                 continue
+            choice.sort(key=lambda i: 0 if cands[i].get("video") else 1)
             img = choice[0]
             pool = pool[1:] + pool[:1] if pool and pool[0] == img else pool
             used_last.append(img)

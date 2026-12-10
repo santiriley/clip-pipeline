@@ -2,22 +2,65 @@ import React from "react";
 import { Audio, Easing, Freeze, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Captions } from "./Captions";
 import { Frame } from "./Frame";
+import { Music } from "./Music";
 import { Globe } from "./Globe";
-import { fitCamera, lerpLonLat, ll } from "./geo";
+import { coverR, fitCamera, lerpLonLat, ll } from "./geo";
+import { hasMedia } from "./media";
 import { Broll } from "./scenes/Broll";
 import { Chart, Deal, Hook, Take } from "./scenes/Overlays";
 import { FPS } from "./theme";
+import { edgeVolume } from "./seam";
 import { hookCardAt, layout, sceneWords } from "./timing";
-import { Episode, SceneKind, Word } from "./types";
+import { City, Episode, Landing, SceneKind, VisualBeat, Word } from "./types";
 
 const OVERLAY: Record<SceneKind, React.FC<{ ep: Episode; words: Word[] }> | null> = { hook: Hook, map: null, deal: Deal, chart: Chart, take: Take };
+
+const cityNamed = (ep: Episode, text: string): City => {
+  const n = text.toLowerCase();
+  const home = ep.company.city.name.toLowerCase().split(",")[0];
+  if (home && n.includes(home.slice(0, Math.min(5, home.length)))) return ep.company.city;
+  for (const inv of ep.investors) {
+    const place = inv.city.name.toLowerCase().split(",")[0];
+    if (n.includes(inv.name.toLowerCase().slice(0, 4)) || (place && n.includes(place))) return inv.city;
+  }
+  return ep.company.city;
+};
+
+/** One map event every few seconds, from the writer's list or from the word timings already on the episode. */
+const visualBeats = (ep: Episode, timed: { scene: { words?: Word[] }; from: number }[]): VisualBeat[] => {
+  if (ep.visuals?.length) {
+    return ep.visuals.map((v) => ({ ...v, city: v.city || cityNamed(ep, v.place || v.text) }));
+  }
+  const words: { text: string; at: number }[] = [];
+  for (const row of timed) for (const w of row.scene.words || []) words.push({ text: w.text, at: row.from / FPS + w.start });
+  const out: VisualBeat[] = [];
+  let next = 0.5;
+  const cycle: VisualBeat["kind"][] = ["callout", "fill", "tag", "count"];
+  for (const w of words) {
+    if (w.at + 0.05 < next) continue;
+    const numeric = /[$€£]|\d|million|billion/i.test(w.text);
+    const kind = numeric ? "count" : cycle[out.length % cycle.length];
+    const city = cityNamed(ep, w.text);
+    const parsed = parseFloat(w.text.replace(/[^0-9.]/g, ""));
+    out.push({
+      at: w.at,
+      kind,
+      text: w.text.replace(/[.,;:]+$/, ""),
+      place: city.name,
+      city,
+      value: kind === "count" ? (Number.isFinite(parsed) && parsed > 0 ? parsed : ep.deal.amountValue) : undefined,
+    });
+    next = w.at + 2.6;
+  }
+  return out;
+};
 
 const ease = Easing.inOut(Easing.cubic);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 // The first frames are the grid cover on Instagram/TikTok: show the hook once the headline card is in (frozen,
 // silent), so the profile grid shows the headline instead of a bare map. 2 frames = 1/15 s, invisible in playback.
-const COVER_FRAMES = 2;
+const COVER_FRAMES = 0;
 const COVER_AT = Math.round(1.8 * FPS);
 
 export const CapitalMap: React.FC<Episode> = (ep) => {
@@ -78,6 +121,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
     R = Math.exp(interpolate(back, [0, 1], [Math.log(R1), Math.log(R2)]));
     center = lerpLonLat(home, fit.center, back);
     cy = interpolate(back, [0, 1], [960, hookCy]);
+    labels = interpolate(f, [3 * FPS, 3 * FPS + 10], [0, 1], clamp);
   } else if (kind === "map") {
     const z = interpolate(local, [0, 0.3], [0, 1], { ...clamp, easing: ease });
     R = Math.exp(interpolate(z, [0, 1], [Math.log(hookR * 1.06), Math.log(fit.R)]));
@@ -100,7 +144,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   } else if (kind === "take") {
     const z = interpolate(local, [0, 0.6], [0, 1], { ...clamp, easing: ease });
     center = lerpLonLat(fit.center, [home[0] - 20, home[1] * 0.6], z);
-    R = Math.exp(interpolate(z, [0, 1], [Math.log(fit.R), Math.log(470)]));
+    R = Math.exp(interpolate(z, [0, 1], [Math.log(Math.max(fit.R, coverR(780))), Math.log(coverR(780))]));
     dim = 0.6;
     labels = 0;
   }
@@ -113,8 +157,8 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
     let a: number | null = null;
     const shots = cur.scene.shots;
     shots.forEach((b, k) => {
-      if (b.kind === "image" && a === null) a = b.from;
-      const endRun = b.kind === "image" && (k === shots.length - 1 || shots[k + 1].kind !== "image");
+      if (b.kind === "image" && hasMedia(b) && a === null) a = b.from;
+      const endRun = b.kind === "image" && hasMedia(b) && (k === shots.length - 1 || !hasMedia(shots[k + 1]));
       if (endRun && a !== null) {
         const z = k === shots.length - 1 ? cur.frames / FPS : b.to;
         box = Math.max(box, Math.min(1, Math.max(0, Math.min((t - a) * FPS / 9, (z - t) * FPS / 9))));
@@ -126,7 +170,18 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
     R = R * (1 + 0.25 * e);
     dim = dim * (1 - e) + 0.15 * e;
     labels = Math.max(labels, e);
+    const imageShots = cur.scene.shots.filter((b) => b.kind === "image" && hasMedia(b));
+    const active = imageShots.findIndex((b) => t >= b.from && t < b.to);
+    if (active >= 0) {
+      const u = interpolate((t - imageShots[active].from) * FPS, [0, 14], [0, 1], { ...clamp, easing: ease });
+      const dir = active % 2 === 0 ? 1 : -1;
+      center = lerpLonLat(center, [center[0] + dir * 7, center[1] - dir * 3], u);
+    }
   }
+
+  // A slow drift so the satellite never sits still for more than a couple of seconds.
+  center = [center[0] + Math.sin(frame / 22) * 0.7, center[1] + Math.cos(frame / 29) * 0.35];
+  R = Math.max(R, coverR(cy)) * (1.03 + 0.02 * Math.sin(frame / 17));
 
   // Red caption keywords: the company, its investors, their cities, the round.
   const keywords = [ep.company.name, ...pins.map((i) => i.name), ep.company.city.name, ...pins.map((i) => i.city.name), ep.deal.round]
@@ -143,9 +198,18 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
     return interpolate(frame, [s, s + 0.9 * FPS], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   });
 
+  const landings: Landing[] = ep.landings?.length
+    ? ep.landings
+    : [
+        { text: ep.company.name, place: ep.company.city.name, city: ep.company.city, at: 3.2 },
+        ...pins.map((p, i) => ({ text: p.name, place: p.city.name, city: p.city, at: 3.2 + (i + 1) * 4 })),
+        { text: `${ep.deal.amount} ${ep.deal.round}`.trim(), place: ep.company.city.name, city: ep.company.city, at: 3.2 + (pins.length + 1) * 4 },
+      ];
+
   return (
     <Frame ep={ep}>
-      <Globe center={center} R={R} cy={cy} company={ep.company} investors={pins} arcs={arcs} chain={!!route} labels={labels} callout={callout} layoutCam={{ center: fit.center, R: hookR, cy: hookCy }} pulse={frame} dim={dim} />
+      <Music music={ep.music} />
+      <Globe center={center} R={R} cy={cy} company={ep.company} investors={pins} arcs={arcs} chain={!!route} labels={labels} callout={callout} layoutCam={{ center: fit.center, R: hookR, cy: hookCy }} pulse={frame} dim={dim} landings={landings} beats={visualBeats(ep, timed)} />
       {timed.map(({ scene, from, frames, index }) => {
         const O = OVERLAY[scene.kind];
         const last = index === timed.length - 1;
@@ -158,14 +222,14 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
                 const b1 = isLast ? (last ? total - from : frames) : Math.round(b.to * FPS);
                 return (
                   <Sequence key={k} from={b0} durationInFrames={Math.max(1, b1 - b0)} layout="none">
-                    {b.kind === "image" ? <Broll beat={b} index={k} prev={scene.shots![k - 1]} next={scene.shots![k + 1]} words={sceneWords(scene)} source={ep.source} headline={ep.headline} /> : b.kind === "card" && O ? <O ep={ep} words={sceneWords(scene)} /> : null}
+                    {b.kind === "image" && hasMedia(b) ? <Broll beat={b} index={k} prev={scene.shots![k - 1]} next={scene.shots![k + 1]} words={sceneWords(scene)} source={ep.source} headline={ep.headline} /> : b.kind === "card" && O ? <O ep={ep} words={sceneWords(scene)} /> : null}
                   </Sequence>
                 );
               })
             ) : (
               O && <O ep={ep} words={sceneWords(scene)} />
             )}
-            {scene.audio && !silent && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} />}
+            {scene.audio && !silent && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames, index > 0)} />}
             {!silent && <Captions words={sceneWords(scene)} keywords={keywords} />}
           </Sequence>
         );

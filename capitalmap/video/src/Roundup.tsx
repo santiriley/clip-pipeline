@@ -1,11 +1,15 @@
 import React from "react";
-import { AbsoluteFill, Audio, Easing, Freeze, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Captions } from "./Captions";
+import { Music } from "./Music";
 import { Globe } from "./Globe";
 import { fitCamera, lerpLonLat, ll } from "./geo";
+import { displayDate } from "./dates";
 import { C, FONT, FPS, MONO } from "./theme";
+import { edgeVolume } from "./seam";
 import { layout, sceneWords } from "./timing";
-import { Beat, City, Episode, Investor, Scene } from "./types";
+import { Beat, City, Episode, Investor, MusicBed, Scene } from "./types";
+import { hasMedia } from "./media";
 import { Media } from "./scenes/Broll";
 
 export type RoundupDeal = {
@@ -30,22 +34,14 @@ export type RoundupEp = {
   mode?: "daily" | "week" | "special";
   deals: RoundupDeal[];
   scenes: (Omit<Scene, "kind"> & { kind: "intro" | "deal" | "outro"; deal?: number })[];
+  music?: MusicBed;
 };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = Easing.inOut(Easing.cubic);
 const CY = 640;
 
-// Grid cover: the intro title once it's in, frozen and silent for the first 2 frames (see CapitalMap.tsx).
 export const Roundup: React.FC<RoundupEp> = (ep) => {
-  const frame = useCurrentFrame();
-  if (frame < 2) {
-    return (
-      <Freeze frame={Math.round(1.6 * FPS)}>
-        <Body ep={ep} silent />
-      </Freeze>
-    );
-  }
   return <Body ep={ep} />;
 };
 
@@ -79,7 +75,8 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
   const keywords = ep.deals.flatMap((d) => d.company.split(/\s+/)).filter((k) => k.length > 2);
 
   return (
-    <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 35%, #0A1424 0%, #03060B 70%)" }}>
+    <AbsoluteFill style={{ background: "transparent" }}>
+      <Music music={ep.music} />
       <Globe
         center={center}
         R={R}
@@ -106,7 +103,7 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
               </Sequence>
             ))}
             {s.kind === "outro" && <Outro ep={ep} />}
-            {s.audio && !silent && <Audio src={staticFile(s.audio)} trimBefore={Math.round((s.audioOffsetSec ?? 0) * FPS)} />}
+            {s.audio && !silent && <Audio src={staticFile(s.audio)} trimBefore={Math.round((s.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames, index > 0)} />}
             {!silent && <Captions words={sceneWords(sc)} keywords={keywords} />}
           </Sequence>
         );
@@ -168,7 +165,7 @@ const Title: React.FC<{ title: string }> = ({ title }) => {
 const Footage: React.FC<{ beat: Beat; index: number; prev?: Beat; last: boolean }> = ({ beat, index, prev, last }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  if (!beat.image) return null;
+  if (!hasMedia(beat)) return null;
   const first = !prev;
   const enter = first ? spring({ frame: f - 3, fps, config: { damping: 15, stiffness: 170 } }) : 1;
   const leave = last ? interpolate(f, [durationInFrames - 6, durationInFrames], [1, 0], clamp) : 1;
@@ -204,7 +201,7 @@ const Intro: React.FC<{ ep: RoundupEp }> = ({ ep }) => {
     <div style={{ position: "absolute", left: 70, right: 70, top: 1130, fontFamily: FONT, color: C.text, opacity: s, transform: `translateY(${(1 - s) * 50}px)` }}>
       <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 32, letterSpacing: 5, color: C.money }}>{ep.mode === "week" ? "THIS WEEK" : ep.mode === "special" ? "THE ROUNDS BEHIND IT" : "TODAY"}</div>
       <div style={{ marginTop: 18, fontWeight: 900, fontSize: 96, lineHeight: 1, letterSpacing: -2 }}>{ep.deals.length} rounds. {total(ep)}.</div>
-      <div style={{ marginTop: 22, fontFamily: MONO, fontSize: 30, color: C.muted, letterSpacing: 2 }}>{ep.date.toUpperCase()} · US + EUROPE</div>
+      <div style={{ marginTop: 22, fontFamily: MONO, fontSize: 30, color: C.muted, letterSpacing: 2 }}>{displayDate(ep.date)} · US + EUROPE</div>
     </div>
   );
 };

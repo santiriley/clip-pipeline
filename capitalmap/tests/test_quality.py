@@ -1,0 +1,55 @@
+"""How/Why script shape and the post copy that goes with it. No network, no paid APIs."""
+from capmap.captions import post_title, side_prompt, topic_hashtags
+from capmap.write import STYLE
+
+
+DEAL = {
+    "company": {"name": "White Circle", "what": "security for AI agents", "city": {"name": "Paris"}},
+    "kicker": "SEED · AI SECURITY",
+    "deal": {"amount": "$60M", "round": "Seed"},
+    "investors": [{"name": "OpenAI", "lead": True}],
+    "format": "deal",
+}
+
+
+def test_the_writer_schema_asks_for_a_visual_every_few_seconds():
+    from capmap.write import Draft
+    desc = Draft.model_fields["visuals"].description or ""
+    assert "2 to 4" in desc
+    assert "callout" in desc
+
+
+def test_the_prompt_asks_for_a_puzzle_a_rehook_and_a_loop():
+    assert "How or Why" in STYLE
+    assert "75%" in STYLE
+    assert "No end card" in STYLE
+    assert "replay" in STYLE
+    # The voiceover does not end on a bolted-on yes/no. That prompt is for the post.
+    assert "yes/no bolted" in STYLE
+
+
+def test_post_title_is_a_how_or_why_with_the_template_mark():
+    title = post_title(DEAL)
+    assert title.startswith("Why did OpenAI back White Circle")
+    assert title.endswith("… 🤯")
+    assert "$299" not in title
+
+
+def test_topic_hashtags_are_specific_and_not_the_generic_set():
+    tags = topic_hashtags(DEAL)
+    assert 4 <= len(tags) <= 5
+    low = {t.lower() for t in tags}
+    assert "#whitecircle" in low
+    assert "#openai" in low
+    assert "#startups" not in low
+    assert "#funding" not in low
+    assert "#tech" not in low
+    assert "#venturecapital" not in low
+
+
+def test_side_prompt_picks_two_sides_and_names_no_price():
+    assert side_prompt(DEAL) == "Team OpenAI or Team White Circle?"
+    bare = side_prompt({"company": {"name": "Baseten"}, "investors": []})
+    assert bare == "Team Baseten or the rest of the field?"
+    assert "$" not in side_prompt(DEAL)
+    assert "$" not in bare

@@ -27,6 +27,7 @@ fact, leave it out. Never guess a valuation. "Reportedly" when the source says r
 Structure, 130 to 150 words of narration in total. The narrator reads about 2.8 words a second, and the video must
 land between 45 and 55 seconds. Our own Reels data: viewers who get past the first seconds mostly stay to the end,
 so every word must earn its place, and the first three seconds decide whether anyone hears the rest.
+Frame the opening as a How or Why puzzle the source itself can answer. Only sourced facts. Not a tease and not a verdict.
 1. hook: the first sentence lands inside two seconds and uses only facts the source states. Shape A: a name that
    appears in the source, plus the number the source states ("Baseten raised three billion dollars."). Shape B:
    "X didn't [the obvious reason], they [the real reason]" ONLY when the source states both halves. If the article
@@ -68,10 +69,13 @@ so every word must earn its place, and the first three seconds decide whether an
    An opinion, clearly marked as one by its tone. Take a clear side on the market or thesis
    (e.g. "inference is the new land grab", "climate hardware is back"), no hedging both ways. Never judge whether this
    company, round or price is a good or bad investment: no buy/sell, overvalued/undervalued or "smart bet" verdicts.
-   On the control variant, end with a yes/no question about the trend that anyone can answer in one word ("Would you
-   trust an AI to police another AI?"), not an open essay question ("Where does the value land?"). The story-shape
-   variant ends on a payoff line that answers the opening instead, and that line is not a yes/no. Either way the
-   closing line goes in `question`.
+   Around 75% of the narration, one sentence re-opens that How or Why puzzle in new words (a re-hook), still using
+   only facts from the source, and then the take answers it. The last spoken line echoes the opening line, so a
+   replay feels like one loop. No end card and no sign-off slate. Fill `visuals` with one map event every 2 to 4
+   seconds (a country fill, a dashed callout, a counting number, or a price tag), using only sourced places and
+   numbers. That last line goes in `question`. It is not a
+   yes/no bolted on at the end, and it does not judge the investment. A pick-a-side question belongs in the post, not
+   in the voiceover.
    Stances are opinion only: every fact in every scene still comes from the source text.
 
 Sound like a person who knows this market, never like a model reading a document:
@@ -127,6 +131,13 @@ class SceneOut(BaseModel):
     narration: str
 
 
+class VisualBeatOut(BaseModel):
+    at_seconds: float = Field(description="Seconds from the start of the video. Space events 2 to 4 seconds apart.")
+    kind: Literal["fill", "callout", "count", "tag"] = Field(description="fill: raise the home country in its flag colour. callout: a dashed circle on a place. count: a number that counts up. tag: a price-tag prop.")
+    text: str = Field(description="The label, a sourced place or number only")
+    place: str = Field(default="", description="City name when the event sits on the map, else empty")
+
+
 class Draft(BaseModel):
     usable: bool = Field(description="False if the text is not about a specific funding round or lacks the amount")
     skip_reason: str
@@ -153,14 +164,15 @@ class Draft(BaseModel):
     chart_points: list[ChartPointOut]
     chart_footnote: str
     take: str = Field(description="On-screen version of the take, under 90 characters, without the question")
-    question: str = Field(description="The closing line, under 90 characters. Control: a yes/no about the trend. "
-                          "Story-shape and origin: the payoff that answers the opening. Never a buy/sell verdict.")
+    question: str = Field(description="The last spoken line, under 90 characters. It echoes the opening so a replay "
+                          "loops. No end card. Not a yes/no and not a buy/sell verdict.")
     first_comment: str = Field(description="A first comment the account can post under the video: one share line, under 150 "
                                "characters, e.g. 'Send this to a founder who is raising.' No yes/no bait. No price.")
     route: list[CityRef] = Field(default_factory=list, description="Origin episodes only: earlier stops on the founder's "
                                  "route, in order, cities named in the source. Empty for a deal video. Do not repeat the "
                                  "company's current city.")
     scenes: list[SceneOut]
+    visuals: list[VisualBeatOut] = Field(default_factory=list, description="A visual event every 2 to 4 seconds for the whole video: country fills, dashed callouts, counting numbers, price-tag props. Only places and numbers the source states. No end card.")
     facts_to_check: list[str] = Field(description="Anything a careful editor should verify before posting")
     company_x_handle: str = Field(default="", description="The company's own X (Twitter) handle, e.g. '@pangramlabs', "
                                   "ONLY if it appears verbatim in the source text (as @handle or an x.com/twitter.com "
@@ -476,6 +488,7 @@ def assemble(cfg, item: dict, d: Draft, log=print, extra: dict | None = None) ->
         "question": d.question.strip(),
         "source": {"name": item["source"], "url": item["url"]},
         "scenes": scenes,
+        "visuals": [v.model_dump() for v in d.visuals],
     }
     route = []
     for stop in d.route or []:

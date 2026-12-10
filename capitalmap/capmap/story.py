@@ -45,8 +45,10 @@ Narration is {min_words} to {max_words} words and the video must land between {m
 Open on one sourced sentence: a name the article actually uses, plus the number the article states. Use
 "X didn't [obvious], they [real]" only when the article states both halves. Then explain the cause in order: who,
 where, how much, what the company does, and the fact that makes the opening true. End on a payoff line that answers
-the opening with another sourced fact. That line is the take's last sentence and the `question` field. It is not a
-yes/no question and it does not say whether the round worked or was a good investment. hook_text is a sourced fact
+the opening with another sourced fact and echoes the opening line, so a replay feels like one loop. No end card.
+That line is the take's last sentence and the `question` field. It is not a
+yes/no question and it does not say whether the round worked or was a good investment. Around 75% of the narration,
+one sentence re-opens the How or Why puzzle in new words before that payoff. hook_text is a sourced fact
 in capitals, for example "$30B VALUATION. MONTHS AFTER ITS LAST ROUND." Keep each scene short so the picture cuts
 often. If the source is too thin for {min_words} words of real substance, set usable to false.
 """

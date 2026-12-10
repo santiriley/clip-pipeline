@@ -66,19 +66,132 @@ def written_words(words: list[dict], text: str) -> list[dict]:
     return [{**w, "text": t} for w, t in zip(words, toks)]
 
 
-BREATH_GAP = 0.12  # a pause between words longer than this is where ElevenLabs puts its audible in-breaths
+BREATH_GAP = 0.12  # only real pauses. Shorter gaps are consonants; ducking them chops the line.
+BREATH_GAIN = 0.35  # quieter than speech. 0.04 muted the pause into a hole, so the next word gasped.
+LEAD_KEEP = 0.02  # seconds of audio kept before the first word. 0.08 left the inhale in.
+PAUSE_CAP = 0.38  # a pause in the middle of a line is kept this long, not the full breath
+PAUSE_FADE = 0.04  # fade at each side of a cut so the join is not a click
 
 
-def quiet_breaths(path: Path, words: list[dict], gain: float = 0.04) -> int:
-    """Turn down the pauses between words (where the voice breathes in) to near silence, keeping every timing.
-    Returns how many pauses were treated; leaves the file alone if ffmpeg isn't there or fails."""
+def lead_in(words: list[dict]) -> float:
+    """How much to skip at the start of a clip. The inhale sits in the silence before the first word."""
+    if not words:
+        return 0.0
+    return round(max(0.0, words[0]["start"] - LEAD_KEEP), 3)
+
+
+def breath_spans(words: list[dict]) -> list[tuple[float, float]]:
+    """Regions to duck: the inhale before the first word, the gaps between words, and the tail after the last.
+
+    Each roundup scene is its own ElevenLabs call, so the inhale at the top of every clip is audible once
+    the scenes are stitched. Ducking it here is what the trim in lead_in() then cuts away.
+    """
     spans = []
+    if words and words[0]["start"] > 0.05:
+        spans.append((0.0, max(0.0, words[0]["start"] - 0.01)))
     for a, b in zip(words, words[1:]):
         if b["start"] - a["end"] > BREATH_GAP:
-            spans.append((a["end"] + 0.03, b["start"] - 0.02))
+            spans.append((a["end"] + 0.02, b["start"] - 0.015))
     if words:
-        spans.append((words[-1]["end"] + 0.05, 9999))
-    spans = [(x, y) for x, y in spans if y - x > 0.05]
+        spans.append((words[-1]["end"] + 0.04, 9999))
+    return [(x, y) for x, y in spans if y - x > 0.04]
+
+
+def breath_volume_expr(spans: list[tuple[float, float]], gain: float = BREATH_GAIN, fade: float = 0.04) -> str:
+    """ffmpeg volume expression. Each ducked region fades down and back up instead of a hard mute."""
+    depth = 1 - gain
+    parts = []
+    for a, b in spans:
+        down = f"min(1\\,max(0\\,(t-{a:.3f})/{fade:.3f}))"
+        if b >= 100:
+            parts.append(down)
+        else:
+            up = f"min(1\\,max(0\\,({b:.3f}-t)/{fade:.3f}))"
+            parts.append(f"{down}*{up}")
+    inner = parts[0] if len(parts) == 1 else "max(" + "\\,".join(parts) + ")"
+    return f"1-{depth:.3f}*({inner})"
+
+
+def excess_cuts(words: list[dict], cap: float = PAUSE_CAP) -> list[tuple[float, float]]:
+    """Middle of a line only: the slice of a long gap that is past the cap, in original seconds."""
+    cuts = []
+    for a, b in zip(words, words[1:]):
+        gap = b["start"] - a["end"]
+        if gap <= cap + 0.04:
+            continue
+        left = a["end"] + cap / 2
+        right = b["start"] - cap / 2
+        if right - left >= 0.05:
+            cuts.append((round(left, 3), round(right, 3)))
+    return cuts
+
+
+def shift_words_for_cuts(words: list[dict], cuts: list[tuple[float, float]]) -> list[dict]:
+    """Move each word back by the silence removed before it, so captions stay on the voice."""
+    def shift(t: float) -> float:
+        removed = 0.0
+        for a, b in cuts:
+            if t >= b:
+                removed += b - a
+            elif t > a:
+                return round(a - removed, 3)
+        return round(t - removed, 3)
+
+    return [{**w, "start": shift(w["start"]), "end": shift(w["end"])} for w in words]
+
+
+def tighten_pauses(path: Path, words: list[dict], cap: float = PAUSE_CAP) -> tuple[list[dict], int]:
+    """Cut mid-line pauses down to about 0.38s, with a short fade on each side of the splice.
+
+    Returns the words on the new timeline. The file is unchanged when there is nothing to cut
+    or ffmpeg is missing.
+    """
+    cuts = excess_cuts(words, cap)
+    if not cuts:
+        return words, 0
+    try:
+        import imageio_ffmpeg
+        ff = imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:  # noqa: BLE001
+        ff = shutil.which("ffmpeg")
+    if not ff:
+        return words, 0
+    file_len = duration(path) or (words[-1]["end"] + 0.5)
+    bounds = []
+    cursor = 0.0
+    for a, b in cuts:
+        bounds.append((cursor, a))
+        cursor = b
+    bounds.append((cursor, max(file_len, cursor + 0.05)))
+    parts, labels = [], []
+    for i, (a, b) in enumerate(bounds):
+        dur = max(0.05, b - a)
+        chain = f"atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS"
+        if i > 0:
+            chain += f",afade=t=in:st=0:d={PAUSE_FADE:.3f}"
+        if i < len(bounds) - 1:
+            chain += f",afade=t=out:st={max(0.0, dur - PAUSE_FADE):.3f}:d={PAUSE_FADE:.3f}"
+        parts.append(f"[0:a]{chain}[s{i}]")
+        labels.append(f"[s{i}]")
+    fc = ";".join(parts) + ";" + "".join(labels) + f"concat=n={len(labels)}:v=0:a=1[out]"
+    tmp = path.with_suffix(".tight" + path.suffix)
+    codec = ["-c:a", "libmp3lame", "-b:a", "192k"] if path.suffix == ".mp3" else ["-c:a", "pcm_s16le"]
+    try:
+        subprocess.run(
+            [ff, "-loglevel", "error", "-y", "-i", str(path), "-filter_complex", fc, "-map", "[out]", *codec, str(tmp)],
+            check=True, timeout=120, capture_output=True,
+        )
+        tmp.replace(path)
+    except Exception:  # noqa: BLE001
+        tmp.unlink(missing_ok=True)
+        return words, 0
+    return shift_words_for_cuts(words, cuts), len(cuts)
+
+
+def quiet_breaths(path: Path, words: list[dict], gain: float = BREATH_GAIN) -> int:
+    """Turn down the inhales (before the first word, between words, and after the last) to near silence.
+    Returns how many pauses were treated; leaves the file alone if ffmpeg isn't there or fails."""
+    spans = breath_spans(words)
     if not spans:
         return 0
     try:
@@ -88,7 +201,7 @@ def quiet_breaths(path: Path, words: list[dict], gain: float = 0.04) -> int:
         ff = shutil.which("ffmpeg")
     if not ff:
         return 0
-    chain = ",".join(f"volume={gain}:enable='between(t,{x:.3f},{y:.3f})'" for x, y in spans)
+    chain = "volume=volume='" + breath_volume_expr(spans, gain) + "'"
     tmp = path.with_suffix(".q.mp3")
     try:
         subprocess.run([ff, "-loglevel", "error", "-y", "-i", str(path), "-af", chain, "-c:a", "libmp3lame",
@@ -178,6 +291,27 @@ def cached_speech(client, folder: Path, voice_id: str, body: dict) -> tuple[byte
     return audio, alignment, False
 
 
+def split_alignment(words: list[dict], scene_texts: list[str]) -> list[list[dict]]:
+    """Give each scene the alignment words for its own text, timed from zero.
+
+    One ElevenLabs call returns words for the whole script. Scenes are split by
+    walking that list in order, one token per narration word. A scene with no
+    remaining words gets an empty list. Times are shifted so each scene starts at 0.
+    """
+    idx = 0
+    out = []
+    for text in scene_texts:
+        n = len((text or "").split())
+        chunk = words[idx:idx + n]
+        idx += n
+        if not chunk:
+            out.append([])
+            continue
+        origin = chunk[0]["start"]
+        out.append([{**w, "start": round(w["start"] - origin, 3), "end": round(w["end"] - origin, 3)} for w in chunk])
+    return out
+
+
 def voice_speed(cfg, ep: dict | None = None) -> float:
     """Control pace is voice.speed. A story-shape episode uses its own speed when config sets one."""
     from .story import voice_speed as _speed
@@ -201,6 +335,11 @@ def narrate(cfg, ep: dict, log=print, client=None) -> dict:
     settings = {**settings, "speed": voice_speed(cfg, ep)}
     model_id = v.get("model_id", "eleven_multilingual_v2")
     narrations = [spoken(s["narration"]) for s in ep["scenes"]]
+    # single_take is off by default. One call costs about the same characters as the
+    # scenes do today (ElevenLabs bills the text, not the number of requests) and uses
+    # 1 request instead of one per scene: about 4-5 for a deal, about 10 for a roundup.
+    if v.get("single_take"):
+        return _narrate_single(cfg, ep, v, narrations, log)
     for i, s in enumerate(ep["scenes"]):
         body = speech_body(
             narrations[i], model_id, settings,
@@ -214,11 +353,13 @@ def narrate(cfg, ep: dict, log=print, client=None) -> dict:
         if narrations[i] != s["narration"]:
             words = written_words(words, s["narration"])
         breaths = quiet_breaths(f, words) if v.get("quiet_breaths", True) else 0
+        if words:
+            words, _ = tighten_pauses(f, words)
         s["audio"] = f"episodes/{ep['id']}/{i}.mp3"
         file_len = duration(f)
         if words:
             # Cut the silence ElevenLabs leaves before the first and after the last word.
-            lead = max(0.0, words[0]["start"] - 0.08)
+            lead = lead_in(words)
             s["audioOffsetSec"] = round(lead, 3)
             s["words"] = [{**w, "start": w["start"] - lead, "end": w["end"] - lead} for w in words]
             s["durationSec"] = round(words[-1]["end"] - lead + 0.15, 3)
@@ -228,4 +369,69 @@ def narrate(cfg, ep: dict, log=print, client=None) -> dict:
             s["durationSec"] = file_len
         n = len(s["narration"].split())
         log(f"  scene {i} ({s['kind']}): {s['durationSec']:.1f}s spoken ({n / max(s['durationSec'], 0.1):.1f} words/s; file {file_len:.1f}s; {breaths} pauses quieted){' [tts cache]' if hit else ''}")
+    return ep
+
+
+def _stamp(s: dict, f: Path, words: list[dict], quiet: bool, log) -> None:
+    breaths = quiet_breaths(f, words) if quiet else 0
+    if words:
+        words, _ = tighten_pauses(f, words)
+    file_len = duration(f)
+    if words:
+        lead = lead_in(words)
+        s["audioOffsetSec"] = round(lead, 3)
+        s["words"] = [{**w, "start": w["start"] - lead, "end": w["end"] - lead} for w in words]
+        s["durationSec"] = round(words[-1]["end"] - lead + 0.15, 3)
+    else:
+        s["audioOffsetSec"] = 0
+        s["words"] = []
+        s["durationSec"] = file_len
+    n = len(s["narration"].split())
+    log(f"  scene {s['kind']}: {s['durationSec']:.1f}s spoken ({n / max(s['durationSec'], 0.1):.1f} words/s; file {file_len:.1f}s; {breaths} pauses quieted)")
+
+
+def _narrate_single(cfg, ep: dict, v: dict, narrations: list[str], log) -> dict:
+    """One ElevenLabs request for the whole episode, then one file per scene."""
+    key = os.getenv("ELEVENLABS_API_KEY", "")
+    public = Path(cfg["render"]["video_dir"]) / "public" / "episodes" / ep["id"]
+    r = requests.post(
+        API.format(voice=v["voice_id"]),
+        headers={"xi-api-key": key, "Content-Type": "application/json"},
+        json={
+            "text": " ".join(narrations),
+            "model_id": v.get("model_id", "eleven_multilingual_v2"),
+            "voice_settings": {"stability": float(v.get("stability", 0.65)), "similarity_boost": 0.75, "speed": voice_speed(cfg, ep)},
+        },
+        timeout=180,
+    )
+    if r.status_code >= 400:
+        raise SystemExit(f"ElevenLabs {r.status_code}: {r.text[:300]}")
+    data = r.json()
+    whole = public / "take.mp3"
+    whole.write_bytes(base64.b64decode(data["audio_base64"]))
+    words = words_from_alignment(data.get("alignment") or {"characters": [], "character_start_times_seconds": [], "character_end_times_seconds": []})
+    idx = 0
+    ranges = []
+    for text in narrations:
+        n = len(text.split())
+        chunk = words[idx:idx + n]
+        idx += n
+        if chunk:
+            ranges.append((max(0.0, chunk[0]["start"] - 0.02), chunk[-1]["end"] + 0.08))
+        else:
+            ranges.append(None)
+    scenes = split_alignment(words, narrations)
+    for i, s in enumerate(ep["scenes"]):
+        f = public / f"{i}.mp3"
+        if ranges[i] is None:
+            f.write_bytes(b"")
+            _stamp(s, f, [], False, log)
+        else:
+            a, b = ranges[i]
+            subprocess.run(
+                ["ffmpeg", "-y", "-loglevel", "error", "-i", str(whole), "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-c:a", "libmp3lame", "-q:a", "4", str(f)],
+                check=True,
+            )
+            _stamp(s, f, scenes[i], bool(v.get("quiet_breaths", True)), log)
+        s["audio"] = f"episodes/{ep['id']}/{i}.mp3"
     return ep

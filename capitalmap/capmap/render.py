@@ -26,7 +26,48 @@ def _run(cfg, vd: Path, cmd: list[str]) -> None:
     subprocess.run(cmd, cwd=vd, check=True)
 
 
+def _music(cfg, ep: dict) -> None:
+    """Bed from the long-form scorer, ducked under the voice. No new track and no license."""
+    music = cfg.get("music") or {}
+    if music.get("enabled", True) is False or ep.get("music"):
+        if isinstance(ep.get("music"), str):
+            db = float(music.get("volume_db", -22))
+            # score.py already peaks the file near -14 dBFS, so the player only takes the rest of the way to -22.
+            ep["music"] = {"src": ep["music"], "volume": 10 ** ((db + 14) / 20)}
+        return
+    from .score import score
+    public = Path(cfg["render"]["video_dir"]) / "public"
+    score(ep, public, log=lambda *_: None)
+    _music(cfg, ep)
+
+
+def loudnorm(path: Path) -> None:
+    """Two-pass EBU R128: -14 LUFS integrated, -1 dB true peak."""
+    ff = shutil.which("ffmpeg")
+    if not ff:
+        return
+    probe = subprocess.run(
+        [ff, "-hide_banner", "-i", str(path), "-af", "loudnorm=I=-14:TP=-1:LRA=11:print_format=json", "-f", "null", "-"],
+        capture_output=True, text=True,
+    )
+    raw = probe.stderr
+    start, end = raw.rfind("{"), raw.rfind("}")
+    if start < 0 or end < start:
+        return
+    measured = json.loads(raw[start:end + 1])
+    af = (
+        "loudnorm=I=-14:TP=-1:LRA=11:"
+        f"measured_I={measured['input_i']}:measured_TP={measured['input_tp']}:"
+        f"measured_LRA={measured['input_lra']}:measured_thresh={measured['input_thresh']}:"
+        f"offset={measured['target_offset']}:linear=true"
+    )
+    tmp = path.with_suffix(".ln.mp4")
+    subprocess.run([ff, "-y", "-i", str(path), "-af", af, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", str(tmp)], check=True)
+    tmp.replace(path)
+
+
 def render(cfg, ep: dict, log=print) -> Path:
+    _music(cfg, ep)
     vd, props = _prep(cfg, ep)
     out = cfg["work_dir"] / "videos" / f"{ep['id']}.mp4"
     comp = {"roundup": "Roundup", "longform": "Longform", "investor-map": "InvestorMap"}.get(ep.get("format", ""), "CapitalMap")
@@ -36,4 +77,7 @@ def render(cfg, ep: dict, log=print) -> Path:
         # 20+ minutes at 1080p: a slightly higher CRF keeps the file small enough to upload, and the log quieter.
         cmd += ["--crf=21", "--log=warn"]
     _run(cfg, vd, cmd)
+    if cfg.get("render", {}).get("loudnorm", True) and comp != "Carousel":
+        loudnorm(out)
+        log(f"  loudnorm: -14 LUFS, -1 dBTP")
     return out

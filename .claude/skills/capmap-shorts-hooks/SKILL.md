@@ -22,6 +22,7 @@ Funding news is genuinely new, so state it plainly; if the round itself isn't su
 Done when: you can fill "people assume ___ / actually ___" with facts from the source.
 
 **3. Write the spoken hook (2-4 sentences, under 25 words).**
+Frame it as a How or Why puzzle the source can answer. Only sourced facts. Not a tease and not a verdict.
 - Compress, don't rush: "eight words versus 28". [S1 3:37]
 - Only one possible reading. No wordplay, no vague setup. [S1 3:37]
 - Specific beats vague: "$2,700 is better than a few thousand", "22 days" over "a few weeks". [S1 13:02]
@@ -44,8 +45,13 @@ Confirm the hook claim (no bait and switch), then pass the trust check. [S1 26:5
 Done when: by second 10 the viewer has the first real payoff (the number or the twist).
 
 **6. Keep the loop running.**
+Around 75% of the script, one sentence re-opens the opening How or Why puzzle in new words (a re-hook), still only facts from the source. Then the take answers it.
 Where one point closes, open the next in the same breath ("which would have been great except", "But here's the problem with that"). Section ends are "the danger zones for dropping attention". [S2 19:22-20:03] Don't hedge right after a reveal; it breaks the effect. [S3 13:38-15:16]
 Done when: no line in the script reads as an ending until the take.
+
+**7. Close on the opening.**
+The last spoken line echoes the opening line, so a replay feels like one loop. No end card and no sign-off slate. A pick-a-side question ("Team X or Team Y?") goes in the post, not in the voiceover.
+Done when: the last line could play into the first line without a bump.
 
 ## Rules
 
@@ -62,6 +68,9 @@ Done when: no line in the script reads as an ending until the take.
 - [ ] Text hook: ≤2 lines, no punctuation except quotes/parens, no connector words, ≥3 s
 - [ ] Spoken, text and visual hooks say the same thing
 - [ ] Payoff by ~second 10, no empty teaser, no fake urgency, no hype words
+- [ ] Opening is a How or Why puzzle made of sourced facts
+- [ ] A re-hook around 75% of the script, and a last line that echoes the opening
+- [ ] No end card
 
 ## Reply shape
 

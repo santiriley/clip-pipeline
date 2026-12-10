@@ -59,6 +59,52 @@ def with_lines(caption: str, lines: list[str]) -> str:
     return caption.rstrip() + "\n\n" + block
 
 
+GENERIC_TAGS = {"#startups", "#funding", "#tech", "#vc", "#venturecapital"}
+
+
+def post_title(ep: dict) -> str:
+    """How/Why title for the post. The puzzle is the title; the emoji is the template, not a hype word in the script."""
+    from .story import curiosity_title
+    base = curiosity_title(ep).rstrip("?").rstrip("…").rstrip()
+    return f"{base}… 🤯"[:110]
+
+
+def topic_hashtags(ep: dict) -> list[str]:
+    """Four or five tags from this deal: company, lead investor, sector, city, round. No generic filler."""
+    from .story import sector_name, tagify
+    tags: list[str] = []
+
+    def add(raw: str) -> None:
+        tag = tagify(raw) if raw and not str(raw).startswith("#") else (raw or "")
+        if not tag or tag.lower() in GENERIC_TAGS or tag.lower() in {t.lower() for t in tags}:
+            return
+        tags.append(tag)
+
+    company = ep.get("company") or {}
+    add(company.get("name") or "")
+    for inv in ep.get("investors") or []:
+        if inv.get("lead"):
+            add(inv.get("name") or "")
+    add(sector_name(ep))
+    add((company.get("city") or {}).get("name") or "")
+    deal = ep.get("deal") or {}
+    round_name = (deal.get("round") or "").strip()
+    if round_name and round_name.lower() not in {"funding", "round", "funding round", "venture round", "undisclosed"}:
+        add(round_name)
+    return tags[:5]
+
+
+def side_prompt(ep: dict) -> str:
+    """A pick-a-side comment prompt. The two sides are names from the episode, not a yes/no and not a price."""
+    company = ((ep.get("company") or {}).get("name") or "").strip()
+    leads = [i.get("name") for i in (ep.get("investors") or []) if i.get("lead") and i.get("name")]
+    if leads and company:
+        return f"Team {leads[0]} or Team {company}?"
+    if company:
+        return f"Team {company} or the rest of the field?"
+    return "Which side are you on?"
+
+
 def apply(posting: dict, caption: str, k: int) -> tuple[str, str]:
     """(caption with the CTA lines, ledger value 'variant index' or '')."""
     c = settings(posting)
