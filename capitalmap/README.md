@@ -74,6 +74,7 @@ day you may get none.
   and carries the stake.
 - **Comments**: every deal and YC video ends on a yes/no question (on screen and in the caption). The issue shows a
   suggested first comment for you to post once the video is live; the approve report repeats it.
+- **Who writes the first checks in [sector]** (`format=investor-map`, Tue/Thu/Sat by default, `writer.investor_map`): 3 to 5 firms that led or joined a seed, pre-seed, or Series A in one sector, pinned at the headquarters in `funds.yaml`. Firms and deals come only from fetched articles. Fewer than 3 firms and that day is skipped. It is a numbered draft on the same morning issue; `approve N` narrates it, renders the `InvestorMap` composition, and schedules it in Postiz with the other videos. `posting.max_videos_per_day` (4) counts it with the deals, the YC explainer, and the reel.
 - **Explaining this YC startup** (1 a day, 10:30 ET, the slot the carousels had): one active US/European company from
   a Y Combinator batch of the last 24 months (YC's public directory), explained on the map from its YC page, its own
   site and open news. Shows on the issue as its own number. `writer.yc.days` sets the days, `writer.yc.months` the

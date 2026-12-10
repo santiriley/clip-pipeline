@@ -19,7 +19,7 @@ from pathlib import Path
 
 import requests
 
-from .growth import cta_of, daily_series, kind_of_content, section
+from .growth import cta_of, daily_series, format_of_content, kind_of_content, section
 
 FIRST_DAY = "2026-12-04"  # first Capital Map posts
 PLATFORMS = {"youtube": "YT", "instagram": "IG", "instagram-standalone": "IG", "tiktok": "TT", "tiktok-business": "TT", "x": "X",
@@ -137,6 +137,7 @@ def update(state: Path, budget: int, log=print) -> None:
             "url": p.get("releaseURL") or rec.get("url", ""),
             "title": clean_title(p.get("content", "")) or rec.get("title", ""),
             "kind": kind_of_content(p.get("content", "")),
+            "format": format_of_content(p.get("content", "")) or rec.get("format", ""),
             "cta": cta_of(html.unescape(re.sub(r"<[^>]+>", " ", p.get("content", "")))),
             "deleted": False,
         })

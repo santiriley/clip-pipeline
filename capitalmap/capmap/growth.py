@@ -15,9 +15,18 @@ PLATS = ["TT", "IG", "YT", "FB", "X"]
 VIDEO_PLATS = {"TT", "YT"}  # a group without these is a carousel / slides post
 
 
+def format_of_content(content: str) -> str:
+    """investor-map when the caption is a 'Who writes the first checks' post, else ''."""
+    if "who writes the first checks" in (content or "").lower():
+        return "investor-map"
+    return ""
+
+
 def kind_of_content(content: str) -> str:
-    """deal / yc / roundup from a caption (the first lines are enough)."""
+    """deal / yc / roundup / investor-map from a caption (the first lines are enough)."""
     c = (content or "").lower()
+    if format_of_content(c) == "investor-map":
+        return "investor-map"
     if re.search(r"last 24 hours|last 7 days|in \d+ seconds|the rounds behind it", c):
         return "roundup"
     if "source: y combinator" in c or "explaining this yc" in c:
