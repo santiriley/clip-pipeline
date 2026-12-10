@@ -10,11 +10,14 @@ on:
       - .github/workflows/capmap-preview.yml
       - capitalmap/capmap/write.py
       - capitalmap/capmap/yc.py
+      - capitalmap/capmap/broll.py
+      - capitalmap/capmap/tts.py
+      - capitalmap/video/src/scenes/Broll.tsx
       - capitalmap/video/src/CapitalMap.tsx
       - capitalmap/video/src/scenes/Overlays.tsx
 
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
 
 concurrency:
@@ -31,6 +34,7 @@ jobs:
         working-directory: capitalmap
     env:
       PREVIEW_DEAL: 2026-12-09-white-circle
+      PREVIEW_YC: icarus
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -57,7 +61,22 @@ jobs:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: |
           python -m capmap preview "$PREVIEW_DEAL" 2>&1 | tee "$RUNNER_TEMP/deal.log" || true
-          python -m capmap preview --yc 2>&1 | tee "$RUNNER_TEMP/yc.log" || true
+          python -m capmap preview --yc-company "$PREVIEW_YC" 2>&1 | tee "$RUNNER_TEMP/yc.log" || true
+      - name: Contact sheets (a frame every 2.5s) on the capmap-previews branch
+        if: always()
+        working-directory: ${{ runner.temp }}
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir sheets
+          for v in "$GITHUB_WORKSPACE"/capitalmap/data/videos/*.mp4; do
+            [ -f "$v" ] || continue
+            ffmpeg -loglevel error -y -i "$v" -vf "fps=0.4,scale=270:-1,tile=8x3" -frames:v 1 "sheets/$(basename "$v" .mp4).png"
+          done
+          cd "$GITHUB_WORKSPACE"
+          git fetch --depth=1 origin capmap-previews:capmap-previews 2>/dev/null && git worktree add "$RUNNER_TEMP/pv" capmap-previews || git worktree add --orphan -b capmap-previews "$RUNNER_TEMP/pv"
+          mkdir -p "$RUNNER_TEMP/pv/pr-${{ github.event.pull_request.number }}"
+          cp "$RUNNER_TEMP"/sheets/*.png "$RUNNER_TEMP/pv/pr-${{ github.event.pull_request.number }}/" 2>/dev/null || true
+          cd "$RUNNER_TEMP/pv" && git add -A && (git diff --cached --quiet || (git -c user.name=capmap-bot -c user.email=capmap-bot@users.noreply.github.com commit -qm "preview sheets PR ${{ github.event.pull_request.number }}" && git push -q origin capmap-previews))
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -79,7 +98,7 @@ jobs:
               echo
               echo '```'
               sed -n '/^script /,/first comment/p' "$RUNNER_TEMP/$f.log" | cut -c1-400
-              grep -E "narration:|Error|error|skipped" "$RUNNER_TEMP/$f.log" | tail -5 || true
+              grep -E "narration:|b-roll|Error|error|skipped" "$RUNNER_TEMP/$f.log" | tail -5 || true
               echo '```'
             done
           } > "$RUNNER_TEMP/comment.md"

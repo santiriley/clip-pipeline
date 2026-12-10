@@ -1,0 +1,502 @@
+"""B-roll for the shorts: a cut every 2-3 seconds that shows what the narrator is talking about, moving footage first.
+
+Santi, Dec 9 2026: "we sit there on the stats so much while talking about planes and don't show their planes".
+After narration (word timings known), each sentence of the map/deal/take scenes gets a picture of its subject:
+
+1. Claude reads the sentences and says what each one should show, with a Wikimedia Commons search for it.
+2. Candidates: video clips first (free-licensed Wikimedia Commons footage for those searches, much of it public-domain
+   government footage of aircraft, leaders and places, plus videos embedded on the company's own site), cut to 4s
+   and re-encoded; then photos from the company's pages, the source and open news articles, and Commons.
+3. Claude looks at the candidates and assigns to each sentence only images that literally show what it says
+   (no logos, no unrelated stock, never a person passed off as someone else).
+4. Sentences become beats of at most ~3 seconds (long ones are split across images or camera moves); the amount
+   sentence stays the animated deal card, and the take's final question stays the take card.
+
+Any failure leaves the episode as it was: the video still renders with the globe and cards.
+"""
+import base64
+import hashlib
+import io
+import re
+import shutil
+import subprocess
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+
+from pydantic import BaseModel, Field
+
+from . import sourceshot
+from .fetch import LOCKED, news_search
+from . import longform
+from .longform import UA, _wm
+
+MAX_BEAT = 3.0  # seconds on one shot before a cut
+MIN_BEAT = 1.2
+MAP_HOLD = 6.0
+MAX_USES = 2  # times one picture may appear in a video  # the map scene keeps the globe while the investor arcs draw
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+NUMBER = re.compile(r"\b(\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|"
+                    r"forty|fifty|sixty|seventy|eighty|ninety|hundred)\b.*\b(million|billion|thousand)\b", re.I)
+SKIP_IMG = re.compile(r"logo|icon|favicon|sprite|badge|avatar|placeholder|pixel|tracking|\.svg|\.gif", re.I)
+
+
+class ShotPlan(BaseModel):
+    sentence: int
+    shows: str = Field(description="What the picture should show, concretely, in under 7 words; it is also the on-screen label over the picture, e.g. 'Lockheed U-2 spy plane', 'Lovable app builder'")
+    commons_query: str = Field(description="2-4 word Wikimedia Commons search for real footage or a photo of a "
+                               "specific, nameable subject, e.g. 'Lockheed U-2', 'Airbus Zephyr', 'Emmanuel Macron', "
+                               "'Nvidia H100'. Never money, banknotes, keyboards, screens, offices or other generic "
+                               "props. Empty if only the company's own images could show it (its product UI, its team)")
+
+
+class ShotPlans(BaseModel):
+    shots: list[ShotPlan]
+
+
+class Pick(BaseModel):
+    sentence: int
+    images: list[int] = Field(description="Up to 3 candidate numbers that literally show what this sentence says, best first; empty if none fits")
+
+
+class Picks(BaseModel):
+    picks: list[Pick]
+
+
+def sentences(scene: dict) -> list[dict]:
+    """[{text, start, end}] from the scene's word timings, split at . ? !"""
+    out, cur = [], []
+    for w in scene.get("words") or []:
+        cur.append(w)
+        if re.search(r"[.?!][\"')]*$", w["text"]):
+            out.append(cur)
+            cur = []
+    if cur:
+        out.append(cur)
+    return [{"text": " ".join(w["text"] for w in s), "start": s[0]["start"], "end": s[-1]["end"]} for s in out if s]
+
+
+def _img_urls(cfg, page: str, limit: int = 8) -> list[str]:
+    soup, final = sourceshot._soup(cfg, page)
+    if not soup:
+        return []
+    urls = []
+    og = sourceshot._meta(soup, "og:image", "twitter:image")
+    if og:
+        urls.append(urljoin(final, og))
+    for img in soup.find_all("img"):
+        src = img.get("src") or img.get("data-src") or ""
+        if not src and img.get("srcset"):
+            src = img["srcset"].split(",")[-1].split()[0]
+        if not src or src.startswith("data:"):
+            continue
+        alt = (img.get("alt") or "") + " " + " ".join(img.get("class") or [])
+        if SKIP_IMG.search(src) or SKIP_IMG.search(alt):
+            continue
+        urls.append(urljoin(final, src))
+    seen, out = set(), []
+    for u in urls:
+        if u not in seen:
+            seen.add(u)
+            out.append(u)
+    return out[:limit]
+
+
+def _commons(cfg, query: str, n: int = 3) -> list[dict]:
+    """Free-licensed photos for a search: [{url, credit}]."""
+    try:
+        r = _wm(COMMONS, params={
+            "action": "query", "generator": "search", "gsrnamespace": 6, "gsrsearch": f"{query} filetype:bitmap",
+            "gsrlimit": n * 3, "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1280, "format": "json"})
+        pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    except Exception as e:  # noqa: BLE001
+        print(f"    commons search '{query}' failed: {type(e).__name__} {str(e)[:120]}", flush=True)
+        return []
+    out = []
+    for p in pages:
+        info = (p.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata", {})
+        lic = re.sub(r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", ""))
+        if not lic or re.search(r"fair use|non-free", lic, re.I) or (info.get("width") or 0) < 800:
+            continue
+        artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()[:40]
+        out.append({"url": info.get("thumburl") or info.get("url"),
+                    "credit": f"{artist}, {lic}, Wikimedia Commons" if artist else f"{lic}, Wikimedia Commons"})
+        if len(out) >= n:
+            break
+    return out
+
+
+def _ffmpeg() -> str:
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+
+
+def _commons_video(cfg, query: str, n: int = 2) -> list[dict]:
+    """Free-licensed video files for a search: [{url, credit, duration}]. The url is Commons' own transcode at about
+    720p when there is one (originals can be 4K and hundreds of MB; ffmpeg reads only the 4 s it needs)."""
+    try:
+        r = _wm(COMMONS, params={
+            "action": "query", "generator": "search", "gsrnamespace": 6, "gsrsearch": f"{query} filetype:video",
+            "gsrlimit": n * 4, "prop": "videoinfo", "viprop": "url|extmetadata|size|derivatives", "format": "json"})
+        pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+    except Exception as e:  # noqa: BLE001
+        print(f"    commons video search '{query}' failed: {type(e).__name__} {str(e)[:120]}", flush=True)
+        return []
+    out = []
+    for p in pages:
+        info = (p.get("videoinfo") or [{}])[0]
+        meta = info.get("extmetadata", {})
+        lic = re.sub(r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", ""))
+        dur = float(info.get("duration") or 0)
+        if not lic or re.search(r"fair use|non-free", lic, re.I) or (dur and dur < 5) or not info.get("url"):
+            continue
+        url = info["url"]
+        ders = [d for d in info.get("derivatives") or [] if d.get("src") and 360 <= (d.get("height") or 0) <= 1080
+                and "video" in (d.get("type") or "")]
+        if ders:  # closest to 720p, WebM over MP4 (a cut-off WebM still plays; an MP4 often keeps its index at the end)
+            url = min(ders, key=lambda d: (abs((d.get("height") or 0) - 720), "webm" not in d.get("type", "")))["src"]
+        elif (info.get("size") or 0) > 400_000_000:
+            continue
+        artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()[:40]
+        out.append({"url": url, "duration": dur, "title": p.get("title", ""),
+                    "credit": f"{artist}, {lic}, Wikimedia Commons" if artist else f"{lic}, Wikimedia Commons"})
+        if len(out) >= n:
+            break
+    print(f"    commons video '{query}': {len(pages)} results, {len(out)} usable "
+          f"{[v['title'][5:60] for v in out]}", flush=True)
+    return out
+
+
+def _site_videos(cfg, page: str, limit: int = 2) -> list[str]:
+    soup, final = sourceshot._soup(cfg, page)
+    if not soup:
+        return []
+    urls = []
+    for v in soup.find_all(["video", "source"]):
+        src = v.get("src") or v.get("data-src") or ""
+        if src and re.search(r"\.(mp4|webm|mov)(\?|$)", src, re.I):
+            urls.append(urljoin(final, src))
+    return list(dict.fromkeys(urls))[:limit]
+
+
+VIDEO_BYTES = 60_000_000
+
+
+def _fetch_video(url: str, dest: Path) -> float:
+    """Download up to VIDEO_BYTES of a video politely (Wikimedia answers bursts with 429, so ffmpeg can't stream it):
+    the share of the file we got, 0 on failure. A cut-off WebM/MP4 still plays from the start."""
+    import time
+    import requests
+    for attempt in range(4):
+        wait = longform._last[0] + 3.0 - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        longform._last[0] = time.time()
+        try:
+            with requests.get(url, headers=UA, stream=True, timeout=60) as r:
+                if r.status_code == 429:
+                    time.sleep(min(120, int(r.headers.get("Retry-After") or 20) * (attempt + 1)))
+                    continue
+                r.raise_for_status()
+                total = int(r.headers.get("content-length") or 0)
+                got = 0
+                with open(dest, "wb") as f:
+                    for chunk in r.iter_content(1 << 16):
+                        f.write(chunk)
+                        got += len(chunk)
+                        if got >= VIDEO_BYTES:
+                            break
+                return 1.0 if not total or got >= total else got / total
+        except Exception as e:  # noqa: BLE001
+            print(f"    video download failed {url[:90]}: {type(e).__name__} {str(e)[:100]}", flush=True)
+            return 0
+    print(f"    video download gave up after 429s: {url[:90]}", flush=True)
+    _throttled[0] += 1
+    return 0
+
+
+_throttled = [0]  # Wikimedia gave up on us this many times this run: after 2, skip the remaining videos
+
+
+def _clip(url: str, folder: Path, n: int, duration: float = 0):
+    """A 4-second silent H.264 cut from a quarter of the way in (skipping title cards), 1080 wide, plus a still from
+    its middle for the picker: (clip, still, w, h) or None."""
+    from PIL import Image
+    raw, out, still = folder / f"v{n}.src", folder / f"v{n}.mp4", folder / f"v{n}.jpg"
+    share = _fetch_video(url, raw)
+    if not share:
+        raw.unlink(missing_ok=True)
+        return None
+    have = duration * share if duration else 0
+    start = max(1.0, min(have * 0.25, have - 5)) if have > 8 else (1.0 if have else 2.0)
+    try:
+        subprocess.run([_ffmpeg(), "-loglevel", "error", "-y", "-ss", f"{start:.1f}", "-i", str(raw), "-t", "4", "-an",
+                        "-vf", "scale='min(1080,iw)':-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)],
+                       check=True, timeout=180, capture_output=True)
+        subprocess.run([_ffmpeg(), "-loglevel", "error", "-y", "-ss", "1.5", "-i", str(out), "-frames:v", "1", str(still)],
+                       check=True, timeout=60, capture_output=True)
+        w, h = Image.open(still).size
+    except Exception as e:  # noqa: BLE001
+        err = getattr(e, "stderr", b"") or b""
+        print(f"    clip failed {url[:90]}: {type(e).__name__} {err.decode(errors='ignore').strip()[-160:]}", flush=True)
+        out.unlink(missing_ok=True)
+        still.unlink(missing_ok=True)
+        return None
+    finally:
+        raw.unlink(missing_ok=True)
+    if out.stat().st_size < 50_000 or w < 480:
+        out.unlink(missing_ok=True)
+        still.unlink(missing_ok=True)
+        return None
+    return out, still, w, h
+
+
+def _load(cfg, url: str, folder: Path, n: int):
+    """Download, keep only real photos (>= 600x400), save as JPEG: (path, w, h) or None."""
+    from PIL import Image
+    try:
+        if "wikimedia.org" in url:
+            r = _wm(url, timeout=60)  # Wikimedia throttles bursts: its polite client, with retries on 429
+        else:
+            r = sourceshot._get(cfg, url)
+            r.raise_for_status()
+        if not r.headers.get("content-type", "").startswith("image/") or len(r.content) < 15000:
+            return None
+        im = Image.open(io.BytesIO(r.content))
+        im = im.convert("RGB")
+    except Exception:
+        return None
+    w, h = im.size
+    if w < 600 or h < 400 or w / h > 3.2 or h / w > 3.2:
+        return None
+    if max(w, h) > 1600:
+        im.thumbnail((1600, 1600))
+    out = folder / f"c{n}.jpg"
+    im.save(out, "JPEG", quality=88)
+    return out, im.size[0], im.size[1]
+
+
+def _thumb(path: Path) -> str:
+    from PIL import Image
+    im = Image.open(path)
+    im.thumbnail((640, 640))
+    b = io.BytesIO()
+    im.save(b, "JPEG", quality=80)
+    return base64.b64encode(b.getvalue()).decode()
+
+
+def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> list[dict]:
+    """[{path, w, h, credit, origin}] from the company's pages, articles about it and Commons."""
+    folder.mkdir(parents=True, exist_ok=True)
+    found, seen = [], set()
+    site = (ep["company"].get("site") or "").strip()
+    pages = []
+    if site:
+        base = site if site.startswith("http") else f"https://{site}"
+        pages += [(base, f"Image: {urlparse(base).netloc}", "company")]
+        pages += [(urljoin(base, p), f"Image: {urlparse(base).netloc}", "company") for p in ("/about", "/product", "/press")]
+    src = ep["source"]["url"]
+    pages.append((src, f"Image: {urlparse(src).netloc.replace('www.', '')}", "article"))
+    # News about the company, not a namesake (an "Icarus" search returns video games): the headline must name the
+    # company and share a word with what it does.
+    name = ep["company"]["name"].lower()
+    what = {w for w in re.findall(r"[a-z]{4,}", (ep["company"].get("what") or "").lower())} | {"startup", "raises", "funding", "combinator"}
+    for a in news_search(cfg, f'"{ep["company"]["name"]}"')[:8]:
+        title = a["title"].lower()
+        if name in title and any(w in title for w in what) and not LOCKED.search(a["url"]):
+            pages.append((a["url"], f"Image: {urlparse(a['url']).netloc.replace('www.', '')}", "article"))
+    # Moving footage first: Commons video for each search, and videos on the company's own pages.
+    vids = []
+    queries = list(dict.fromkeys(q for q in queries if q))[:6]  # Wikimedia allows ~1 call per 3s: keep it to a minute
+    log(f"    commons searches: {queries}")
+    for q in queries:
+        vids += [(v["url"], "Video: " + v["credit"], "commons video", v["duration"]) for v in _commons_video(cfg, q)]
+    for page, credit, origin in pages:
+        if origin == "company":
+            vids += [(u, credit.replace("Image", "Video"), "company video", 0) for u in _site_videos(cfg, page)]
+    _throttled[0] = 0
+    for u, credit, origin, dur in vids:
+        if sum(1 for c in found if c.get("video")) >= 8:
+            break
+        if _throttled[0] >= 2 and "wikimedia.org" in u:
+            if _throttled[0] == 2:
+                log("    Wikimedia is rate-limiting video downloads: skipping the rest of its videos")
+                _throttled[0] += 1
+            continue
+        got = _clip(u, folder, len(found), dur)
+        if got:
+            found.append({"path": got[1], "video": got[0], "w": got[2], "h": got[3], "credit": credit, "origin": origin, "url": u})
+            log(f"    candidate {len(found) - 1}: {origin} {u[:120]}")
+    urls = []
+    for page, credit, origin in pages:
+        for u in _img_urls(cfg, page, 6 if origin == "company" else 1):
+            urls.append((u, credit, origin))
+    for q in queries:
+        for c in _commons(cfg, q):
+            urls.append((c["url"], "Photo: " + c["credit"], "commons"))
+    for u, credit, origin in urls:
+        if len(found) >= 22:
+            break
+        got = _load(cfg, u, folder, len(found))
+        if not got:
+            continue
+        digest = hashlib.md5(got[0].read_bytes()).hexdigest()
+        if digest in seen:
+            continue
+        seen.add(digest)
+        found.append({"path": got[0], "w": got[1], "h": got[2], "credit": credit, "origin": origin, "url": u})
+        log(f"    candidate {len(found) - 1}: {origin} {u[:120]}")
+    log(f"  b-roll: {len(found)} candidates ({sum(1 for c in found if c.get('video'))} video clips, "
+        f"{sum(c['origin'] == 'commons' for c in found)} Commons photos)")
+    return found
+
+
+def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], first: int, cands: list[dict],
+               used_last: list[int]) -> list[dict]:
+    """Beats over one scene: seconds relative to the scene start."""
+    kind = scene["kind"]
+    beats = []
+    stat_done = False
+    for k, s in enumerate(sents):
+        gi = first + k
+        start, end = s["start"], (sents[k + 1]["start"] if k + 1 < len(sents) else scene["durationSec"])
+        if kind == "map" and end <= MAP_HOLD:
+            beats.append({"kind": "globe", "from": start, "to": end})
+            continue
+        if kind == "map" and start < MAP_HOLD:
+            beats.append({"kind": "globe", "from": start, "to": MAP_HOLD})
+            start = MAP_HOLD
+        if kind == "deal" and not stat_done and NUMBER.search(s["text"]):
+            beats.append({"kind": "card", "from": start, "to": end})
+            stat_done = True
+            continue
+        if kind == "take" and k == len(sents) - 1:
+            beats.append({"kind": "card", "from": start, "to": end})
+            continue
+        pool = [i for i in picks.get(gi, []) if i < len(cands) and used_last.count(i) < MAX_USES]
+        n = max(1, round((end - start) / MAX_BEAT + 0.49))
+        step = (end - start) / n
+        for j in range(n):
+            # Never the same picture twice in a row; nothing left that fits: back to the map (the box drops out).
+            choice = [i for i in pool if (not used_last or i != used_last[-1]) and used_last.count(i) < MAX_USES]
+            a, z = start + j * step, start + (j + 1) * step
+            if not choice:
+                fallback = "card" if kind == "deal" and not stat_done else "globe"
+                stat_done = stat_done or fallback == "card"
+                beats.append({"kind": fallback, "from": a, "to": z})
+                used_last.append(-1)
+                continue
+            img = choice[0]
+            pool = pool[1:] + pool[:1] if pool and pool[0] == img else pool
+            used_last.append(img)
+            beats.append({"kind": "image", "from": a, "to": z, "img": img, "sent": gi,
+                          "text": s["text"], "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
+    # Merge neighbours of the same non-image kind; fold too-short beats into the previous one.
+    merged = []
+    for b in beats:
+        if merged and b["kind"] != "image" and merged[-1]["kind"] == b["kind"]:
+            merged[-1]["to"] = b["to"]
+        elif merged and b["to"] - b["from"] < MIN_BEAT * 0.6:
+            merged[-1]["to"] = b["to"]
+        else:
+            merged.append(dict(b))
+    # A card needs ~3 seconds to be read: borrow time from the next shot.
+    for i, b in enumerate(merged[:-1]):
+        nxt = merged[i + 1]
+        if b["kind"] == "card" and b["to"] - b["from"] < 2.8:
+            new_to = min(b["from"] + 2.8, nxt["to"] - MIN_BEAT)
+            if new_to > b["to"]:
+                b["to"] = nxt["from"] = new_to
+    return merged
+
+
+def plan(cfg, ep: dict, log=print) -> dict:
+    """Add scene beats (with b-roll images) to a narrated episode. Never fails the render."""
+    try:
+        return _plan(cfg, ep, log)
+    except Exception as e:  # noqa: BLE001
+        log(f"  b-roll skipped: {type(e).__name__}: {str(e)[:200]}")
+        return ep
+
+
+def _plan(cfg, ep: dict, log) -> dict:
+    from .write import _client
+    scenes = [s for s in ep["scenes"] if s["kind"] in ("map", "deal", "take") and s.get("words")]
+    if not scenes:
+        return ep
+    per = [(s, sentences(s)) for s in scenes]
+    flat = [x for _, ss in per for x in ss]
+    listing = "\n".join(f"{i}. {x['text']}" for i, x in enumerate(flat))
+    model = cfg.get("writer", {}).get("model", "claude-opus-5-5")
+    who = f"{ep['company']['name']}: {ep['company']['what']}"
+    msg = _client().messages.parse(
+        model=model, max_tokens=3000, output_config={"effort": "low"},
+        messages=[{"role": "user", "content": (
+            f"A short video about {who}. For each narration sentence, say what a picture on screen should show so the "
+            "viewer sees what is being said (the product, the machine, the place, the customer, the problem). Then a "
+            "Wikimedia Commons search that would find real footage or a real photo of that subject. Search for specific named "
+            "things (the aircraft model, the leader, the landmark, the chip), the kind of subject news footage exists "
+            "for; a sentence about money or valuation shows the investor or the product, never cash.\n\n" + listing)}],
+        output_format=ShotPlans,
+    )
+    shots = {s.sentence: s for s in (msg.parsed_output.shots if msg.parsed_output else [])}
+    public = Path(cfg["render"]["video_dir"]) / "public"
+    folder = public / "episodes" / ep["id"] / "broll"
+    shutil.rmtree(folder, ignore_errors=True)
+    cands = candidates(cfg, ep, [s.commons_query for s in shots.values()], folder, log)
+    if not cands:
+        return ep
+    content = []
+    for i, c in enumerate(cands):
+        kind = "VIDEO CLIP, a still from it" if c.get("video") else "photo"
+        content += [{"type": "text", "text": f"Candidate {i} ({kind}; {c['origin']}, {c['credit']}):"},
+                    {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": _thumb(c["path"])}}]
+    content.append({"type": "text", "text": (
+        f"These are candidate pictures for a short video about {who}. Narration sentences, with what each should "
+        "show:\n" + "\n".join(f"{i}. {x['text']}  [show: {shots[i].shows if i in shots else '?'}]" for i, x in enumerate(flat))
+        + "\n\nFor each sentence, list up to 3 candidates that literally show what it says, best first. Rules: a "
+        "VIDEO CLIP of the right subject beats any photo (moving footage is the point: the actual aircraft flying, "
+        "the leader speaking, the place); the company's own product photos and screenshots come next; a Commons photo must show the "
+        "actual subject (the right aircraft, place or object), not a loose association; no logos, no text-heavy "
+        "graphics, no blurry or tiny pictures, no watermarks; generic stock scenes (handshakes, people typing, "
+        "office meetings, a city skyline unless the sentence is about that city, servers unless the sentence is about "
+        "chips, GPUs or compute) are never a match; a person only if the picture's own source makes clear "
+        "who it is and the sentence is about them or their company. Leave a sentence empty rather than force a bad "
+        "match. Use each good picture where it fits best; the same picture may serve two sentences.")})
+    msg = _client().messages.parse(model=model, max_tokens=3000, output_config={"effort": "medium"},
+                                   messages=[{"role": "user", "content": content}], output_format=Picks)
+    picks = {p.sentence: p.images for p in (msg.parsed_output.picks if msg.parsed_output else [])}
+    used, keep = [], {}
+    first = 0
+    for scene, ss in per:
+        scene["shots"] = _beats_for(scene, ss, picks, first, cands, used)
+        first += len(ss)
+    # Copy only the images in use, under stable names, and point the beats at them.
+    for scene, _ in per:
+        for b in scene["shots"]:
+            if b["kind"] != "image":
+                continue
+            c = cands[b.pop("img")]
+            sp = shots.get(b.pop("sent", -1))
+            if sp:
+                b["label"] = sp.shows
+            if c["path"] not in keep:
+                keep[c["path"]] = len(keep)
+            b.update({"image": c["path"].relative_to(public).as_posix(), "w": c["w"], "h": c["h"], "credit": c["credit"]})
+            if c.get("video"):
+                b["video"] = c["video"].relative_to(public).as_posix()
+            b["from"], b["to"] = round(b["from"], 3), round(b["to"], 3)
+    n_img = sum(b["kind"] == "image" for s, _ in per for b in s["shots"])
+    log(f"  b-roll: {n_img} image shots from {len(keep)} pictures; "
+        + "; ".join(f"{s['kind']} {''.join('I' if b['kind'] == 'image' else b['kind'][0].upper() for b in s['shots'])}" for s, _ in per))
+    for s, _ in per:
+        for b in s["shots"]:
+            if b["kind"] == "image":
+                log(f"    {s['kind']} {b['from']:.1f}-{b['to']:.1f}s: {'VIDEO ' if b.get('video') else ''}{b['credit']} {b['image'].rsplit('/', 1)[-1]}")
+    for c in cands:
+        if c["path"] not in keep:
+            c["path"].unlink(missing_ok=True)
+            if c.get("video"):
+                c["video"].unlink(missing_ok=True)
+    return ep

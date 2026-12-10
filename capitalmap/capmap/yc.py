@@ -37,9 +37,9 @@ length (130 to 150 words) and accuracy rules as the deal videos, but it explains
   traction signal if the texts give one. No feature lists.
 - take: the bigger market this company is a bet on, and why now; end with a yes/no question anyone can answer in one
   word ("Would you let an AI file your taxes?").
-Y Combinator's standard deal is two parts: a smaller check for a fixed stake, plus a larger uncapped SAFE. If you
-mention it, give both parts exactly as the YC DEAL PAGE text states them; never merge them into one number "for"
-one stake (wrong: "five hundred thousand dollars for seven percent"). Usually skip it: the product is the story.
+Never narrate Y Combinator's standard deal terms: they are the same for every company and waste seconds the
+product needs. (If amount must fall back to the standard deal, use the YC DEAL PAGE total and quote it in
+amount_evidence; it appears only on the deal card. Never "five hundred thousand dollars for seven percent".)
 Fields: round = the batch in short form, e.g. "YC W25" (W winter, X spring, S summer, F fall). amount: the most
 recent round the texts state; if none, Y Combinator's standard deal as the YC DEAL PAGE text states it, quoted in
 amount_evidence and flagged in facts_to_check. investors: Y Combinator first (lead true, San Francisco, US), then
@@ -169,14 +169,20 @@ def _texts(cfg, c: dict, log=print) -> tuple[str, list[dict]]:
     return primary, extra
 
 
-def draft(cfg, log=print) -> dict | None:
+def draft(cfg, log=print, company: str = "") -> dict | None:
     """Today's YC explainer draft, or None. Never raises past the caller's guard for a bad directory answer."""
     y = cfg.get("writer", {}).get("yc", {})
-    pool = candidates(cfg, months=y.get("months", 24), log=log)
-    if not pool:
+    pool = candidates(cfg, months=y.get("months", 24), limit=100000 if company else 80, log=log)
+    if company:  # a named company (tests, or a hand pick): skip the picker
+        want = company.strip().lower()
+        pool = [c for c in pool if want in (c.get("slug", "").lower(), c.get("name", "").strip().lower())]
+        chosen = [(c, YCPick(slug=c["slug"], appeal=0, reason="picked by hand")) for c in pool[:1]]
+    else:
+        chosen = pick(cfg, pool, log=log)
+    if not chosen:
         log("  YC: no candidates")
         return None
-    for c, p in pick(cfg, pool, log=log):
+    for c, p in chosen:
         log(f"  YC writing: {c['name']} ({c.get('batch', '')}, appeal {p.appeal})")
         primary, extra = _texts(cfg, c, log)
         if len(primary) + sum(len(e["text"]) for e in extra) < MIN_TEXT or len(primary) < 200:
@@ -214,7 +220,9 @@ def draft(cfg, log=print) -> dict | None:
                     "pick_reason": p.reason, "appeal": p.appeal}
             ep = assemble(cfg, item, d, log, extra={
                 "id": f"{datetime.now():%Y-%m-%d}-yc-{_slug(c['name'])}", "format": "yc", "series": SERIES,
-                "deal": {"round": d.round if d.round.upper().startswith("YC") else short_batch(c.get("batch", ""))}})
+                "deal": {"round": d.round if d.round.upper().startswith("YC") else short_batch(c.get("batch", "")),
+                         # Under $1M is YC's own standard deal, not news: the card shows the batch instead.
+                         **({} if (d.amount_usd_millions or 0) >= 1 else {"amount": "", "amountValue": 0})}})
             if ep:
                 log(f"  YC drafted: {c['name']}")
                 return ep

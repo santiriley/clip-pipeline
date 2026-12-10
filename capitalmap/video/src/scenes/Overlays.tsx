@@ -85,12 +85,17 @@ export const Deal: React.FC<{ ep: Episode }> = ({ ep }) => {
   const { fps, durationInFrames } = useVideoConfig();
   // Euro/pound rounds carry amountValue 0 (no sourced USD figure): count up the reported amount in its own currency.
   const cur = /^[€£]/.test(ep.deal.amount) ? ep.deal.amount[0] : "$";
-  const parsed = parseFloat(ep.deal.amount.replace(/[^0-9.]/g, "")) * (/B\b/i.test(ep.deal.amount) ? 1000 : 1);
+  const parsed = parseFloat(ep.deal.amount.replace(/[^0-9.]/g, "")) * (/B\b/i.test(ep.deal.amount) ? 1000 : /K\b/i.test(ep.deal.amount) ? 0.001 : 1);
   const v = ep.deal.amountValue || (Number.isFinite(parsed) ? parsed : 0);
   const count = interpolate(f, [0, 1.2 * fps], [0, v], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
   const amountText = v >= 1000 ? `${cur}${(count / 1000).toFixed(count >= v ? (v % 1000 ? 1 : 0) : 1)}B` : `${cur}${count >= v ? v : Math.round(count)}M`;
+  // No sourced amount (the YC explainer): the batch is the headline instead of "$0M".
+  const noAmount = v < 0.95;
   const others = ep.investors.filter((i) => !i.lead).map((i) => i.name);
-  const rows: [string, string, string][] = [
+  const rows: [string, string, string][] = noAmount ? [
+    ["BASED IN", ep.company.city.name, C.lead],
+    ["WHAT THEY DO", ep.company.what, C.text],
+  ] : [
     ["ROUND", ep.deal.round, C.money],
     ...(ep.deal.valuation ? ([["VALUATION", ep.deal.valuation, C.money]] as [string, string, string][]) : []),
     ["LED BY", ep.investors.filter((i) => i.lead).map((i) => i.name).join(" + ") || "Undisclosed", C.lead],
@@ -99,14 +104,14 @@ export const Deal: React.FC<{ ep: Episode }> = ({ ep }) => {
   ];
   // Leave room for the logo callout on the right, and spread the rows over the first half of the scene so a long
   // deal scene keeps adding information instead of sitting still.
-  const finalText = v >= 1000 ? `${cur}${(v / 1000).toFixed(v % 1000 ? 1 : 0)}B` : `${cur}${v}M`;
+  const finalText = noAmount ? ep.deal.round : v >= 1000 ? `${cur}${(v / 1000).toFixed(v % 1000 ? 1 : 0)}B` : `${cur}${v}M`;
   const maxW = ep.company.logo ? 640 : 900;
   const amountSize = Math.min(230, maxW / (finalText.length * 0.62));
   const span = Math.max(24, Math.min(durationInFrames * 0.5, 14 * fps));
   return (
     <div style={{ position: "absolute", left: 70, right: 70, top: 370, fontFamily: FONT, color: C.text }}>
-      <div style={{ fontWeight: 800, fontSize: 44, color: C.muted }}>{ep.company.name} raised</div>
-      <div style={{ fontWeight: 900, fontSize: amountSize, lineHeight: 1, color: C.money, letterSpacing: -6, fontVariantNumeric: "tabular-nums" }}>{amountText}</div>
+      <div style={{ fontWeight: 800, fontSize: 44, color: C.muted }}>{ep.company.name} {noAmount ? "is" : "raised"}</div>
+      <div style={{ fontWeight: 900, fontSize: amountSize, lineHeight: 1, color: C.money, letterSpacing: -6, fontVariantNumeric: "tabular-nums" }}>{noAmount ? finalText : amountText}</div>
       <div style={{ marginTop: 44, display: "flex", flexDirection: "column", gap: 24 }}>
         {rows.map(([k, val, col], i) => {
           const s = pop(f, fps, 18 + (i * span) / Math.max(1, rows.length - 1));
