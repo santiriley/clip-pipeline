@@ -23,8 +23,26 @@ def test_table_matches_names_aliases_and_parentheticals():
 
 def test_unknown_names_and_unchecked_platforms_stay_untagged():
     assert tags.lookup(TABLE, "Some Angel Syndicate", "x") == ""
-    assert tags.lookup(TABLE, "Andreessen Horowitz", "instagram") == ""  # nobody checked IG yet
+    assert tags.lookup(TABLE, "Sequoia Capital", "instagram") == ""
+    assert tags.lookup(TABLE, "Sequoia Capital", "youtube") == ""
     assert tags.lookup(TABLE, "Altimeter Capital", "x") == ""  # @altcap is Brad Gerstner, not the firm
+
+
+def test_pangram_resolves_per_platform_and_unknown_stays_untagged():
+    assert tags.lookup(TABLE, "Pangram", "x") == "@pangram"
+    assert tags.lookup(TABLE, "Pangram", "instagram") == "@pangramlabs"
+    assert tags.lookup(TABLE, "Pangram", "tiktok") == "@pangramlabs"
+    assert tags.lookup(TABLE, "Pangram", "youtube") == ""
+    ep = {"company": {"name": "Pangram"}, "investors": []}
+    cfg = {"work_dir": None, "posting": {"tags": {"from_company_site": False}}}
+    assert tags.handles_for(cfg, ep, "x", TABLE) == ("@pangram", [])
+    assert tags.handles_for(cfg, ep, "instagram", TABLE) == ("@pangramlabs", [])
+    assert tags.handles_for(cfg, ep, "tiktok", TABLE) == ("@pangramlabs", [])
+    assert tags.handles_for(cfg, ep, "youtube", TABLE) == ("", [])
+    assert tags.lookup(TABLE, "Not A Real Company", "x") == ""
+    assert tags.lookup(TABLE, "Not A Real Company", "tiktok") == ""
+    assert tags.lookup(TABLE, "GV", "x") == "@gvteam"  # CSV spelling replaces the older @GVteam row
+    assert tags.lookup(TABLE, "Google Ventures", "instagram") == "@googleventures"
 
 
 def test_every_table_handle_is_well_formed_and_sourced():
@@ -49,9 +67,10 @@ def test_captions_per_platform(tmp_path):
     cfg = cfg_for(tmp_path)
     cap = "a16z bets $50M on spotting AI. Source: TechCrunch.\n\nYes or no?\n\n#venturecapital #startups"
     out = tags.captions_by_platform(cfg, PANGRAM, cap, log=lambda *_: None, get=lambda url: html)
-    assert set(out) == {"x", "instagram"}  # tiktok/youtube: nothing known; facebook: not tagged
+    assert set(out) == {"x", "instagram", "youtube"}  # tiktok: nothing known; facebook: not tagged
     assert out["x"].startswith("a16z bets $50M on spotting AI. Source: TechCrunch.\n\n@PangramLabs · led by @a16z\n\n")
-    assert out["instagram"].endswith("@pangramlabs\n\n#venturecapital #startups")
+    assert out["instagram"].endswith("@pangramlabs · led by @a16z\n\n#venturecapital #startups")
+    assert "Led by @a16z" in out["youtube"]
     # the site was read once and cached
     assert (tmp_path / "handles-site.json").exists()
     again = tags.captions_by_platform(cfg, PANGRAM, cap, log=lambda *_: None, get=lambda url: 1 / 0)
