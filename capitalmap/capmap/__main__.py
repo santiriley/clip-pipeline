@@ -16,8 +16,8 @@
   python -m capmap integrations       # Postiz channel ids
   python -m capmap render ID --silent # preview a video without narration (no ElevenLabs needed)
   python -m capmap sample             # narrate + render the bundled Baseten sample (tests your voice setup)
-  python -m capmap preview ID         # rewrite a past deal with today's writer, narrate, render, upload (never posts)
-  python -m capmap preview --yc       # same for a fresh "Explaining this YC startup" episode
+  python -m capmap preview [ID]       # rewrite an unposted deal (newest if no id), narrate, render, upload (never posts)
+  python -m capmap preview --yc       # same for the newest unposted YC draft, or a fresh candidate if none
   python -m capmap yc                 # draft an "Explaining this YC startup" episode now (normally Thursdays)
   python -m capmap customer validate briefs/example.yaml   # check a paying founder's brief (no API keys needed)
   python -m capmap customer script briefs/example.yaml     # Claude writes the script from the brief (review it)
@@ -63,6 +63,56 @@ def kind_of(ep_id: str) -> str:
     if re.match(r"\d{4}-\d{2}-\d{2}-yc-", ep_id):
         return "yc"
     return "deal"
+
+
+def _load_json(path: Path) -> dict | None:
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def newest_unposted(cfg, kind: str) -> dict | None:
+    """Newest deal or YC draft that has not been posted or rejected. Customer videos are left out."""
+    folder = cfg["work_dir"] / "drafts"
+    if not folder.exists():
+        return None
+    rows = []
+    for path in folder.glob("*.json"):
+        d = _load_json(path)
+        if not d:
+            continue
+        ep = d.get("episode") or {}
+        if not ep.get("id") or ep.get("customer"):
+            continue
+        if d.get("review", {}).get("status") in ("posted", "rejected"):
+            continue
+        got = ep.get("format") or kind_of(ep["id"])
+        if got != kind:
+            continue
+        rows.append((path.stat().st_mtime, ep["id"], d))
+    if not rows:
+        return None
+    rows.sort()
+    return rows[-1][2]
+
+
+def newest_unposted_roundup(cfg) -> str:
+    """Id of the newest roundup draft that has not been posted or rejected, or ''."""
+    folder = cfg["work_dir"] / "roundups"
+    if not folder.exists():
+        return ""
+    rows = []
+    for path in folder.glob("*.json"):
+        d = _load_json(path)
+        if not d or d.get("review", {}).get("status") in ("posted", "rejected"):
+            continue
+        rid = (d.get("episode") or {}).get("id") or path.stem
+        rows.append((path.stat().st_mtime, rid))
+    if not rows:
+        return ""
+    rows.sort()
+    return rows[-1][1]
 
 
 def _rows(cfg) -> list[dict]:
@@ -488,14 +538,28 @@ def main() -> None:
 
 def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> None:
     """A full test of today's writer and template on real material: rewrite (or draft), narrate, render, then upload
-    the MP4 to Postiz media for a tappable link. Nothing is scheduled; run without saving the data branch."""
+    the MP4 to Postiz media for a tappable link. Nothing is scheduled; run without saving the data branch.
+    With no id, the newest unposted draft of that kind is used (a fresh YC candidate if none is unposted)."""
     from .render import render
     from .sourceshot import attach
     from .tts import narrate
     if yc_episode:
         from . import yc
+        if not yc_company:
+            picked = newest_unposted(cfg, "yc")
+            if picked:
+                yc_company = picked["episode"]["company"]["name"]
+                log(f"preview yc: {yc_company} (newest unposted draft {picked['episode']['id']})")
+            else:
+                log("preview yc: no unposted YC draft; drafting a fresh candidate")
         ep = yc.draft(cfg, log, company=yc_company)
     else:
+        if not ep_id:
+            picked = newest_unposted(cfg, "deal")
+            if not picked:
+                raise SystemExit("preview: no unposted deal draft. Pass a draft id.")
+            ep_id = picked["episode"]["id"]
+            log(f"preview deal: {ep_id} (newest unposted)")
         d = write.load_draft(cfg, ep_id)
         item = next((i for i in fetch.load_inbox(cfg) if i["id"] == d["review"]["inbox_id"]), None)
         if not item:
@@ -532,10 +596,10 @@ def preview_roundup(cfg, rid: str = "") -> None:
     from .render import render
     from .tts import narrate
     if not rid:
-        files = sorted((cfg["work_dir"] / "roundups").glob("*.json"))
-        if not files:
-            raise SystemExit("preview-roundup: no roundup drafts")
-        rid = files[-1].stem
+        rid = newest_unposted_roundup(cfg)
+        if not rid:
+            raise SystemExit("preview-roundup: no unposted roundup draft")
+        log(f"preview roundup: {rid} (newest unposted)")
     ep = roundup.refresh(roundup.load(cfg, rid)["episode"])
     ep["id"] = "preview-" + ep["id"]
     log(f"script roundup {rid}:")
