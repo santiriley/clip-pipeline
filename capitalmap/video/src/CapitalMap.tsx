@@ -95,6 +95,29 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
     labels = 0;
   }
 
+  // While the b-roll unit (card + footage box) is up, the globe rises into the top of the frame and tightens, so the
+  // map stays visible above the unit, as on motionmedialabs.
+  if (cur.scene.shots?.length) {
+    const t = (frame - cur.from) / FPS;
+    let box = 0;
+    let a: number | null = null;
+    const shots = cur.scene.shots;
+    shots.forEach((b, k) => {
+      if (b.kind === "image" && a === null) a = b.from;
+      const endRun = b.kind === "image" && (k === shots.length - 1 || shots[k + 1].kind !== "image");
+      if (endRun && a !== null) {
+        const z = k === shots.length - 1 ? cur.frames / FPS : b.to;
+        box = Math.max(box, Math.min(1, Math.max(0, Math.min((t - a) * FPS / 9, (z - t) * FPS / 9))));
+        a = null;
+      }
+    });
+    const e = ease(box);
+    cy = cy + (470 - cy) * e;
+    R = R * (1 + 0.25 * e);
+    dim = dim * (1 - e) + 0.15 * e;
+    labels = Math.max(labels, e);
+  }
+
   // Red caption keywords: the company, its investors, their cities, the round.
   const keywords = [ep.company.name, ...ep.investors.map((i) => i.name), ep.company.city.name, ...ep.investors.map((i) => i.city.name), ep.deal.round]
     .flatMap((k) => k.split(/[\s,]+/))
@@ -125,7 +148,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
                 const b1 = isLast ? (last ? total - from : frames) : Math.round(b.to * FPS);
                 return (
                   <Sequence key={k} from={b0} durationInFrames={Math.max(1, b1 - b0)} layout="none">
-                    {b.kind === "image" ? <Broll beat={b} index={k} prev={scene.shots![k - 1]} next={scene.shots![k + 1]} /> : b.kind === "card" && O ? <O ep={ep} words={sceneWords(scene)} /> : null}
+                    {b.kind === "image" ? <Broll beat={b} index={k} prev={scene.shots![k - 1]} next={scene.shots![k + 1]} words={sceneWords(scene)} source={ep.source} headline={ep.headline} /> : b.kind === "card" && O ? <O ep={ep} words={sceneWords(scene)} /> : null}
                   </Sequence>
                 );
               })

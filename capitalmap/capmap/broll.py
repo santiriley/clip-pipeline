@@ -311,7 +311,8 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
             img = choice[0]
             pool = pool[1:] + pool[:1] if pool and pool[0] == img else pool
             used_last.append(img)
-            beats.append({"kind": "image", "from": a, "to": z, "img": img, "sent": gi})
+            beats.append({"kind": "image", "from": a, "to": z, "img": img, "sent": gi,
+                          "text": s["text"], "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
     # Merge neighbours of the same non-image kind; fold too-short beats into the previous one.
     merged = []
     for b in beats:
