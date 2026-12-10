@@ -4,12 +4,14 @@ import { ILLOS } from "./scenes/Illustrations";
 import { CapitalMap } from "./CapitalMap";
 import { Carousel, SLIDES } from "./Carousel";
 import { InvestorMap } from "./InvestorMap";
+import { MoneyMap } from "./MoneyMap";
 import { Roundup } from "./Roundup";
 import { LH, LW, Longform } from "./Longform";
 import { LongThumb, TH, TW } from "./LongThumb";
 import sampleLong from "../sample-longform.json";
 import sample from "../sample-episode.json";
 import sampleInvestor from "../../samples/investor-map/episode.json";
+import sampleMoney from "../../samples/money-map/episode.json";
 import sampleRoundup from "../sample-roundup.json";
 import { FPS, H, W } from "./theme";
 import { layout } from "./timing";
@@ -38,6 +40,16 @@ export const RemotionRoot: React.FC = () => (
     fps={FPS}
     durationInFrames={300}
     defaultProps={sampleInvestor as unknown as Record<string, unknown>}
+    calculateMetadata={({ props }) => ({ durationInFrames: layout(props as unknown as Episode).total })}
+  />
+  <Composition
+    id="MoneyMap"
+    component={MoneyMap as unknown as React.FC<Record<string, unknown>>}
+    width={W}
+    height={H}
+    fps={FPS}
+    durationInFrames={300}
+    defaultProps={sampleMoney as unknown as Record<string, unknown>}
     calculateMetadata={({ props }) => ({ durationInFrames: layout(props as unknown as Episode).total })}
   />
   <Composition

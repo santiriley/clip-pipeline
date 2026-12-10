@@ -20,6 +20,15 @@ writer:
     deals_per_firm: 2
   max_tier: 2                 # only outlets of this tier or better are drafted and shown as the source (see sources.yaml)
 
+# Money Map: one geography puzzle a day from money_map_topics.yaml, starting 2026-12-14.
+# Drafts join the morning issue. Nothing posts until the owner approves. test_format=money_map.
+money_map:
+  enabled: true
+  start: 2026-12-14
+  per_day: 1
+  slots_et: ["13:00"]        # Eastern, used only when posting.time_test is off. 13:00 ET is 12:00 Costa Rica.
+  slots_cr: ["12:00"]        # Costa Rica midday. Not equal to deal 11:30 or YC 12:30, and not on any other list.
+
 voice:
   provider: elevenlabs
   # Charlie (Australian, deep and confident), Santi's pick for Shorts and reels (Dec 8, 2026).
@@ -41,9 +50,10 @@ posting:
   mode: draft                  # draft = lands in Postiz for you to release. Keep it that way.
   timezone: America/New_York
   slots: ["08:30", "12:30", "17:00"]   # ET: fixed deal slots when time_test is off (US morning, lunch, after work)
-  deals_per_day: 2            # most deal videos per day; approving more rolls the extras to the next day
-  max_videos_per_day: 4       # deal + YC + reel + investor-map. The owner cap. 0 turns it off.
-  min_gap_minutes: 90         # no two videos (deal, YC explainer, reel, investor map) within this many minutes of each other
+  deals_per_day: 1            # one VC deal video a day, alongside one Money Map. Approving more deals rolls them forward.
+  max_videos_per_day: 4       # Mon/Wed/Fri/Sun: deal + Money Map + YC + reel. 0 turns the cap off.
+  max_videos_per_day_investor_map_days: 5   # Tue/Thu/Sat only (writer.investor_map.days), so the investor map fits as the 5th video. 0 turns the raise off.
+  min_gap_minutes: 90         # no two videos (deal, Money Map, YC explainer, reel, investor map) within this many minutes of each other
   investor_map_slots: ["14:00"]  # ET, used only when time_test is off
   roundup_slots: ["17:30"]    # ET: the daily reel (24 hours; Sun = last 7 days, Wed = themed special), same time every day
   carousels: false            # 4-slide carousels: off since Dec 10, 2026 (2-4 views each). true turns them back on.
@@ -84,6 +94,7 @@ posting:
     yc: ["09:30", "12:30", "15:00", "19:00"]
     roundup: ["16:30", "18:00", "19:30", "21:00"]
     investor-map: ["10:15", "14:00", "21:30"]   # Costa Rica. First video tries 10:15, then the later times.
+    # Money Map is not in this list. Its midday slot is money_map.slots_cr (12:00 Costa Rica).
     # Optional: a platform with its own list gets its own rotated time on the same day. Each distinct time is one
     # more Postiz create call (30 calls an hour, shared with uploads and stats), so keep this to one or two platforms.
     platforms: {}

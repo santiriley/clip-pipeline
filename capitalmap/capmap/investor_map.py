@@ -102,6 +102,30 @@ def _video_cap(posting: dict) -> int | None:
     return cap if cap > 0 else None
 
 
+def _investor_day_cap(posting: dict) -> int | None:
+    """Higher cap used only on investor-map weekdays. Absent, 0, or below means no raise."""
+    raw = (posting or {}).get("max_videos_per_day_investor_map_days")
+    if raw is None or raw == "":
+        return None
+    raw = int(raw)
+    return raw if raw > 0 else None
+
+
+def video_cap_for(posting: dict, day: date) -> int | None:
+    """Videos allowed on `day`. Tue/Thu/Sat (or investor_map_cap_days) use the raised cap when it is set."""
+    posting = posting or {}
+    base = _video_cap(posting)
+    higher = _investor_day_cap(posting)
+    if base is None:
+        return None
+    days = posting.get("investor_map_cap_days")
+    if days is None:
+        days = DEFAULT_DAYS
+    if higher and day.strftime("%a") in set(days):
+        return higher
+    return base
+
+
 def due(cfg, today: date | None = None) -> bool:
     """True on the configured weekdays (Tue/Thu/Sat by default) when the format is enabled."""
     s = settings(cfg)
@@ -111,24 +135,49 @@ def due(cfg, today: date | None = None) -> bool:
     return today.strftime("%a") in set(s["days"])
 
 
-def slot_budget(posting: dict, kind: str, kind_counts: dict, all_counts: dict) -> tuple[int | None, dict]:
+def _kind_cap(posting: dict, kind: str) -> int | None:
+    """Per-kind daily cap. Deals use deals_per_day. Money Map defaults to one a day. 0 or below means no kind cap."""
+    if kind == "deal":
+        raw = (posting or {}).get("deals_per_day")
+    elif kind == "money_map":
+        raw = (posting or {}).get("money_map_per_day", 1)
+    else:
+        return None
+    if raw is None or raw == "":
+        return None
+    raw = int(raw)
+    return raw if raw > 0 else None
+
+
+def slot_budget(posting: dict, kind: str, kind_counts: dict, all_counts: dict):
     """(per_day, day_counts) for next_slot.
 
-    A day is full when this kind's own cap is hit (deals_per_day) or the day already has max_videos_per_day
-    videos of any kind. The returned count marks a full day as already at per_day so the slot finder skips it.
+    A day is full when this kind's own cap is hit (deals_per_day, or one Money Map) or the day already has
+    its video cap. The usual cap is max_videos_per_day (4). On investor-map weekdays the cap is
+    max_videos_per_day_investor_map_days (5) when that key is set. Other days stay at 4. The returned count
+    marks a day that has hit this kind's own cap as already full, so the slot finder skips it.
+    per_day is an int, or a date -> int callable when the weekday cap differs.
     """
-    cap = _video_cap(posting or {})
-    kind_cap = (posting or {}).get("deals_per_day") if kind == "deal" else None
-    if kind_cap is not None:
-        kind_cap = int(kind_cap)
+    posting = posting or {}
+    cap = _video_cap(posting)
+    higher = _investor_day_cap(posting)
+    kind_cap = _kind_cap(posting, kind)
     if cap is None and kind_cap is None:
         return None, {}
-    per = cap if cap is not None else kind_cap
+    # A raised cap with the base cap turned off does not turn the cap back on.
+    use_days = higher is not None and cap is not None and higher != cap
+
+    def cap_for(d: date) -> int | None:
+        return video_cap_for(posting, d)
+
+    per = cap_for if use_days else (cap if cap is not None else kind_cap)
     counts = dict(all_counts if cap is not None else kind_counts)
-    if kind_cap is not None and cap is not None:
+    if kind_cap is not None and per is not None:
         for d, n in kind_counts.items():
             if n >= kind_cap:
-                counts[d] = max(counts.get(d, 0), per)
+                limit = per(d) if callable(per) else per
+                if limit is not None:
+                    counts[d] = max(counts.get(d, 0), limit)
     return per, counts
 
 

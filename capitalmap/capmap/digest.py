@@ -43,7 +43,8 @@ def _pace(cfg) -> str:
     n = cfg["posting"].get("deals_per_day")
     if not n:
         return ""
-    return (f" Up to {n} deal videos go out per day, at least {cfg['posting'].get('min_gap_minutes', 0)} minutes apart; "
+    noun = "deal video" if int(n) == 1 else "deal videos"
+    return (f" Up to {n} {noun} go out per day, at least {cfg['posting'].get('min_gap_minutes', 0)} minutes apart; "
             "extra approvals roll to the next day.")
 
 
@@ -72,6 +73,10 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
         if ep.get("format") == "investor-map":
             from .investor_map import digest_lines
             out += digest_lines(n, ep, rv)
+            continue
+        if ep.get("format") == "money_map":
+            from .money_map import digest_lines as money_lines
+            out += money_lines(n, ep, rv)
             continue
         words = sum(len(s["narration"].split()) for s in ep["scenes"])
         dl = ep["deal"]

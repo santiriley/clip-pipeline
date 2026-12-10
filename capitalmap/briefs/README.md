@@ -50,3 +50,18 @@ script is in the run summary. The Postiz key is only passed to the job when `pos
   `python -m capmap make` refuses them.
 - The brief's name, HQ, round, amount, valuation and investors are pinned after the writer runs, whatever it returns.
 - Same narration lint as the daily videos: no meta or machine-sounding lines.
+
+## Historic deal briefs (Money Map)
+
+A Money Map topic is the same idea as a customer brief: the file is the only fact source, and the script may not
+add numbers or sentences that are not in it. The daily run reads `money_map_topics.yaml` (30 topics). A single
+topic can also live under `briefs/` with `type: historic` and the same fields (`id`, `title`, `category`, `hook`,
+`stake`, `card`, `payoff`, `amount_display`, `places` with `lat`/`lon`, `facts` with a `source_url` each).
+
+```bash
+python -m capmap customer validate briefs/example-historic.yaml   # no API keys
+python -m capmap money-map --brief briefs/example-historic.yaml   # one draft, still not posted
+```
+
+`example-historic.yaml` is a schema sample (id `alaska-sample`). It is not one of the 30 catalog topics, so drafting
+it does not consume Alaska's turn in the rotation.

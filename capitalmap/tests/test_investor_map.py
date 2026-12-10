@@ -212,3 +212,33 @@ def test_cadence_cap_holds_a_day_at_four_videos():
     # The deal cap still blocks a third deal on a day that is under the 4-video cap.
     per, counts = slot_budget({"max_videos_per_day": 4, "deals_per_day": 2}, "deal", {day: 2}, {day: 2})
     assert next_slot(["07:30", "11:30", "16:00"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=now).date() > day
+
+
+def test_investor_map_days_allow_five_and_other_days_stay_at_four():
+    """Tue/Thu/Sat can take a 5th video. Mon/Wed/Fri/Sun still stop at 4. Without the raise key, Saturday stops at 4."""
+    posting = {"max_videos_per_day": 4, "max_videos_per_day_investor_map_days": 5}
+    slots = ["10:15", "14:00", "21:30"]
+    saturday = date(2026, 12, 12)
+    monday = date(2026, 12, 14)
+    thursday = date(2026, 12, 10)
+    friday = date(2026, 12, 11)
+
+    def at(day, hour=8):
+        return datetime(day.year, day.month, day.day, hour, 0, tzinfo=CR)
+
+    per, counts = slot_budget(posting, "investor-map", {}, {saturday: 4})
+    assert next_slot(slots, "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=at(saturday)).date() == saturday
+    per, counts = slot_budget(posting, "investor-map", {}, {saturday: 5})
+    assert next_slot(slots, "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=at(saturday)).date() > saturday
+    per, counts = slot_budget(posting, "investor-map", {}, {thursday: 4})
+    assert next_slot(slots, "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=at(thursday)).date() == thursday
+    per, counts = slot_budget(posting, "money_map", {}, {monday: 4})
+    assert next_slot(["12:00"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=at(monday)).date() > monday
+    per, counts = slot_budget(posting, "deal", {}, {friday: 4})
+    assert next_slot(["07:30", "11:30"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=at(friday)).date() > friday
+    # A custom weekday list moves the raise. Monday is not a default investor-map day.
+    custom = {**posting, "investor_map_cap_days": ["Mon"]}
+    per, counts = slot_budget(custom, "investor-map", {}, {monday: 4})
+    assert next_slot(slots, "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=at(monday)).date() == monday
+    per, counts = slot_budget(custom, "investor-map", {}, {saturday: 4})
+    assert next_slot(slots, "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=at(saturday)).date() > saturday

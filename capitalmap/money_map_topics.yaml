@@ -1,0 +1,975 @@
+# Money Map topics. Hand-curated. The script may use only these lines.
+# Exactly 30. Categories: history, modern, sports. Sports are mixed into the daily rotation.
+type: historic
+topics:
+  - id: alaska
+    title: "How did the US buy Alaska for $7.2 million?"
+    category: history
+    hook: "How did 7.2 million dollars buy Alaska?"
+    stake: "The price was 7.2 million dollars."
+    card: "ALASKA $7.2M"
+    payoff: "That is how 7.2 million dollars bought Alaska."
+    amount_display: "$7.2M"
+    places:
+      - {id: washington, name: Washington, lat: 38.9072, lon: -77.0369}
+      - {id: sitka, name: Sitka, lat: 57.0531, lon: -135.33}
+      - {id: petersburg, name: St. Petersburg, lat: 59.9311, lon: 30.3609}
+    facts:
+      - text: "Russia offered to sell Alaska to the United States in 1859."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: washington
+      - text: "The looming Civil War delayed the sale."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: washington
+      - text: "The price was 7.2 million dollars."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: washington
+      - text: "On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell."
+        source_url: "https://www.loc.gov/collections/meeting-of-frontiers/articles-and-essays/alaska/the-alaska-purchase/"
+        place: petersburg
+      - text: "He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million."
+        source_url: "https://www.loc.gov/collections/meeting-of-frontiers/articles-and-essays/alaska/the-alaska-purchase/"
+        place: petersburg
+      - text: "On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: washington
+      - text: "The Senate approved the treaty on 9 April 1867."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: washington
+      - text: "President Andrew Johnson signed the treaty on 28 May 1867."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: washington
+      - text: "Alaska was formally transferred on 18 October 1867."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: sitka
+      - text: "The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl."
+        source_url: "https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska"
+        place: washington
+      - text: "That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre."
+        source_url: "https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska"
+        place: sitka
+      - text: "The purchase ended Russia's presence in North America and ensured United States access to the Pacific northern rim."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: sitka
+    script:
+      - {kind: hook, place: washington, narration: "How did 7.2 million dollars buy Alaska?"}
+      - {kind: map, place: washington, narration: "Russia offered the sale in 1859."}
+      - {kind: map, place: washington, narration: "The looming Civil War delayed the sale."}
+      - {kind: deal, place: washington, narration: "The price was 7.2 million dollars."}
+      - {kind: map, place: petersburg, narration: "On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell."}
+      - {kind: map, place: petersburg, narration: "He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million."}
+      - {kind: map, place: washington, narration: "On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars."}
+      - {kind: map, place: washington, narration: "The Senate approved the treaty on 9 April 1867."}
+      - {kind: map, place: washington, narration: "President Andrew Johnson signed the treaty on 28 May 1867."}
+      - {kind: map, place: sitka, narration: "Alaska was formally transferred on 18 October 1867."}
+      - {kind: map, place: washington, narration: "The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl."}
+      - {kind: map, place: sitka, narration: "So how did 7.2 million dollars buy the Pacific northern rim?"}
+      - {kind: map, place: sitka, narration: "That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre."}
+      - {kind: map, place: sitka, narration: "The purchase ended Russia's presence in North America and ensured United States access to the Pacific northern rim."}
+      - {kind: take, place: washington, narration: "That is how 7.2 million dollars bought Alaska."}
+
+  - id: louisiana
+    title: "How did Napoleon sell Louisiana for $15 million?"
+    category: history
+    hook: "How did France sell Louisiana?"
+    stake: "The price was 15 million dollars."
+    card: "LOUISIANA $15M"
+    payoff: "Fifteen million dollars, agreed in Paris, is how the United States bought Louisiana from France."
+    amount_display: "$15M"
+    places:
+      - {id: paris, name: Paris, lat: 48.8566, lon: 2.3522}
+      - {id: new-orleans, name: New Orleans, lat: 29.9511, lon: -90.0715}
+      - {id: washington, name: Washington, lat: 38.9072, lon: -77.0369}
+    facts:
+      - text: "On 30 April 1803 France sold Louisiana to the United States for 15 million dollars, in a treaty signed in Paris."
+        source_url: "https://www.archives.gov/milestone-documents/louisiana-purchase-treaty"
+        place: paris
+      - text: "The National Archives puts that land at 828,000 square miles, west of the Mississippi, for roughly 4 cents an acre."
+        source_url: "https://www.archives.gov/milestone-documents/louisiana-purchase-treaty"
+        place: new-orleans
+      - text: "Of the 15 million dollars, 11,250,000 was stock for 60 million francs, and 3,750,000 covered American claims against France."
+        source_url: "https://www.archives.gov/milestone-documents/louisiana-purchase-treaty"
+        place: paris
+      - text: "Livingston and Monroe had been allowed to offer up to 10 million dollars for New Orleans, then took the whole territory."
+        source_url: "https://history.state.gov/milestones/1801-1829/louisiana-purchase"
+        place: new-orleans
+      - text: "Napoleon dropped his plan for a North American empire after his army in Saint-Domingue collapsed and war with Britain loomed."
+        source_url: "https://history.state.gov/milestones/1801-1829/louisiana-purchase"
+        place: paris
+      - text: "The Senate approved the treaty on 20 October 1803 by 24 votes to 7."
+        source_url: "https://www.archives.gov/publications/prologue/2003/spring/louisiana-purchase.html"
+        place: washington
+
+  - id: gadsden
+    title: "How did $10 million move the Mexican border?"
+    category: history
+    hook: "How did this border sale work?"
+    stake: "Mexico was paid 10 million dollars."
+    card: "GADSDEN $10M"
+    payoff: "Ten million dollars is what the Senate's final treaty paid Mexico for that southern strip."
+    amount_display: "$10M"
+    places:
+      - {id: mexico-city, name: Mexico City, lat: 19.4326, lon: -99.1332}
+      - {id: washington, name: Washington, lat: 38.9072, lon: -77.0369}
+      - {id: tucson, name: Tucson, lat: 32.2226, lon: -110.9747}
+    facts:
+      - text: "James Gadsden and Santa Anna signed a treaty in Mexico City on 30 December 1853."
+        source_url: "https://history.state.gov/milestones/1830-1860/gadsden-purchase"
+        place: mexico-city
+      - text: "The Senate ratified a smaller deal on 25 April 1854 that paid Mexico 10 million dollars for 29,670 square miles."
+        source_url: "https://history.state.gov/milestones/1830-1860/gadsden-purchase"
+        place: washington
+      - text: "The United States was to pay 7 million dollars when ratifications were exchanged and 3 million after the boundary survey."
+        source_url: "https://avalon.law.yale.edu/19th_century/mx1853.asp"
+        place: washington
+      - text: "The land is the southern edge of today's Arizona and New Mexico, including the Mesilla valley."
+        source_url: "https://history.state.gov/milestones/1830-1860/gadsden-purchase"
+        place: tucson
+      - text: "Pierce's negotiating options ran from 15 million dollars for a railroad strip up to 50 million for a much larger piece of Mexico."
+        source_url: "https://history.state.gov/milestones/1830-1860/gadsden-purchase"
+        place: washington
+      - text: "Santa Anna needed cash for an army, and Washington wanted a southern route for a transcontinental railroad."
+        source_url: "https://history.state.gov/milestones/1830-1860/gadsden-purchase"
+        place: mexico-city
+
+  - id: virgin-islands
+    title: "How did $25 million buy the Danish islands?"
+    category: history
+    hook: "How did Denmark sell these islands?"
+    stake: "The price was 25 million dollars."
+    card: "ISLANDS $25M"
+    payoff: "Twenty five million dollars in gold, paid in Washington, is how the United States bought the Danish islands."
+    amount_display: "$25M"
+    places:
+      - {id: washington, name: Washington, lat: 38.9072, lon: -77.0369}
+      - {id: copenhagen, name: Copenhagen, lat: 55.6761, lon: 12.5683}
+      - {id: charlotte-amalie, name: Charlotte Amalie, lat: 18.3419, lon: -64.9307}
+    facts:
+      - text: "The convention of 4 August 1916 ceded St. Thomas, St. John and St. Croix to the United States for 25 million dollars in gold."
+        source_url: "https://history.state.gov/historicaldocuments/frus1917/d881"
+        place: charlotte-amalie
+      - text: "Wilson's proclamation says the 25 million dollars was paid in Washington on 31 March 1917, the day the islands transferred."
+        source_url: "https://www.presidency.ucsb.edu/documents/proclamation-1363-announcing-payment-for-danish-west-indian-islands-cession"
+        place: washington
+      - text: "Denmark's minister Constantin Brun received that gold payment as the agent named in the convention."
+        source_url: "https://www.presidency.ucsb.edu/documents/proclamation-1363-announcing-payment-for-danish-west-indian-islands-cession"
+        place: copenhagen
+      - text: "The United States had tried to buy the Danish West Indies since 1867, and the transfer finally came in 1917."
+        source_url: "https://2001-2009.state.gov/r/pa/ho/time/wwi/107293.htm"
+        place: copenhagen
+      - text: "Washington wanted the islands because they sit on the sea lanes by the Panama Canal."
+        source_url: "https://www.loc.gov/item/today-in-history/march-31"
+        place: charlotte-amalie
+      - text: "After the transfer the United States renamed the Danish West Indies the Virgin Islands."
+        source_url: "https://2001-2009.state.gov/r/pa/ho/time/wwi/107293.htm"
+        place: charlotte-amalie
+
+  - id: suez
+    title: "How did Britain buy the Suez Canal shares?"
+    category: history
+    hook: "How did Britain buy the canal?"
+    stake: "The shares cost 3,976,582 pounds."
+    card: "SUEZ SHARES"
+    payoff: "Britain bought 176,602 canal shares for 3,976,582 pounds, with Rothschild advancing the money."
+    amount_display: "£3,976,582"
+    places:
+      - {id: london, name: London, lat: 51.5074, lon: -0.1278}
+      - {id: cairo, name: Cairo, lat: 30.0444, lon: 31.2357}
+    facts:
+      - text: "On 25 November 1875 Britain agreed to buy the Khedive of Egypt's Suez Canal shares."
+        source_url: "https://www.legislation.gov.uk/ukpga/Vict/39-40/67/enacted/data.pdf"
+        place: cairo
+      - text: "The shares actually sold numbered 176,602, not the 177,642 first supposed, because 1,040 had already been sold."
+        source_url: "https://www.legislation.gov.uk/ukpga/Vict/39-40/67/enacted/data.pdf"
+        place: cairo
+      - text: "The purchase money for those shares was 3,976,582 pounds."
+        source_url: "https://api.parliament.uk/historic-hansard/commons/1876/feb/14/supply-the-suez-canal-shares"
+        place: london
+      - text: "The Commons later voted a sum not exceeding 4,080,000 pounds, including Rothschild's commission for advancing the cash."
+        source_url: "https://api.parliament.uk/historic-hansard/commons/1876/feb/14/supply-the-suez-canal-shares"
+        place: london
+      - text: "N. M. Rothschild and Sons of London paid the Khedive, and Parliament was asked to sanction the deal afterward."
+        source_url: "https://www.legislation.gov.uk/ukpga/Vict/39-40/67/enacted/data.pdf"
+        place: london
+      - text: "The Khedive was selling the shares because Egypt needed the money within weeks."
+        source_url: "https://api.parliament.uk/historic-hansard/commons/1876/feb/14/supply-the-suez-canal-shares"
+        place: cairo
+
+  - id: philippines
+    title: "How did $20 million buy the Philippines?"
+    category: history
+    hook: "How did Spain sell the islands?"
+    stake: "Spain was paid 20 million dollars."
+    card: "PHILIPPINES $20M"
+    payoff: "Twenty million dollars, written into the Treaty of Paris, is what the United States paid Spain for the Philippines."
+    amount_display: "$20M"
+    places:
+      - {id: paris, name: Paris, lat: 48.8566, lon: 2.3522}
+      - {id: manila, name: Manila, lat: 14.5995, lon: 120.9842}
+      - {id: madrid, name: Madrid, lat: 40.4168, lon: -3.7038}
+    facts:
+      - text: "The Treaty of Paris, signed 10 December 1898, says the United States will pay Spain 20 million dollars for the Philippines."
+        source_url: "https://history.state.gov/historicaldocuments/frus1898/d712a"
+        place: paris
+      - text: "That 20 million dollars was due within three months after the ratifications were exchanged."
+        source_url: "https://history.state.gov/historicaldocuments/frus1898/d712a"
+        place: manila
+      - text: "The same treaty ceded Puerto Rico and Guam, and Spain relinquished Cuba, in articles that do not set this price."
+        source_url: "https://history.state.gov/milestones/1866-1898/spanish-american-war"
+        place: madrid
+      - text: "The Senate consented on 6 February 1899 by a margin of one vote."
+        source_url: "https://history.state.gov/milestones/1866-1898/spanish-american-war"
+        place: paris
+      - text: "Ratifications were exchanged in Washington on 11 April 1899."
+        source_url: "https://history.state.gov/historicaldocuments/frus1898/d712a"
+        place: manila
+      - text: "The commissioners signed in Paris, and the land in the price clause is the Philippine archipelago."
+        source_url: "https://history.state.gov/historicaldocuments/frus1898/d712a"
+        place: paris
+
+  - id: panama
+    title: "How did $10 million buy the canal route?"
+    category: history
+    hook: "How did this treaty buy a route?"
+    stake: "Panama was paid 10 million dollars."
+    card: "CANAL $10M"
+    payoff: "Ten million dollars to Panama, plus a yearly sum, is what the 1903 treaty paid for the canal route."
+    amount_display: "$10M"
+    places:
+      - {id: washington, name: Washington, lat: 38.9072, lon: -77.0369}
+      - {id: panama-city, name: Panama City, lat: 8.9824, lon: -79.5199}
+      - {id: paris, name: Paris, lat: 48.8566, lon: 2.3522}
+    facts:
+      - text: "The treaty of 18 November 1903 says the United States will pay Panama 10 million dollars in gold."
+        source_url: "https://history.state.gov/historicaldocuments/frus1904/d542"
+        place: washington
+      - text: "It also promises 250,000 dollars a year, starting nine years after the ratifications were exchanged."
+        source_url: "https://history.state.gov/historicaldocuments/frus1904/d542"
+        place: panama-city
+      - text: "Panama granted a canal zone 10 miles wide, 5 miles on each side of the route."
+        source_url: "https://history.state.gov/historicaldocuments/frus1904/d542"
+        place: panama-city
+      - text: "The cities of Panama and Colon, and their harbors, were left outside that zone."
+        source_url: "https://history.state.gov/historicaldocuments/frus1904/d542"
+        place: panama-city
+      - text: "John Hay and Philippe Bunau-Varilla signed the convention in Washington."
+        source_url: "https://history.state.gov/historicaldocuments/frus1904/d542"
+        place: washington
+      - text: "The United States also bought the French canal company's assets for 40 million dollars."
+        source_url: "https://en.wikipedia.org/wiki/Hay%E2%80%93Bunau-Varilla_Treaty"
+        place: paris
+
+  - id: florida
+    title: "How did $5 million settle the Florida cession?"
+    category: history
+    hook: "How did Spain cede Florida?"
+    stake: "The liability was 5 million dollars."
+    card: "FLORIDA $5M"
+    payoff: "Spain received no compensation. The United States assumed liability for 5 million dollars."
+    amount_display: "$5M"
+    places:
+      - {id: washington, name: Washington, lat: 38.9072, lon: -77.0369}
+      - {id: madrid, name: Madrid, lat: 40.4168, lon: -3.7038}
+    facts:
+      - text: "Under the Adams-Onis treaty of 1819, Spain ceded East Florida to the United States and renounced its claim to West Florida."
+        source_url: "https://history.state.gov/milestones/1801-1829/florida"
+        place: madrid
+      - text: "Spain received no compensation. The United States agreed to assume liability for 5 million dollars."
+        source_url: "https://history.state.gov/milestones/1801-1829/florida"
+        place: washington
+      - text: "The 1819 treaty is also called the Transcontinental Treaty, and it was ratified in 1821."
+        source_url: "https://history.state.gov/milestones/1801-1829/florida"
+        place: washington
+      - text: "In the same treaty the United States recognized Spanish sovereignty over Texas."
+        source_url: "https://history.state.gov/milestones/1801-1829/florida"
+        place: madrid
+      - text: "John Quincy Adams negotiated for the United States, and Luis de Onis negotiated for Spain."
+        source_url: "https://history.state.gov/milestones/1801-1829/florida"
+        place: washington
+      - text: "The State Department dates the agreement to 1819 and the ratification to 1821."
+        source_url: "https://history.state.gov/milestones/1801-1829/florida"
+        place: madrid
+
+  - id: manhattan
+    title: "How did 60 guilders buy Manhattan?"
+    category: history
+    hook: "How did 60 guilders buy an island?"
+    stake: "The letter says 60 guilders."
+    card: "60 GUILDERS"
+    payoff: "A Dutch letter valued the traded goods at 60 guilders. That is the figure the record actually gives."
+    amount_display: "60 guilders"
+    places:
+      - {id: manhattan, name: Manhattan, lat: 40.7831, lon: -73.9712}
+      - {id: amsterdam, name: Amsterdam, lat: 52.3676, lon: 4.9041}
+    facts:
+      - text: "In 1626 Peter Minuit bought Manhattan from the Lenape for traded goods."
+        source_url: "https://en.wikipedia.org/wiki/Peter_Minuit"
+        place: manhattan
+      - text: "A 1626 letter from the Dutch West India Company put the value of those goods at 60 guilders."
+        source_url: "https://en.wikipedia.org/wiki/Peter_Minuit"
+        place: amsterdam
+      - text: "The 60 guilders figure comes from that letter, not from a later dollar conversion."
+        source_url: "https://en.wikipedia.org/wiki/Peter_Minuit"
+        place: amsterdam
+      - text: "Minuit was director of the Dutch colony of New Netherland when the purchase was made."
+        source_url: "https://en.wikipedia.org/wiki/Peter_Minuit"
+        place: manhattan
+      - text: "The sellers were Lenape people living on the island the Dutch then called Manhattan."
+        source_url: "https://en.wikipedia.org/wiki/Peter_Minuit"
+        place: manhattan
+      - text: "The deal is dated 1626, and the only price the company letter states is 60 guilders."
+        source_url: "https://en.wikipedia.org/wiki/Peter_Minuit"
+        place: amsterdam
+
+  - id: hong-kong
+    title: "How did Britain lease the New Territories for 99 years?"
+    category: history
+    hook: "How did a 99 year lease work?"
+    stake: "The term was 99 years."
+    card: "99 YEAR LEASE"
+    payoff: "The 1898 convention leased the New Territories for 99 years. It was a lease, not a sale."
+    amount_display: "99 years"
+    places:
+      - {id: hong-kong, name: Hong Kong, lat: 22.3193, lon: 114.1694}
+      - {id: london, name: London, lat: 51.5074, lon: -0.1278}
+      - {id: beijing, name: Beijing, lat: 39.9042, lon: 116.4074}
+    facts:
+      - text: "The Convention for the Extension of Hong Kong Territory, signed 9 June 1898, leased the New Territories to Britain for 99 years."
+        source_url: "https://en.wikipedia.org/wiki/Convention_for_the_Extension_of_Hong_Kong_Territory"
+        place: hong-kong
+      - text: "The 99 year term ran from 1 July 1898 to 1 July 1997."
+        source_url: "https://en.wikipedia.org/wiki/Convention_for_the_Extension_of_Hong_Kong_Territory"
+        place: hong-kong
+      - text: "Britain returned Hong Kong to China on 1 July 1997, when that lease ended."
+        source_url: "https://en.wikipedia.org/wiki/Convention_for_the_Extension_of_Hong_Kong_Territory"
+        place: beijing
+      - text: "Hong Kong Island had been ceded earlier, in 1842. The 1898 document covered the New Territories and was a lease."
+        source_url: "https://en.wikipedia.org/wiki/Convention_for_the_Extension_of_Hong_Kong_Territory"
+        place: london
+      - text: "The leased area was the land north of the earlier Hong Kong Island and Kowloon cessions, plus outlying islands."
+        source_url: "https://en.wikipedia.org/wiki/Convention_for_the_Extension_of_Hong_Kong_Territory"
+        place: hong-kong
+      - text: "No purchase price was written on the 99 year lease the way a sale price was written on Alaska or Louisiana."
+        source_url: "https://en.wikipedia.org/wiki/Convention_for_the_Extension_of_Hong_Kong_Territory"
+        place: london
+
+  - id: guadalupe
+    title: "How did $15 million redraw the southwest?"
+    category: history
+    hook: "How did this treaty redraw the map?"
+    stake: "Mexico was paid 15 million dollars."
+    card: "CESSION $15M"
+    payoff: "Fifteen million dollars, in the 1848 treaty, is what the United States paid Mexico for the ceded land."
+    amount_display: "$15M"
+    places:
+      - {id: mexico-city, name: Mexico City, lat: 19.4326, lon: -99.1332}
+      - {id: washington, name: Washington, lat: 38.9072, lon: -77.0369}
+    facts:
+      - text: "The Treaty of Guadalupe Hidalgo was signed on 2 February 1848 and ended the Mexican-American War."
+        source_url: "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo"
+        place: mexico-city
+      - text: "The United States paid Mexico 15 million dollars for the territory Mexico ceded in that treaty."
+        source_url: "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo"
+        place: washington
+      - text: "Mexico ceded 55 percent of its territory, including land that is now California, Nevada, Utah, and much of the southwest."
+        source_url: "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo"
+        place: mexico-city
+      - text: "The ceded land also includes parts of present-day Arizona, New Mexico, Colorado and Texas, as the Archives lists them."
+        source_url: "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo"
+        place: washington
+      - text: "The treaty was signed at Guadalupe Hidalgo, which is now inside Mexico City."
+        source_url: "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo"
+        place: mexico-city
+      - text: "The 15 million dollar payment is the sum the National Archives states for the cession."
+        source_url: "https://www.archives.gov/milestone-documents/treaty-of-guadalupe-hidalgo"
+        place: washington
+
+  - id: bermuda
+    title: "How did a tiny island get richer than the United States?"
+    category: modern
+    hook: "How did this island pass America?"
+    stake: "Look at the 2023 output figures."
+    card: "BERMUDA VS USA"
+    payoff: "In the 2023 World Bank figures, Bermuda's output per person was 132,961.8 dollars, above the United States at 82,586.8."
+    amount_display: "$132,961.8"
+    places:
+      - {id: hamilton, name: Hamilton, lat: 32.2949, lon: -64.7758}
+      - {id: washington, name: Washington, lat: 38.9072, lon: -77.0369}
+    facts:
+      - text: "For 2023 the World Bank recorded Bermuda at 132,961.8 current dollars of output per person."
+        source_url: "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=BM-US"
+        place: hamilton
+      - text: "The same series put the United States at 82,586.8 current dollars per person in 2023."
+        source_url: "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=BM-US"
+        place: washington
+      - text: "Both numbers are gross domestic product divided by population, in current US dollars, for the year 2023."
+        source_url: "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=BM-US"
+        place: hamilton
+      - text: "The series code is NY.GDP.PCAP.CD, and the comparison here uses the 2023 observations for Bermuda and the United States."
+        source_url: "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=BM-US"
+        place: washington
+      - text: "Hamilton is Bermuda's capital. The other pin is Washington, for the United States figure."
+        source_url: "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=BM-US"
+        place: hamilton
+      - text: "The 2023 Bermuda figure, 132,961.8 dollars, sits above the 2023 United States figure of 82,586.8 dollars."
+        source_url: "https://data.worldbank.org/indicator/NY.GDP.PCAP.CD?locations=BM-US"
+        place: hamilton
+
+  - id: norway
+    title: "Why does Norway's oil fund own so much?"
+    category: modern
+    hook: "Why does this fund own so much?"
+    stake: "It held 19,742 billion kroner."
+    card: "OIL FUND"
+    payoff: "At the end of 2024 the fund was worth 19,742 billion kroner, saved from Norway's oil and gas."
+    amount_display: "19,742bn kr"
+    places:
+      - {id: oslo, name: Oslo, lat: 59.9139, lon: 10.7522}
+      - {id: stavanger, name: Stavanger, lat: 58.97, lon: 5.7331}
+    facts:
+      - text: "Norges Bank said the fund was worth 19,742 billion kroner on 31 December 2024."
+        source_url: "https://www.nbim.no/en/news-and-insights/the-press/press-releases/2025/2511-billion-kroner-return-in-2024/"
+        place: oslo
+      - text: "The 2024 return was 13.1 percent, equal to 2,511 billion kroner."
+        source_url: "https://www.nbim.no/en/news-and-insights/the-press/press-releases/2025/2511-billion-kroner-return-in-2024/"
+        place: oslo
+      - text: "The fund is owned by the Norwegian people and financed by the surplus from Norway's oil and gas."
+        source_url: "https://www.nbim.no/en/about-us/about-the-fund/"
+        place: stavanger
+      - text: "Norges Bank Investment Management runs the fund for the Ministry of Finance."
+        source_url: "https://www.nbim.no/en/about-us/about-the-fund/"
+        place: oslo
+      - text: "At the end of 2024 the investments were in 70 countries."
+        source_url: "https://www.nbim.no/contentassets/490f9f062cfc4694b12c45f4d04ab0a5/annual_report_2024.pdf"
+        place: oslo
+      - text: "Equities were 71.4 percent of the fund at the end of 2024, and fixed income was 26.6 percent."
+        source_url: "https://www.nbim.no/contentassets/490f9f062cfc4694b12c45f4d04ab0a5/annual_report_2024.pdf"
+        place: oslo
+
+  - id: hambantota
+    title: "How did China lease a Sri Lankan port for 99 years?"
+    category: modern
+    hook: "How did this port leave Sri Lanka?"
+    stake: "The lease runs 99 years."
+    card: "99 YEAR PORT"
+    payoff: "A 99 year concession, and up to 1,120 million dollars, is the Hambantota deal China Merchants signed."
+    amount_display: "$1,120M"
+    places:
+      - {id: hambantota, name: Hambantota, lat: 6.1246, lon: 81.1185}
+      - {id: hong-kong, name: Hong Kong, lat: 22.3193, lon: 114.1694}
+    facts:
+      - text: "On 25 July 2017 China Merchants Port agreed to invest up to 1,120 million dollars in Hambantota port."
+        source_url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0725/ltn20170725444.pdf"
+        place: hambantota
+      - text: "The concession runs 99 years, and the firm was to buy 85 percent of the port company HIPG."
+        source_url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0725/ltn20170725444.pdf"
+        place: hambantota
+      - text: "The price for that 85 percent was 973.658 million dollars, paid to the Sri Lanka Ports Authority."
+        source_url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0725/ltn20170725444.pdf"
+        place: hong-kong
+      - text: "Another 146 million dollars was set aside for port and marine work in Sri Lanka."
+        source_url: "https://www1.hkexnews.hk/listedco/listconews/sehk/2017/0725/ltn20170725444.pdf"
+        place: hambantota
+      - text: "Reuters reported that Sri Lanka received a 292 million dollar tranche of the 1.12 billion dollar deal at the formal handover."
+        source_url: "https://www.reuters.com/article/sri-lanka-china-ports/sri-lanka-hands-port-formally-to-chinese-firm-receives-292-mln-idUSL3N1O908U/"
+        place: hambantota
+      - text: "The port is at Hambantota, near the shipping lane between Asia and Europe, and the listed buyer is in Hong Kong."
+        source_url: "https://www.reuters.com/article/sri-lanka-china-ports/sri-lanka-hands-port-formally-to-chinese-firm-receives-292-mln-idUSL3N1O908U/"
+        place: hong-kong
+
+  - id: harrods
+    title: "Why did Qatar buy Harrods?"
+    category: modern
+    hook: "Why did Qatar buy Harrods?"
+    stake: "Reports said 1.5 billion pounds."
+    card: "HARRODS DEAL"
+    payoff: "Qatar Holding bought Harrods from Mohamed Al Fayed in 2010, at a reported price of about 1.5 billion pounds."
+    amount_display: "£1.5bn"
+    places:
+      - {id: london, name: London, lat: 51.4994, lon: -0.1635}
+      - {id: doha, name: Doha, lat: 25.2854, lon: 51.531}
+    facts:
+      - text: "On 8 May 2010 Mohamed Al Fayed sold the Knightsbridge store Harrods to Qatar Holding."
+        source_url: "https://www.theguardian.com/business/2010/may/08/mohammed-al-fayed-harrods-sold-qatar"
+        place: london
+      - text: "The Guardian reported the price at about 1.5 billion pounds."
+        source_url: "https://www.theguardian.com/business/2010/may/08/mohammed-al-fayed-harrods-sold-qatar"
+        place: london
+      - text: "Reuters said the deal was reported at around 1.5 billion pounds, and that Qatar Holding would not confirm the figure."
+        source_url: "https://www.reuters.com/article/us-harrods-idUSTRE6470V520100508/"
+        place: doha
+      - text: "The agreement was signed at the Qatari embassy in Mayfair, London."
+        source_url: "https://www.theguardian.com/business/2010/may/08/mohammed-al-fayed-harrods-sold-qatar"
+        place: london
+      - text: "Al Fayed had owned Harrods for 25 years and was retiring from the store."
+        source_url: "https://www.theguardian.com/business/2010/may/08/mohammed-al-fayed-harrods-sold-qatar"
+        place: london
+      - text: "The buyer was Qatar Holding, the investment arm of the state of Qatar."
+        source_url: "https://www.reuters.com/article/us-harrods-idUSTRE6470V520100508/"
+        place: doha
+
+  - id: apple-ireland
+    title: "Why did the EU say Apple owed Ireland €13 billion?"
+    category: modern
+    hook: "Why did Brussels bill Apple?"
+    stake: "The sum was 13 billion euros."
+    card: "APPLE €13BN"
+    payoff: "In 2016 the European Commission said Ireland had to recover up to 13 billion euros in unpaid tax from Apple."
+    amount_display: "€13bn"
+    places:
+      - {id: brussels, name: Brussels, lat: 50.8503, lon: 4.3517}
+      - {id: dublin, name: Dublin, lat: 53.3498, lon: -6.2603}
+      - {id: cupertino, name: Cupertino, lat: 37.323, lon: -122.0322}
+    facts:
+      - text: "On 30 August 2016 the European Commission said Ireland must recover up to 13 billion euros in unpaid tax from Apple."
+        source_url: "https://ec.europa.eu/commission/presscorner/detail/en/IP_16_2923"
+        place: brussels
+      - text: "The Commission said that unpaid tax could be as much as 13 billion euros, plus interest."
+        source_url: "https://ec.europa.eu/commission/presscorner/detail/en/IP_16_2923"
+        place: dublin
+      - text: "The case was about tax rulings Ireland gave to Apple, which the Commission called illegal state aid."
+        source_url: "https://ec.europa.eu/commission/presscorner/detail/en/IP_16_2923"
+        place: dublin
+      - text: "Apple's European profits at issue had been booked through Ireland."
+        source_url: "https://ec.europa.eu/commission/presscorner/detail/en/IP_16_2923"
+        place: dublin
+      - text: "The decision was announced in Brussels on 30 August 2016."
+        source_url: "https://ec.europa.eu/commission/presscorner/detail/en/IP_16_2923"
+        place: brussels
+      - text: "Apple, the company named in the recovery order, is based in Cupertino."
+        source_url: "https://ec.europa.eu/commission/presscorner/detail/en/IP_16_2923"
+        place: cupertino
+
+  - id: uk-gold
+    title: "Why did Britain sell its gold?"
+    category: modern
+    hook: "Why did Britain sell its gold?"
+    stake: "The Treasury sold 395 tonnes."
+    card: "395 TONNES"
+    payoff: "Between 1999 and 2002 the Treasury sold about 395 tonnes of Britain's gold, in 17 auctions."
+    amount_display: "395 tonnes"
+    places:
+      - {id: london, name: London, lat: 51.5074, lon: -0.1278}
+      - {id: westminster, name: Westminster, lat: 51.4994, lon: -0.1248}
+    facts:
+      - text: "Between July 1999 and March 2002 the UK Treasury sold about 395 tonnes of gold."
+        source_url: "https://en.wikipedia.org/wiki/Sale_of_UK_gold_reserves,_1999%E2%80%932002"
+        place: london
+      - text: "The gold was sold in 17 auctions while Gordon Brown was Chancellor of the Exchequer."
+        source_url: "https://en.wikipedia.org/wiki/Sale_of_UK_gold_reserves,_1999%E2%80%932002"
+        place: westminster
+      - text: "The auctions ran through the Bank of England in London."
+        source_url: "https://en.wikipedia.org/wiki/Sale_of_UK_gold_reserves,_1999%E2%80%932002"
+        place: london
+      - text: "The programme sold a large part of the country's gold reserves over those 17 auctions."
+        source_url: "https://en.wikipedia.org/wiki/Sale_of_UK_gold_reserves,_1999%E2%80%932002"
+        place: westminster
+      - text: "The first auction was in July 1999 and the sales ran through March 2002."
+        source_url: "https://en.wikipedia.org/wiki/Sale_of_UK_gold_reserves,_1999%E2%80%932002"
+        place: london
+      - text: "The 395 tonne total is the amount those auctions sold, not a guess at today's gold price."
+        source_url: "https://en.wikipedia.org/wiki/Sale_of_UK_gold_reserves,_1999%E2%80%932002"
+        place: london
+
+  - id: aramco
+    title: "How did the Aramco listing raise $25.6 billion?"
+    category: modern
+    hook: "How big was the Aramco listing?"
+    stake: "It raised 25.6 billion dollars."
+    card: "ARAMCO $25.6B"
+    payoff: "In December 2019 Aramco sold 1.5 percent of itself in Riyadh and raised 25.6 billion dollars."
+    amount_display: "$25.6B"
+    places:
+      - {id: riyadh, name: Riyadh, lat: 24.7136, lon: 46.6753}
+      - {id: dhahran, name: Dhahran, lat: 26.2886, lon: 50.1139}
+    facts:
+      - text: "In December 2019 Saudi Aramco sold 1.5 percent of its shares on the Tadawul exchange in Riyadh."
+        source_url: "https://en.wikipedia.org/wiki/Saudi_Aramco"
+        place: riyadh
+      - text: "That sale raised 25.6 billion dollars."
+        source_url: "https://en.wikipedia.org/wiki/Saudi_Aramco"
+        place: riyadh
+      - text: "It was the largest initial public offering at the time."
+        source_url: "https://en.wikipedia.org/wiki/Saudi_Aramco"
+        place: dhahran
+      - text: "The Saudi state kept the rest of the company after selling that 1.5 percent slice."
+        source_url: "https://en.wikipedia.org/wiki/Saudi_Aramco"
+        place: riyadh
+      - text: "The company's headquarters are in Dhahran, and the shares listed in Riyadh."
+        source_url: "https://en.wikipedia.org/wiki/Saudi_Aramco"
+        place: dhahran
+      - text: "The 25.6 billion dollar figure is the cash raised in the December 2019 offering, not a later valuation."
+        source_url: "https://en.wikipedia.org/wiki/Saudi_Aramco"
+        place: riyadh
+
+  - id: ireland-tax
+    title: "Why do companies book profit in Ireland?"
+    category: modern
+    hook: "Why book the profit in Ireland?"
+    stake: "The trading rate is 12.5 percent."
+    card: "12.5 PERCENT"
+    payoff: "Ireland's 12.5 percent tax on trading profits is the rate that pulled company profit into Dublin."
+    amount_display: "12.5%"
+    places:
+      - {id: dublin, name: Dublin, lat: 53.3498, lon: -6.2603}
+      - {id: paris, name: Paris, lat: 48.8566, lon: 2.3522}
+    facts:
+      - text: "Ireland taxes company trading profits at 12.5 percent."
+        source_url: "https://en.wikipedia.org/wiki/Corporation_tax_in_the_Republic_of_Ireland"
+        place: dublin
+      - text: "The 12.5 percent rate applies to trading income, which is the rate US companies used when booking profit in Dublin."
+        source_url: "https://en.wikipedia.org/wiki/Corporation_tax_in_the_Republic_of_Ireland"
+        place: dublin
+      - text: "A 15 percent minimum now applies to the biggest groups, alongside the older 12.5 percent trading rate."
+        source_url: "https://en.wikipedia.org/wiki/Corporation_tax_in_the_Republic_of_Ireland"
+        place: paris
+      - text: "The 15 percent rate is the later minimum for large groups, layered on the 12.5 percent trading rate."
+        source_url: "https://en.wikipedia.org/wiki/Corporation_tax_in_the_Republic_of_Ireland"
+        place: paris
+      - text: "Dublin is where those trading profits have been booked under the 12.5 percent rate."
+        source_url: "https://en.wikipedia.org/wiki/Corporation_tax_in_the_Republic_of_Ireland"
+        place: dublin
+      - text: "The 12.5 and 15 percent figures are tax rates, not a single company's bill."
+        source_url: "https://en.wikipedia.org/wiki/Corporation_tax_in_the_Republic_of_Ireland"
+        place: dublin
+
+  - id: marshall
+    title: "How did American money rebuild Western Europe?"
+    category: modern
+    hook: "How did American money rebuild Europe?"
+    stake: "The aid was more than 13 billion dollars."
+    card: "MARSHALL PLAN"
+    payoff: "More than 13 billion dollars of American aid, over four years, is the Marshall Plan's published size."
+    amount_display: "$13B"
+    places:
+      - {id: washington, name: Washington, lat: 38.9072, lon: -77.0369}
+      - {id: paris, name: Paris, lat: 48.8566, lon: 2.3522}
+    facts:
+      - text: "The Marshall Plan provided more than 13 billion dollars in economic and technical assistance to Europe."
+        source_url: "https://history.state.gov/milestones/1945-1952/marshall-plan"
+        place: washington
+      - text: "The Office of the Historian says that aid ran over the four years of the programme."
+        source_url: "https://history.state.gov/milestones/1945-1952/marshall-plan"
+        place: washington
+      - text: "George Marshall was the US secretary of state who set the plan out, and the money was American."
+        source_url: "https://history.state.gov/milestones/1945-1952/marshall-plan"
+        place: washington
+      - text: "The help went to Western European countries rebuilding after the Second World War."
+        source_url: "https://history.state.gov/milestones/1945-1952/marshall-plan"
+        place: paris
+      - text: "Congress approved the European Recovery Program in 1948."
+        source_url: "https://history.state.gov/milestones/1945-1952/marshall-plan"
+        place: washington
+      - text: "The figure the State Department publishes for the whole programme is more than 13 billion dollars."
+        source_url: "https://history.state.gov/milestones/1945-1952/marshall-plan"
+        place: paris
+
+  - id: plaza
+    title: "Why did five governments push the dollar down?"
+    category: modern
+    hook: "Why did they push the dollar down?"
+    stake: "The meeting was in 1985."
+    card: "PLAZA 1985"
+    payoff: "On 22 September 1985 five governments met in New York and agreed to push the dollar down."
+    amount_display: "1985"
+    places:
+      - {id: new-york, name: New York, lat: 40.7648, lon: -73.9745}
+      - {id: tokyo, name: Tokyo, lat: 35.6762, lon: 139.6503}
+    facts:
+      - text: "On 22 September 1985 the G-5 finance ministers and central bank governors met at the Plaza Hotel in New York."
+        source_url: "https://en.wikipedia.org/wiki/Plaza_Accord"
+        place: new-york
+      - text: "The five governments were the United States, Japan, West Germany, France and Britain."
+        source_url: "https://en.wikipedia.org/wiki/Plaza_Accord"
+        place: tokyo
+      - text: "They agreed that the main non-dollar currencies should rise against the dollar, which meant the dollar would fall."
+        source_url: "https://en.wikipedia.org/wiki/Plaza_Accord"
+        place: new-york
+      - text: "The meeting is called the Plaza Accord, after the New York hotel where it was held."
+        source_url: "https://en.wikipedia.org/wiki/Plaza_Accord"
+        place: new-york
+      - text: "Japan was one of the five, which is why Tokyo is the other pin on this map."
+        source_url: "https://en.wikipedia.org/wiki/Plaza_Accord"
+        place: tokyo
+      - text: "The New York Fed's record of that autumn dates the G-5 announcement to 22 September 1985, after the New York meeting."
+        source_url: "https://www.newyorkfed.org/medialibrary/media/research/quarterly_review/1985v10/v10n4article9.pdf"
+        place: new-york
+
+  - id: newcastle
+    title: "Why did Saudi money buy Newcastle?"
+    category: sports
+    hook: "Why did Saudi money buy Newcastle?"
+    stake: "The price was 305 million pounds."
+    card: "NEWCASTLE £305M"
+    payoff: "In October 2021 a Saudi-led group bought Newcastle United for a reported 305 million pounds."
+    amount_display: "£305M"
+    places:
+      - {id: newcastle, name: Newcastle, lat: 54.9756, lon: -1.6217}
+      - {id: riyadh, name: Riyadh, lat: 24.7136, lon: 46.6753}
+    facts:
+      - text: "On 7 October 2021 a consortium led by Saudi Arabia's Public Investment Fund completed its purchase of Newcastle United."
+        source_url: "https://www.bbc.co.uk/sport/football/58826899"
+        place: newcastle
+      - text: "The BBC reported the price at 305 million pounds."
+        source_url: "https://www.bbc.co.uk/sport/football/58826899"
+        place: newcastle
+      - text: "The BBC said PIF would provide 80 percent of the funds for the deal."
+        source_url: "https://www.bbc.co.uk/sport/football/58826899"
+        place: riyadh
+      - text: "PIF took 80 percent, and PCP Capital Partners and RB Sports and Media took 10 percent each."
+        source_url: "https://en.wikipedia.org/wiki/2021_takeover_of_Newcastle_United_F.C."
+        place: riyadh
+      - text: "The Premier League said it had legally binding assurances that the Saudi state would not control the club."
+        source_url: "https://www.premierleague.com/en/news/2283712"
+        place: newcastle
+      - text: "The club plays in Newcastle, and the lead buyer was the Public Investment Fund of Saudi Arabia."
+        source_url: "https://www.bbc.co.uk/sport/football/58826899"
+        place: newcastle
+
+  - id: chelsea
+    title: "How did Chelsea change hands for £2.5 billion?"
+    category: sports
+    hook: "How did Chelsea change hands?"
+    stake: "The shares cost 2.5 billion pounds."
+    card: "CHELSEA £2.5BN"
+    payoff: "The buyers paid 2.5 billion pounds for the shares and committed another 1.75 billion pounds to the club."
+    amount_display: "£2.5bn"
+    places:
+      - {id: london, name: London, lat: 51.4816, lon: -0.191}
+      - {id: los-angeles, name: Los Angeles, lat: 34.0522, lon: -118.2437}
+    facts:
+      - text: "Chelsea's own statement said the buyers would pay 2.5 billion pounds for the shares in the club."
+        source_url: "https://www.chelseafc.com/en/news/article/club-statement1"
+        place: london
+      - text: "The same statement said the new owners would commit a further 1.75 billion pounds, including for Stamford Bridge."
+        source_url: "https://www.chelseafc.com/en/news/article/club-statement1"
+        place: london
+      - text: "The BBC described the whole package as 4.25 billion pounds, the share price plus that commitment."
+        source_url: "https://www.bbc.com/sport/football/61629815"
+        place: london
+      - text: "The sale completed on 30 May 2022, led by Todd Boehly and Clearlake Capital."
+        source_url: "https://www.bbc.com/sport/football/61629815"
+        place: los-angeles
+      - text: "The share proceeds were to sit in a frozen UK bank account, with the stated aim of a charitable donation."
+        source_url: "https://www.chelseafc.com/en/news/article/club-statement1"
+        place: london
+      - text: "Boehly is a co-owner of the Los Angeles Dodgers, and Chelsea plays in London."
+        source_url: "https://www.bbc.com/sport/football/61629815"
+        place: los-angeles
+
+  - id: clippers
+    title: "How did $2 billion buy the LA Clippers?"
+    category: sports
+    hook: "How did 2 billion buy this team?"
+    stake: "Ballmer paid 2 billion dollars."
+    card: "CLIPPERS $2B"
+    payoff: "On 12 August 2014 Steve Ballmer closed his 2 billion dollar purchase of the Los Angeles Clippers."
+    amount_display: "$2B"
+    places:
+      - {id: los-angeles, name: Los Angeles, lat: 34.043, lon: -118.2673}
+      - {id: seattle, name: Seattle, lat: 47.6062, lon: -122.3321}
+    facts:
+      - text: "On 12 August 2014 Steve Ballmer completed his purchase of the Los Angeles Clippers for 2 billion dollars."
+        source_url: "https://www.bbc.com/news/world-us-canada-28765780"
+        place: los-angeles
+      - text: "A California court confirmed that Shelly Sterling could sell the team for the Sterling Family Trust."
+        source_url: "https://pr.nba.com/los-angeles-clippers-sale-closes/"
+        place: los-angeles
+      - text: "The NBA Board of Governors had approved the sale, and Ballmer became the team's governor."
+        source_url: "https://pr.nba.com/los-angeles-clippers-sale-closes/"
+        place: los-angeles
+      - text: "The BBC called 2 billion dollars the highest price paid for an NBA team at the time."
+        source_url: "https://www.bbc.com/news/world-us-canada-28765780"
+        place: los-angeles
+      - text: "Donald Sterling had owned the team since 1981 and had been banned from the NBA for life."
+        source_url: "https://www.bbc.com/news/world-us-canada-28765780"
+        place: los-angeles
+      - text: "Ballmer had been chief executive of Microsoft, the company based in the Seattle area."
+        source_url: "https://www.bbc.com/news/world-us-canada-28765780"
+        place: seattle
+
+  - id: commanders
+    title: "How did the Commanders sell for $6.05 billion?"
+    category: sports
+    hook: "How did this sale set the record?"
+    stake: "The price was 6.05 billion dollars."
+    card: "COMMANDERS $6.05B"
+    payoff: "NFL owners approved a 6.05 billion dollar sale of the Washington Commanders to Josh Harris's group."
+    amount_display: "$6.05B"
+    places:
+      - {id: washington, name: Washington, lat: 38.9077, lon: -76.8645}
+      - {id: bloomington, name: Bloomington, lat: 44.8408, lon: -93.2983}
+    facts:
+      - text: "On 20 July 2023 NFL owners unanimously approved the sale of the Washington Commanders for 6.05 billion dollars."
+        source_url: "https://apnews.com/article/washington-commanders-sale-91ab4a15a82255c71f5bcb79865bfe75"
+        place: bloomington
+      - text: "The buyers were a group led by Josh Harris, and the sellers were Dan and Tanya Snyder."
+        source_url: "https://apnews.com/article/washington-commanders-sale-91ab4a15a82255c71f5bcb79865bfe75"
+        place: washington
+      - text: "AP reported the owners' vote at a league meeting in Bloomington, Minnesota."
+        source_url: "https://apnews.com/article/washington-commanders-sale-91ab4a15a82255c71f5bcb79865bfe75"
+        place: bloomington
+      - text: "The same day the league fined Snyder 60 million dollars over the investigation's findings."
+        source_url: "https://apnews.com/article/washington-commanders-sale-91ab4a15a82255c71f5bcb79865bfe75"
+        place: bloomington
+      - text: "The Harris group announced the closing on 21 July 2023."
+        source_url: "https://www.commanders.com/news/josh-harris-announces-acquisition-of-washington-commanders"
+        place: washington
+      - text: "The team is the Washington Commanders, and 6.05 billion dollars was the price the owners approved."
+        source_url: "https://apnews.com/article/washington-commanders-sale-91ab4a15a82255c71f5bcb79865bfe75"
+        place: washington
+
+  - id: man-city
+    title: "How did Abu Dhabi buy Manchester City?"
+    category: sports
+    hook: "How did Abu Dhabi buy City?"
+    stake: "The stake cost 210 million pounds."
+    card: "CITY £210M"
+    payoff: "Abu Dhabi United Group paid 210 million pounds for 90 percent of Manchester City, then later bought the rest."
+    amount_display: "£210M"
+    places:
+      - {id: manchester, name: Manchester, lat: 53.4831, lon: -2.2004}
+      - {id: abu-dhabi, name: Abu Dhabi, lat: 24.4539, lon: 54.3773}
+    facts:
+      - text: "Sheikh Mansour's Abu Dhabi United Group paid 210 million pounds for 90 percent of Manchester City."
+        source_url: "https://www.theguardian.com/football/2009/sep/23/manchester-city-takeover"
+        place: manchester
+      - text: "The Guardian said that 210 million pounds is what Mansour paid Thaksin Shinawatra for the 90 percent."
+        source_url: "https://www.theguardian.com/football/2009/sep/23/manchester-city-takeover"
+        place: abu-dhabi
+      - text: "Mansour bought that 90 percent in 2008."
+        source_url: "https://www.theguardian.com/football/2009/sep/23/manchester-city-takeover"
+        place: manchester
+      - text: "In September 2009 he bought the remaining 10 percent and owned the whole club."
+        source_url: "https://www.theguardian.com/football/2009/sep/23/manchester-city-takeover"
+        place: manchester
+      - text: "The club plays in Manchester, and the buyer is a member of Abu Dhabi's ruling family."
+        source_url: "https://www.theguardian.com/football/2009/sep/23/manchester-city-takeover"
+        place: abu-dhabi
+      - text: "The 210 million pound figure is the price for the 90 percent, not for the later 10 percent."
+        source_url: "https://www.theguardian.com/football/2009/sep/23/manchester-city-takeover"
+        place: manchester
+
+  - id: broncos
+    title: "How did the Broncos sell for $4.65 billion?"
+    category: sports
+    hook: "How did a family buy this team?"
+    stake: "The price was 4.65 billion dollars."
+    card: "BRONCOS $4.65B"
+    payoff: "In August 2022 NFL owners approved a 4.65 billion dollar sale of the Denver Broncos to the Walton-Penner group."
+    amount_display: "$4.65B"
+    places:
+      - {id: denver, name: Denver, lat: 39.7439, lon: -105.0201}
+      - {id: bentonville, name: Bentonville, lat: 36.3729, lon: -94.2088}
+    facts:
+      - text: "On 9 August 2022 NFL owners unanimously approved the sale of the Denver Broncos for 4.65 billion dollars."
+        source_url: "https://apnews.com/article/denver-broncos-nfl-sports-pat-bowlen-sam-walton-1f2221ff2d0fab89af240a75701263dc"
+        place: denver
+      - text: "The buyers were the Walton-Penner group, led by Walmart heir Rob Walton with Carrie Walton Penner and Greg Penner."
+        source_url: "https://apnews.com/article/denver-broncos-nfl-sports-pat-bowlen-sam-walton-1f2221ff2d0fab89af240a75701263dc"
+        place: bentonville
+      - text: "AP called 4.65 billion dollars a record price for a sports franchise at the time of the vote."
+        source_url: "https://apnews.com/article/denver-broncos-nfl-sports-pat-bowlen-sam-walton-1f2221ff2d0fab89af240a75701263dc"
+        place: denver
+      - text: "The seller was the trust of Pat Bowlen, who had bought the team in 1984."
+        source_url: "https://www.nfl.com/news/nfl-owners-approve-walton-penner-family-s-purchase-of-denver-broncos-franchise"
+        place: denver
+      - text: "The NFL noted the price was more than double the 2.275 billion dollars David Tepper paid for the Carolina Panthers in 2018."
+        source_url: "https://www.nfl.com/news/with-denver-broncos-sale-approved-by-nfl-owners-franchise-begins-new-era-amid-so"
+        place: denver
+      - text: "The Broncos play in Denver, and the Walton fortune comes from Walmart in Bentonville, Arkansas."
+        source_url: "https://apnews.com/article/denver-broncos-nfl-sports-pat-bowlen-sam-walton-1f2221ff2d0fab89af240a75701263dc"
+        place: bentonville
+
+  - id: tottenham
+    title: "How did Spurs spend £1.2 billion on a stadium?"
+    category: sports
+    hook: "How did a stadium cost this much?"
+    stake: "The club said 1.2 billion pounds."
+    card: "SPURS £1.2BN"
+    payoff: "Tottenham's chairman said the new stadium build cost 1.2 billion pounds, paid for by the club and by debt."
+    amount_display: "£1.2bn"
+    places:
+      - {id: tottenham, name: Tottenham, lat: 51.6042, lon: -0.0662}
+      - {id: wembley, name: Wembley, lat: 51.556, lon: -0.2795}
+    facts:
+      - text: "On 23 November 2020 chairman Daniel Levy said the club had completed a 1.2 billion pound stadium build."
+        source_url: "https://www.tottenhamhotspur.com/news/995408/financial-results-year-end-30-june-2020"
+        place: tottenham
+      - text: "Levy said the build was financed by club resources and by long-term debt."
+        source_url: "https://www.tottenhamhotspur.com/news/995408/financial-results-year-end-30-june-2020"
+        place: tottenham
+      - text: "Tottenham Hotspur Stadium opened on 3 April 2019."
+        source_url: "https://en.wikipedia.org/wiki/Tottenham_Hotspur_Stadium"
+        place: tottenham
+      - text: "While the new ground was built, the club played its home games at Wembley."
+        source_url: "https://en.wikipedia.org/wiki/Tottenham_Hotspur_Stadium"
+        place: wembley
+      - text: "The stadium is in Tottenham, north London, on the site of the old White Hart Lane."
+        source_url: "https://en.wikipedia.org/wiki/Tottenham_Hotspur_Stadium"
+        place: tottenham
+      - text: "The 1.2 billion pound figure is the club's own number, from its results for the year ending 30 June 2020."
+        source_url: "https://www.tottenhamhotspur.com/news/995408/financial-results-year-end-30-june-2020"
+        place: tottenham
+
+  - id: chase
+    title: "How did the Warriors pay for their own arena?"
+    category: sports
+    hook: "How did a team pay for this?"
+    stake: "The arena cost about 1.4 billion dollars."
+    card: "CHASE $1.4B"
+    payoff: "Chase Center opened in 2019 at a cost of about 1.4 billion dollars, privately financed by the Warriors."
+    amount_display: "$1.4B"
+    places:
+      - {id: san-francisco, name: San Francisco, lat: 37.768, lon: -122.3877}
+      - {id: oakland, name: Oakland, lat: 37.8044, lon: -122.2712}
+    facts:
+      - text: "Mortenson, a builder of the arena, lists the Chase Center project cost at 1,400,000,000 dollars, or 1.4 billion dollars."
+        source_url: "https://www.mortenson.com/projects/chase-center"
+        place: san-francisco
+      - text: "Mortenson says the arena in San Francisco was privately financed by the Golden State Warriors."
+        source_url: "https://www.mortenson.com/projects/chase-center"
+        place: san-francisco
+      - text: "The Warriors held the ribbon cutting on 3 September 2019 for the privately financed arena in Mission Bay."
+        source_url: "https://www.nba.com/warriors/news/chase-center-ribbon-cutting-20190903"
+        place: san-francisco
+      - text: "The team played at Oakland Arena from 1971 to 2019, before the move across the bay."
+        source_url: "https://en.wikipedia.org/wiki/Chase_Center"
+        place: oakland
+      - text: "Chase Center's grand opening was on 6 September 2019."
+        source_url: "https://en.wikipedia.org/wiki/Chase_Center"
+        place: san-francisco
+      - text: "Oakland is the city the Warriors left, and San Francisco is where the 1.4 billion dollar arena stands."
+        source_url: "https://en.wikipedia.org/wiki/Chase_Center"
+        place: oakland
+
+  - id: wrexham
+    title: "How did two actors buy Wrexham for £2 million?"
+    category: sports
+    hook: "How did two actors buy a club?"
+    stake: "The price was 2 million pounds."
+    card: "WREXHAM £2M"
+    payoff: "In February 2021 Ryan Reynolds and Rob McElhenney completed a takeover of Wrexham priced at 2 million pounds."
+    amount_display: "£2M"
+    places:
+      - {id: wrexham, name: Wrexham, lat: 53.0462, lon: -2.993}
+      - {id: los-angeles, name: Los Angeles, lat: 34.0522, lon: -118.2437}
+    facts:
+      - text: "In February 2021 Ryan Reynolds and Rob McElhenney completed their takeover of Wrexham AFC."
+        source_url: "https://en.wikipedia.org/wiki/Wrexham_A.F.C."
+        place: wrexham
+      - text: "The price reported for the club was 2 million pounds."
+        source_url: "https://en.wikipedia.org/wiki/Wrexham_A.F.C."
+        place: wrexham
+      - text: "The actors said in November 2020 that they were in talks to buy the Welsh club."
+        source_url: "https://en.wikipedia.org/wiki/Wrexham_A.F.C."
+        place: los-angeles
+      - text: "Wrexham AFC plays in the town of Wrexham, in Wales."
+        source_url: "https://en.wikipedia.org/wiki/Wrexham_A.F.C."
+        place: wrexham
+      - text: "Reynolds and McElhenney are the Hollywood buyers named on the takeover."
+        source_url: "https://en.wikipedia.org/wiki/Wrexham_A.F.C."
+        place: los-angeles
+      - text: "The 2 million pound figure is the price attached to that February 2021 completion, not a later valuation."
+        source_url: "https://en.wikipedia.org/wiki/Wrexham_A.F.C."
+        place: wrexham
