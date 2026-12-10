@@ -27,6 +27,7 @@ from pydantic import BaseModel, Field
 
 from . import sourceshot
 from .fetch import LOCKED, news_search
+from .longform import UA, _wm
 
 MAX_BEAT = 3.0  # seconds on one shot before a cut
 MIN_BEAT = 1.2
@@ -101,11 +102,12 @@ def _img_urls(cfg, page: str, limit: int = 8) -> list[str]:
 def _commons(cfg, query: str, n: int = 3) -> list[dict]:
     """Free-licensed photos for a search: [{url, credit}]."""
     try:
-        r = sourceshot._get(cfg, COMMONS, params={
+        r = _wm(COMMONS, params={
             "action": "query", "generator": "search", "gsrnamespace": 6, "gsrsearch": f"{query} filetype:bitmap",
             "gsrlimit": n * 3, "prop": "imageinfo", "iiprop": "url|extmetadata|size", "iiurlwidth": 1280, "format": "json"})
         pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
-    except Exception:
+    except Exception as e:  # noqa: BLE001
+        print(f"    commons search '{query}' failed: {type(e).__name__} {str(e)[:120]}", flush=True)
         return []
     out = []
     for p in pages:
@@ -130,11 +132,12 @@ def _ffmpeg() -> str:
 def _commons_video(cfg, query: str, n: int = 2) -> list[dict]:
     """Free-licensed video files for a search: [{url, credit, duration}]."""
     try:
-        r = sourceshot._get(cfg, COMMONS, params={
+        r = _wm(COMMONS, params={
             "action": "query", "generator": "search", "gsrnamespace": 6, "gsrsearch": f"{query} filetype:video",
             "gsrlimit": n * 4, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mediatype", "format": "json"})
         pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
-    except Exception:
+    except Exception as e:  # noqa: BLE001
+        print(f"    commons search '{query}' failed: {type(e).__name__} {str(e)[:120]}", flush=True)
         return []
     out = []
     for p in pages:
@@ -171,7 +174,7 @@ def _clip(url: str, folder: Path, n: int, duration: float = 0):
     start = max(1.0, min(duration * 0.25, duration - 5)) if duration else 2.0
     out, still = folder / f"v{n}.mp4", folder / f"v{n}.jpg"
     try:
-        subprocess.run([_ffmpeg(), "-loglevel", "error", "-y", "-ss", f"{start:.1f}", "-i", url, "-t", "4", "-an",
+        subprocess.run([_ffmpeg(), "-loglevel", "error", "-y", "-user_agent", UA["User-Agent"], "-ss", f"{start:.1f}", "-i", url, "-t", "4", "-an",
                         "-vf", "scale='min(1080,iw)':-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
                         "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)],
                        check=True, timeout=180, capture_output=True)
@@ -193,8 +196,11 @@ def _load(cfg, url: str, folder: Path, n: int):
     """Download, keep only real photos (>= 600x400), save as JPEG: (path, w, h) or None."""
     from PIL import Image
     try:
-        r = sourceshot._get(cfg, url)
-        r.raise_for_status()
+        if "wikimedia.org" in url:
+            r = _wm(url, timeout=60)  # Wikimedia throttles bursts: its polite client, with retries on 429
+        else:
+            r = sourceshot._get(cfg, url)
+            r.raise_for_status()
         if not r.headers.get("content-type", "").startswith("image/") or len(r.content) < 15000:
             return None
         im = Image.open(io.BytesIO(r.content))
@@ -232,12 +238,19 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
         pages += [(urljoin(base, p), f"Image: {urlparse(base).netloc}", "company") for p in ("/about", "/product", "/press")]
     src = ep["source"]["url"]
     pages.append((src, f"Image: {urlparse(src).netloc.replace('www.', '')}", "article"))
-    for a in news_search(cfg, f'"{ep["company"]["name"]}"')[:6]:
-        if not LOCKED.search(a["url"]):
+    # News about the company, not a namesake (an "Icarus" search returns video games): the headline must name the
+    # company and share a word with what it does.
+    name = ep["company"]["name"].lower()
+    what = {w for w in re.findall(r"[a-z]{4,}", (ep["company"].get("what") or "").lower())} | {"startup", "raises", "funding", "combinator"}
+    for a in news_search(cfg, f'"{ep["company"]["name"]}"')[:8]:
+        title = a["title"].lower()
+        if name in title and any(w in title for w in what) and not LOCKED.search(a["url"]):
             pages.append((a["url"], f"Image: {urlparse(a['url']).netloc.replace('www.', '')}", "article"))
     # Moving footage first: Commons video for each search, and videos on the company's own pages.
     vids = []
-    for q in dict.fromkeys(q for q in queries if q):
+    queries = list(dict.fromkeys(q for q in queries if q))[:6]  # Wikimedia allows ~1 call per 3s: keep it to a minute
+    log(f"    commons searches: {queries}")
+    for q in queries:
         vids += [(v["url"], "Video: " + v["credit"], "commons video", v["duration"]) for v in _commons_video(cfg, q)]
     for page, credit, origin in pages:
         if origin == "company":
@@ -253,7 +266,7 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
     for page, credit, origin in pages:
         for u in _img_urls(cfg, page, 6 if origin == "company" else 1):
             urls.append((u, credit, origin))
-    for q in dict.fromkeys(q for q in queries if q):
+    for q in queries:
         for c in _commons(cfg, q):
             urls.append((c["url"], "Photo: " + c["credit"], "commons"))
     for u, credit, origin in urls:
