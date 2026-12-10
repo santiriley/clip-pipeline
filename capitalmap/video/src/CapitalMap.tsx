@@ -7,6 +7,7 @@ import { fitCamera, lerpLonLat, ll } from "./geo";
 import { Broll } from "./scenes/Broll";
 import { Chart, Deal, Hook, Take } from "./scenes/Overlays";
 import { FPS } from "./theme";
+import { edgeVolume } from "./seam";
 import { hookCardAt, layout, sceneWords } from "./timing";
 import { Episode, SceneKind, Word } from "./types";
 
@@ -165,7 +166,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
             ) : (
               O && <O ep={ep} words={sceneWords(scene)} />
             )}
-            {scene.audio && !silent && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} />}
+            {scene.audio && !silent && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames)} />}
             {!silent && <Captions words={sceneWords(scene)} keywords={keywords} />}
           </Sequence>
         );

@@ -50,6 +50,9 @@ voice:
   model_id: eleven_multilingual_v2
   speed: 1.12                 # narration pace (ElevenLabs 0.7-1.2; 1.0 felt slow). Writer targets ~2.8 words/s to match.
                               # story-shape episodes use writer.script.story_shape.voice_speed instead.
+  single_take: false          # off: one ElevenLabs call per scene (current). on: one call for the whole
+                              # script, then scenes are cut from the alignment. Characters stay about the
+                              # same; requests drop from one per scene (~4-5 deal, ~10 roundup) to 1.
 
 render:
   # Where the Remotion template lives (relative to this file).
