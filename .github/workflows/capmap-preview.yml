@@ -105,7 +105,7 @@ jobs:
           mkdir sheets
           for v in "$GITHUB_WORKSPACE"/capitalmap/data/videos/*.mp4; do
             [ -f "$v" ] || continue
-            ffmpeg -loglevel error -y -i "$v" -vf "fps=0.4:start_time=0:round=down,scale=270:-1,tile=8x3" -frames:v 1 "sheets/$(basename "$v" .mp4).png"
+            ffmpeg -loglevel error -y -i "$v" -vf "select='not(mod(n\,75))',scale=270:-1,tile=8x3" -frames:v 1 "sheets/$(basename "$v" .mp4).png"
           done
           cd "$GITHUB_WORKSPACE"
           git fetch --depth=1 origin capmap-previews:capmap-previews 2>/dev/null && git worktree add "$RUNNER_TEMP/pv" capmap-previews || git worktree add --orphan -b capmap-previews "$RUNNER_TEMP/pv"
