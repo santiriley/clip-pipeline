@@ -1,4 +1,4 @@
-# A reply of `approve 1 3` (or `skip`) on a "Capital Map drafts" issue, from the repo owner only:
+# A reply of `approve 1 3` (or `skip`, or `remake 2` to replace an already scheduled video) on a "Capital Map drafts" issue, from the repo owner only:
 # narrate, render and hand the picked videos to Postiz (as drafts unless POSTING_MODE says otherwise).
 name: Capital Map approve
 
@@ -18,7 +18,8 @@ jobs:
       startsWith(github.event.issue.title, 'Capital Map drafts') &&
       github.event.comment.user.login == github.repository_owner &&
       (startsWith(github.event.comment.body, 'approve') || startsWith(github.event.comment.body, 'Approve') ||
-       startsWith(github.event.comment.body, 'skip') || startsWith(github.event.comment.body, 'Skip'))
+       startsWith(github.event.comment.body, 'skip') || startsWith(github.event.comment.body, 'Skip') ||
+       startsWith(github.event.comment.body, 'remake') || startsWith(github.event.comment.body, 'Remake'))
     runs-on: ubuntu-latest
     timeout-minutes: 75
     defaults:
@@ -45,6 +46,7 @@ jobs:
         env:
           COMMENT: ${{ github.event.comment.body }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # b-roll picks
           POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
           POSTIZ_API_URL: https://api.postiz.com/public/v1
           POSTIZ_YOUTUBE_ID: ${{ vars.POSTIZ_YOUTUBE_ID }}

@@ -104,7 +104,7 @@ def parse(comment: str) -> list[str] | None:
     c = comment.strip().lower()
     if re.match(r"^(skip|none|no)\b", c):
         return []
-    m = re.match(r"^approve\s+([\d,\s]+)$", c)
+    m = re.match(r"^(?:approve|remake)\s+([\d,\s]+)$", c)
     if not m:
         return None
     return [x for x in re.split(r"[,\s]+", m[1]) if x]

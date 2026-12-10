@@ -58,7 +58,32 @@ def _taken(cfg) -> set[str]:
     if not p.exists():
         return set()
     with p.open() as f:
-        return {r["scheduled_for"] for r in csv.DictReader(f) if r.get("scheduled_for")}
+        rows = list(csv.DictReader(f))
+    gone = {r["postiz_post_ids"] for r in rows if r.get("status") == "deleted"}
+    return {r["scheduled_for"] for r in rows if r.get("scheduled_for") and r.get("postiz_post_ids") not in gone}
+
+
+def unschedule(cfg, ep_id: str) -> int:
+    """Delete an episode's scheduled Postiz posts (for a remake) and free their slot. Returns posts deleted."""
+    from .postiz import Postiz
+    p = cfg["work_dir"] / "ledger.csv"
+    if not p.exists():
+        return 0
+    with p.open() as f:
+        rows = list(csv.DictReader(f))
+    gone = {r["postiz_post_ids"] for r in rows if r.get("status") == "deleted"}
+    live = [r for r in rows if r.get("episode") == ep_id and r.get("postiz_post_ids") and r["postiz_post_ids"] not in gone]
+    posting = cfg["posting"]
+    api = Postiz(posting["api_url"], posting["api_key"])
+    n = 0
+    for r in live:
+        for pid in r["postiz_post_ids"].split(","):
+            api.delete(pid.strip())
+            n += 1
+        _ledger(cfg, {"episode": ep_id, "video": r.get("video", ""), "scheduled_for": "",
+                      "postiz_post_ids": r["postiz_post_ids"], "status": "deleted"})
+        log(f"  remake {ep_id}: deleted the posts scheduled for {r.get('scheduled_for')}")
+    return n
 
 
 def _report_length(ep: dict) -> None:
@@ -271,8 +296,12 @@ def main() -> None:
             raise SystemExit("Reply with `approve 1 3` or `skip`.")
         day = args.day or None
         ids = digest.resolve(cfg, nums, day) if nums else []
-        digest.reject_rest(cfg, ids, day)
+        remake = args.comment.strip().lower().startswith("remake")
+        if not remake:
+            digest.reject_rest(cfg, ids, day)
         for ep_id in ids:
+            if remake:  # take the scheduled version down first, so the new one gets its slot
+                unschedule(cfg, ep_id.split(":", 1)[1] if ep_id.startswith("roundup:") else ep_id)
             if ep_id.startswith("roundup:"):
                 make_roundup(cfg, ep_id.split(":", 1)[1])
                 continue
