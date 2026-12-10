@@ -9,7 +9,7 @@ writer:
   widen_lookback_hours: [30, 54, 78]
   regions: [US, EU]
   yc:                         # "Explaining this YC startup": one company from a YC batch of the last `months`
-    days: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]   # takes the carousels' place: added to the morning issue on these days; [] turns it off
+    days: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]   # added to the morning issue on these days; [] turns it off
     months: 24
   investor_map:               # "Who writes the first checks in [sector]". On by default. [] turns the days off.
     enabled: true
@@ -46,9 +46,7 @@ posting:
   min_gap_minutes: 90         # no two videos (deal, YC explainer, reel, investor map) within this many minutes of each other
   investor_map_slots: ["14:00"]  # ET, used only when time_test is off
   roundup_slots: ["17:30"]    # ET: the daily reel (24 hours; Sun = last 7 days, Wed = themed special), same time every day
-  carousels: false            # 4-slide carousels: off since Dec 10, 2026 (2-4 views each). true turns them back on.
-  carousel_slots: ["10:30", "15:30"]
-  yc_slots: ["10:30"]         # ET: "Explaining this YC startup", in the slot the carousels had
+  yc_slots: ["10:30"]         # ET: "Explaining this YC startup"
   disclosure: ""
   # Customer deal mode (briefs/): only used with `customer render --post`. Customer videos are never posted by default.
   customer_disclosure: "Paid partnership with {company}."

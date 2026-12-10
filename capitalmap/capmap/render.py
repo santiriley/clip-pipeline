@@ -26,18 +26,6 @@ def _run(cfg, vd: Path, cmd: list[str]) -> None:
     subprocess.run(cmd, cwd=vd, check=True)
 
 
-def render_slides(cfg, ep: dict, log=print) -> list[Path]:
-    """Carousel slides for a deal: one PNG per frame of the Carousel composition (1080x1350)."""
-    vd, props = _prep(cfg, ep)
-    out = cfg["work_dir"] / "videos" / f"{ep['id']}-slides"
-    shutil.rmtree(out, ignore_errors=True)
-    _run(cfg, vd, ["npx", "remotion", "render", "Carousel", str(out), f"--props={props}", "--sequence",
-                   "--image-format=png", "--timeout=120000"])
-    slides = sorted(out.glob("*.png"))
-    log(f"  carousel: {len(slides)} slides")
-    return slides
-
-
 def render(cfg, ep: dict, log=print) -> Path:
     vd, props = _prep(cfg, ep)
     out = cfg["work_dir"] / "videos" / f"{ep['id']}.mp4"
