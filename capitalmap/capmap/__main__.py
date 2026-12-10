@@ -190,11 +190,14 @@ def phone_caption(cfg, ep: dict) -> str:
         line += f", led by {' + '.join(leads)}"
     tags = " ".join(cfg["posting"].get("hashtags", []))
     outlet = re.sub(r" \(.*\)$", "", ep["source"]["name"])  # "AlleyWatch (NYC daily funding report)" -> "AlleyWatch"
-    return (
+    text = (
         f"{ep['headline']}\n\n{line}.\n\n{ep['take']}\n\n"
         f"Source: {outlet}\n"
         f"Not investment advice. AI voice.\n\n{tags}\n"
     )
+    from .captions import reject_episode
+    reject_episode(ep, cfg.get("posting"), text)
+    return text
 
 
 def save_for_phone(cfg, ep: dict, video: Path) -> None:
@@ -235,6 +238,7 @@ def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "") -> None:
             slots, label = posting.get("slots", ["19:30"]), ep["company"]["name"]
     from . import captions as cta
     caption, variant = cta.apply(posting, caption, len(_live(cfg)))
+    cta.reject_episode(ep, posting, caption, title, first_comment or "")
     c = cta.settings(posting)
     comments = {n: first_comment for n in c["first_comment_platforms"]} if first_comment and c["enabled"] else None
     from .tags import captions_by_platform
@@ -601,7 +605,10 @@ def customer(cfg, action: str, path: str, silent: bool = False, rewrite: bool = 
     if not posting.get("api_key"):
         raise SystemExit("--post needs POSTIZ_API_KEY; the video is rendered but nothing was scheduled")
     title = f"{ep['company']['name']} raised {ep['deal']['amount']}. Here's who wrote the checks."
-    _schedule(cfg, ep_id, [video], cb.customer_caption(cfg, ep), title,
+    from .captions import reject_episode
+    cap = cb.customer_caption(cfg, ep)
+    reject_episode(ep, posting, cap, title)
+    _schedule(cfg, ep_id, [video], cap, title,
               posting.get("customer_slots") or posting.get("slots", ["19:30"]), ep["company"]["name"])
     d["review"]["status"] = "posted"
     write.save_draft(cfg, ep, d["review"])

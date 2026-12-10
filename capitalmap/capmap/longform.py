@@ -251,15 +251,19 @@ def description(ep: dict) -> str:
 
 
 def publish(cfg, ep: dict, video: Path, thumb: Path | None) -> None:
+    from .captions import reject_episode
     from .postiz import Postiz
 
+    desc = description(ep)
+    title = ep["youtube"]["title"]
+    reject_episode(ep, cfg.get("posting"), desc, title)
     yt = os.getenv("POSTIZ_YOUTUBE_ID", "") or cfg["posting"].get("platforms", {}).get("youtube", {}).get("integration_id", "")
     if not yt:
         raise SystemExit("No YouTube channel id (POSTIZ_YOUTUBE_ID).")
     pz = Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"])
     media = pz.upload(video)
-    log(f"preview {ep['youtube']['title']}: {media.get('path')}")
-    settings = {"__type": "youtube", "title": ep["youtube"]["title"][:100], "type": "public",
+    log(f"preview {title}: {media.get('path')}")
+    settings = {"__type": "youtube", "title": title[:100], "type": "public",
                 "selfDeclaredMadeForKids": "no",
                 "tags": [{"value": t, "label": t} for t in ("Sequoia Capital", "venture capital", "startups", "Silicon Valley")]}
     if thumb:
@@ -271,7 +275,7 @@ def publish(cfg, ep: dict, video: Path, thumb: Path | None) -> None:
         "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
         "shortLink": False,
         "tags": [],
-        "posts": [{"integration": {"id": yt}, "value": [{"content": description(ep), "image": [{"id": media["id"], "path": media["path"]}]}],
+        "posts": [{"integration": {"id": yt}, "value": [{"content": desc, "image": [{"id": media["id"], "path": media["path"]}]}],
                    "settings": settings}],
     }
     res = pz.create(body)
