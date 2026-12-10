@@ -69,6 +69,10 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
            f"numbers you want, or `skip`.{slides}{_pace(cfg)}", ""]
     for n, d in enumerate(drafts, 1):
         ep, rv = d["episode"], d["review"]
+        if ep.get("format") == "investor-map":
+            from .investor_map import digest_lines
+            out += digest_lines(n, ep, rv)
+            continue
         words = sum(len(s["narration"].split()) for s in ep["scenes"])
         dl = ep["deal"]
         terms = f"{dl['amount']} {dl['round']}" + (f" at {dl['valuation']}" if dl.get("valuation") else "")

@@ -11,12 +11,19 @@ writer:
   yc:                         # "Explaining this YC startup": one company from a YC batch of the last `months`
     days: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]   # takes the carousels' place: added to the morning issue on these days; [] turns it off
     months: 24
+  investor_map:               # "Who writes the first checks in [sector]". On by default. [] turns the days off.
+    enabled: true
+    days: [Tue, Thu, Sat]
+    lookback_days: 45
+    min_firms: 3              # fewer sourced firms than this, and that day's video is skipped
+    max_firms: 5
+    deals_per_firm: 2
   max_tier: 2                 # only outlets of this tier or better are drafted and shown as the source (see sources.yaml)
   # A/B script. control is today's 130-150 words / 45-55s. story-shape is 170-200 words / 65-80s.
   # ab alternates deal drafts (even = control, odd = story-shape). Missing this block stays on control.
   # Each post records script_variant and test_format so median views can be compared after 2 weeks.
-  # Format buckets: famous-stake (big-name stakes and mega M&A), origin (opt-in below), deal.
-  # investor-map and tiktok-carousel are reserved tags and are not produced by this config.
+  # Format buckets: famous-stake (big-name stakes and mega M&A), origin (opt-in below), deal,
+  # and investor-map (writer.investor_map, on by default). tiktok-carousel is reserved and not produced.
   script:
     mode: ab
     control:
@@ -57,7 +64,9 @@ posting:
   timezone: America/New_York
   slots: ["08:30", "12:30", "17:00"]   # ET: fixed deal slots when time_test is off (US morning, lunch, after work)
   deals_per_day: 2            # most deal videos per day; approving more rolls the extras to the next day
-  min_gap_minutes: 90         # no two videos (deal, YC explainer, reel) within this many minutes of each other
+  max_videos_per_day: 4       # deal + YC + reel + investor-map. The owner cap. 0 turns it off.
+  min_gap_minutes: 90         # no two videos (deal, YC explainer, reel, investor map) within this many minutes of each other
+  investor_map_slots: ["14:00"]  # ET, used only when time_test is off
   roundup_slots: ["17:30"]    # ET: the daily reel (24 hours; Sun = last 7 days, Wed = themed special), same time every day
   carousels: false            # 4-slide carousels: off since Dec 10, 2026 (2-4 views each). true turns them back on.
   carousel_slots: ["10:30", "15:30"]
@@ -94,6 +103,7 @@ posting:
     deal: ["07:30"]
     yc: ["09:30"]
     roundup: ["16:30"]
+    investor-map: ["10:15", "14:00", "21:30"]   # Costa Rica. First video tries 10:15, then the later times.
     # Optional: a platform with its own list gets its own rotated time on the same day. Each distinct time is one
     # more Postiz create call (30 calls an hour, shared with uploads and stats), so keep this to one or two platforms.
     platforms: {}

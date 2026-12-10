@@ -1,0 +1,242 @@
+{
+  "id": "2026-12-10-investor-map-ai",
+  "format": "investor-map",
+  "date": "Dec 10, 2026",
+  "series": "WHO WRITES THE FIRST CHECKS",
+  "kicker": "AI \u00b7 FIRST CHECKS",
+  "headline": "Everyone pitches the same famous firms. These five wrote the first checks in AI this month.",
+  "hookText": "FIRST CHECKS IN AI",
+  "sector": {
+    "id": "ai",
+    "name": "AI",
+    "tag": "ai"
+  },
+  "company": {
+    "name": "AI",
+    "what": "Who writes the first checks",
+    "city": {
+      "name": "Mountain View",
+      "lat": 37.3861,
+      "lon": -122.0839
+    }
+  },
+  "deal": {
+    "amount": "5 firms",
+    "amountValue": 5,
+    "round": "seed and Series A"
+  },
+  "investors": [
+    {
+      "name": "Y Combinator",
+      "lead": false,
+      "city": {
+        "name": "Mountain View",
+        "lat": 37.3861,
+        "lon": -122.0839
+      }
+    },
+    {
+      "name": "Decibel",
+      "lead": true,
+      "city": {
+        "name": "Menlo Park",
+        "lat": 37.453,
+        "lon": -122.1817
+      }
+    },
+    {
+      "name": "Lightspeed Venture Partners",
+      "lead": true,
+      "city": {
+        "name": "Menlo Park",
+        "lat": 37.453,
+        "lon": -122.1817
+      }
+    },
+    {
+      "name": "Motive Partners",
+      "lead": false,
+      "city": {
+        "name": "New York",
+        "lat": 40.7128,
+        "lon": -74.006
+      }
+    },
+    {
+      "name": "Andreessen Horowitz",
+      "lead": true,
+      "city": {
+        "name": "Menlo Park",
+        "lat": 37.453,
+        "lon": -122.1817
+      }
+    }
+  ],
+  "firms": [
+    {
+      "name": "Y Combinator",
+      "city": {
+        "name": "Mountain View",
+        "lat": 37.3861,
+        "lon": -122.0839
+      },
+      "hq_source": "https://www.ycombinator.com/legal",
+      "hq_basis": "legal_address",
+      "deals": [
+        {
+          "company": "Gojiberry",
+          "round": "Seed",
+          "amount": "$4 million",
+          "role": "joined",
+          "source": "Tech.eu",
+          "url": "https://tech.eu/2026/12/10/from-prospecting-to-revenue-y-combinator-backed-gojiberry-raises-4m-for-ai-powered-sales/",
+          "quote": "Gojiberry today announced $4 million in seed funding from investors including Y Combinator and Rebel Fund .",
+          "published": "2026-12-10T09:00:00+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Decibel",
+      "city": {
+        "name": "Menlo Park",
+        "lat": 37.453,
+        "lon": -122.1817
+      },
+      "hq_source": "https://www.sec.gov/Archives/edgar/data/2054591/000123191926000302/0001231919-26-000302.txt",
+      "hq_basis": "sec_address",
+      "deals": [
+        {
+          "company": "Zo Computer",
+          "round": "Series A",
+          "amount": "$20M",
+          "role": "led",
+          "source": "AlleyWatch (NYC daily funding report)",
+          "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/",
+          "quote": "Zo Computer , a cloud platform that lets autonomous AI agents collaborate on enterprise tasks, has raised $20M in Series A funding led by Decibel and Lightspeed Venture Partners .",
+          "published": "2026-12-08T18:27:21+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Lightspeed Venture Partners",
+      "city": {
+        "name": "Menlo Park",
+        "lat": 37.453,
+        "lon": -122.1817
+      },
+      "hq_source": "https://www.lsvp.com/",
+      "hq_basis": "headquarters",
+      "deals": [
+        {
+          "company": "Zo Computer",
+          "round": "Series A",
+          "amount": "$20M",
+          "role": "led",
+          "source": "AlleyWatch (NYC daily funding report)",
+          "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/",
+          "quote": "Zo Computer , a cloud platform that lets autonomous AI agents collaborate on enterprise tasks, has raised $20M in Series A funding led by Decibel and Lightspeed Venture Partners .",
+          "published": "2026-12-08T18:27:21+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Motive Partners",
+      "city": {
+        "name": "New York",
+        "lat": 40.7128,
+        "lon": -74.006
+      },
+      "hq_source": "https://www.motivepartners.com/",
+      "hq_basis": "published_address",
+      "deals": [
+        {
+          "company": "Obin AI",
+          "round": "Series A",
+          "amount": "$28M",
+          "role": "joined",
+          "source": "AlleyWatch (NYC daily funding report)",
+          "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/",
+          "quote": "Obin AI , a platform that deploys AI agents to run complex workflows for financial institutions, has raised $28M in Series A funding led by Peak XV Partners with participation from New York Life and Motive Partners .",
+          "published": "2026-12-08T18:27:21+00:00"
+        }
+      ]
+    },
+    {
+      "name": "Andreessen Horowitz",
+      "city": {
+        "name": "Menlo Park",
+        "lat": 37.453,
+        "lon": -122.1817
+      },
+      "hq_source": "https://a16z.com/offices/",
+      "hq_basis": "office",
+      "deals": [
+        {
+          "company": "Pangram Labs",
+          "round": "Series A",
+          "amount": "$50M",
+          "role": "led",
+          "source": "AlleyWatch (NYC daily funding report)",
+          "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-3-2026/",
+          "quote": "Pangram Labs , an AI detection platform that identifies AI-generated text and images, has raised $50M in Series A funding led by Andreessen Horowitz with participation from ScOp Venture Capital , Menlo Ventures , Haystack , and FirstMark .",
+          "published": "2026-12-03T17:27:28+00:00"
+        }
+      ]
+    }
+  ],
+  "hashtags": [
+    "#ai",
+    "#ycombinator",
+    "#decibel",
+    "#lightspeedventurepartners",
+    "#motivepartners",
+    "#andreessenhorowitz",
+    "#venturecapital"
+  ],
+  "take": "That is five firms and four seed and Series A rounds in AI. Save this before you raise.",
+  "question": "",
+  "youtube": {
+    "title": "Who writes the first checks in AI",
+    "description": "Who writes the first checks in AI. Y Combinator in Mountain View backed Gojiberry's $4 million Seed. Decibel and Lightspeed Venture Partners in Menlo Park backed Zo Computer's $20M Series A. Motive Partners in New York backed Obin AI's $28M Series A. Andreessen Horowitz in Menlo Park backed Pangram Labs' $50M Series A. Save this before you raise."
+  },
+  "source": {
+    "name": "Tech.eu",
+    "url": "https://tech.eu/2026/12/10/from-prospecting-to-revenue-y-combinator-backed-gojiberry-raises-4m-for-ai-powered-sales/",
+    "title": ""
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "narration": "Everyone pitches the same famous firms. These five wrote the first checks in AI this month."
+    },
+    {
+      "kind": "map",
+      "narration": "Y Combinator, out of Mountain View. It backed a four million dollar seed round for Gojiberry.",
+      "firm": "Y Combinator"
+    },
+    {
+      "kind": "map",
+      "narration": "Decibel, out of Menlo Park. It backed a twenty million dollar Series A for Zo Computer.",
+      "firm": "Decibel"
+    },
+    {
+      "kind": "map",
+      "narration": "Lightspeed Venture Partners, out of Menlo Park. It backed a twenty million dollar Series A for Zo Computer.",
+      "firm": "Lightspeed Venture Partners"
+    },
+    {
+      "kind": "map",
+      "narration": "Motive Partners, out of New York. It backed a twenty-eight million dollar Series A for Obin AI.",
+      "firm": "Motive Partners"
+    },
+    {
+      "kind": "map",
+      "narration": "Andreessen Horowitz, out of Menlo Park. It backed a fifty million dollar Series A for Pangram Labs.",
+      "firm": "Andreessen Horowitz"
+    },
+    {
+      "kind": "take",
+      "narration": "That is five firms and four seed and Series A rounds in AI. Save this before you raise."
+    }
+  ]
+}
