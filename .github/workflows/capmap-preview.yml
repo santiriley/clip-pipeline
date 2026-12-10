@@ -60,6 +60,15 @@ jobs:
       - run: npm ci --no-fund --no-audit && npx remotion browser ensure
         working-directory: capitalmap/video
       - run: ci/data.sh restore
+      # Raw mp3 + alignment. A new key each run so the saved cache includes this run's misses;
+      # restore-keys loads the newest previous cache. The data branch copy (ci/data.sh save on daily/approve) is kept too.
+      - name: TTS audio cache
+        uses: actions/cache@v4
+        with:
+          path: capitalmap/data/tts-cache
+          key: tts-cache-${{ github.run_id }}
+          restore-keys: |
+            tts-cache-
       - run: cp config.example.yaml config.yaml
       - name: Render previews
         env:
