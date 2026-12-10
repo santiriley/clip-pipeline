@@ -58,19 +58,38 @@ def written_words(words: list[dict], text: str) -> list[dict]:
     return [{**w, "text": t} for w, t in zip(words, toks)]
 
 
-BREATH_GAP = 0.12  # a pause between words longer than this is where ElevenLabs puts its audible in-breaths
+BREATH_GAP = 0.08  # a pause between words longer than this is where ElevenLabs puts its audible in-breaths
+LEAD_KEEP = 0.02  # seconds of audio kept before the first word. 0.08 left the inhale in.
+
+
+def lead_in(words: list[dict]) -> float:
+    """How much to skip at the start of a clip. The inhale sits in the silence before the first word."""
+    if not words:
+        return 0.0
+    return round(max(0.0, words[0]["start"] - LEAD_KEEP), 3)
+
+
+def breath_spans(words: list[dict]) -> list[tuple[float, float]]:
+    """Regions to duck: the inhale before the first word, the gaps between words, and the tail after the last.
+
+    Each roundup scene is its own ElevenLabs call, so the inhale at the top of every clip is audible once
+    the scenes are stitched. Ducking it here is what the trim in lead_in() then cuts away.
+    """
+    spans = []
+    if words and words[0]["start"] > 0.05:
+        spans.append((0.0, max(0.0, words[0]["start"] - 0.01)))
+    for a, b in zip(words, words[1:]):
+        if b["start"] - a["end"] > BREATH_GAP:
+            spans.append((a["end"] + 0.02, b["start"] - 0.015))
+    if words:
+        spans.append((words[-1]["end"] + 0.04, 9999))
+    return [(x, y) for x, y in spans if y - x > 0.04]
 
 
 def quiet_breaths(path: Path, words: list[dict], gain: float = 0.04) -> int:
-    """Turn down the pauses between words (where the voice breathes in) to near silence, keeping every timing.
+    """Turn down the inhales (before the first word, between words, and after the last) to near silence.
     Returns how many pauses were treated; leaves the file alone if ffmpeg isn't there or fails."""
-    spans = []
-    for a, b in zip(words, words[1:]):
-        if b["start"] - a["end"] > BREATH_GAP:
-            spans.append((a["end"] + 0.03, b["start"] - 0.02))
-    if words:
-        spans.append((words[-1]["end"] + 0.05, 9999))
-    spans = [(x, y) for x, y in spans if y - x > 0.05]
+    spans = breath_spans(words)
     if not spans:
         return 0
     try:
@@ -135,7 +154,7 @@ def narrate(cfg, ep: dict, log=print) -> dict:
         file_len = duration(f)
         if words:
             # Cut the silence ElevenLabs leaves before the first and after the last word.
-            lead = max(0.0, words[0]["start"] - 0.08)
+            lead = lead_in(words)
             s["audioOffsetSec"] = round(lead, 3)
             s["words"] = [{**w, "start": w["start"] - lead, "end": w["end"] - lead} for w in words]
             s["durationSec"] = round(words[-1]["end"] - lead + 0.15, 3)
