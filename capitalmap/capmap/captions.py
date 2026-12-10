@@ -4,13 +4,14 @@ Kept out of write.py/roundup.py on purpose: those files trigger the paid preview
 """
 import re
 
-# Short, answerable, not salesy. Rotated one step per scheduled video; the ledger's `cta` column records which.
+# Share and save lines. Rotated one step per scheduled video; the ledger's `cta` column records which.
+# No comment bait, no yes/no prompt, and no price of this service.
 DEFAULT_VARIANTS = [
-    "Who should we map next? Drop a startup below.",
-    "Which round should we break down next? Comment it.",
-    "Founders: comment your round and it could be our next map.",
-    "Agree or disagree? Tell us why in the comments.",
-    "Tag someone who should see where the money is going.",
+    "Send this to a founder who is raising.",
+    "Save this for the next round you watch.",
+    "Send this to someone who follows the checks.",
+    "Save this. The last line answers the first.",
+    "Send this to a founder in the same sector.",
 ]
 
 
@@ -30,6 +31,13 @@ def pick(variants: list[str], k: int) -> tuple[int, str]:
         return -1, ""
     i = k % len(variants)
     return i, variants[i].strip()
+
+
+def closing_line(ep: dict | None) -> str:
+    """The script's closing line, without a bolted-on yes/no prompt."""
+    line = ((ep or {}).get("question") or "").strip()
+    line = re.sub(r"\s*yes or no\??\s*$", "", line, flags=re.I).strip()
+    return f"\n\n{line}" if line else ""
 
 
 def offer_line(c: dict) -> str:

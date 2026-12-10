@@ -92,6 +92,12 @@ def quiet_breaths(path: Path, words: list[dict], gain: float = 0.04) -> int:
     return len(spans)
 
 
+def voice_speed(cfg, ep: dict | None = None) -> float:
+    """Control pace is voice.speed. A story-shape episode uses its own speed when config sets one."""
+    from .story import voice_speed as _speed
+    return _speed(cfg, ep)
+
+
 def narrate(cfg, ep: dict, log=print) -> dict:
     key = os.getenv("ELEVENLABS_API_KEY", "")
     v = cfg.get("voice", {})
@@ -109,7 +115,7 @@ def narrate(cfg, ep: dict, log=print) -> dict:
                 "model_id": v.get("model_id", "eleven_multilingual_v2"),
                 # 1.0 is ElevenLabs' default pace; Santi found it slow. Range 0.7-1.2.
                 # Higher stability reads steadier, with fewer gasps and breaths (0.5 let them through).
-                "voice_settings": {"stability": float(v.get("stability", 0.65)), "similarity_boost": 0.75, "speed": float(v.get("speed", 1.12))},
+                "voice_settings": {"stability": float(v.get("stability", 0.65)), "similarity_boost": 0.75, "speed": voice_speed(cfg, ep)},
                 # Neighbouring scenes as context keeps the read sounding like one take.
                 "previous_text": " ".join(narrations[:i])[-500:] or None,
                 "next_text": " ".join(narrations[i + 1:])[:500] or None,

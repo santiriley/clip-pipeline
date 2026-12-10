@@ -25,6 +25,8 @@ type Props = {
   dim?: number; // 0..1 darken overlay
   /** Draw arcs from the company out to each pin (long-form: a firm's money going out) instead of pins inward. */
   outward?: boolean;
+  /** Origin route: arc each stop to the next, and the last stop to the company, instead of every pin to the company. */
+  chain?: boolean;
   /** Drawing width (default the 1080 Shorts frame) and the globe's centre x inside it (default the middle). */
   width?: number;
   cx?: number;
@@ -79,7 +81,7 @@ const Pin: React.FC<{ x: number; y: number; color: string; s?: number }> = ({ x,
   </g>
 );
 
-export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0, tint = 0.16 }) => {
+export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, chain = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0, tint = 0.16 }) => {
   const cx = cxProp ?? width / 2;
   const xMax = tagMax ?? width;
   const proj = useMemo(
@@ -163,7 +165,10 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
     if (!company) return null;
     const t = Math.max(0, Math.min(1, arcs[i] ?? 0));
     if (t <= 0) return null;
-    const interp = outward ? geoInterpolate(ll(company.city), ll(inv.city)) : geoInterpolate(ll(inv.city), ll(company.city));
+    const next = chain && i < investors.length - 1 ? investors[i + 1].city : company.city;
+    const from = chain || !outward ? ll(inv.city) : ll(company.city);
+    const to = chain || !outward ? ll(next) : ll(inv.city);
+    const interp = geoInterpolate(from, to);
     const n = 48;
     const coords: [number, number][] = [];
     for (let k = 0; k <= Math.ceil(n * t); k++) coords.push(interp(Math.min(t, k / n)) as [number, number]);

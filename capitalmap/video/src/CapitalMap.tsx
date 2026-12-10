@@ -35,8 +35,13 @@ export const CapitalMap: React.FC<Episode> = (ep) => {
 const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   const frame = useCurrentFrame();
   const { timed, total } = layout(ep);
-  const fit = fitCamera([ep.company.city, ...ep.investors.map((i) => i.city)]);
+  const route = ep.route && ep.route.length > 0 ? ep.route : null;
+  const pins = route
+    ? route.map((s) => ({ name: s.name, lead: false, city: s.city }))
+    : ep.investors;
+  const fit = fitCamera([ep.company.city, ...pins.map((i) => i.city)]);
   const home = ll(ep.company.city);
+  const nameLead = ep.leadFrame === "name";
 
   // Where are we? Camera and dimming follow the scene, so the globe is one continuous shot.
   const cur = timed.find((t) => frame >= t.from && frame < t.from + t.frames) ?? timed[timed.length - 1];
@@ -56,7 +61,12 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   let dim = 0;
   let labels = 1;
   let callout = 0;
-  if (kind === "hook") {
+  if (kind === "hook" && nameLead) {
+    // Location is not the story: hold the regional view so the famous name and the amount chip lead frame 0.
+    R = hookR * (1 + 0.04 * local);
+    cy = hookCy;
+    center = fit.center;
+  } else if (kind === "hook") {
     const f = frame - cur.from;
     const cardAt = hookCardAt(cur.frames);
     const closeR = Math.min(4200, Math.max(2600, fit.R * 4));
@@ -119,23 +129,23 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   }
 
   // Red caption keywords: the company, its investors, their cities, the round.
-  const keywords = [ep.company.name, ...ep.investors.map((i) => i.name), ep.company.city.name, ...ep.investors.map((i) => i.city.name), ep.deal.round]
+  const keywords = [ep.company.name, ...pins.map((i) => i.name), ep.company.city.name, ...pins.map((i) => i.city.name), ep.deal.round]
     .flatMap((k) => k.split(/[\s,]+/))
     .filter((k) => k.length > 2 && !/^(the|and|of|series)$/i.test(k));
 
   // Arcs draw during the map scene, staggered, leads first; they stay drawn afterwards.
-  const order = ep.investors.map((inv, i) => ({ i, lead: inv.lead })).sort((a, b) => Number(b.lead) - Number(a.lead));
-  const arcs = ep.investors.map((_, i) => {
+  const order = pins.map((inv, i) => ({ i, lead: inv.lead })).sort((a, b) => Number(b.lead) - Number(a.lead));
+  const arcs = pins.map((_, i) => {
     if (!mapT) return 1;
     const rank = order.findIndex((o) => o.i === i);
-    const n = Math.max(1, ep.investors.length);
+    const n = Math.max(1, pins.length);
     const s = mapT.from + mapT.frames * (0.3 + (0.45 * rank) / n);
     return interpolate(frame, [s, s + 0.9 * FPS], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   });
 
   return (
     <Frame ep={ep}>
-      <Globe center={center} R={R} cy={cy} company={ep.company} investors={ep.investors} arcs={arcs} labels={labels} callout={callout} layoutCam={{ center: fit.center, R: hookR, cy: hookCy }} pulse={frame} dim={dim} />
+      <Globe center={center} R={R} cy={cy} company={ep.company} investors={pins} arcs={arcs} chain={!!route} labels={labels} callout={callout} layoutCam={{ center: fit.center, R: hookR, cy: hookCy }} pulse={frame} dim={dim} />
       {timed.map(({ scene, from, frames, index }) => {
         const O = OVERLAY[scene.kind];
         const last = index === timed.length - 1;

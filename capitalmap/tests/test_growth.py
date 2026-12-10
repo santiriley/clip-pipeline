@@ -30,8 +30,12 @@ def test_kind_of_content():
 
 
 def test_cta_of():
-    assert growth.cta_of("x\n\nWho should we map next? Drop a startup below.\n\n#vc").startswith("0:")
+    assert growth.cta_of("x\n\nSend this to a founder who is raising.\n\n#vc").startswith("0:")
     assert growth.cta_of("no cta here") == ""
+    assert growth.script_variant_of("Variant: story-shape\n\n#vc") == "story-shape"
+    assert growth.test_format_of("Format: investor-map") == "investor-map"
+    assert growth.median([10, 40, 20]) == 20
+    assert growth.median([10, 40]) == 25
 
 
 def test_videos_group_platforms_and_mark_slides():

@@ -51,8 +51,18 @@ export type Episode = {
   investors: Investor[];
   chart?: { title: string; points: ChartPoint[]; footnote?: string };
   take: string;
-  /** Yes/no question for the comments, under 70 characters, shown with the take. */
+  /** Yes/no question for the comments, under 70 characters, shown with the take. Story-shape: the payoff line. */
   question?: string;
+  /** control or story-shape. Drives pace and the A/B tag. */
+  scriptVariant?: string;
+  /** famous-stake, origin, deal, carousel, yc, roundup. investor-map is reserved and not set here. */
+  testFormat?: string;
+  /** name: first frame is the famous name plus the amount chip. place: the map punch-in stays. */
+  leadFrame?: "name" | "place";
+  /** When true and company.logo is already on the episode, the hook may show that logo. */
+  hookLogo?: boolean;
+  /** Origin episodes: earlier stops, in order. The company city is the end of the route. */
+  route?: { name: string; city: City }[];
   /** Series label for non-deal episodes, e.g. "EXPLAINING THIS YC STARTUP". Drawn above the hook line. */
   series?: string;
   source: {

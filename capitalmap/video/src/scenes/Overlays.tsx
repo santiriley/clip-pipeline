@@ -1,5 +1,5 @@
 import React from "react";
-import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT, MONO } from "../theme";
 import { hookCardAt } from "../timing";
 import { Episode, Word } from "../types";
@@ -23,6 +23,7 @@ export const Hook: React.FC<{ ep: Episode; words: Word[] }> = ({ ep, words }) =>
   return (
     <>
       {ep.series && <SeriesTag text={ep.series} cardAt={cardAt} />}
+      {ep.hookLogo && ep.company.logo ? <HookLogo src={ep.company.logo} cardAt={cardAt} /> : null}
       {hookText ? <HookBanner text={hookText} cardAt={cardAt} stake={stake} /> : stake && <StakeChip text={stake} cardAt={cardAt} top={1130} />}
       <HeadlineCard ep={ep} words={words} top={withImage ? 690 : 820} delay={cardAt} />
       {withImage && <MediaInset ep={ep} top={1040} delay={cardAt + 10} />}
@@ -62,6 +63,19 @@ const StakeChip: React.FC<{ text: string; cardAt: number; top: number }> = ({ te
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top, display: "flex", justifyContent: "center" }}>
       <Stake text={text} opacity={o} />
+    </div>
+  );
+};
+
+/** Famous-company logo already saved on the episode. No logo file means the name in the hook line stands alone. */
+const HookLogo: React.FC<{ src: string; cardAt: number }> = ({ src, cardAt }) => {
+  const f = useCurrentFrame();
+  const o = interpolate(f, [cardAt - 6, cardAt + 4], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 980, display: "flex", justifyContent: "center", opacity: o }}>
+      <div style={{ width: 168, height: 168, borderRadius: 28, background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 14px 50px rgba(0,0,0,0.55)" }}>
+        <Img src={staticFile(src)} style={{ width: 132, height: 132, objectFit: "contain" }} />
+      </div>
     </div>
   );
 };
