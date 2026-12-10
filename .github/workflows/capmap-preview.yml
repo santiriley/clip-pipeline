@@ -1,0 +1,86 @@
+# Test renders for a pull request that changes the deal writer or the video template: re-writes a past deal with the
+# PR's writer, narrates and renders it with the PR's template, does the same for one "Explaining this YC startup"
+# episode, uploads both MP4s to Postiz media and comments the links on the PR. Nothing is scheduled or posted, and
+# the data branch is never saved. Costs about 2 x 900 ElevenLabs credits a run.
+name: Capital Map preview
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/capmap-preview.yml
+      - capitalmap/capmap/write.py
+      - capitalmap/capmap/yc.py
+      - capitalmap/video/src/CapitalMap.tsx
+      - capitalmap/video/src/scenes/Overlays.tsx
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: capmap-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: capitalmap
+    env:
+      PREVIEW_DEAL: 2026-12-09-white-circle
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: capitalmap/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: capitalmap/video/package-lock.json
+      - run: pip install -r requirements.txt
+      - run: npm ci --no-fund --no-audit && npx remotion browser ensure
+        working-directory: capitalmap/video
+      - run: ci/data.sh restore
+      - run: cp config.example.yaml config.yaml
+      - name: Render previews
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
+          POSTIZ_API_URL: https://api.postiz.com/public/v1
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+        run: |
+          python -m capmap preview "$PREVIEW_DEAL" 2>&1 | tee "$RUNNER_TEMP/deal.log" || true
+          python -m capmap preview --yc 2>&1 | tee "$RUNNER_TEMP/yc.log" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: capital-map-previews
+          path: capitalmap/data/videos/*.mp4
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Comment the previews
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "**Test renders** (not posted). Log: ${RUN_URL}"
+            for f in deal yc; do
+              echo
+              grep -oE "^preview [^:]+: https?://[^ ]+" "$RUNNER_TEMP/$f.log" | sed -E 's/^preview ([^:]+): (.*)$/- ▶️ [\1](\2)/' || echo "- $f: no video (see log)"
+              echo
+              echo '```'
+              sed -n '/^script /,/first comment/p' "$RUNNER_TEMP/$f.log" | cut -c1-400
+              grep -E "narration:|Error|error|skipped" "$RUNNER_TEMP/$f.log" | tail -5 || true
+              echo '```'
+            done
+          } > "$RUNNER_TEMP/comment.md"
+          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body-file "$RUNNER_TEMP/comment.md"

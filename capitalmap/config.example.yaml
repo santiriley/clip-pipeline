@@ -7,6 +7,9 @@ writer:
   lookback_hours: 30          # first window; widens to the values below if fewer than target_drafts pass
   widen_lookback_hours: [30, 54, 78]
   regions: [US, EU]
+  yc:                         # "Explaining this YC startup": one company from a YC batch of the last `months`
+    days: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]   # takes the carousels' place: added to the morning issue on these days; [] turns it off
+    months: 24
   max_tier: 2                 # only outlets of this tier or better are drafted and shown as the source (see sources.yaml)
 
 voice:
@@ -31,8 +34,9 @@ posting:
   timezone: America/New_York
   slots: ["08:30", "12:30"]   # ET: US morning / EU afternoon, and US lunch / EU evening
   roundup_slots: ["17:30"]    # ET: the daily reel (24 hours; Sun = last 7 days, Wed = themed special), same time every day
-  carousels: true             # each approved deal also posts 4 slides to Instagram, Facebook and X
+  carousels: false            # 4-slide carousels: off since Dec 10, 2026 (2-4 views each). true turns them back on.
   carousel_slots: ["10:30", "15:30"]
+  yc_slots: ["10:30"]         # ET: "Explaining this YC startup", in the slot the carousels had
   disclosure: ""
   hashtags: ["#venturecapital", "#startups", "#funding", "#tech"]
   platforms:

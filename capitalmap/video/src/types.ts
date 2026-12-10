@@ -46,6 +46,10 @@ export type Episode = {
   investors: Investor[];
   chart?: { title: string; points: ChartPoint[]; footnote?: string };
   take: string;
+  /** Yes/no question for the comments, under 70 characters, shown with the take. */
+  question?: string;
+  /** Series label for non-deal episodes, e.g. "EXPLAINING THIS YC STARTUP". Drawn above the hook line. */
+  series?: string;
   source: {
     name: string;
     url: string;

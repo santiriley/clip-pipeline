@@ -41,7 +41,7 @@ class RoundupDraft(BaseModel):
     intro: str = Field(description="Opening line, under 18 words: the striking pattern or total of the day, as a hook")
     deals: list[RoundupDeal] = Field(description=f"{TARGET_DEALS} to {MAX_DEALS} deals when the list has them (at least "
                                      f"{MIN_DEALS}), the one a non-investor would care about most first")
-    outro: str = Field(description="Closing line, 15 to 28 words: the pattern across the day as a market thesis, ending in a short question")
+    outro: str = Field(description="Closing line, 15 to 28 words: the pattern across the day as a market thesis, ending in a yes/no question")
     title_note: str = Field(description="UPPERCASE kicker under 32 chars, e.g. '$1.2B ACROSS 6 ROUNDS'")
     theme_title: str = Field(default="", description="Special episodes only: the theme as a 2-4 word UPPERCASE title, "
                              "e.g. 'THE AI BUBBLE', 'EUROPE'S DEFENSE RUSH'. Empty otherwise.")
@@ -54,11 +54,13 @@ Aim for 8 to 10 deals: the bundle is the point, every viewer should find one dea
 - Only companies based in the US or Europe. No fund closes, acquisitions, layoffs or IPOs. One entry per company.
 - Order for a mainstream audience: defense, AI people use or worry about, consumer brands, famous investors and
   big jumps first; B2B infrastructure later.
+- Geographic mix, leaning US: about 6 in 10 deals US-based when the list allows, never all European. Open on the
+  biggest US deal unless a European one is clearly the bigger story.
 - Each deal line, staccato: who, what they do in plain words, how much, which round, who led, plus one sharp detail
   if there's room. No filler between deals ("next up", "meanwhile").
 - The intro hooks with the day's total or its standout deal, not "here are today's deals". Name a single theme
   only if most of the deals really share it; never force one onto a mixed day. The outro is a market thesis that ends in
-  a question for the comments. Never a verdict on a company, round or price.
+  a yes/no question anyone can answer in one word in the comments ("Is this an AI bubble?"). Never a verdict on a company, round or price.
 - Every amount must be quoted exactly from that deal's own text (amount_evidence). If a deal's text doesn't state it,
   leave the deal out.
 """

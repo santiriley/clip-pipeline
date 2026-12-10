@@ -1,50 +1,77 @@
 import React from "react";
 import { Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT, MONO } from "../theme";
+import { hookCardAt } from "../timing";
 import { Episode, Word } from "../types";
 import { HeadlineCard, MediaInset } from "./SourceCard";
 
 const pop = (frame: number, fps: number, delay = 0) =>
   spring({ frame: frame - delay, fps, config: { damping: 14, stiffness: 140 } });
 
-/** Hook: the source article as a rebuilt headline card, with its lead image under it. The map sits above. */
+/**
+ * Hook. Phase 1 (first ~3.5s): nothing but the moving map and one huge line of text in the lower middle, clear of
+ * the captions up top and of the app's buttons at the bottom. Phase 2: the line shrinks into the top banner and the
+ * proof comes in, the source's headline card with its lead image under it.
+ */
 export const Hook: React.FC<{ ep: Episode; words: Word[] }> = ({ ep, words }) => {
+  const { durationInFrames } = useVideoConfig();
+  const cardAt = hookCardAt(durationInFrames);
   const withImage = !!ep.source.image;
   return (
     <>
-      {ep.hookText && <HookBanner text={ep.hookText} />}
-      <HeadlineCard ep={ep} words={words} top={withImage ? 690 : 820} />
-      {withImage && <MediaInset ep={ep} top={1040} />}
+      {ep.series && <SeriesTag text={ep.series} cardAt={cardAt} />}
+      {ep.hookText && <HookBanner text={ep.hookText} cardAt={cardAt} />}
+      <HeadlineCard ep={ep} words={words} top={withImage ? 690 : 820} delay={cardAt} />
+      {withImage && <MediaInset ep={ep} top={1040} delay={cardAt + 10} />}
     </>
   );
 };
 
-/** The hook distilled to 3-6 words, big and bold above the captions from the first frame (and on the grid cover). */
-const HookBanner: React.FC<{ text: string }> = ({ text }) => {
+/** Series label ("EXPLAINING THIS YC STARTUP") in the brand green, above the hook line until the proof comes in. */
+const SeriesTag: React.FC<{ text: string; cardAt: number }> = ({ text, cardAt }) => {
+  const f = useCurrentFrame();
+  const o = interpolate(f, [cardAt - 6, cardAt + 4], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1040, display: "flex", justifyContent: "center", opacity: o }}>
+      <div style={{ background: C.money, color: "#05080D", fontFamily: MONO, fontWeight: 800, fontSize: 34, letterSpacing: 3, padding: "8px 20px", borderRadius: 10 }}>
+        {text}
+      </div>
+    </div>
+  );
+};
+
+/** The hook in 3-5 words: huge mid-frame from the first frame (and on the grid cover), then the top banner. */
+const HookBanner: React.FC<{ text: string; cardAt: number }> = ({ text, cardAt }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const s = spring({ frame: f, fps, config: { damping: 16, stiffness: 220 } });
-  const out = interpolate(f, [durationInFrames - 8, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  // At most two lines, always clear of the captions line (top 250): ~0.6em per uppercase character, 900px wide.
-  const fits = (px: number, lines: number) => text.length * 0.6 * px <= 900 * lines * 0.92;
-  const size = fits(88, 1) ? 88 : fits(72, 2) ? 72 : 58;
+  const clampX = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  const out = interpolate(f, [durationInFrames - 8, durationInFrames], [1, 0], clampX);
+  // Fully drawn on frame 0 (no fade-in: the first frame is what the feed judges), with a small settle.
+  const settle = spring({ frame: f, fps, config: { damping: 14, stiffness: 260 } });
+  const move = interpolate(f, [cardAt - 6, cardAt + 8], [0, 1], { ...clampX, easing: Easing.inOut(Easing.cubic) });
+  // Width-fit: ~0.6em per uppercase character, 940px wide, at most two lines.
+  const fits = (px: number, lines: number) => text.length * 0.6 * px <= 940 * lines * 0.92;
+  const big = fits(132, 1) ? 132 : fits(118, 2) ? 118 : fits(96, 2) ? 96 : 80;
+  const small = fits(88, 1) ? 88 : fits(72, 2) ? 72 : 58;
+  const size = interpolate(move, [0, 1], [big, small]);
+  const top = interpolate(move, [0, 1], [1130, 46]);
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: 46, display: "flex", justifyContent: "center", opacity: Math.min(1, s * 1.4) * out }}>
+    <div style={{ position: "absolute", left: 50, right: 50, top, display: "flex", justifyContent: "center", opacity: out }}>
       <div
         style={{
-          transform: `scale(${0.9 + 0.1 * s})`,
+          transform: `scale(${1.06 - 0.06 * settle})`,
           background: "#FFFFFF",
           color: "#05080D",
           fontFamily: FONT,
           fontWeight: 900,
           fontSize: size,
-          lineHeight: 1.02,
-          letterSpacing: -1.5,
+          lineHeight: 1.0,
+          letterSpacing: -2,
           textAlign: "center",
-          padding: "10px 28px 14px",
-          borderRadius: 14,
-          boxShadow: "0 10px 40px rgba(0,0,0,0.55)",
-          maxWidth: 960,
+          padding: `${interpolate(move, [0, 1], [16, 10])}px ${interpolate(move, [0, 1], [34, 28])}px ${interpolate(move, [0, 1], [22, 14])}px`,
+          borderRadius: 16,
+          boxShadow: "0 14px 50px rgba(0,0,0,0.6)",
+          maxWidth: 980,
         }}
       >
         {text}
@@ -141,11 +168,21 @@ export const Take: React.FC<{ ep: Episode }> = ({ ep }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = pop(f, fps);
+  const q = pop(f, fps, 0.8 * fps);
   return (
     <div style={{ position: "absolute", left: 70, right: 70, top: 380, fontFamily: FONT, color: C.text, opacity: s, transform: `translateY(${(1 - s) * 40}px)` }}>
       <div style={{ fontFamily: MONO, fontSize: 30, letterSpacing: 4, color: C.money }}>THE TAKE</div>
-      <div style={{ marginTop: 24, fontWeight: 900, fontSize: 78, lineHeight: 1.08, letterSpacing: -1 }}>{ep.take}</div>
-      <div style={{ marginTop: 60, fontWeight: 700, fontSize: 36, color: C.muted }}>Follow for one deal a day, mapped.</div>
+      <div style={{ marginTop: 24, fontWeight: 900, fontSize: ep.question ? 66 : 78, lineHeight: 1.08, letterSpacing: -1 }}>{ep.take}</div>
+      {ep.question ? (
+        <div style={{ marginTop: 48, opacity: q, transform: `scale(${0.92 + 0.08 * q})`, transformOrigin: "left center" }}>
+          <div style={{ display: "inline-block", background: C.money, color: "#05080D", fontWeight: 900, fontSize: 52, lineHeight: 1.1, padding: "14px 26px 18px", borderRadius: 14 }}>
+            {ep.question}
+          </div>
+          <div style={{ marginTop: 18, fontFamily: MONO, fontWeight: 800, fontSize: 34, letterSpacing: 4, color: C.text }}>YES OR NO? COMMENT BELOW</div>
+        </div>
+      ) : (
+        <div style={{ marginTop: 60, fontWeight: 700, fontSize: 36, color: C.muted }}>Follow for one deal a day, mapped.</div>
+      )}
       <div style={{ marginTop: 18, fontFamily: MONO, fontWeight: 800, fontSize: 28, letterSpacing: 6, color: C.money }}>CAPITAL MAP</div>
     </div>
   );

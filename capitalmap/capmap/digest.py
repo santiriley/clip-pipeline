@@ -56,8 +56,9 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
         return f"No usable deals for {day}.", mapping
 
     every = " ".join(mapping)
+    slides = " Each approved deal also gets a 4-slide carousel (Instagram, Facebook, X)." if cfg["posting"].get("carousels") else ""
     out = [f"Capital Map drafts for **{day}**. Reply `approve {every}` to render and schedule all of them, list only the "
-           "numbers you want, or `skip`. Each approved deal also gets a 4-slide carousel (Instagram, Facebook, X).", ""]
+           f"numbers you want, or `skip`.{slides}", ""]
     for n, d in enumerate(drafts, 1):
         ep, rv = d["episode"], d["review"]
         words = sum(len(s["narration"].split()) for s in ep["scenes"])
@@ -65,7 +66,8 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
         terms = f"{dl['amount']} {dl['round']}" + (f" at {dl['valuation']}" if dl.get("valuation") else "")
         leads = " + ".join(i["name"] for i in ep["investors"] if i["lead"]) or "lead undisclosed"
         out += [
-            f"## {n}. {ep['company']['name']}: {terms}",
+            (f"## {n}. Explaining this YC startup: {ep['company']['name']} ({dl['round']})" if ep.get("format") == "yc"
+             else f"## {n}. {ep['company']['name']}: {terms}"),
             f"{ep['company']['what']} · {ep['company']['city']['name']} · led by {leads}",
             f"Source: [{ep['source']['name']}]({ep['source']['url']}) · {words} words (~{round(words / 2.8)}s)"
             + (f" · appeal {rv['appeal']}/10" if rv.get("appeal") else ""),
@@ -73,6 +75,8 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
             *([f"> **On screen:** {ep['hookText']}"] if ep.get("hookText") else []),
             f"> **Hook:** {ep['scenes'][0]['narration']}",
             f"> **Take:** {ep['take']}",
+            *([f"> **Question:** {ep['question']}"] if ep.get("question") else []),
+            *([f"> **Your first comment:** {rv['first_comment']}"] if rv.get("first_comment") else []),
             "",
             "**Check:** " + "; ".join([f"amount per source: \"{rv['amount_evidence']}\""] + rv["facts_to_check"]),
             "",

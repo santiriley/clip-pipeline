@@ -82,7 +82,7 @@ jobs:
             grep -oE "preview [^:]+: https?://[^ ]+" "$RUNNER_TEMP/make.log" | sed -E 's/^preview ([^:]+): (.*)$/- ▶️ [\1](\2)/' || true
             echo
             echo '```'
-            grep -E "made:|Postiz|narration:|ready to post|Error|error|No draft" "$RUNNER_TEMP/make.log" | tail -20 || true
+            grep -E "made:|Postiz|narration:|first comment|ready to post|Error|error|No draft" "$RUNNER_TEMP/make.log" | tail -20 || true
             echo '```'
           } > "$RUNNER_TEMP/report.md"
           gh issue comment ${{ github.event.issue.number }} --body-file "$RUNNER_TEMP/report.md"

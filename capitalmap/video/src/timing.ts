@@ -31,3 +31,11 @@ export const sceneWords = (s: Scene): Word[] => {
   const step = dur / Math.max(1, toks.length);
   return toks.map((text, i) => ({ text, start: i * step, end: (i + 1) * step }));
 };
+
+/**
+ * When the proof (headline card + article image) comes into the hook. The first seconds belong to one full-bleed
+ * moving map and one big line of text: stacked cards up front read as an article screenshot and get swiped
+ * (Dec 2026 IG data: 64% skip on the stacked opening vs 37% on a full-bleed map).
+ */
+export const hookCardAt = (hookFrames: number): number =>
+  Math.round(Math.min(Math.max(3.2 * 30, hookFrames * 0.45), Math.max(3.2 * 30, hookFrames - 1.2 * 30)));

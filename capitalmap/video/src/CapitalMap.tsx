@@ -6,7 +6,7 @@ import { Globe } from "./Globe";
 import { fitCamera, lerpLonLat, ll } from "./geo";
 import { Chart, Deal, Hook, Take } from "./scenes/Overlays";
 import { FPS } from "./theme";
-import { layout, sceneWords } from "./timing";
+import { hookCardAt, layout, sceneWords } from "./timing";
 import { Episode, SceneKind, Word } from "./types";
 
 const OVERLAY: Record<SceneKind, React.FC<{ ep: Episode; words: Word[] }> | null> = { hook: Hook, map: null, deal: Deal, chart: Chart, take: Take };
@@ -43,8 +43,10 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   const kind = cur.scene.kind;
   const mapT = timed.find((t) => t.scene.kind === "map");
 
-  // Hook: the region sits in the top third, above the headline card. Map: it drops to centre frame and the arcs
-  // draw. Deal/chart: dimmed behind the numbers. Take: pull back to the wide globe.
+  // Hook, phase 1 (until the proof comes in): full bleed. The camera is already moving at frame 1, punching in on
+  // the company's city, and fills the whole frame, so the first thing a swiper sees is a live map, not a layout.
+  // Phase 2: it eases back to the region in the top third, above the headline card. Map: it drops to centre frame and
+  // the arcs draw. Deal/chart: dimmed behind the numbers. Take: pull back to the wide globe.
   const hookR = fit.R * 0.92;
   const hookCy = 440;
   let center = fit.center;
@@ -54,9 +56,17 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   let labels = 1;
   let callout = 0;
   if (kind === "hook") {
-    R = hookR * (1 + local * 0.06); // slow push-in
-    cy = hookCy;
-    labels = interpolate(local, [0.05, 0.2], [0, 1], clamp);
+    const f = frame - cur.from;
+    const cardAt = hookCardAt(cur.frames);
+    const closeR = Math.min(4200, Math.max(2600, fit.R * 4));
+    const punch = interpolate(f, [0, 1.1 * FPS], [0.78, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+    const drift = 1 + 0.06 * (f / Math.max(1, cardAt));
+    const back = interpolate(f, [cardAt - 4, cardAt + 0.7 * FPS], [0, 1], { ...clamp, easing: ease });
+    const R1 = closeR * punch * drift;
+    const R2 = hookR * (1 + 0.06 * local);
+    R = Math.exp(interpolate(back, [0, 1], [Math.log(R1), Math.log(R2)]));
+    center = lerpLonLat(home, fit.center, back);
+    cy = interpolate(back, [0, 1], [960, hookCy]);
   } else if (kind === "map") {
     const z = interpolate(local, [0, 0.3], [0, 1], { ...clamp, easing: ease });
     R = Math.exp(interpolate(z, [0, 1], [Math.log(hookR * 1.06), Math.log(fit.R)]));

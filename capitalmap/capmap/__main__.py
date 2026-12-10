@@ -16,6 +16,9 @@
   python -m capmap integrations       # Postiz channel ids
   python -m capmap render ID --silent # preview a video without narration (no ElevenLabs needed)
   python -m capmap sample             # narrate + render the bundled Baseten sample (tests your voice setup)
+  python -m capmap preview ID         # rewrite a past deal with today's writer, narrate, render, upload (never posts)
+  python -m capmap preview --yc       # same for a fresh "Explaining this YC startup" episode
+  python -m capmap yc                 # draft an "Explaining this YC startup" episode now (normally Thursdays)
 """
 import argparse
 import csv
@@ -60,7 +63,7 @@ def _taken(cfg) -> set[str]:
 
 def _report_length(ep: dict) -> None:
     secs = sum(s.get("durationSec") or 0 for s in ep["scenes"])
-    note = "  (under 60s: TikTok won't pay on this one)" if secs < 60 else "  (over 80s: trim it, viewers drop off)" if secs > 80 else ""
+    note = "  (over 58s: trim it, viewers drop off)" if secs > 58 and ep.get("format") != "roundup" else ""
     log(f"  narration: {secs:.1f}s{note}")
 
 
@@ -109,9 +112,15 @@ def cmd_post(cfg, ep: dict, video: Path) -> None:
         slots, label = posting.get("roundup_slots", ["17:30"]), "Last 24 hours"
     else:
         from .postiz import build_caption
-        title = f"{ep['company']['name']} raised {ep['deal']['amount']}. Here's who wrote the checks."
-        caption = build_caption(f"{ep['headline']}. Source: {ep['source']['name']}.", posting)
-        slots, label = posting.get("slots", ["19:30"]), ep["company"]["name"]
+        if ep.get("format") == "yc":
+            title = f"Explaining this YC startup: {ep['company']['name']} ({ep['deal']['round']})"
+            slots, label = posting.get("yc_slots", ["10:30"]), ep["company"]["name"]
+        else:
+            title = f"{ep['company']['name']} raised {ep['deal']['amount']}. Here's who wrote the checks."
+        q = f"\n\n{ep['question']} Yes or no?" if ep.get("question") else ""
+        caption = build_caption(f"{ep['headline']}. Source: {ep['source']['name']}.{q}", posting)
+        if ep.get("format") != "yc":
+            slots, label = posting.get("slots", ["19:30"]), ep["company"]["name"]
     _schedule(cfg, ep["id"], [video], caption, title, slots, label)
 
 
@@ -151,7 +160,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(prog="capmap", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=None)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("check-feeds", "check-funds", "portfolios", "fetch", "draft", "daily", "list", "sample"):
+    for name in ("check-feeds", "check-funds", "portfolios", "fetch", "draft", "daily", "list", "sample", "yc"):
         sub.add_parser(name)
     a = sub.add_parser("add")
     a.add_argument("url")
@@ -163,6 +172,9 @@ def main() -> None:
     ad.add_argument("comment")
     ad.add_argument("--day", default="", help="digest date, YYYY-MM-DD (from the issue title)")
     sub.add_parser("integrations", help="list Postiz channel ids for config / repo variables")
+    pv = sub.add_parser("preview", help="test render of the current writer + template; uploads the MP4, never posts")
+    pv.add_argument("id", nargs="?", default="")
+    pv.add_argument("--yc", action="store_true")
     r = sub.add_parser("render")
     r.add_argument("id")
     r.add_argument("--silent", action="store_true", help="skip narration; captions use estimated timing")
@@ -191,6 +203,13 @@ def main() -> None:
                 log(f"  portfolio tracking failed: {e}")
         eps = write.draft_day(cfg, log)
         if args.cmd == "daily":
+            from . import yc
+            if yc.due(cfg):
+                try:  # the weekly YC explainer is extra; never let it stop the deal drafts
+                    if yc.draft(cfg, log):
+                        log("YC explainer drafted")
+                except Exception as e:
+                    log(f"  YC explainer failed: {e}")
             from . import roundup
             try:  # the 24h reel is extra; never let it stop the deal drafts
                 roundup.draft(cfg, log)
@@ -200,6 +219,10 @@ def main() -> None:
             log(f"draft ready: {cfg['work_dir'] / 'drafts' / (ep['id'] + '.md')}")
         if not eps:
             log("no drafts today")
+    elif args.cmd == "yc":
+        from . import yc
+        ep = yc.draft(cfg, log)
+        log(f"draft ready: {cfg['work_dir'] / 'drafts' / (ep['id'] + '.md')}" if ep else "no YC explainer")
     elif args.cmd == "list":
         for j in sorted((cfg["work_dir"] / "drafts").glob("*.json"), reverse=True):
             d = json.loads(j.read_text())
@@ -255,10 +278,49 @@ def main() -> None:
             _set_status(cfg, ep_id, "approved")
             make(cfg, ep_id)
         log(f"made: {', '.join(ids) or 'nothing (skipped)'}")
+    elif args.cmd == "preview":
+        preview(cfg, args.id, args.yc)
     elif args.cmd == "integrations":
         from .postiz import Postiz
         for i in Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).integrations():
             log(f"{i.get('providerIdentifier', i.get('identifier', '?')):<22} {i.get('id')}  {i.get('name', '')}")
+
+
+def preview(cfg, ep_id: str, yc_episode: bool = False) -> None:
+    """A full test of today's writer and template on real material: rewrite (or draft), narrate, render, then upload
+    the MP4 to Postiz media for a tappable link. Nothing is scheduled; run without saving the data branch."""
+    from .render import render
+    from .sourceshot import attach
+    from .tts import narrate
+    if yc_episode:
+        from . import yc
+        ep = yc.draft(cfg, log)
+    else:
+        d = write.load_draft(cfg, ep_id)
+        item = next((i for i in fetch.load_inbox(cfg) if i["id"] == d["review"]["inbox_id"]), None)
+        if not item:
+            raise SystemExit(f"{ep_id}: its inbox story is gone")
+        item = {**item, "company": d["episode"]["company"]["name"], "appeal": d["review"].get("appeal"),
+                "lead_investor": next((i["name"] for i in d["episode"]["investors"] if i["lead"]), "")}
+        ep = write.write_one(cfg, item, log)
+    if not ep:
+        raise SystemExit("preview: the writer produced no usable episode")
+    rv = write.load_draft(cfg, ep["id"])["review"]
+    log(f"script {ep['company']['name']}:")
+    log(f"  on screen: {ep.get('hookText', '')}")
+    for s in ep["scenes"]:
+        log(f"  {s['kind'].upper()}: {s['narration']}")
+    log(f"  question: {ep.get('question', '')}")
+    log(f"  first comment: {rv.get('first_comment', '')}")
+    ep = attach(cfg, narrate(cfg, ep, log), log)
+    _report_length(ep)
+    video = render(cfg, ep, log)
+    if cfg["posting"].get("api_key"):
+        from .postiz import Postiz
+        m = Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).upload(video)
+        log(f"preview {ep['company']['name']}{' (YC explainer)' if yc_episode else ''}: {m.get('path')}")
+    else:
+        log(f"preview saved: {video}")
 
 
 def make(cfg, ep_id: str) -> None:
@@ -278,6 +340,8 @@ def make(cfg, ep_id: str) -> None:
     video = render(cfg, ep, log)
     cmd_post(cfg, ep, video)
     _set_status(cfg, ep_id, "posted")
+    if d["review"].get("first_comment"):
+        log(f"  first comment {ep['company']['name']}: {d['review']['first_comment']}")
     post_carousel(cfg, ep)
 
 

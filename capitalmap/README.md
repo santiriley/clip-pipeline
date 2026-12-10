@@ -1,6 +1,6 @@
 # Capital Map
 
-Two venture deals a day, each explained in a 60 to 75 second animated-globe video. SF, US and European rounds only.
+Venture deals explained in 45 to 55 second animated-globe videos, plus a daily "Last 24 hours in venture" reel and a daily "Explaining this YC startup" episode. SF, US and European rounds only.
 Faceless: one AI narrator voice, original graphics, no borrowed footage. Posts as @capitalmapdaily to YouTube Shorts,
 Instagram Reels, TikTok, X and Facebook.
 
@@ -64,10 +64,23 @@ day you may get none.
   **themed special** ("THE AI BUBBLE") built from the week's rounds, falling back to the 24-hour reel if no theme has
   5 real rounds. It draws on tier 1-3 outlets and press wires, but each amount must be quoted from that deal's own
   text or the deal is dropped; under 5 deals means no reel that day.
-- **Deal video** (1 a day, 08:30 ET): one round explained on the globe, 62 to 78 seconds, with a big on-screen hook.
-  Picked for a mainstream audience (appeal score 1-10 on the issue).
-- **Carousel** (10:30 and 15:30 ET): every approved deal also becomes 4 slides (cover, the news, the deal sheet, the
-  take) for Instagram, Facebook and X. No narration, so no ElevenLabs cost. Turn off with `posting.carousels: false`.
+- **Deal video** (1 a day, 08:30 ET): one round explained on the globe, 45 to 55 seconds (130-150 words). Picked for a
+  mainstream audience (appeal score 1-10 on the issue): a name people know or a stake they feel beats abstract
+  numbers. Leans US: a US deal within 1 appeal point of a European top pick goes first (2 points after two European
+  videos in a row); a clearly stronger European story still wins.
+- **The opening** (Dec 10, 2026, from IG Reels data: 64% skip on the stacked opening vs 37% on a full-bleed map): the
+  first ~3.5 seconds are a full-bleed map already punching in on the company's city, plus one huge 3-5 word line. The
+  headline card and article image come in after that as proof. The spoken hook's first sentence is 8 words or fewer
+  and carries the stake.
+- **Comments**: every deal and YC video ends on a yes/no question (on screen and in the caption). The issue shows a
+  suggested first comment for you to post once the video is live; the approve report repeats it.
+- **Explaining this YC startup** (1 a day, 10:30 ET, the slot the carousels had): one active US/European company from
+  a Y Combinator batch of the last 24 months (YC's public directory), explained on the map from its YC page, its own
+  site and open news. Shows on the issue as its own number. `writer.yc.days` sets the days, `writer.yc.months` the
+  window; `python -m capmap yc` drafts one by hand.
+- **Carousels**: off since Dec 10, 2026 (2 to 4 views each). `posting.carousels: true` turns them back on.
+- **Test renders**: a pull request that changes the writer or the deal template gets a comment with two narrated test
+  videos (a past deal rewritten by the new writer, and a YC explainer), uploaded to Postiz media but never posted.
 
 ## Guards
 
