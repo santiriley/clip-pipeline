@@ -63,6 +63,7 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
+          set -o pipefail
           python capitalmap/scripts/fetch_alaska_voice.py --out "$RUNNER_TEMP/alaska-audio" | tee "$RUNNER_TEMP/voice.log"
 
       - name: Render the mp4

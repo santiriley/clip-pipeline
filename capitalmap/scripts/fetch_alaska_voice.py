@@ -62,7 +62,11 @@ def main() -> None:
     chars = sum(len(s["request"]["text"]) for s in scenes)
     if chars != spec.get("character_count"):
         raise SystemExit(f"character_count is {spec.get('character_count')} but the texts sum to {chars}")
-    url = spec["endpoint"]
+    url = spec["endpoint"].strip()
+    if url.upper().startswith("POST "):
+        url = url.split(None, 1)[1].strip()
+    if not url.startswith("https://"):
+        raise SystemExit("endpoint is not an https URL")
     args.out.mkdir(parents=True, exist_ok=True)
     for scene in scenes:
         i = scene["index"]
