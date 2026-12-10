@@ -2,7 +2,7 @@
  "fund": "Sequoia Capital",
  "url": "https://sequoiacap.com/sitemap.xml",
  "region": "US",
- "updated": "2026-12-09T11:35:56.486279+00:00",
+ "updated": "2026-12-10T11:35:56.715058+00:00",
  "companies": {
   "twilight": {
    "name": "Twilight",
@@ -2188,6 +2188,11 @@
    "name": "Ceres",
    "url": "",
    "first_seen": "2026-12-09T11:35:56.486279+00:00"
+  },
+  "valkai": {
+   "name": "Valkai",
+   "url": "",
+   "first_seen": "2026-12-10T11:35:56.715058+00:00"
   }
  }
 }

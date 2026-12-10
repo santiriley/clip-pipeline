@@ -1,0 +1,90 @@
+{
+  "episode": {
+    "id": "2026-12-10-bevado",
+    "date": "Dec 10, 2026",
+    "kicker": "SEED \u00b7 PROPTECH AI",
+    "headline": "Landlords' AI employee gets $10M",
+    "hookText": "META ALUM TARGETS LANDLORD PAYROLL",
+    "company": {
+      "name": "Bevado",
+      "what": "AI agents that run rental leasing and resident operations",
+      "city": {
+        "name": "New York",
+        "lat": 40.7128,
+        "lon": -74.006
+      },
+      "country": "United States",
+      "site": "bevado.com"
+    },
+    "deal": {
+      "amount": "$10M",
+      "amountValue": 10.0,
+      "round": "Seed"
+    },
+    "investors": [
+      {
+        "name": "RET Ventures",
+        "lead": true,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "name": "Pear VC",
+        "lead": false,
+        "city": {
+          "name": "Palo Alto",
+          "lat": 37.4419,
+          "lon": -122.143
+        }
+      }
+    ],
+    "take": "Vertical AI is done selling software seats. The next budget it eats is payroll.",
+    "question": "Would you let an AI run your landlord's front desk?",
+    "source": {
+      "name": "AlleyWatch (NYC daily funding report)",
+      "url": "https://www.alleywatch.com/2026/12/bevado-ai-property-management-resident-experience-ai-multifamily-leasing-automation-ruchir-baronia/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "An ex-Meta engineer wants landlords' payroll. Ten million just backed him. But he's not selling a chatbot. He's selling an AI employee."
+      },
+      {
+        "kind": "map",
+        "narration": "Bevado is based in Manhattan's Financial District. It closed a ten million dollar seed round, led by RET Ventures out of San Francisco. RET's backers own or manage over three million rental units. Pear VC, an early DoorDash and Gusto investor, joined from Palo Alto."
+      },
+      {
+        "kind": "deal",
+        "narration": "Bevado runs property managers' conversations with residents, across calls, texts, email and chat. And it remembers. Report a leak, and it coordinates the vendor, confirms entry, checks the repair and asks for a review. One customer, Zest Properties, says showings rose over three hundred percent, with more than forty hours a week saved on late rent follow-ups."
+      },
+      {
+        "kind": "take",
+        "narration": "Vertical AI is done selling software seats. The next budget it eats is payroll. Would you let an AI run your landlord's front desk?"
+      }
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "73e9876188f1",
+    "pick_reason": "Ten million dollars for AI that handles resident operations for landlords. Renting is relatable, but this is niche B2B software with no known name. Backup only.",
+    "appeal": 3,
+    "amount_evidence": "We raised a $10M Seed round led by RET Ventures , with participation from Pear VC , an early investor in DoorDash and Gusto.",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "RET Ventures HQ given as San Francisco from general knowledge, not stated in the sources",
+      "Pear VC HQ given as Palo Alto from general knowledge, not stated in the sources",
+      "The three million rental units figure belongs to RET's 50+ strategic investors who 'own and manage' them, not to RET itself",
+      "Zest Properties results (300%+ showings, 40+ hours a week saved on delinquency follow-ups) are company-reported",
+      "Funding was announced November 16, 2026 per Business Wire; AlleyWatch published December 9, 2026, so avoid 'this week' framing",
+      "Hook framing of 'payroll' rests on the founder's statement that Bevado competes for labor budgets, not software budgets",
+      "'Financial District' location comes from the founder's mention of the FiDi office",
+      "Founder Ruchir Baronia described as a former Meta engineer in all sources; confirm the 'ex-Meta' label",
+      "RET Ventures HQ (San Francisco) is from the model's knowledge, not the article",
+      "Pear VC HQ (Palo Alto) is from the model's knowledge, not the article"
+    ],
+    "first_comment": "Our take: yes for leaks and late rent. The renewal conversation still needs a human. Yes or no?"
+  }
+}

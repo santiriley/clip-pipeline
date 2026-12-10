@@ -2,7 +2,7 @@
  "fund": "Northzone",
  "url": "https://northzone.com/sitemap.xml",
  "region": "EU",
- "updated": "2026-12-09T11:35:56.486279+00:00",
+ "updated": "2026-12-10T11:35:56.715058+00:00",
  "companies": {
   "agon": {
    "name": "Agon",
@@ -713,6 +713,11 @@
    "name": "Zopa",
    "url": "",
    "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "latentworlds": {
+   "name": "Latentworlds",
+   "url": "",
+   "first_seen": "2026-12-10T11:35:56.715058+00:00"
   }
  }
 }

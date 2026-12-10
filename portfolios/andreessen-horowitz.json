@@ -2,7 +2,7 @@
  "fund": "Andreessen Horowitz",
  "url": "https://a16z.com/portfolio/",
  "region": "US",
- "updated": "2026-12-09T11:35:56.486279+00:00",
+ "updated": "2026-12-10T11:35:56.715058+00:00",
  "companies": {
   "pangram": {
    "name": "Pangram",
@@ -4478,6 +4478,31 @@
    "name": "Isomorphic Labs",
    "url": "",
    "first_seen": "2026-12-09T11:35:56.486279+00:00"
+  },
+  "kaon": {
+   "name": "Kaon",
+   "url": "",
+   "first_seen": "2026-12-10T11:35:56.715058+00:00"
+  },
+  "valkai": {
+   "name": "Valkai",
+   "url": "",
+   "first_seen": "2026-12-10T11:35:56.715058+00:00"
+  },
+  "world-mechanics": {
+   "name": "World Mechanics",
+   "url": "",
+   "first_seen": "2026-12-10T11:35:56.715058+00:00"
+  },
+  "concept": {
+   "name": "Concept",
+   "url": "",
+   "first_seen": "2026-12-10T11:35:56.715058+00:00"
+  },
+  "formal": {
+   "name": "Formal",
+   "url": "",
+   "first_seen": "2026-12-10T11:35:56.715058+00:00"
   }
  }
 }

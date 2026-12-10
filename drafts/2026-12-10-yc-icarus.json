@@ -1,0 +1,80 @@
+{
+  "episode": {
+    "id": "2026-12-10-yc-icarus",
+    "date": "Dec 10, 2026",
+    "kicker": "YC F25 \u00b7 DEFENSE DRONES",
+    "headline": "Solar spy planes at 60,000 feet",
+    "hookText": "YC BACKS SOLAR SPY PLANES",
+    "company": {
+      "name": "Icarus",
+      "what": "Autonomous solar-powered stratospheric aircraft for the military",
+      "city": {
+        "name": "Los Angeles",
+        "lat": 34.0522,
+        "lon": -118.2437
+      },
+      "country": "USA",
+      "site": "icarus.one"
+    },
+    "deal": {
+      "amount": "$500K",
+      "amountValue": 0.5,
+      "round": "YC F25"
+    },
+    "investors": [
+      {
+        "name": "Y Combinator",
+        "lead": true,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      }
+    ],
+    "take": "Defense is trading precious aircraft for cheap fleets. The stratosphere is next.",
+    "question": "Should the military's eyes in the sky run on sunlight?",
+    "source": {
+      "name": "Y Combinator",
+      "url": "https://www.ycombinator.com/companies/icarus"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Y Combinator just backed a cheaper spy plane. But there's no pilot. It runs on sunlight, at sixty thousand feet."
+      },
+      {
+        "kind": "map",
+        "narration": "Icarus is based in Los Angeles, out of Y Combinator's Fall 2025 batch. Its pitch: a modern-day U2 spy plane, made autonomous, solar-powered and low-cost."
+      },
+      {
+        "kind": "deal",
+        "narration": "Icarus calls its aircraft birds. They fly at sixty thousand feet, in the stratosphere, with no one on board. From up there they deliver persistent intelligence and communications, the eyes and links a military needs to stay overhead, not just pass by. The buyer is the military. The pitch is price: a fraction of the cost of existing systems."
+      },
+      {
+        "kind": "take",
+        "narration": "Defense is shifting from a few precious aircraft to many cheap ones you can keep in the air. Icarus calls the stratosphere the forgotten frontier. It won't stay forgotten for long. Should the military's eyes in the sky run on sunlight?"
+      }
+    ],
+    "format": "yc",
+    "series": "EXPLAINING THIS YC STARTUP"
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "yc-icarus",
+    "pick_reason": "A cheap, solar-powered, autonomous modern U2 spy plane flying at 60,000 feet for the military. People can picture it instantly, and the defense angle is bold.",
+    "appeal": 9,
+    "amount_evidence": "The way it works is this: we invest $500,000. $125,000 of our investment converts into a fixed 7%, and the other $375,000 is invested on an uncapped MFN SAFE.",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "Amount shown is Y Combinator's standard deal ($500K: $125K for a fixed 7% plus $375K on an uncapped MFN SAFE) from the YC deal page, not a confirmed Icarus-specific round; confirm Icarus received the standard deal and whether it has raised any round since",
+      "Y Combinator headquarters city (San Francisco) is from general knowledge, not the source text",
+      "'No one on board' and 'no pilot' are inferred from 'autonomous'; confirm the aircraft are uncrewed",
+      "'Fraction of the cost of existing systems' and the U2 comparison are the company's own claims",
+      "Confirm company is based in Los Angeles, CA and site is icarus.one",
+      "Confirm the company has not pivoted away from stratospheric defense aircraft",
+      "Y Combinator HQ (San Francisco) is from the model's knowledge, not the article"
+    ],
+    "first_comment": "Our take: yes. Cheap eyes that stay overhead beat rare, expensive ones that can't. Yes or no?"
+  }
+}

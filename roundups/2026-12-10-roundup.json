@@ -1,0 +1,203 @@
+{
+  "episode": {
+    "id": "2026-12-10-roundup",
+    "format": "roundup",
+    "date": "Dec 10, 2026",
+    "kicker": "$1.18B ACROSS 8 ROUNDS",
+    "mode": "daily",
+    "title": "THE LAST 24 HOURS IN VENTURE",
+    "deals": [
+      {
+        "company": "Amca",
+        "what": "Re-engineers hard-to-source defense and industrial parts",
+        "amount": "$960M",
+        "amountValue": 960.0,
+        "round": "Series C",
+        "lead": "Andreessen Horowitz",
+        "source": "PR Newswire (venture capital)",
+        "url": "https://www.prnewswire.com/news-releases/amca-raises-960m-to-engineer-what-america-needs-302961302.html",
+        "country": "US",
+        "city": {
+          "name": "Los Angeles",
+          "lat": 34.0522,
+          "lon": -118.2437
+        }
+      },
+      {
+        "company": "World Mechanics",
+        "what": "Interpretability for physical-world AI models",
+        "amount": "$30M",
+        "amountValue": 30.0,
+        "round": "Pre-seed",
+        "lead": "Andreessen Horowitz",
+        "source": "PR Newswire (venture capital)",
+        "url": "https://www.prnewswire.com/news-releases/world-mechanics-launches-with-30m-pre-seed-led-by-a16z-to-reverse-engineer-ais-black-box-in-the-physical-world-302962371.html",
+        "country": "US",
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "company": "Tapstitch",
+        "what": "AI-powered on-demand fashion production",
+        "amount": "$42M",
+        "amountValue": 42.0,
+        "round": "Series A",
+        "lead": "",
+        "source": "PR Newswire (venture capital)",
+        "url": "https://www.prnewswire.com/news-releases/tapstitch-raises-42m-in-series-a-funding-surpasses-150m-in-annualized-revenue-302961637.html",
+        "country": "US",
+        "city": {
+          "name": "Los Angeles",
+          "lat": 34.0522,
+          "lon": -118.2437
+        }
+      },
+      {
+        "company": "Rivan Industries",
+        "what": "Synthetic gas production",
+        "amount": "$100M",
+        "amountValue": 100.0,
+        "round": "Series B",
+        "lead": "Ribbit Capital",
+        "source": "UKTN",
+        "url": "https://www.uktech.news/climate-tech/rivan-industries-raises-100m-series-b-to-scale-synthetic-gas-production-20261209",
+        "country": "GB",
+        "city": {
+          "name": "London",
+          "lat": 51.5074,
+          "lon": -0.1278
+        }
+      },
+      {
+        "company": "Perimeter Compute",
+        "what": "AI inference hubs in existing buildings",
+        "amount": "$41M",
+        "amountValue": 41.0,
+        "round": "Seed",
+        "lead": "Prelude Ventures",
+        "source": "PR Newswire (venture capital)",
+        "url": "https://www.prnewswire.com/news-releases/perimeter-compute-raises-41m-to-turn-stranded-building-power-into-ai-compute-302962380.html",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "DealerCopilot",
+        "what": "AI tools for dealership service departments",
+        "amount": "$5M",
+        "amountValue": 5.0,
+        "round": "Seed",
+        "lead": "Autotech Ventures",
+        "source": "PR Newswire (venture capital)",
+        "url": "https://www.prnewswire.com/news-releases/dealercopilot-closes-oversubscribed-5-million-seed-round-led-by-autotech-ventures-to-bring-ai-to-the-dealership-service-lane-302962495.html",
+        "country": "US",
+        "city": {
+          "name": "Charleston, SC",
+          "lat": 32.8210095,
+          "lon": -79.9561147
+        }
+      },
+      {
+        "company": "radEmploy",
+        "what": "AI recruiting for medical imaging professionals",
+        "amount": "$2M",
+        "amountValue": 2.0,
+        "round": "Venture",
+        "lead": "",
+        "source": "AlleyWatch (NYC daily funding report)",
+        "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-9-2026/",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "Bigged",
+        "what": "Predicts e-commerce ad performance before launch",
+        "amount": "$1M",
+        "amountValue": 1.0,
+        "round": "Pre-seed",
+        "lead": "super{set}",
+        "source": "PR Newswire (venture capital)",
+        "url": "https://www.prnewswire.com/news-releases/bigged-raises-1m-pre-seed-to-bring-quantitative-trading-methods-to-e-commerce-social-media-advertising-302962316.html",
+        "country": "US",
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      }
+    ],
+    "scenes": [
+      {
+        "kind": "intro",
+        "narration": "Nearly 1.2 billion dollars across eight rounds. One Los Angeles company took most of it."
+      },
+      {
+        "kind": "deal",
+        "deal": 0,
+        "narration": "Amca rebuilds hard-to-source parts behind jets and munitions. Nine hundred sixty million, Series C, equity led by Andreessen Horowitz."
+      },
+      {
+        "kind": "deal",
+        "deal": 1,
+        "narration": "World Mechanics wants to explain what physical-world AI has learned. Thirty million pre-seed led by Andreessen Horowitz. Partners in surgery and security."
+      },
+      {
+        "kind": "deal",
+        "deal": 2,
+        "narration": "Tapstitch lets brands make clothes on demand. Forty two million Series A, with annualized revenue past one hundred fifty million."
+      },
+      {
+        "kind": "deal",
+        "deal": 3,
+        "narration": "London's Rivan Industries makes synthetic gas. One hundred million Series B led by Ribbit Capital, eight months after its Series A."
+      },
+      {
+        "kind": "deal",
+        "deal": 4,
+        "narration": "Perimeter Compute puts AI chips inside existing buildings with spare power. Forty one million seed led by Prelude Ventures, Jane Street joined."
+      },
+      {
+        "kind": "deal",
+        "deal": 5,
+        "narration": "DealerCopilot, Charleston, brings AI to car dealership service desks. Five million seed led by Autotech Ventures, past one million in recurring revenue."
+      },
+      {
+        "kind": "deal",
+        "deal": 6,
+        "narration": "radEmploy matches medical imaging staff with employers using AI. Two million from backers including a16z Speedrun and Esther Dyson."
+      },
+      {
+        "kind": "deal",
+        "deal": 7,
+        "narration": "Bigged, San Francisco, predicts how a Meta ad will perform before it runs. One million pre-seed led by super set."
+      },
+      {
+        "kind": "outro",
+        "narration": "Most of today's money went to things you can touch: parts, gas, chips, clothes. Is the next venture boom in physical goods?"
+      }
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "amount_evidence": {
+      "Amca": "Amca, America's engineering company, has raised $960 million",
+      "World Mechanics": "officially launched today with $30 million in pre-seed funding",
+      "Tapstitch": "today announced $42 million in Series A funding",
+      "Rivan Industries": "has raised $100m in a Series B funding round led by Ribbit Capital",
+      "Perimeter Compute": "Perimeter Compute raised $41 million in seed funding led by Prelude Ventures",
+      "DealerCopilot": "closing of an oversubscribed $5 million seed financing round led by Autotech Ventures",
+      "radEmploy": "has raised $2M in Venture funding",
+      "Bigged": "announced a $1 million pre-seed round led by super{set}"
+    }
+  }
+}
