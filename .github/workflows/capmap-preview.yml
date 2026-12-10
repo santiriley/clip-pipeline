@@ -11,6 +11,7 @@ on:
       - capitalmap/capmap/write.py
       - capitalmap/capmap/yc.py
       - capitalmap/capmap/broll.py
+      - capitalmap/capmap/tts.py
       - capitalmap/video/src/scenes/Broll.tsx
       - capitalmap/video/src/CapitalMap.tsx
       - capitalmap/video/src/scenes/Overlays.tsx
