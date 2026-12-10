@@ -302,12 +302,15 @@ def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slot
     api = Postiz(posting["api_url"], posting["api_key"])
     kind = kind_of(ep_id)
     slots, tz, rotation, lists = time_plan(cfg, kind, slots)
+    from .investor_map import settings as investor_settings
     from .investor_map import slot_budget
-    budget_posting = posting
+    budget_posting = dict(posting)
     if kind == "money_map":
         from .money_map import settings as money_settings
         per = money_settings(cfg)["per_day"]
-        budget_posting = {**posting, "money_map_per_day": 0 if per is None else per}
+        budget_posting["money_map_per_day"] = 0 if per is None else per
+    # The raised cap follows the investor-map weekdays, so a change to those days moves the cap with them.
+    budget_posting.setdefault("investor_map_cap_days", list(investor_settings(cfg)["days"]))
     per_day, day_counts = slot_budget(budget_posting, kind, _per_day(cfg, kind, tz), _videos_per_day(cfg, tz))
     when = next_slot(slots, tz, _taken(cfg), rotation, per_day=per_day, day_counts=day_counts,
                      min_gap_minutes=posting.get("min_gap_minutes", 0))

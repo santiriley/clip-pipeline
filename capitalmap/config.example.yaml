@@ -51,7 +51,8 @@ posting:
   timezone: America/New_York
   slots: ["08:30", "12:30", "17:00"]   # ET: fixed deal slots when time_test is off (US morning, lunch, after work)
   deals_per_day: 1            # one VC deal video a day, alongside one Money Map. Approving more deals rolls them forward.
-  max_videos_per_day: 4       # deal + Money Map + YC + reel, and investor-map when the day is not already full. Never more than 4. 0 turns the cap off.
+  max_videos_per_day: 4       # Mon/Wed/Fri/Sun: deal + Money Map + YC + reel. 0 turns the cap off.
+  max_videos_per_day_investor_map_days: 5   # Tue/Thu/Sat only (writer.investor_map.days), so the investor map fits as the 5th video. 0 turns the raise off.
   min_gap_minutes: 90         # no two videos (deal, Money Map, YC explainer, reel, investor map) within this many minutes of each other
   investor_map_slots: ["14:00"]  # ET, used only when time_test is off
   roundup_slots: ["17:30"]    # ET: the daily reel (24 hours; Sun = last 7 days, Wed = themed special), same time every day

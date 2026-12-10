@@ -142,6 +142,7 @@ def test_format_tag_on_caption_stats_ledger_and_digest(tmp_path):
 def test_midday_slot_does_not_collide_and_the_cap_stays_at_four():
     raw = yaml.safe_load(HERE_CFG.read_text())
     assert raw["posting"]["max_videos_per_day"] == 4
+    assert raw["posting"]["max_videos_per_day_investor_map_days"] == 5
     assert raw["posting"]["deals_per_day"] == 1
     assert raw["money_map"]["enabled"] is True
     assert str(raw["money_map"]["start"]) == "2026-12-14"

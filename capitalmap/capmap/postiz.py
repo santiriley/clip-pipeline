@@ -55,8 +55,10 @@ def next_slot(slots: list[str], tz: str, taken: set[str], rotation: int | None =
     day's slots are tried starting from position `rotation`, so consecutive videos land on different times of day
     while still going out the same day when one of the rotated times is still ahead.
 
-    per_day caps videos of this kind per local day (day_counts: {date: already scheduled}); min_gap_minutes keeps
-    every post at least that far from any taken one (deals, the YC explainer and the reel never stack up)."""
+    per_day caps videos per local day (day_counts: {date: already scheduled}). An int is the same cap every day.
+    A callable (date) -> int is a different cap by day, used so investor-map weekdays can allow one more video.
+    min_gap_minutes keeps every post at least that far from any taken one (deals, Money Map, the YC explainer,
+    the reel and the investor map never stack up)."""
     zone = ZoneInfo(tz)
     now = now.astimezone(zone) if now else datetime.now(zone)
     order = sorted(slots) if rotation is None else rotate(sorted(slots), rotation)
@@ -65,7 +67,8 @@ def next_slot(slots: list[str], tz: str, taken: set[str], rotation: int | None =
     counts = dict(day_counts or {})
     for day in range(0, 60):
         d = (now + timedelta(days=day)).date()
-        if per_day is not None and counts.get(d, 0) >= per_day:
+        limit = per_day(d) if callable(per_day) else per_day
+        if limit is not None and counts.get(d, 0) >= limit:
             continue
         for s in order:
             h, m = map(int, s.split(":"))

@@ -7,7 +7,7 @@ the hook, the stake line, the payoff, the place names, and the fact sentences. N
 posted on its own. The morning issue lists the draft, and approve still renders and schedules it.
 
 Ledger and stats tag: format=money_map (the test_format value). One a day from the start date,
-on a midday Costa Rica slot, and it counts toward posting.max_videos_per_day.
+on a midday Costa Rica slot. It counts toward the daily video cap (4, or 5 on investor-map days).
 """
 from __future__ import annotations
 
