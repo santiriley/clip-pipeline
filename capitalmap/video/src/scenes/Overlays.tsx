@@ -1,6 +1,6 @@
 import React from "react";
 import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { C, FONT, MONO } from "../theme";
+import { C, FONT, FPS, MONO } from "../theme";
 import { hookCardAt } from "../timing";
 import { Episode, Word } from "../types";
 import { HeadlineCard, MediaInset } from "./SourceCard";
@@ -26,7 +26,7 @@ export const Hook: React.FC<{ ep: Episode; words: Word[] }> = ({ ep, words }) =>
       {ep.hookLogo && ep.company.logo ? <HookLogo src={ep.company.logo} cardAt={cardAt} /> : null}
       {hookText ? <HookBanner text={hookText} cardAt={cardAt} stake={stake} /> : stake && <StakeChip text={stake} cardAt={cardAt} top={1130} />}
       <HeadlineCard ep={ep} words={words} top={withImage ? 690 : 820} delay={cardAt} />
-      {withImage && <MediaInset ep={ep} top={1040} delay={cardAt + 10} />}
+      {withImage && <MediaInset ep={ep} top={1040} delay={Math.max(cardAt + 12, Math.round(3.6 * FPS))} />}
     </>
   );
 };
@@ -93,40 +93,24 @@ const SeriesTag: React.FC<{ text: string; cardAt: number }> = ({ text, cardAt })
   );
 };
 
-/** The hook line holds the lower middle, then leaves before the headline card arrives so the two never share the frame. */
+/** Up to two short boxes at the top from the first frame. After about 4.5s they become the key number. */
 const HookBanner: React.FC<{ text: string; cardAt: number; stake?: string }> = ({ text, cardAt, stake }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const clampX = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   const out = interpolate(f, [durationInFrames - 8, durationInFrames], [1, 0], clampX);
-  const settle = spring({ frame: f, fps, config: { damping: 14, stiffness: 260 } });
-  // Gone two frames before the card's delay, so the banner and the card do not overlap.
-  const leave = interpolate(f, [Math.max(0, cardAt - 12), Math.max(1, cardAt - 2)], [1, 0], clampX);
-  const fits = (px: number, lines: number) => text.length * 0.6 * px <= 940 * lines * 0.92;
-  const size = fits(132, 1) ? 132 : fits(118, 2) ? 118 : fits(96, 2) ? 96 : 80;
-  if (leave <= 0) return null;
+  const lines = text.split(/[.\n]/).map((s) => s.replace(/[.]+$/, "").trim()).filter(Boolean).slice(0, 2);
+  const swap = interpolate(f, [4.3 * fps, 4.7 * fps], [0, 1], clampX);
+  const number = stake || "";
+  const box: React.CSSProperties = {
+    background: "#FFFFFF", color: "#05080D", fontFamily: FONT, fontWeight: 900, fontSize: 40, lineHeight: 1.05,
+    letterSpacing: -1, padding: "10px 18px", borderRadius: 12, boxShadow: "0 10px 28px rgba(0,0,0,0.45)",
+    alignSelf: "flex-start", maxWidth: 860,
+  };
   return (
-    <div style={{ position: "absolute", left: 50, right: 50, top: 860, display: "flex", flexDirection: "column", alignItems: "center", opacity: out * leave,
-      transform: `scale(${1.06 - 0.06 * settle})`, transformOrigin: "50% 0%" }}>
-      <div
-        style={{
-          background: "#FFFFFF",
-          color: "#05080D",
-          fontFamily: FONT,
-          fontWeight: 900,
-          fontSize: size,
-          lineHeight: 1.0,
-          letterSpacing: -2,
-          textAlign: "center",
-          padding: "16px 34px 22px",
-          borderRadius: 16,
-          boxShadow: "0 14px 50px rgba(0,0,0,0.6)",
-          maxWidth: 980,
-        }}
-      >
-        {text}
-      </div>
-      {stake ? <Stake text={stake} opacity={1} /> : null}
+    <div style={{ position: "absolute", left: 64, right: 80, top: 140, display: "flex", flexDirection: "column", gap: 12, opacity: out }}>
+      {swap < 0.98 && lines.map((line, i) => <div key={i} style={{ ...box, opacity: 1 - swap }}>{line}</div>)}
+      {number && swap > 0.02 ? <div style={{ ...box, opacity: swap, background: C.money, fontSize: 64, letterSpacing: -2 }}>{number}</div> : null}
     </div>
   );
 };

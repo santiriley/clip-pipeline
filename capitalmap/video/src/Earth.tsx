@@ -29,15 +29,15 @@ const SCALE = 2; // draw at half resolution and let CSS scale it up: 4x fewer pi
 const D2R = Math.PI / 180;
 
 /**
- * A satellite-imagery globe: orthographic projection of the Blue Marble texture, darkened for a night-desk look,
- * with limb shading. Same camera inputs as the vector Globe so the two line up exactly.
+ * A satellite-imagery globe: orthographic projection of the Blue Marble texture, kept bright and saturated.
+ * Pixels past the disc repeat the limb, so the frame never shows the globe edge or the space around it.
  */
 export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; height: number; darken?: number; width?: number; cx?: number }> = ({
   center,
   R,
   cy,
   height,
-  darken = 0.62,
+  darken = 0.18,
   width = W,
   cx: cxProp,
 }) => {
@@ -68,16 +68,18 @@ export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; 
     const { data, w, h } = tex;
     const cx = cxProp ?? width / 2;
     for (let j = 0; j < ch; j++) {
-      const py = (cy - (j * SCALE + SCALE / 2)) / R;
+      let py = (cy - (j * SCALE + SCALE / 2)) / R;
       for (let i = 0; i < cw; i++) {
-        const px = (i * SCALE + SCALE / 2 - cx) / R;
-        const r2 = px * px + py * py;
+        let px = (i * SCALE + SCALE / 2 - cx) / R;
+        let r2 = px * px + py * py;
         const k = (j * cw + i) * 4;
         if (r2 >= 1) {
-          o[k + 3] = 0;
-          continue;
+          const s = 0.992 / Math.sqrt(r2);
+          px *= s;
+          py *= s;
+          r2 = px * px + py * py;
         }
-        const z = Math.sqrt(1 - r2);
+        const z = Math.sqrt(Math.max(0, 1 - r2));
         const lat = Math.asin(z * s0 + py * c0);
         let lon = lon0 + Math.atan2(px, z * c0 - py * s0);
         lon = ((lon / D2R + 540) % 360) - 180;
@@ -95,12 +97,14 @@ export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; 
         const c = ((y0 + 1) * w + xa) * 4;
         const d = ((y0 + 1) * w + xb) * 4;
         // Darker toward the limb, like light falling off over the horizon.
-        const shade = darken * (0.45 + 0.55 * Math.pow(z, 0.6));
-        for (let q = 0; q < 3; q++) {
+        const limb = 1 - darken * (1 - Math.pow(z, 0.45));
+        const rgb = [0, 1, 2].map((q) => {
           const top = data[a + q] + (data[b + q] - data[a + q]) * fx;
           const bot = data[c + q] + (data[d + q] - data[c + q]) * fx;
-          o[k + q] = (top + (bot - top) * fy) * shade;
-        }
+          return (top + (bot - top) * fy) * limb;
+        });
+        const avg = (rgb[0] + rgb[1] + rgb[2]) / 3;
+        for (let q = 0; q < 3; q++) o[k + q] = Math.max(0, Math.min(255, avg + (rgb[q] - avg) * 1.35));
         o[k + 3] = 255;
       }
     }

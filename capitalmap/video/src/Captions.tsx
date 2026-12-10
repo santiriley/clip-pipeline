@@ -7,7 +7,7 @@ const MAX_WORDS = 4;
 const MAX_CHARS = 22;
 const FONT_SIZE = 52;
 const FADE_FRAMES = 5; // 4-6 frames at 30fps, about a sixth of a second
-const CHAR = FONT_SIZE * 0.62;
+const CHAR = FONT_SIZE * 0.72;
 const GAP = 18;
 
 const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };

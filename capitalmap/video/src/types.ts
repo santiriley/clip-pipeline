@@ -6,8 +6,27 @@ export type Word = { text: string; start: number; end: number };
 
 export type SceneKind = "hook" | "map" | "deal" | "chart" | "take";
 
-/** A shot inside a scene (seconds from the scene start): a b-roll picture, the scene's card, or the bare globe. */
+/**
+ * A shot inside a scene (seconds from the scene start): a b-roll picture, the scene's card, or the bare globe.
+ * `video` is the extension point for the next visual pass: a clip can play inside this box the same way an image does.
+ */
 export type Beat = { kind: "image" | "card" | "globe"; from: number; to: number; image?: string; video?: string; label?: string; text?: string; s0?: number; s1?: number; w?: number; h?: number; credit?: string };
+
+/** A place or fact that lands on the globe for a couple of seconds. */
+export type Landing = { text: string; place: string; city: City; at: number };
+
+/** One on-map event. The writer emits one of these every 2 to 4 seconds. */
+export type VisualBeat = {
+  at: number;
+  kind: "fill" | "callout" | "count" | "tag";
+  text: string;
+  place?: string;
+  city?: City;
+  value?: number;
+};
+
+/** Quiet music under the voice. volume is a linear gain, about 0.08 for -22 dB. */
+export type MusicBed = { src: string; volume: number };
 
 export type Scene = {
   kind: SceneKind;
@@ -67,6 +86,12 @@ export type Episode = {
   route?: { name: string; city: City }[];
   /** Series label for non-deal episodes, e.g. "EXPLAINING THIS YC STARTUP". Drawn above the hook line. */
   series?: string;
+  /** Optional bed. When set, it loops under the narration at `volume`. */
+  music?: MusicBed;
+  /** Optional landings. When omitted, the template spaces the company and investors every 4 seconds. */
+  landings?: Landing[];
+  /** Writer beat list. When omitted, the template builds one from the word timings. */
+  visuals?: VisualBeat[];
   source: {
     name: string;
     url: string;

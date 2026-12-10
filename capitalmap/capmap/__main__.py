@@ -271,22 +271,21 @@ def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "") -> None:
         caption = roundup_caption(cfg, ep)
         slots, label = posting.get("roundup_slots", ["17:30"]), "Last 24 hours"
     else:
-        from .captions import closing_line, with_lines
+        from .captions import closing_line, post_title, side_prompt, topic_hashtags, with_lines
         from .postiz import build_caption
-        from .story import curiosity_title, hashtags_for, marker_lines, youtube_description
-        tagged = {**posting, "hashtags": hashtags_for(ep, posting)}
+        from .story import hashtags_for, marker_lines, youtube_description
+        tagged = {**posting, "hashtags": topic_hashtags(ep) or hashtags_for(ep, posting)}
         if ep.get("format") == "yc":
             title = f"Explaining this YC startup: {ep['company']['name']} ({ep['deal']['round']})"
             slots, label = posting.get("yc_slots", ["10:30"]), ep["company"]["name"]
-        elif ep.get("format") == "origin":
-            title = curiosity_title(ep)
-            slots, label = posting.get("yc_slots", ["10:30"]), ep["company"]["name"]
         else:
-            title = curiosity_title(ep)
+            title = post_title(ep)
+            if ep.get("format") == "origin":
+                slots, label = posting.get("yc_slots", ["10:30"]), ep["company"]["name"]
         caption = build_caption(f"{ep['headline']}. Source: {ep['source']['name']}.{closing_line(ep)}", tagged)
-        caption = with_lines(caption, marker_lines(ep))
+        caption = with_lines(caption, [side_prompt(ep), *marker_lines(ep)])
         yt = with_lines(
-            youtube_description(ep) + "\n\n" + " ".join(hashtags_for(ep, posting)),
+            youtube_description(ep) + "\n\n" + " ".join(topic_hashtags(ep) or hashtags_for(ep, posting)),
             marker_lines(ep),
         )
         if ep.get("format") not in ("yc", "origin"):

@@ -7,7 +7,7 @@ import { Beat, Word } from "../types";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 // The same footprint as the hook's headline card + media inset, so the whole video reads as one system.
-const UNIT = { left: 130, width: 820, top: 760, media: 470 };
+const UNIT = { left: 195, width: 690, top: 760, media: 400 };
 
 /** One picture or clip filling the media box, always moving: footage plays muted with a gentle push, stills a stronger one. */
 export const Media: React.FC<{ beat: Beat; index: number; t: number }> = ({ beat, index, t }) => {
@@ -34,9 +34,10 @@ export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Be
   if (!beat.image) return null;
   const first = !prev || prev.kind !== "image";
   const last = !next || next.kind !== "image";
-  const enter = first ? spring({ frame: f, fps, config: { damping: 15, stiffness: 170 } }) : 1;
-  const leave = last ? interpolate(f, [durationInFrames - 7, durationInFrames], [1, 0], { ...clamp, easing: Easing.in(Easing.cubic) }) : 1;
-  const s = Math.min(enter, leave);
+  const cardIn = first ? spring({ frame: f, fps, config: { damping: 15, stiffness: 170 } }) : 1;
+  const boxIn = first ? spring({ frame: f - 9, fps, config: { damping: 14, stiffness: 160 } }) : 1;
+  const leave = last ? interpolate(f, [durationInFrames - 12, durationInFrames], [1, 0], { ...clamp, easing: Easing.in(Easing.cubic) }) : 1;
+  const s = Math.min(cardIn, leave);
   const wipe = first ? 1 : interpolate(f, [0, 7], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const t = f / Math.max(1, durationInFrames);
 
@@ -52,8 +53,8 @@ export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Be
   const credit = (beat.credit || "").replace(/^(Photo|Image|Video): /, "");
 
   return (
-    <div style={{ position: "absolute", left: UNIT.left, top: UNIT.top, width: UNIT.width, opacity: Math.min(1, s * 1.3), transform: `translateY(${(1 - s) * 90}px) scale(${0.9 + 0.1 * s})` }}>
-      <div style={{ borderRadius: 12, overflow: "hidden", background: "#FFFFFF", boxShadow: "0 24px 60px rgba(0,0,0,0.6)" }}>
+    <div style={{ position: "absolute", left: UNIT.left, top: UNIT.top, width: UNIT.width }}>
+      <div style={{ borderRadius: 12, overflow: "hidden", background: "#FFFFFF", boxShadow: "0 24px 60px rgba(0,0,0,0.6)", opacity: Math.min(1, s * 1.3), transform: `translateY(${(1 - s) * 70}px)` }}>
         <div style={{ background: "#0A0A0A", padding: "12px 20px", display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: FONT, fontWeight: 900, fontSize: 24, color: "#FFFFFF", letterSpacing: 0.5 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <div style={{ width: 11, height: 11, borderRadius: 6, background: C.key }} />
@@ -65,7 +66,7 @@ export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Be
           <HighlightLine text={title} words={words} t={now} frac={frac} from={beat.s0} to={beat.s1} bridge="12px 0 0" />
         </div>
       </div>
-      <div style={{ marginTop: 14, borderRadius: 12, overflow: "hidden", background: "#0A0A0A", boxShadow: "0 24px 60px rgba(0,0,0,0.6)" }}>
+      <div style={{ marginTop: 14, borderRadius: 12, overflow: "hidden", background: "#0A0A0A", boxShadow: "0 24px 60px rgba(0,0,0,0.6)", opacity: Math.min(1, boxIn * leave * 1.3), transform: `scale(${0.92 + 0.08 * Math.min(1, boxIn)})`, transformOrigin: "50% 0%" }}>
         <div style={{ padding: "10px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: MONO, fontWeight: 800 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 21, color: "#FFFFFF", letterSpacing: 1 }}>
             <div style={{ width: 10, height: 10, borderRadius: 5, background: beat.video ? "#FF3B30" : C.key }} />

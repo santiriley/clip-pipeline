@@ -4,8 +4,8 @@ import { staticFile } from "remotion";
 import { Earth } from "./Earth";
 import { Flag, hasFlag } from "./Flags";
 import { BORDERS, LAND, US_STATES, countryOf, ll } from "./geo";
-import { C, MONO, W } from "./theme";
-import { City, Investor } from "./types";
+import { C, FPS, MONO, W } from "./theme";
+import { City, Investor, Landing, VisualBeat } from "./types";
 
 type Props = {
   center: [number, number];
@@ -40,6 +40,10 @@ type Props = {
   vector?: number;
   /** Fill strength of the countries in the story (0.16 default; lower on street maps where one country fills the frame). */
   tint?: number;
+  /** A label that scales in on its city for about two seconds, one every few seconds. */
+  landings?: Landing[];
+  /** Timed annotations from the script: a new one every 2 to 4 seconds. */
+  beats?: VisualBeat[];
 };
 
 const H = 1920;
@@ -81,7 +85,15 @@ const Pin: React.FC<{ x: number; y: number; color: string; s?: number }> = ({ x,
   </g>
 );
 
-export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, chain = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0, tint = 0.16 }) => {
+const flagColor = (place: string) => {
+  const k = place.toLowerCase();
+  if (/paris|france/.test(k)) return "#0055A4";
+  if (/san francisco|united states|california|america/.test(k)) return "#B22234";
+  if (/london|britain|uk/.test(k)) return "#CF142B";
+  return "#E23B2F";
+};
+
+export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, chain = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0, tint = 0.16, landings = [], beats = [] }) => {
   const cx = cxProp ?? width / 2;
   const xMax = tagMax ?? width;
   const proj = useMemo(
@@ -250,6 +262,50 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
             })}
           </g>
         )}
+
+        {landings.map((L, i) => {
+          const age = pulse / FPS - L.at;
+          if (age < 0 || age > 2.4 || !visible(L.city)) return null;
+          const p = proj(ll(L.city));
+          if (!p) return null;
+          const popIn = Math.min(1, age / 0.28);
+          const fade = age > 1.9 ? Math.max(0, (2.4 - age) / 0.5) : 1;
+          return (
+            <g key={`land${i}`} opacity={fade} transform={`translate(${p[0]},${p[1]}) scale(${0.7 + 0.3 * popIn})`}>
+              <Pin x={0} y={0} color={C.money} s={1.35} />
+              <Tag x={18} y={-78} name={L.text} place={L.place} accent={C.money} />
+            </g>
+          );
+        })}
+
+        {(() => {
+          const t = pulse / FPS;
+          const beat = [...beats].reverse().find((b) => t >= b.at && t < b.at + 2.6);
+          if (!beat) return null;
+          const age = t - beat.at;
+          const city = beat.city;
+          const p = city && visible(city) ? proj(ll(city)) : null;
+          const feature = city ? countryOf(city) : undefined;
+          const count = beat.kind === "count" && beat.value
+            ? Math.round(Math.min(1, age / 0.8) * beat.value)
+            : null;
+          return (
+            <g>
+              {beat.kind === "fill" && feature ? <path d={path(feature) ?? ""} fill={flagColor(beat.place || beat.text)} fillOpacity={0.5} /> : null}
+              {p && beat.kind === "callout" ? (
+                <circle cx={p[0]} cy={p[1]} r={36 + (age % 0.8) * 28} fill="none" stroke={flagColor(beat.place || "")} strokeWidth={4} strokeDasharray="10 7" />
+              ) : null}
+              {p && (beat.kind === "count" || beat.kind === "tag") ? (
+                <g transform={`translate(${p[0] + 16},${p[1] - 64}) rotate(${beat.kind === "tag" ? -8 : 0})`}>
+                  <rect x={0} y={0} width={Math.max(120, beat.text.length * 16)} height={48} rx={8} fill={beat.kind === "tag" ? "#E23B2F" : "#FFFFFF"} />
+                  <text x={12} y={32} fontFamily={MONO} fontWeight={800} fontSize={26} fill={beat.kind === "tag" ? "#FFFFFF" : "#111111"}>
+                    {count !== null ? `${count}` : beat.text}
+                  </text>
+                </g>
+              ) : null}
+            </g>
+          );
+        })()}
 
         {dim > 0 && <rect x={0} y={0} width={width} height={H} fill={C.bg0} opacity={dim} />}
 

@@ -14,12 +14,22 @@ export const US_STATES = mesh(us as any, (us as any).objects.states, (a: any, b:
 
 export const ll = (c: City): [number, number] => [c.lon, c.lat];
 
-/** Camera that fits every point: center on their spherical centroid, radius so the farthest one sits ~400px out. */
+/**
+ * Radius that keeps the globe disc over every corner of the frame, so the edge and the black
+ * around it never show. 470 was wide enough to show space around the disc.
+ */
+export const coverR = (cy: number, height = 1920, width = 1080): number => {
+  const cx = width / 2;
+  const corners: [number, number][] = [[0, 0], [width, 0], [0, height], [width, height]];
+  return Math.max(...corners.map(([x, y]) => Math.hypot(x - cx, y - cy))) + 24;
+};
+
+/** Camera that fits every point, never wider than a full-frame disc. */
 export const fitCamera = (cities: City[]) => {
   const pts = cities.map(ll);
   const center = geoCentroid({ type: "MultiPoint", coordinates: pts }) as [number, number];
   const theta = Math.max(0.012, ...pts.map((p) => geoDistance(center, p)));
-  const R = Math.min(3000, Math.max(470, 380 / Math.sin(Math.min(theta, Math.PI / 2))));
+  const R = Math.min(4200, Math.max(coverR(960), 380 / Math.sin(Math.min(theta, Math.PI / 2))));
   return { center, R };
 };
 

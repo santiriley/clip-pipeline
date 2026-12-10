@@ -61,6 +61,15 @@ render:
   browser_executable: ""
   # The article's lead image (og:image) under the headline card, credited to the outlet. Set false to skip it.
   media_inset: true
+  # Two-pass ffmpeg loudnorm on the finished file. -14 LUFS integrated, -1 dB true peak.
+  loudnorm: true
+
+# Quiet bed under the narration. volume_db is how far below full-scale speech the bed sits.
+# The file is the one committed under video/public/ (an original pad; see that folder's LICENSE).
+music:
+  enabled: true
+  file: music/bed.mp3
+  volume_db: -22
 
 posting:
   mode: draft                  # draft = lands in Postiz for you to release. Keep it that way.
