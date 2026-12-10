@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# Pipeline state (inbox, drafts, digest, ledger) lives on the capmap-data branch, mounted at capitalmap/data.
+# Pipeline state (inbox, drafts, digest, ledger, tts-cache) lives on the capmap-data branch, mounted at capitalmap/data.
+# tts-cache/ holds raw ElevenLabs mp3s and alignment JSON so a re-render does not buy the same line again.
+# videos/ and episodes/ stay gitignored (large renders, not the bought audio).
 #   capitalmap/ci/data.sh restore     check it out (creating the branch the first time)
 #   capitalmap/ci/data.sh save MSG    commit and push whatever changed
 set -euo pipefail
