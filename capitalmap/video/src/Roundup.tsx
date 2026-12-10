@@ -10,7 +10,7 @@ import { edgeVolume } from "./seam";
 import { layout, sceneWords } from "./timing";
 import { Beat, City, Episode, Investor, MusicBed, Scene } from "./types";
 import { hasMedia } from "./media";
-import { Media } from "./scenes/Broll";
+import { IconBadge, Media } from "./scenes/Broll";
 
 export type RoundupDeal = {
   company: string;
@@ -176,8 +176,9 @@ const Footage: React.FC<{ beat: Beat; index: number; prev?: Beat; last: boolean 
   const credit = (beat.credit || "").replace(/^(Photo|Image|Video): /, "");
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top: 625, opacity: Math.min(1, sc * 1.3), transform: `translateY(${(1 - sc) * 70}px) scale(${0.92 + 0.08 * sc})` }}>
+      <IconBadge svg={beat.icon} prev={first ? undefined : prev?.icon} />
       <div style={{ borderRadius: 14, overflow: "hidden", background: "#0A0A0A", boxShadow: "0 24px 60px rgba(0,0,0,0.6)" }}>
-        <div style={{ padding: "10px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: MONO, fontWeight: 800 }}>
+        <div style={{ padding: beat.icon ? "10px 18px 10px 96px" : "10px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: MONO, fontWeight: 800 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 22, color: "#FFFFFF", letterSpacing: 1 }}>
             <div style={{ width: 10, height: 10, borderRadius: 5, background: beat.video ? "#FF3B30" : C.key }} />
             {label.length > 36 ? label.slice(0, 35) + "…" : label}

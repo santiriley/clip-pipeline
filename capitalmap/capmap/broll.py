@@ -51,8 +51,37 @@ class ShotPlan(BaseModel):
                                "props. Empty if only the company's own images could show it (its product UI, its team)")
 
 
+    icon: str = Field(default="", description="One Phosphor icon name (phosphoricons.com, kebab-case) for the thing "
+                      "this sentence is about, e.g. 'airplane-tilt', 'factory', 'cpu', 'rocket-launch', 'shield-check', "
+                      "'currency-dollar', 'robot', 'heartbeat', 'globe-hemisphere-west', 'buildings'")
+
+
 class ShotPlans(BaseModel):
     shots: list[ShotPlan]
+
+
+ICONS = Path(__file__).resolve().parents[1] / "video" / "node_modules" / "@iconify-json" / "ph" / "icons.json"
+_icon_set: dict = {}
+
+
+def icon_svg(name: str) -> str:
+    """The filled Phosphor icon's SVG body (viewBox 0 0 256 256), or "" if the name matches nothing. Accepts close
+    names ('airplane' finds 'airplane-fill'; 'gpu' finds an icon whose name contains it)."""
+    import json
+    if not _icon_set:
+        try:
+            _icon_set.update(json.loads(ICONS.read_text())["icons"])
+        except (OSError, ValueError, KeyError):
+            return ""
+    n = re.sub(r"^(ph:|ph-)", "", (name or "").strip().lower()).replace(" ", "-")
+    n = re.sub(r"-(bold|duotone|fill|light|thin|regular)$", "", n)
+    if not n:
+        return ""
+    for k in (f"{n}-fill", n):
+        if k in _icon_set:
+            return _icon_set[k]["body"]
+    hit = sorted((k for k in _icon_set if k.endswith("-fill") and n in k), key=len)
+    return _icon_set[hit[0]]["body"] if hit else ""
 
 
 class Pick(BaseModel):
@@ -587,7 +616,8 @@ def _plan(cfg, ep: dict, log) -> dict:
         model=model, max_tokens=3000, output_config={"effort": "low"},
         messages=[{"role": "user", "content": (
             f"A short video about {who}. For each narration sentence, say what a picture on screen should show so the "
-            "viewer sees what is being said (the product, the machine, the place, the customer, the problem). Then a "
+            "viewer sees what is being said (the product, the machine, the place, the customer, the problem), and one "
+            "Phosphor icon for it (shown as a badge on the footage). Then a "
             "Wikimedia Commons search that would find real footage or a real photo of that subject. Search for specific named "
             "things (the aircraft model, the leader, the landmark, the chip), the kind of subject news footage exists "
             "for; a sentence about money or valuation shows the investor or the product, never cash.\n\n" + listing)}],
@@ -637,6 +667,9 @@ def _plan(cfg, ep: dict, log) -> dict:
             sp = shots.get(b.pop("sent", -1))
             if sp:
                 b["label"] = sp.shows
+                svg = icon_svg(sp.icon)
+                if svg:
+                    b["icon"] = svg
             if c["path"] not in keep:
                 keep[c["path"]] = len(keep)
             b.update({"image": c["path"].relative_to(public).as_posix(), "w": c["w"], "h": c["h"], "credit": c["credit"]})
@@ -668,6 +701,8 @@ class DealShot(BaseModel):
                                "of a specific, nameable subject this company works on: the machine, the product type, "
                                "the place, e.g. 'F-35 assembly line', 'LNG tanker', 'Tesla service center'. Never "
                                "money, keyboards, screens, offices or other generic props")
+    icon: str = Field(default="", description="One Phosphor icon name (kebab-case) for what the company does, e.g. "
+                      "'airplane-tilt', 'factory', 'cpu', 't-shirt', 'car', 'heartbeat'")
 
 
 class DealShots(BaseModel):
@@ -774,6 +809,8 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
             b = {"kind": "image", "from": round(start + k * seg, 3), "to": round(start + (k + 1) * seg, 3),
                  "image": c["path"].relative_to(public).as_posix(), "w": c["w"], "h": c["h"],
                  "credit": c["credit"], "label": sp.shows}
+            if icon_svg(sp.icon):
+                b["icon"] = icon_svg(sp.icon)
             if c.get("video"):
                 b["video"] = c["video"].relative_to(public).as_posix()
             shots.append(b)
