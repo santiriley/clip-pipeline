@@ -1,6 +1,7 @@
 import React from "react";
 import { Easing, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { displayDate } from "../dates";
+import { hasMedia } from "../media";
 import { HighlightLine } from "../HighlightLine";
 import { C, FONT, MONO, SERIF } from "../theme";
 import { Beat, Word } from "../types";
@@ -19,7 +20,9 @@ export const Media: React.FC<{ beat: Beat; index: number; t: number }> = ({ beat
     position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover",
     transform: `scale(${kb}) translateX(${dir * (-16 + 32 * t)}px)`,
   };
-  return beat.video ? <OffthreadVideo src={staticFile(beat.video)} muted style={style} /> : <Img src={staticFile(beat.image!)} style={style} />;
+  if (beat.video) return <OffthreadVideo src={staticFile(beat.video)} muted style={style} />;
+  if (!beat.image) return null;
+  return <Img src={staticFile(beat.image)} style={style} />;
 };
 
 /**
@@ -31,7 +34,7 @@ export const Media: React.FC<{ beat: Beat; index: number; t: number }> = ({ beat
 export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Beat; words: Word[]; source: { name: string; title?: string; published?: string }; headline: string }> = ({ beat, index, prev, next, words, source, headline }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  if (!beat.image) return null;
+  if (!hasMedia(beat)) return null;
   const first = !prev || prev.kind !== "image";
   const last = !next || next.kind !== "image";
   const cardIn = first ? spring({ frame: f, fps, config: { damping: 15, stiffness: 170 } }) : 1;

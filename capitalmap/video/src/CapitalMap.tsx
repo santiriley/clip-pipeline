@@ -5,6 +5,7 @@ import { Frame } from "./Frame";
 import { Music } from "./Music";
 import { Globe } from "./Globe";
 import { coverR, fitCamera, lerpLonLat, ll } from "./geo";
+import { hasMedia } from "./media";
 import { Broll } from "./scenes/Broll";
 import { Chart, Deal, Hook, Take } from "./scenes/Overlays";
 import { FPS } from "./theme";
@@ -156,8 +157,8 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
     let a: number | null = null;
     const shots = cur.scene.shots;
     shots.forEach((b, k) => {
-      if (b.kind === "image" && a === null) a = b.from;
-      const endRun = b.kind === "image" && (k === shots.length - 1 || shots[k + 1].kind !== "image");
+      if (b.kind === "image" && hasMedia(b) && a === null) a = b.from;
+      const endRun = b.kind === "image" && hasMedia(b) && (k === shots.length - 1 || !hasMedia(shots[k + 1]));
       if (endRun && a !== null) {
         const z = k === shots.length - 1 ? cur.frames / FPS : b.to;
         box = Math.max(box, Math.min(1, Math.max(0, Math.min((t - a) * FPS / 9, (z - t) * FPS / 9))));
@@ -169,7 +170,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
     R = R * (1 + 0.25 * e);
     dim = dim * (1 - e) + 0.15 * e;
     labels = Math.max(labels, e);
-    const imageShots = cur.scene.shots.filter((b) => b.kind === "image");
+    const imageShots = cur.scene.shots.filter((b) => b.kind === "image" && hasMedia(b));
     const active = imageShots.findIndex((b) => t >= b.from && t < b.to);
     if (active >= 0) {
       const u = interpolate((t - imageShots[active].from) * FPS, [0, 14], [0, 1], { ...clamp, easing: ease });
@@ -221,7 +222,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
                 const b1 = isLast ? (last ? total - from : frames) : Math.round(b.to * FPS);
                 return (
                   <Sequence key={k} from={b0} durationInFrames={Math.max(1, b1 - b0)} layout="none">
-                    {b.kind === "image" ? <Broll beat={b} index={k} prev={scene.shots![k - 1]} next={scene.shots![k + 1]} words={sceneWords(scene)} source={ep.source} headline={ep.headline} /> : b.kind === "card" && O ? <O ep={ep} words={sceneWords(scene)} /> : null}
+                    {b.kind === "image" && hasMedia(b) ? <Broll beat={b} index={k} prev={scene.shots![k - 1]} next={scene.shots![k + 1]} words={sceneWords(scene)} source={ep.source} headline={ep.headline} /> : b.kind === "card" && O ? <O ep={ep} words={sceneWords(scene)} /> : null}
                   </Sequence>
                 );
               })

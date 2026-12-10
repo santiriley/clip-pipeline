@@ -9,6 +9,7 @@ import { C, FONT, FPS, MONO } from "./theme";
 import { edgeVolume } from "./seam";
 import { layout, sceneWords } from "./timing";
 import { Beat, City, Episode, Investor, MusicBed, Scene } from "./types";
+import { hasMedia } from "./media";
 import { Media } from "./scenes/Broll";
 
 export type RoundupDeal = {
@@ -164,7 +165,7 @@ const Title: React.FC<{ title: string }> = ({ title }) => {
 const Footage: React.FC<{ beat: Beat; index: number; prev?: Beat; last: boolean }> = ({ beat, index, prev, last }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  if (!beat.image) return null;
+  if (!hasMedia(beat)) return null;
   const first = !prev;
   const enter = first ? spring({ frame: f - 3, fps, config: { damping: 15, stiffness: 170 } }) : 1;
   const leave = last ? interpolate(f, [durationInFrames - 6, durationInFrames], [1, 0], clamp) : 1;
