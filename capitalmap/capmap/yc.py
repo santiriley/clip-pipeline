@@ -87,9 +87,37 @@ def region(c: dict) -> str:
     return ""
 
 
-def candidates(cfg, months: int = 24, limit: int = 80, log=print) -> list[dict]:
+def within_months(batch: str, today: date, months: int) -> bool:
+    start = batch_start(batch)
+    if not start or start > today:
+        return False
+    age = (today.year - start.year) * 12 + today.month - start.month
+    return age <= months
+
+
+def excluded_as_repeat(c: dict, done: set[str], tried: set[str]) -> bool:
+    """True when this company was already posted or already has a YC draft. A named preview opts out of this."""
+    name = (c.get("name") or "").strip().lower()
+    return bool(name) and (name in done or _slug(name) in tried)
+
+
+def consider(c: dict, today: date, months: int, done: set[str], tried: set[str], skip_done: bool = True) -> bool:
+    """The daily pool. Fall 2025 is inside a 24-month window on 2026-12-10. A hand-picked company ignores repeats."""
+    if not within_months(c.get("batch") or "", today, months):
+        return False
+    if (c.get("status") or "Active").lower() != "active" or not c.get("website"):
+        return False
+    if not region(c):
+        return False
+    if skip_done and excluded_as_repeat(c, done, tried):
+        return False
+    return True
+
+
+def candidates(cfg, months: int = 24, limit: int = 80, log=print, skip_done: bool = True) -> list[dict]:
     """Active US/European companies from batches that started in the last `months`, not covered yet, the most
-    established first (YC's top-company flag, then team size), so the picker sees ones with a real story."""
+    established first (YC's top-company flag, then team size), so the picker sees ones with a real story.
+    skip_done=False keeps a company that was already drafted, which is how a named preview finds it."""
     r = requests.get(YC_URL, headers={"User-Agent": "Mozilla/5.0 " + user_agent(cfg)}, timeout=60)
     r.raise_for_status()
     today = date.today()
@@ -97,15 +125,9 @@ def candidates(cfg, months: int = 24, limit: int = 80, log=print) -> list[dict]:
     tried = {re.sub(r"^\d{4}-\d{2}-\d{2}-yc-", "", p.stem) for p in (cfg["work_dir"] / "drafts").glob("*-yc-*.json")}
     out = []
     for c in r.json():
-        start = batch_start(c.get("batch", ""))
-        if not start or (today.year - start.year) * 12 + today.month - start.month > months or start > today:
+        if not consider(c, today, months, done, tried, skip_done):
             continue
-        if (c.get("status") or "Active").lower() != "active" or not c.get("website"):
-            continue
-        reg = region(c)
-        if not reg or c.get("name", "").strip().lower() in done or _slug(c.get("name", "")) in tried:
-            continue
-        out.append({**c, "region": reg})
+        out.append({**c, "region": region(c)})
     us = [c for c in out if c["region"] == "US"]
     log(f"  YC: {len(out)} active US/EU companies from the last {months} months ({len(us)} US)")
     out.sort(key=lambda c: (bool(c.get("top_company")), c.get("team_size") or 0), reverse=True)
@@ -173,7 +195,9 @@ def _texts(cfg, c: dict, log=print) -> tuple[str, list[dict]]:
 def draft(cfg, log=print, company: str = "") -> dict | None:
     """Today's YC explainer draft, or None. Never raises past the caller's guard for a bad directory answer."""
     y = cfg.get("writer", {}).get("yc", {})
-    pool = candidates(cfg, months=y.get("months", 24), limit=100000 if company else 80, log=log)
+    # A named company is a hand pick (the preview). It must still be found after that morning's draft.
+    pool = candidates(cfg, months=y.get("months", 24), limit=100000 if company else 80, log=log,
+                      skip_done=not bool(company))
     if company:  # a named company (tests, or a hand pick): skip the picker
         want = company.strip().lower()
         pool = [c for c in pool if want in (c.get("slug", "").lower(), c.get("name", "").strip().lower())]

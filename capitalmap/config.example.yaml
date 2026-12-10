@@ -19,6 +19,27 @@ writer:
     max_firms: 5
     deals_per_firm: 2
   max_tier: 2                 # only outlets of this tier or better are drafted and shown as the source (see sources.yaml)
+  # A/B script. control is today's 130-150 words / 45-55s. story-shape is 170-200 words / 65-80s.
+  # ab alternates deal drafts (even = control, odd = story-shape). Missing this block stays on control.
+  # Each post records script_variant and test_format so median views can be compared after 2 weeks.
+  # Format buckets: famous-stake (big-name stakes and mega M&A), origin (opt-in below), deal,
+  # and investor-map (writer.investor_map, on by default). tiktok-carousel is reserved and not produced.
+  script:
+    mode: ab
+    control:
+      min_words: 130
+      max_words: 150
+      min_seconds: 45
+      max_seconds: 55
+    story_shape:
+      min_words: 170
+      max_words: 200
+      min_seconds: 65
+      max_seconds: 80
+      voice_speed: 1.05       # slightly slower than voice.speed so ~185 words land near 70s
+  formats:
+    origin:
+      enabled: false          # "how [company] started", on the YC slot when on. Off so daily drafts stay the same.
 
 voice:
   provider: elevenlabs
@@ -28,6 +49,7 @@ voice:
   voice_id: IKne3meq5aSn9XLyUdCD
   model_id: eleven_multilingual_v2
   speed: 1.12                 # narration pace (ElevenLabs 0.7-1.2; 1.0 felt slow). Writer targets ~2.8 words/s to match.
+                              # story-shape episodes use writer.script.story_shape.voice_speed instead.
 
 render:
   # Where the Remotion template lives (relative to this file).
@@ -59,8 +81,8 @@ posting:
     platforms: [x, instagram, tiktok, youtube]
     from_company_site: true
     max: 4
-  # Comment-bait line under every caption (Dec 2026: 0 comments on 40+ posts). Rotates one variant per video; the
-  # ledger's cta column says which one ran, so the stats can compare them. offer: the paid-video line, shown only once
+  # Share/save line under every caption. Rotates one variant per video; the ledger's cta column says which one
+  # ran, so the stats can compare them. offer: the paid-video line, shown only once
   # offer_link is set (landing page / Stripe), e.g. "Want one of these for your round? Founders order here: {LINK}".
   # first_comment_platforms: post the draft's first_comment as the account's own first comment on these platforms
   # (Postiz supports it on X, Facebook, Instagram; try one draft before turning it on). [] = owner posts it by hand.
@@ -70,22 +92,21 @@ posting:
     offer: ""
     offer_link: ""
     first_comment_platforms: []
-  # Posting-time test (Dec 2026 growth push). While enabled, each kind of video walks through its candidate times
-  # (Costa Rica time), one step per video, instead of the fixed slots above, so every hour gets tried. The ledger
-  # logs each post's slot (columns kind, slot_local, platform_times) and the stats issue compares views by hour.
-  # Same-day first: a candidate that is already past today is skipped for the next one in the rotation.
-  # Baseline (Dec 5-9): 7:30 AM deals averaged ~1.1k views, 11:30 AM ~400, the 4:30 PM reel ~480 (n=6, confounded by hooks).
+  # Posting times are frozen to the winner. Baseline (Dec 5-9): 7:30 AM CR deals averaged ~1.1k views,
+  # 11:30 AM ~400, the 4:30 PM reel ~480 (n=6, confounded by hooks). One slot, so the rotation cannot walk off it.
+  # The ledger still logs kind, slot_local, platform_times, script_variant, and test_format.
   time_test:
     enabled: true
     timezone: America/Costa_Rica
-    deal: ["07:30", "09:00", "11:30", "13:30", "16:00", "18:30", "20:30"]
-    yc: ["09:30", "12:30", "15:00", "19:00"]
-    roundup: ["16:30", "18:00", "19:30", "21:00"]
+    deal: ["07:30"]
+    yc: ["09:30"]
+    roundup: ["16:30"]
     investor-map: ["10:15", "14:00", "21:30"]   # Costa Rica. First video tries 10:15, then the later times.
     # Optional: a platform with its own list gets its own rotated time on the same day. Each distinct time is one
     # more Postiz create call (30 calls an hour, shared with uploads and stats), so keep this to one or two platforms.
     platforms: {}
     #   youtube: ["10:00", "14:00", "19:00"]
+  # Fallback only. Each video gets the company, the lead investor, the sector, and #venturecapital.
   hashtags: ["#venturecapital", "#startups", "#funding", "#tech"]
   platforms:
     tiktok:

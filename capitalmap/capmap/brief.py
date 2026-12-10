@@ -359,8 +359,9 @@ def attach_logo(cfg, ep: dict, b: Brief, brief_path: Path, log=print) -> dict:
 
 def customer_caption(cfg, ep: dict) -> str:
     """Only used with --post: the deal caption plus a paid-partnership disclosure (required for paid content)."""
+    from .captions import closing_line
     from .postiz import build_caption
-    q = f"\n\n{ep['question']} Yes or no?" if ep.get("question") else ""
+    q = closing_line(ep)
     disclosure = cfg["posting"].get("customer_disclosure", "Paid partnership with {company}.").format(company=ep["company"]["name"])
     return build_caption(f"{disclosure} {ep['headline']}.{q}", cfg["posting"])
 

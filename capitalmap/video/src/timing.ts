@@ -4,10 +4,17 @@ import { FPS } from "./theme";
 const WPS = 2.8; // narration speed estimate when there is no audio yet
 const PAD = 0.35; // breath between scenes, seconds
 
-export const sceneSeconds = (s: Scene): number => {
-  if (s.durationSec && s.durationSec > 0) return s.durationSec + PAD;
+type Pace = { scriptVariant?: string };
+
+/** Story-shape episodes cut sooner between scenes. Control keeps the original breath. */
+export const scenePad = (ep?: Pace): number => (ep?.scriptVariant === "story-shape" ? 0.12 : PAD);
+
+export const sceneSeconds = (s: Scene, ep?: Pace): number => {
+  const pad = scenePad(ep);
+  if (s.durationSec && s.durationSec > 0) return s.durationSec + pad;
   const words = s.narration.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(2.5, words / WPS) + PAD;
+  const min = ep?.scriptVariant === "story-shape" ? 1.6 : 2.5;
+  return Math.max(min, words / WPS) + pad;
 };
 
 export type Timed = { scene: Scene; from: number; frames: number; index: number };
@@ -15,7 +22,7 @@ export type Timed = { scene: Scene; from: number; frames: number; index: number 
 export const layout = (ep: Episode): { timed: Timed[]; total: number } => {
   let from = 0;
   const timed = ep.scenes.map((scene, index) => {
-    const frames = Math.round(sceneSeconds(scene) * FPS);
+    const frames = Math.round(sceneSeconds(scene, ep) * FPS);
     const t = { scene, from, frames, index };
     from += frames;
     return t;

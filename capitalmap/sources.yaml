@@ -35,6 +35,25 @@ feeds:
     region: US/EU
     paywall: none
     tier: 3
+  # Business and M&A. Each URL returned XML on 2026-12-10. CNBC is a finance desk, so it uses a tighter
+  # keyword list and does not match a bare "raises" (that would pull in rate headlines).
+  - name: NYT DealBook
+    url: https://rss.nytimes.com/services/xml/rss/nyt/Dealbook.xml
+    region: US
+    paywall: partial
+    tier: 1
+  - name: CNBC Finance
+    url: https://www.cnbc.com/id/10000664/device/rss/rss.html
+    region: US
+    paywall: none
+    tier: 2
+    keywords: [acquires, acquired, acquisition, merger, merged, "snaps up", funding, valuation, "series a"]
+  - name: TechCrunch M&A
+    url: https://techcrunch.com/tag/mergers-and-acquisitions/feed/
+    region: US
+    paywall: none
+    tier: 1
+
   - name: Fortune Term Sheet
     url: https://fortune.com/tag/term-sheet/feed/
     region: US
@@ -109,3 +128,9 @@ funding_keywords:
   - valuation
   - led by
   - closes .* fund
+  - acquires
+  - acquired
+  - acquisition
+  - merger
+  - merged
+  - snaps up

@@ -45,9 +45,13 @@ def _dt(s: str) -> datetime:
     return d if d.tzinfo else d.replace(tzinfo=timezone.utc)  # Postiz dates are UTC
 
 
-# The comment-bait lines capmap/captions.py rotates (keep in sync): which one a caption carries, for the CTA table.
-CTA_MARKERS = ["Who should we map next", "Which round should we break down next", "Founders: comment your round",
-               "Agree or disagree", "Tag someone who should see"]
+# The share/save lines capmap/captions.py rotates (keep in sync): which one a caption carries, for the CTA table.
+CTA_MARKERS = ["Send this to a founder who is raising", "Save this for the next round you watch",
+               "Send this to someone who follows the checks", "Save this. The last line answers the first",
+               "Send this to a founder in the same sector"]
+
+_VARIANT = re.compile(r"variant:\s*(story-shape|control)\b", re.I)
+_FORMAT = re.compile(r"format:\s*([a-z0-9-]+)", re.I)
 
 
 def cta_of(content: str) -> str:
@@ -55,6 +59,30 @@ def cta_of(content: str) -> str:
         if m.lower() in (content or "").lower():
             return f"{i}: {m}"
     return ""
+
+
+def script_variant_of(content: str) -> str:
+    m = _VARIANT.search(content or "")
+    return m.group(1).lower() if m else ""
+
+
+def test_format_of(content: str) -> str:
+    """Explicit Format: tag, else the investor-map caption marker."""
+    m = _FORMAT.search(content or "")
+    if m:
+        return m.group(1).lower()
+    return format_of_content(content)
+
+
+def median(nums: list[float]) -> float:
+    s = sorted(nums)
+    n = len(s)
+    if not n:
+        return 0.0
+    mid = n // 2
+    if n % 2:
+        return float(s[mid])
+    return (float(s[mid - 1]) + float(s[mid])) / 2.0
 
 
 def week_start(d: date) -> date:
@@ -84,7 +112,9 @@ def videos(posts: list[dict], zone: ZoneInfo) -> list[dict]:
         out.append({"when": local, "title": first.get("title", ""), "kind": kind, "views": views,
                     "total": sum(views.values()), "comments": m["comments"] + m["replies"],
                     "likes": m["likes"] + m["reactions"], "shares": m["shares"] + m["retweets"] + m["reposts"],
-                    "saves": m["saves"] + m["bookmarks"], "cta": first.get("cta", "")})
+                    "saves": m["saves"] + m["bookmarks"], "cta": first.get("cta", ""),
+                    "script_variant": first.get("script_variant") or "",
+                    "test_format": first.get("test_format") or ""})
     return sorted(out, key=lambda v: v["when"])
 
 
@@ -123,6 +153,16 @@ def by(vids: list[dict], key, min_age_days: float, now: datetime) -> list[tuple[
         out.append((k, n, sum(v["total"] for v in vs) / n, sum(v["views"].get("TT", 0) for v in vs) / n,
                     sum(v["views"].get("IG", 0) for v in vs) / n))
     return out
+
+
+def _median_rows(vids: list[dict], key, min_age_days: float, now: datetime) -> list[tuple[str, int, float]]:
+    """(bucket, videos, median total views) for videos old enough to compare."""
+    b = defaultdict(list)
+    for v in vids:
+        if v["kind"] in ("slides", "longform") or (now - v["when"]).total_seconds() < min_age_days * 86400:
+            continue
+        b[key(v)].append(v["total"])
+    return [(k, len(xs), median(xs)) for k, xs in sorted(b.items())]
 
 
 def _f(n) -> str:
@@ -177,6 +217,14 @@ def section(posts: list[dict], tz: str = "America/Costa_Rica", targets: dict | N
             continue
         lines += [f"| {title} | Videos | Avg views | Avg TT | Avg IG |", "|---|---|---|---|---|"]
         lines += [f"| {k[2:] if title == 'Weekday' else k} | {n} | {_f(a)} | {_f(tt)} | {_f(ig)} |" for k, n, a, tt, ig in rows_]
+        lines.append("")
+    for title, key in (("Script variant (median views)", lambda v: v.get("script_variant") or "untagged"),
+                       ("Format (median views)", lambda v: v.get("test_format") or "untagged")):
+        rows_ = _median_rows(vids, key, 2, now)
+        if not rows_:
+            continue
+        lines += [f"| {title} | Videos | Median views |", "|---|---|---|"]
+        lines += [f"| {k} | {n} | {_f(med)} |" for k, n, med in rows_]
         lines.append("")
     ranked = [v for v in vids if v["kind"] not in ("slides", "longform") and (now - v["when"]).days >= 2]
     ranked.sort(key=lambda v: -v["total"])

@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 from .fetch import article_text, corroborate, load_inbox, mark
 from .geocode import Geocoder
+from . import story
 from .notes import skipped
 
 STYLE = """You write scripts for Capital Map, a faceless short-video account (TikTok, Reels, Shorts) that explains one
@@ -26,10 +27,16 @@ fact, leave it out. Never guess a valuation. "Reportedly" when the source says r
 Structure, 130 to 150 words of narration in total. The narrator reads about 2.8 words a second, and the video must
 land between 45 and 55 seconds. Our own Reels data: viewers who get past the first seconds mostly stay to the end,
 so every word must earn its place, and the first three seconds decide whether anyone hears the rest.
-1. hook: two to four short, punchy sentences, under 22 words in total, built as a curiosity loop where each line
-   makes the viewer need the next one. The first sentence is 8 words or fewer and carries the stake: a name people
-   know plus what is at stake (money, power, risk, jobs, a fight), never scene-setting. Bad first line: "People from
-   OpenAI and Anthropic backed this Paris startup." Good: "OpenAI's own people are paying to police AI."
+1. hook: the first sentence lands inside two seconds and uses only facts the source states. Shape A: a name that
+   appears in the source, plus the number the source states ("Baseten raised three billion dollars."). Shape B:
+   "X didn't [the obvious reason], they [the real reason]" ONLY when the source states both halves. If the article
+   does not say a firm stayed out, do not invent that contrast. Never invent a missing buyer or a company that is
+   not in the source. Under 22 words in total, two to four short sentences. The first sentence is 8 words or fewer.
+   hook_text is a sourced fact in capitals, not a judgment of whether it worked or was a good investment.
+   Good hook_text: "$30B VALUATION. MONTHS AFTER ITS LAST ROUND." Bad hook_text: a score of the outcome, or a firm
+   the article does not name. Every proper noun in the spoken hook and in hook_text must appear in the
+   source text. Bad first line: "People from OpenAI and Anthropic backed this Paris startup" when the article names
+   neither. Good, when the article does name them: "OpenAI's own people are paying to police AI."
    If the story has a famous name in it (OpenAI, a16z, NVIDIA, a known founder or brand, the military), that name
    leads the hook and the on-screen hook_text, ahead of the company's city or its valuation. Each hook line must
    follow from the one before; no unrelated details (seed dates, what the money buys) in the hook.
@@ -44,8 +51,7 @@ so every word must earn its place, and the first three seconds decide whether an
    just enough that the viewer can guess, then break the guess. Urgency only when it's real (announced this week, a
    second round within months); never invent a deadline. Tell it like you're letting a friend in on something, not
    like a billboard announcing it.
-   Example shape: "NVIDIA sells the shovels of the AI gold rush. But the fastest-growing shovel company just raised
-   from someone else."
+   Example shape, using only names the article contains: "Baseten raised three billion dollars. Months after its last round."
    Our Dec 2026 numbers on this account: openers that named a known institution or stake first won (UK Ministry of
    Defence: 1.9k views; a16z: 880), openers that led with abstract math for an unknown company lost ("$450M to $2B
    in seven months": 660 with almost nothing on Instagram; "In June, Baseten raised...": 150). So the known name
@@ -62,9 +68,10 @@ so every word must earn its place, and the first three seconds decide whether an
    An opinion, clearly marked as one by its tone. Take a clear side on the market or thesis
    (e.g. "inference is the new land grab", "climate hardware is back"), no hedging both ways. Never judge whether this
    company, round or price is a good or bad investment: no buy/sell, overvalued/undervalued or "smart bet" verdicts.
-   End with a yes/no question about the trend that anyone can answer in one word ("Would you trust an AI to
-   police another AI?"), not an open essay question ("Where does the value land?"). The same question goes in
-   `question`.
+   On the control variant, end with a yes/no question about the trend that anyone can answer in one word ("Would you
+   trust an AI to police another AI?"), not an open essay question ("Where does the value land?"). The story-shape
+   variant ends on a payoff line that answers the opening instead, and that line is not a yes/no. Either way the
+   closing line goes in `question`.
    Stances are opinion only: every fact in every scene still comes from the source text.
 
 Sound like a person who knows this market, never like a model reading a document:
@@ -75,7 +82,8 @@ Sound like a person who knows this market, never like a model reading a document
   noting", "It's worth sitting with that", "What most people miss", "At the end of the day", "The timing is the
   story", "So here's the question". Vary how each take opens and closes.
 - If the source is too thin to write 130 words of real substance (no product, no customer, no context), set usable
-  to false instead of padding.
+  to false instead of padding. route: leave it empty on a deal video. Origin episodes are the only ones that fill it,
+  and only with cities the source names.
 
 The bar: this posted script is what good sounds like. Match its density and confidence, not its wording.
 HOOK: In June, Baseten raised one and a half billion dollars. Now it's back for twice that.
@@ -134,21 +142,24 @@ class Draft(BaseModel):
     investors: list[InvestorOut] = Field(description="Leads first, at most 5 in total")
     kicker: str = Field(description="UPPERCASE label, e.g. 'SERIES B · FINTECH', under 32 characters")
     headline: str = Field(description="On-screen hook card, under 40 characters")
-    hook_text: str = Field(description="Big bold on-screen text for the first seconds: 3 to 5 words that a non-investor "
-                           "gets with the sound off. The best-known name in the story (company, investor or product) plus one of: "
-                           "the stakes, the outcome, or what just changed, e.g. 'A16Z BETS ON AI TEXT' or 'BROKE IN MARCH $2B NOW'. "
-                           "It must say the same thing as the spoken hook without repeating it word for word. No punctuation "
-                           "except quotation marks or parentheses, no connector words (and, or, that, but), no company jargon. "
-                           "Leave the round's dollar amount out of it: the video shows the amount on its own chip right "
-                           "under this line, so spend the words on the name and the stake.")
+    hook_text: str = Field(description="Sourced fact in capitals for the first seconds, e.g. "
+                           "'$30B VALUATION. MONTHS AFTER ITS LAST ROUND.' Every proper noun in it must appear in the "
+                           "source. Do not judge whether it worked or was a good investment. A name is allowed only when the source "
+                           "uses that name. 3 to 8 words. It must "
+                           "say the same thing as the spoken hook without repeating it word for word. No connector words "
+                           "(and, or, that, but). Leave a duplicate of the on-screen amount chip out when the line is "
+                           "already the number.")
     chart_title: str
     chart_points: list[ChartPointOut]
     chart_footnote: str
     take: str = Field(description="On-screen version of the take, under 90 characters, without the question")
-    question: str = Field(description="The take's closing yes/no question, under 70 characters, e.g. 'Would you trust AI to police AI?'")
-    first_comment: str = Field(description="A first comment for the account to post under the video right after it goes "
-                               "live: the account's own one-line answer to the question plus a nudge, under 150 "
-                               "characters, e.g. 'Our take: yes, the brakes are the next big market. Yes or no?'")
+    question: str = Field(description="The closing line, under 90 characters. Control: a yes/no about the trend. "
+                          "Story-shape and origin: the payoff that answers the opening. Never a buy/sell verdict.")
+    first_comment: str = Field(description="A first comment the account can post under the video: one share line, under 150 "
+                               "characters, e.g. 'Send this to a founder who is raising.' No yes/no bait. No price.")
+    route: list[CityRef] = Field(default_factory=list, description="Origin episodes only: earlier stops on the founder's "
+                                 "route, in order, cities named in the source. Empty for a deal video. Do not repeat the "
+                                 "company's current city.")
     scenes: list[SceneOut]
     facts_to_check: list[str] = Field(description="Anything a careful editor should verify before posting")
     company_x_handle: str = Field(default="", description="The company's own X (Twitter) handle, e.g. '@pangramlabs', "
@@ -168,6 +179,26 @@ class PickItem(BaseModel):
 
 class Picks(BaseModel):
     picks: list[PickItem]
+
+
+# The picker's ranking rules, kept as a constant so tests can lock them without calling the model.
+PICK_RULES = (
+    "Rank for a mainstream audience, not for VCs: would someone who doesn't work in venture stop scrolling? "
+    "What wins on this account (our own numbers): defense and national security, AI that people use or worry about, "
+    "consumer brands and products people know, famous investors or founders (a16z, Sequoia, NVIDIA, OpenAI alumni), "
+    "wild valuation jumps or comebacks, a fight or a controversy. Boost big-name stakes (Meta, Tesla, SpaceX, OpenAI, "
+    "Nvidia, a16z), mega acquisitions, valuation fights, and young founders who already have a famous backer. "
+    "Down-rank unknown B2B infrastructure, developer tools, and niche enterprise software: appeal 4 or less unless a "
+    "known name is in the story. The test: can the hook name something a non-investor already knows (a famous fund, "
+    "lab, founder or product) or a stake they feel (war, jobs, money, safety)? Our winners did (Arondite: UK "
+    "military contracts; Pangram: a16z; White Circle: OpenAI insiders). Our flops led with abstract math "
+    "(\"$450M to $2B in seven months\" for an unknown company, a big round for an infrastructure company). "
+    "US-based companies get a slight edge (most of the audience is in the US), but a clearly stronger European story "
+    "still wins. Score each pick's appeal from 1 to 10. Then prefer big or surprising rounds and a story that explains "
+    "well on a map. Skip fund closes and layoffs. Do not skip acquisitions or mergers: a named buyer or a mega deal "
+    "stays in the pool. Skip duplicates (the same deal from two outlets: pick the tier 1 outlet, or the free, fuller one). "
+    "Every video shows its source on screen, so prefer tier 1."
+)
 
 
 def _client() -> anthropic.Anthropic:
@@ -210,20 +241,8 @@ def pick(cfg, log=print, n=None, lookback=None, leads=False) -> list[dict]:
         system=STYLE,
         messages=[{"role": "user", "content": (
             f"Here are recent funding headlines (id | source | title | summary). Pick up to {n} stories for Capital "
-            "Map, ranked best first (later ones are backups if an earlier one can't be sourced). Only deals by companies based in the US or Europe. Rank for a mainstream audience, not for "
-            "VCs: would someone who doesn't work in venture stop scrolling? What wins on this account (our own numbers): "
-            "defense and national security, AI that people use or worry about, consumer brands and products people know, "
-            "famous investors or founders (a16z, Sequoia, NVIDIA, OpenAI alumni), wild valuation jumps or comebacks, a "
-            "fight or a controversy. The test: can the hook name something a non-investor already knows (a famous fund, "
-            "lab, founder or product) or a stake they feel (war, jobs, money, safety)? Our winners did (Arondite: UK "
-            "military contracts; Pangram: a16z; White Circle: OpenAI insiders). Our flops led with abstract math "
-            "(\"$450M to $2B in seven months\" for an unknown company, a big round for an infrastructure company): give "
-            "those appeal 4 or less unless a known name is in the story. What stalls: B2B infrastructure, developer "
-            "tools, niche enterprise software. US-based companies get a slight edge (most of the audience is in the "
-            "US), but a clearly stronger European story still wins. Score each pick's appeal from 1 to 10. Then prefer big or "
-            "surprising rounds and a story that explains well on a map. Skip fund closes, acquisitions, layoffs, "
-            "and duplicates (the same deal from two outlets: pick the tier 1 outlet, or the free, fuller one). "
-            "Every video shows its source on screen, so prefer tier 1. Return ids from the list.\n\n"
+            "Map, ranked best first (later ones are backups if an earlier one can't be sourced). Only deals by companies based in the US or Europe. "
+            + PICK_RULES + " Return ids from the list.\n\n"
             + skip_note + listing)}],
         output_format=Picks,
     )
@@ -232,7 +251,7 @@ def pick(cfg, log=print, n=None, lookback=None, leads=False) -> list[dict]:
         return []
     by_id = {i["id"]: i for i in pool}
     ranked = [p for p in msg.parsed_output.picks if p.id in by_id]
-    ranked.sort(key=lambda p: -p.appeal)  # stable: ties keep the picker's order
+    story.apply_surprise(ranked, by_id)  # stable: ties keep the picker's order
     if not leads:
         ranked = us_lean(ranked, margin=2 if eu_streak(cfg) else 1, log=log)
     chosen = [by_id[p.id] for p in ranked][:n]
@@ -294,7 +313,34 @@ def meta_lines(d) -> list[str]:
     return out
 
 
-def write_one(cfg, item: dict, log=print) -> dict | None:
+def _hook_issues(hook_text: str, narration: str, sources: list[str], entities: list[str]) -> list[str]:
+    issues = []
+    if story.hook_judgment(hook_text) or story.hook_judgment(narration):
+        issues.append("the hook judges the outcome (" + (hook_text or narration) + ")")
+    missing = story.unsourced_hook_nouns(hook_text, *sources, entities=entities)
+    missing += story.unsourced_hook_nouns(narration, *sources, entities=entities)
+    if missing:
+        issues.append("these hook names are not in the source: " + ", ".join(dict.fromkeys(missing)))
+    return issues
+
+
+def _finish_episode(cfg, item, d: Draft, log, text, extra, variant, episode_format) -> dict | None:
+    blob = f"{item.get('title', '')} {item.get('summary', '')}"
+    item["script_variant"] = variant
+    item["test_format"] = story.test_format_for(blob, episode_format)
+    extra_ep = {"format": episode_format} if episode_format != "deal" else None
+    if episode_format == "origin":
+        extra_ep = {**(extra_ep or {}), "id": f"{datetime.now():%Y-%m-%d}-origin-{_slug(d.company_name)}"}
+    ep = assemble(cfg, item, d, log, extra=extra_ep)
+    h = verified_handle(d.company_x_handle, [text or ""] + [e["text"] for e in extra])
+    if ep and h:
+        ep["company"]["handles"] = {"x": h}
+        save_draft(cfg, ep, load_draft(cfg, ep["id"])["review"])
+    return ep
+
+
+def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str = "",
+              episode_format: str = "deal") -> dict | None:
     text = article_text(cfg, item["url"])
     extra = corroborate(cfg, item, item.get("company", ""), investor=item.get("lead_investor", ""), log=log)
     full = [t for t in [text] if len(t or "") >= MIN_TEXT] + [e["text"] for e in extra]
@@ -319,12 +365,15 @@ def write_one(cfg, item: dict, log=print) -> dict | None:
         f"ARTICLE TEXT:\n{text}{others}\n\n"
         "Facts may come from any of these articles. Where they disagree, use the primary source's figure or leave "
         "the fact out. The primary outlet stays the on-screen source.")}]
+    variant = variant or item.get("script_variant") or story.script_variant(cfg, story.ab_index(cfg))
+    floor = story.script_spec(cfg)["story_shape" if variant == "story-shape" else "control"]["min_words"]
+    system = story.with_variant(STYLE, cfg, variant) + (("\n" + rules) if rules else "")
     for attempt in range(2):
         msg = _client().messages.parse(
             model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
             max_tokens=16000,
             output_config={"effort": "high"},
-            system=STYLE,
+            system=system,
             messages=messages,
             output_format=Draft,
         )
@@ -335,22 +384,37 @@ def write_one(cfg, item: dict, log=print) -> dict | None:
         if not d.usable:
             skipped(f"{item['title'][:60]}: {d.skip_reason}", log)
             return None
+        sources = [text or "", item.get("title", ""), item.get("summary", "")] + [e["text"] for e in extra]
+        entities = [d.company_name, item.get("company", "")] + [inv.name for inv in d.investors]
+        hook_narration = next((s.narration for s in d.scenes if s.kind == "hook"), "")
         bad = meta_lines(d)
-        if not bad:
-            ep = assemble(cfg, item, d, log)
-            h = verified_handle(d.company_x_handle, [text or ""] + [e["text"] for e in extra])
-            if ep and h:  # only a handle the article itself prints; capmap/tags.py tags it on X
-                ep["company"]["handles"] = {"x": h}
-                save_draft(cfg, ep, load_draft(cfg, ep["id"])["review"])
-            return ep
-        log(f"  {item['title'][:60]}: meta/AI lines in narration, rewriting: {bad}")
+        hook_issues = _hook_issues(d.hook_text, hook_narration, sources, entities)
+        if not bad and not hook_issues:
+            return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format)
+        log(f"  {item['title'][:60]}: rewrite needed: {bad or hook_issues}")
+        note = []
+        if bad:
+            note.append("These narration lines talk about the source or sound machine-written, and can't be voiced: "
+                        + " | ".join(bad) + ".")
+        if hook_issues:
+            note.append("The hook uses a name or a judgment the source does not support: " + " | ".join(hook_issues)
+                        + ". Keep only proper nouns that appear in the source. Use 'X didn't …, they …' only when the "
+                        "source states both halves. hook_text must be a sourced fact such as "
+                        "'$30B VALUATION. MONTHS AFTER ITS LAST ROUND.', never a judgment of whether it worked.")
         messages = messages + [
             {"role": "assistant", "content": d.model_dump_json()},
-            {"role": "user", "content": (
-                "These narration lines talk about the source or sound machine-written, and can't be voiced: "
-                + " | ".join(bad) + ". Rewrite the episode without them. Drop missing facts silently; if what is left "
-                "is too thin for 180 words of substance, set usable to false.")},
+            {"role": "user", "content": " ".join(note) + " Rewrite the episode. Drop missing facts silently; if what is left "
+                f"is too thin for {floor} words of substance, set usable to false."},
         ]
+    if d.usable and not meta_lines(d):
+        narr, hook = story.safe_hook(d.company_name, d.amount_display, d.round)
+        d.hook_text = hook
+        for scene in d.scenes:
+            if scene.kind == "hook":
+                scene.narration = narr
+                break
+        log(f"  {item['title'][:60]}: hook fell back to a generic line ({hook})")
+        return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format)
     skipped(f"{item['title'][:60]}: narration still had meta lines after a rewrite", log)
     return None
 
@@ -399,7 +463,7 @@ def assemble(cfg, item: dict, d: Draft, log=print, extra: dict | None = None) ->
         "date": f"{today:%b} {today.day}, {today.year}",
         "kicker": d.kicker.upper(),
         "headline": d.headline,
-        "hookText": d.hook_text.strip().upper()[:44],
+        "hookText": d.hook_text.strip().upper()[:64],
         "company": {"name": d.company_name, "what": d.company_what, "city": company_city,
                     "country": d.company_city.country, **({"site": d.company_site} if d.company_site else {})},
         "deal": {"amount": d.amount_display, "amountValue": d.amount_usd_millions, "round": d.round,
@@ -413,10 +477,22 @@ def assemble(cfg, item: dict, d: Draft, log=print, extra: dict | None = None) ->
         "source": {"name": item["source"], "url": item["url"]},
         "scenes": scenes,
     }
+    route = []
+    for stop in d.route or []:
+        c = city(stop)
+        if c:
+            route.append({"name": stop.name, "city": c})
+    if len(route) >= 1:
+        ep["route"] = route
     if extra:
         extra = dict(extra)
         ep["deal"].update(extra.pop("deal", {}))
         ep.update(extra)
+    blob = f"{item.get('title', '')} {item.get('summary', '')} {d.company_name}"
+    ep["scriptVariant"] = item.get("script_variant") or "control"
+    ep["testFormat"] = item.get("test_format") or story.test_format_for(blob, ep.get("format") or "deal")
+    ep["leadFrame"] = story.lead_frame(ep)
+    ep["hookLogo"] = story.hook_logo(ep)
     review = {
         "status": "draft",
         "inbox_id": item["id"],
@@ -441,11 +517,14 @@ def save_draft(cfg, ep: dict, review: dict) -> None:
     j.write_text(json.dumps({"episode": ep, "review": review}, indent=2))
     words = sum(len(s["narration"].split()) for s in ep["scenes"])
     secs = sum(s.get("durationSec") or 0 for s in ep["scenes"]) or words / 2.8
-    short = " · **over 58s: trim it**" if secs > 58 else ""
+    limit = 80 if ep.get("scriptVariant") == "story-shape" else 58
+    short = f" · **over {limit}s: trim it**" if secs > limit else ""
     lines = [
         f"# {ep['company']['name']}: {ep['deal']['amount']} {ep['deal']['round']}",
         "",
-        f"Status: **{review['status']}** · {words} words (~{round(secs)}s){short} · [source]({ep['source']['url']}) ({ep['source']['name']})",
+        f"Status: **{review['status']}** · {words} words (~{round(secs)}s){short} · "
+        f"variant {ep.get('scriptVariant', 'control')} · format {ep.get('testFormat', 'deal')} · "
+        f"[source]({ep['source']['url']}) ({ep['source']['name']})",
         "",
         f"Why this one: {review['pick_reason']}",
         "",
@@ -483,6 +562,7 @@ def draft_day(cfg, log=print) -> list[dict]:
     if too few pass the full-article and script checks, the lookback widens. Quality bars never drop."""
     w = cfg.get("writer", {})
     target = w.get("target_drafts", 2)
+    n0 = story.ab_index(cfg)
     base = w.get("lookback_hours", 30)
     windows = w.get("widen_lookback_hours", [base, 54, 78])
     out = []
@@ -496,7 +576,7 @@ def draft_day(cfg, log=print) -> list[dict]:
             if len(out) >= target:
                 break
             log(f"  writing: {item['title'][:80]}")
-            ep = write_one(cfg, item, log)
+            ep = write_one(cfg, item, log, variant=story.script_variant(cfg, n0 + len(out)))
             if ep and ep["company"]["name"].strip().lower() in covered(cfg):
                 skipped(f"{ep['company']['name']} was already covered", log)
                 draft_paths(cfg, ep["id"])[0].unlink(missing_ok=True)

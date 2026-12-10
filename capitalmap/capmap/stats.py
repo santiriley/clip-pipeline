@@ -19,7 +19,7 @@ from pathlib import Path
 
 import requests
 
-from .growth import cta_of, daily_series, format_of_content, kind_of_content, section
+from .growth import cta_of, daily_series, format_of_content, kind_of_content, script_variant_of, section, test_format_of
 
 FIRST_DAY = "2026-12-04"  # first Capital Map posts
 PLATFORMS = {"youtube": "YT", "instagram": "IG", "instagram-standalone": "IG", "tiktok": "TT", "tiktok-business": "TT", "x": "X",
@@ -139,6 +139,8 @@ def update(state: Path, budget: int, log=print) -> None:
             "kind": kind_of_content(p.get("content", "")),
             "format": format_of_content(p.get("content", "")) or rec.get("format", ""),
             "cta": cta_of(html.unescape(re.sub(r"<[^>]+>", " ", p.get("content", "")))),
+            "script_variant": script_variant_of(p.get("content") or ""),
+            "test_format": test_format_of(p.get("content") or ""),
             "deleted": False,
         })
     seen = {p["id"] for p in listed.get("posts", [])} if isinstance(listed, dict) else set()

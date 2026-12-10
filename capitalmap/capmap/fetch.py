@@ -46,6 +46,14 @@ def is_funding(title: str, keywords: list[str]) -> bool:
     return any(re.search(k, t) for k in keywords)
 
 
+def keywords_for(feed: dict, cfg: dict) -> list[str]:
+    """A feed may carry its own keyword list. An empty list falls back to the global one."""
+    own = feed.get("keywords")
+    if own:
+        return list(own)
+    return list((cfg.get("sources") or {}).get("funding_keywords") or [])
+
+
 def feeds(cfg) -> list[dict]:
     """Every enabled feed. Lower-tier outlets are fetched as extra fact sources for corroboration; only outlets at or
     above writer.max_tier can be picked as a story's on-screen source (see write.pick)."""
@@ -53,7 +61,6 @@ def feeds(cfg) -> list[dict]:
 
 
 def fetch(cfg, log=print) -> int:
-    kw = cfg["sources"].get("funding_keywords", [])
     have = {i["id"]: i for i in load_inbox(cfg)}
     cutoff = datetime.now(timezone.utc) - timedelta(days=7)
     added = 0
@@ -68,7 +75,7 @@ def fetch(cfg, log=print) -> int:
         n = 0
         for e in parsed.entries:
             title, link = _clean(e.get("title", "")), e.get("link", "")
-            if not link or not is_funding(title, kw):
+            if not link or not is_funding(title, keywords_for(f, cfg)):
                 continue
             i = _id(link)
             if i in have:
@@ -130,11 +137,11 @@ def article_text(cfg, url: str, limit: int = 18000) -> str:
 
 
 def check_feeds(cfg, log=print) -> None:
-    kw = cfg["sources"].get("funding_keywords", [])
     for f in cfg["sources"]["feeds"]:
         try:
             r = requests.get(f["url"], headers={"User-Agent": user_agent(cfg)}, timeout=30)
             parsed = feedparser.parse(r.content)
+            kw = keywords_for(f, cfg)
             n = len(parsed.entries)
             fund = sum(is_funding(_clean(e.get("title", "")), kw) for e in parsed.entries)
             state = "ok" if r.ok and n else f"HTTP {r.status_code}, {n} entries"

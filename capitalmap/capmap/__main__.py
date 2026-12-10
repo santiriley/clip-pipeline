@@ -47,16 +47,18 @@ def _set_status(cfg, ep_id: str, status: str) -> dict:
 
 
 LEDGER_FIELDS = ["logged_at", "episode", "video", "scheduled_for", "postiz_post_ids", "status",
-                 "kind", "slot_local", "platform_times", "cta", "format"]
+                 "kind", "slot_local", "platform_times", "cta", "format", "script_variant", "test_format"]
 
 # Videos that count toward posting.max_videos_per_day. Ids ending in -carousel are old slide posts, not a video slot.
-VIDEO_KINDS = {"deal", "yc", "roundup", "investor-map"}
+VIDEO_KINDS = {"deal", "yc", "roundup", "investor-map", "origin"}
 
 
 def kind_of(ep_id: str) -> str:
-    """deal / yc / roundup / investor-map / carousel, from the episode id."""
+    """deal / yc / roundup / origin / investor-map / carousel, from the episode id."""
     if ep_id.endswith("-carousel"):
         return "carousel"
+    if "-origin-" in ep_id:
+        return "origin"
     if "-investor-map" in ep_id:
         return "investor-map"
     if re.search(r"(^|-)roundup$", ep_id) or "-roundup-" in ep_id:
@@ -144,8 +146,8 @@ def _ledger(cfg, row: dict) -> None:
             w.writeheader()
         kind = kind_of(row.get("episode", ""))
         base = {"logged_at": datetime.now().isoformat(timespec="seconds"), "kind": kind, **row}
-        if not base.get("format") and (base.get("kind") or kind) == "investor-map":
-            base["format"] = "investor-map"
+        if not base.get("format") and kind in ("investor-map", "origin"):
+            base["format"] = kind
         w.writerow(base)
 
 
@@ -250,7 +252,8 @@ def unschedule(cfg, ep_id: str) -> int:
 
 def _report_length(ep: dict) -> None:
     secs = sum(s.get("durationSec") or 0 for s in ep["scenes"])
-    note = "  (over 58s: trim it, viewers drop off)" if secs > 58 and ep.get("format") != "roundup" else ""
+    limit = 80 if ep.get("scriptVariant") == "story-shape" else 58
+    note = f"  (over {limit}s: trim it, viewers drop off)" if secs > limit and ep.get("format") != "roundup" else ""
     log(f"  narration: {secs:.1f}s{note}")
 
 
@@ -268,18 +271,29 @@ def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "") -> None:
         caption = roundup_caption(cfg, ep)
         slots, label = posting.get("roundup_slots", ["17:30"]), "Last 24 hours"
     else:
+        from .captions import closing_line, with_lines
         from .postiz import build_caption
+        from .story import curiosity_title, hashtags_for, marker_lines, youtube_description
+        tagged = {**posting, "hashtags": hashtags_for(ep, posting)}
         if ep.get("format") == "yc":
             title = f"Explaining this YC startup: {ep['company']['name']} ({ep['deal']['round']})"
             slots, label = posting.get("yc_slots", ["10:30"]), ep["company"]["name"]
+        elif ep.get("format") == "origin":
+            title = curiosity_title(ep)
+            slots, label = posting.get("yc_slots", ["10:30"]), ep["company"]["name"]
         else:
-            title = f"{ep['company']['name']} raised {ep['deal']['amount']}. Here's who wrote the checks."
-        q = f"\n\n{ep['question']} Yes or no?" if ep.get("question") else ""
-        caption = build_caption(f"{ep['headline']}. Source: {ep['source']['name']}.{q}", posting)
-        if ep.get("format") != "yc":
+            title = curiosity_title(ep)
+        caption = build_caption(f"{ep['headline']}. Source: {ep['source']['name']}.{closing_line(ep)}", tagged)
+        caption = with_lines(caption, marker_lines(ep))
+        yt = with_lines(
+            youtube_description(ep) + "\n\n" + " ".join(hashtags_for(ep, posting)),
+            marker_lines(ep),
+        )
+        if ep.get("format") not in ("yc", "origin"):
             slots, label = posting.get("slots", ["19:30"]), ep["company"]["name"]
     from . import captions as cta
     caption, variant = cta.apply(posting, caption, len(_live(cfg)))
+    yt, _ = cta.apply(posting, yt, len(_live(cfg))) if ep.get("format") != "roundup" else (None, "")
     c = cta.settings(posting)
     comments = {n: first_comment for n in c["first_comment_platforms"]} if first_comment and c["enabled"] else None
     from .tags import captions_by_platform
@@ -288,8 +302,13 @@ def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "") -> None:
     except Exception as e:
         log(f"  tags skipped: {e}")
         per_platform = {}
-    _schedule(cfg, ep["id"], [video], caption, title, slots, label, extra={"cta": variant}, comments=comments,
-              captions=per_platform or None)
+    if ep.get("format") != "roundup" and yt:
+        per_platform = dict(per_platform or {})
+        per_platform["youtube"] = yt
+    _schedule(cfg, ep["id"], [video], caption, title, slots, label,
+              extra={"cta": variant, "script_variant": ep.get("scriptVariant") or "control",
+                     "test_format": ep.get("testFormat") or "deal"},
+              comments=comments, captions=per_platform or None)
 
 
 def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slots: list[str], label: str,
@@ -394,6 +413,13 @@ def main() -> None:
                         log("YC explainer drafted")
                 except Exception as e:
                     skipped(f"YC explainer ({e})", log)
+            from . import formats
+            if formats.origin_enabled(cfg):
+                try:  # origin stories are opt-in; a failure must not stop the deal drafts
+                    if formats.draft_origin(cfg, log):
+                        log("origin story drafted")
+                except Exception as e:
+                    skipped(f"origin story ({e})", log)
             from . import roundup
             try:  # the 24h reel is extra; never let it stop the deal drafts
                 roundup.draft(cfg, log)

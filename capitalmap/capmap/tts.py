@@ -178,6 +178,12 @@ def cached_speech(client, folder: Path, voice_id: str, body: dict) -> tuple[byte
     return audio, alignment, False
 
 
+def voice_speed(cfg, ep: dict | None = None) -> float:
+    """Control pace is voice.speed. A story-shape episode uses its own speed when config sets one."""
+    from .story import voice_speed as _speed
+    return _speed(cfg, ep)
+
+
 def narrate(cfg, ep: dict, log=print, client=None) -> dict:
     v = cfg.get("voice", {})
     if client is None:
@@ -191,6 +197,8 @@ def narrate(cfg, ep: dict, log=print, client=None) -> dict:
     public.mkdir(parents=True, exist_ok=True)
     folder = cache_dir(cfg)
     settings = voice_settings(v)
+    # Story-shape uses its own pace. The speed is inside the cache key, so the two variants do not share a file.
+    settings = {**settings, "speed": voice_speed(cfg, ep)}
     model_id = v.get("model_id", "eleven_multilingual_v2")
     narrations = [spoken(s["narration"]) for s in ep["scenes"]]
     for i, s in enumerate(ep["scenes"]):
