@@ -7,8 +7,8 @@ const MAX_WORDS = 4;
 const MAX_CHARS = 22;
 const FONT_SIZE = 52;
 const FADE_FRAMES = 5; // 4-6 frames at 30fps, about a sixth of a second
-const CHAR = FONT_SIZE * 0.54;
-const GAP = 14;
+const CHAR = FONT_SIZE * 0.62;
+const GAP = 18;
 
 const clamp = { extrapolateLeft: "clamp" as const, extrapolateRight: "clamp" as const };
 const ease = Easing.out(Easing.cubic);
@@ -108,7 +108,7 @@ const Line: React.FC<{
               width: boxes[k].w,
               top: 6,
               textAlign: "center",
-              color: i === cur ? "#08301F" : isKey(words[i].text, keys) ? C.key : "#FFFFFF",
+              color: i === cur ? "#08301F" : i < cur && isKey(words[i].text, keys) ? C.key : "#FFFFFF",
               fontFamily: FONT,
               fontWeight: 800,
               fontSize: FONT_SIZE,

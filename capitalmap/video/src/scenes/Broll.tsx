@@ -1,5 +1,6 @@
 import React from "react";
 import { Easing, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { displayDate } from "../dates";
 import { HighlightLine } from "../HighlightLine";
 import { C, FONT, MONO, SERIF } from "../theme";
 import { Beat, Word } from "../types";
@@ -58,7 +59,7 @@ export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Be
             <div style={{ width: 11, height: 11, borderRadius: 6, background: C.key }} />
             {source.name.replace(/ \(.*\)$/, "").toUpperCase()}
           </div>
-          <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 18, color: "#D8D8D8" }}>{(source.published || "").toUpperCase()}</div>
+          <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 18, color: "#D8D8D8" }}>{displayDate(source.published)}</div>
         </div>
         <div style={{ padding: "16px 24px 16px", fontFamily: SERIF, fontWeight: 600, fontSize: textSize, lineHeight: 1.2, color: "#111111" }}>
           <HighlightLine text={title} words={words} t={now} frac={frac} from={beat.s0} to={beat.s1} bridge="12px 0 0" />

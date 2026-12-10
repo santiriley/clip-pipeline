@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import { Globe } from "./Globe";
 import { fitCamera } from "./geo";
+import { displayDate } from "./dates";
 import { C, FONT, MONO, SERIF } from "./theme";
 import { Episode } from "./types";
 
@@ -53,7 +54,7 @@ const News: React.FC<{ ep: Episode }> = ({ ep }) => {
               {src.logo && <Img src={staticFile(src.logo)} style={{ width: 40, height: 40, borderRadius: 20, background: "#FFF" }} />}
               {src.name.replace(/ \(.*\)$/, "").toUpperCase()}
             </span>
-            <span style={{ fontFamily: MONO, color: "#BBB", fontSize: 24 }}>{(src.published || ep.date).toUpperCase()}</span>
+            <span style={{ fontFamily: MONO, color: "#BBB", fontSize: 24 }}>{displayDate(src.published || ep.date)}</span>
           </div>
           <div style={{ padding: "26px 28px 22px", fontFamily: SERIF, fontSize: 50, lineHeight: 1.18, color: "#111" }}>{src.title || ep.headline}</div>
           <div style={{ padding: "0 28px 20px", fontFamily: MONO, fontSize: 20, color: "#888" }}>Headline as published</div>

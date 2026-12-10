@@ -1,17 +1,11 @@
 import React from "react";
 import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { HighlightLine } from "../HighlightLine";
+import { displayDate } from "../dates";
 import { C, FONT, MONO, SERIF } from "../theme";
 import { Episode, Word } from "../types";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-
-/** "Dec 3, 2026" -> "3 DEC 2026", the newsroom-card date style. */
-const cardDate = (s?: string) => {
-  if (!s) return "";
-  const m = s.match(/^([A-Za-z]{3})[a-z]*\.? (\d{1,2}), (\d{4})$/);
-  return m ? `${m[2]} ${m[1].toUpperCase()} ${m[3]}` : s.toUpperCase();
-};
 
 /** In and out with the scene: spring up on entry, fade over the last few frames. */
 const useEnter = (delay: number) => {
@@ -62,7 +56,7 @@ export const HeadlineCard: React.FC<{ ep: Episode; words: Word[]; top: number; d
           )}
           <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 30, color: "#FFFFFF", letterSpacing: 0.5 }}>{src.name.toUpperCase()}</div>
         </div>
-        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 20, color: "#D8D8D8", letterSpacing: 1 }}>{cardDate(src.published)}</div>
+        <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 20, color: "#D8D8D8", letterSpacing: 1 }}>{displayDate(src.published)}</div>
       </div>
       <div style={{ padding: "24px 30px 18px" }}>
         <div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 46, lineHeight: 1.18, color: "#111111" }}>
