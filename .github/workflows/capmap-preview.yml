@@ -69,7 +69,8 @@ jobs:
         if: always()
         working-directory: ${{ runner.temp }}
         run: |
-          sudo apt-get install -y -qq ffmpeg > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
           mkdir sheets
           for v in "$GITHUB_WORKSPACE"/capitalmap/data/videos/*.mp4; do
             [ -f "$v" ] || continue

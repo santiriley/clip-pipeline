@@ -68,6 +68,8 @@ HOOK_STOP = {
     "thousand", "dollars", "dollar", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
     "ten", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred",
     "paid", "off", "payoff", "worked", "smart", "bet", "bets", "good", "bad", "winner", "loser", "genius",
+    "angels", "angel", "insiders", "insider", "insiders'", "people", "person", "staff", "former", "safety",
+    "text", "platform", "detection", "round", "seed", "series", "valuation", "months",
 }
 
 _JUDGMENT = re.compile(
@@ -83,51 +85,107 @@ def hook_judgment(text: str) -> bool:
     return bool(_JUDGMENT.search(text or ""))
 
 
+def _norm_token(word: str) -> str:
+    """OpenAI's / OpenAI’s -> openai. Case and trailing punctuation drop out."""
+    word = (word or "").replace("’", "'").replace("`", "'").strip("'-.\"")
+    word = re.sub(r"'s$", "", word, flags=re.I)
+    return word.lower()
+
+
+def _norm_text(text: str) -> str:
+    text = (text or "").replace("’", "'").replace("`", "'")
+    text = re.sub(r"'s\b", "", text, flags=re.I)
+    return text.lower()
+
+
+def _words(text: str) -> list[str]:
+    return [w.strip("'-.\"") for w in _WORD.findall(_AMOUNT.sub(" ", text or "")) if len(w.strip("'-.\"")) >= 2]
+
+
+def _is_all_caps(text: str) -> bool:
+    letters = [c for c in text or "" if c.isalpha()]
+    return bool(letters) and sum(1 for c in letters if c.isupper()) / len(letters) > 0.6
+
+
 def _name_tokens(text: str) -> list[str]:
-    """Name-like tokens. All-caps hooks drop ordinary words. Sentence case keeps capitals that are not sentence starts."""
+    """Names only. Dictionary words never count, including when hook_text is all capitals.
+
+    Mixed-case narration: a capitalized word that is not an ordinary word.
+    All-caps hook_text: the same ordinary-word list, checked later without caring about case.
+    """
     if not text:
         return []
-    letters = [c for c in text if c.isalpha()]
-    all_caps = bool(letters) and sum(1 for c in letters if c.isupper()) / len(letters) > 0.6
-    cleaned = _AMOUNT.sub(" ", text)
-    if all_caps:
-        out = []
-        for raw in _WORD.findall(cleaned):
-            word = raw.strip("'-.")
-            if len(word) < 2 or word.lower() in HOOK_STOP:
-                continue
-            out.append(word)
-        return out
+    if _is_all_caps(text):
+        return [w for w in _words(text) if _norm_token(w) not in HOOK_STOP]
     out = []
-    for sent in re.split(r"(?<=[.!?])\s+", cleaned.strip()):
-        words = [w.strip("'-.") for w in _WORD.findall(sent)]
-        words = [w for w in words if len(w) >= 2]
-        for i, word in enumerate(words):
-            if word.lower() in HOOK_STOP:
+    for sent in re.split(r"(?<=[.!?])\s+", text.strip()):
+        for word in _words(sent):
+            if _norm_token(word) in HOOK_STOP:
                 continue
-            if i == 0 and not word.isupper():
-                # A sentence-initial capital is a name when it is not an ordinary opener.
-                if word.lower() in {"in", "the", "a", "an", "this", "that", "months", "weeks", "days"}:
-                    continue
-            elif not word[0].isupper() and not word.isupper():
-                continue
-            out.append(word)
+            if word[0].isupper() or word.isupper():
+                out.append(word)
     return out
 
 
-def unsourced_hook_nouns(text: str, *sources: str) -> list[str]:
-    """Proper nouns in a hook or hook_text that do not appear in the source facts."""
-    blob = " ".join(s or "" for s in sources).lower()
+def source_name_keys(sources: list[str], entities: list[str] | None = None) -> set[str]:
+    """Company and investor names, plus words the source itself capitalizes."""
+    keys = set()
+    for name in entities or []:
+        for word in _words(name):
+            key = _norm_token(word)
+            if key and key not in HOOK_STOP:
+                keys.add(key)
+    for src in sources:
+        if _is_all_caps(src):
+            continue
+        for sent in re.split(r"(?<=[.!?])\s+", (src or "").strip()):
+            words = _words(sent)
+            for i, word in enumerate(words):
+                if not word[0].isupper():
+                    continue
+                if i == 0 and not word.isupper() and _norm_token(word) in HOOK_STOP:
+                    continue
+                key = _norm_token(word)
+                if key and key not in HOOK_STOP:
+                    keys.add(key)
+    return keys
+
+
+def unsourced_hook_nouns(text: str, *sources: str, entities: list[str] | None = None) -> list[str]:
+    """Proper nouns in a hook that are not a deal name and not a capitalized source word.
+
+    Possessives match the base name: OpenAI's and OpenAI’s both count as OpenAI.
+    """
+    blob = _norm_text(" ".join(s or "" for s in sources))
+    allowed = source_name_keys(list(sources), entities)
     missing = []
     seen = set()
     for word in _name_tokens(text):
-        key = word.lower()
-        if key in seen:
+        key = _norm_token(word)
+        if not key or key in seen or key in HOOK_STOP:
             continue
         seen.add(key)
-        if key not in blob:
-            missing.append(word)
+        if key in allowed or re.search(r"(?<![a-z0-9])" + re.escape(key) + r"(?![a-z0-9])", blob):
+            continue
+        missing.append(word)
     return missing
+
+
+def safe_hook(company: str, amount: str = "", round_name: str = "") -> tuple[str, str]:
+    """A hook that uses only the company and the round figures already on the draft."""
+    company = (company or "The company").strip()
+    amount = (amount or "").strip()
+    rnd = (round_name or "").strip()
+    if amount and rnd:
+        narr = f"{company} raised {amount} in its {rnd}."
+        hook = f"{amount} {rnd}".upper()
+    elif amount:
+        narr = f"{company} raised {amount}."
+        hook = amount.upper()
+    else:
+        narr = f"{company} closed a round."
+        hook = company.upper()
+    return narr, hook[:64]
 
 
 def _blob(*parts) -> str:

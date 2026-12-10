@@ -312,6 +312,32 @@ def meta_lines(d) -> list[str]:
     return out
 
 
+def _hook_issues(hook_text: str, narration: str, sources: list[str], entities: list[str]) -> list[str]:
+    issues = []
+    if story.hook_judgment(hook_text) or story.hook_judgment(narration):
+        issues.append("the hook judges the outcome (" + (hook_text or narration) + ")")
+    missing = story.unsourced_hook_nouns(hook_text, *sources, entities=entities)
+    missing += story.unsourced_hook_nouns(narration, *sources, entities=entities)
+    if missing:
+        issues.append("these hook names are not in the source: " + ", ".join(dict.fromkeys(missing)))
+    return issues
+
+
+def _finish_episode(cfg, item, d: Draft, log, text, extra, variant, episode_format) -> dict | None:
+    blob = f"{item.get('title', '')} {item.get('summary', '')}"
+    item["script_variant"] = variant
+    item["test_format"] = story.test_format_for(blob, episode_format)
+    extra_ep = {"format": episode_format} if episode_format != "deal" else None
+    if episode_format == "origin":
+        extra_ep = {**(extra_ep or {}), "id": f"{datetime.now():%Y-%m-%d}-origin-{_slug(d.company_name)}"}
+    ep = assemble(cfg, item, d, log, extra=extra_ep)
+    h = verified_handle(d.company_x_handle, [text or ""] + [e["text"] for e in extra])
+    if ep and h:
+        ep["company"]["handles"] = {"x": h}
+        save_draft(cfg, ep, load_draft(cfg, ep["id"])["review"])
+    return ep
+
+
 def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str = "",
               episode_format: str = "deal") -> dict | None:
     text = article_text(cfg, item["url"])
@@ -358,27 +384,12 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
             log(f"  {item['title'][:60]}: skipped ({d.skip_reason})")
             return None
         sources = [text or "", item.get("title", ""), item.get("summary", "")] + [e["text"] for e in extra]
+        entities = [d.company_name, item.get("company", "")] + [inv.name for inv in d.investors]
         hook_narration = next((s.narration for s in d.scenes if s.kind == "hook"), "")
         bad = meta_lines(d)
-        hook_issues = []
-        if story.hook_judgment(d.hook_text) or story.hook_judgment(hook_narration):
-            hook_issues.append("the hook judges the outcome (" + (d.hook_text or hook_narration) + ")")
-        missing = story.unsourced_hook_nouns(d.hook_text, *sources) + story.unsourced_hook_nouns(hook_narration, *sources)
-        if missing:
-            hook_issues.append("these hook names are not in the source: " + ", ".join(dict.fromkeys(missing)))
+        hook_issues = _hook_issues(d.hook_text, hook_narration, sources, entities)
         if not bad and not hook_issues:
-            blob = f"{item.get('title', '')} {item.get('summary', '')}"
-            item["script_variant"] = variant
-            item["test_format"] = story.test_format_for(blob, episode_format)
-            extra_ep = {"format": episode_format} if episode_format != "deal" else None
-            if episode_format == "origin":
-                extra_ep = {**(extra_ep or {}), "id": f"{datetime.now():%Y-%m-%d}-origin-{_slug(d.company_name)}"}
-            ep = assemble(cfg, item, d, log, extra=extra_ep)
-            h = verified_handle(d.company_x_handle, [text or ""] + [e["text"] for e in extra])
-            if ep and h:  # only a handle the article itself prints; capmap/tags.py tags it on X
-                ep["company"]["handles"] = {"x": h}
-                save_draft(cfg, ep, load_draft(cfg, ep["id"])["review"])
-            return ep
+            return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format)
         log(f"  {item['title'][:60]}: rewrite needed: {bad or hook_issues}")
         note = []
         if bad:
@@ -394,7 +405,16 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
             {"role": "user", "content": " ".join(note) + " Rewrite the episode. Drop missing facts silently; if what is left "
                 f"is too thin for {floor} words of substance, set usable to false."},
         ]
-    log(f"  {item['title'][:60]}: skipped (narration still failed the source check after a rewrite)")
+    if d.usable and not meta_lines(d):
+        narr, hook = story.safe_hook(d.company_name, d.amount_display, d.round)
+        d.hook_text = hook
+        for scene in d.scenes:
+            if scene.kind == "hook":
+                scene.narration = narr
+                break
+        log(f"  {item['title'][:60]}: hook fell back to a generic line ({hook})")
+        return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format)
+    log(f"  {item['title'][:60]}: skipped (narration still had meta lines after a rewrite)")
     return None
 
 

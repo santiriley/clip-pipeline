@@ -141,6 +141,27 @@ def test_hook_names_must_be_in_the_source_and_the_line_is_not_a_verdict():
     assert not story.hook_judgment("Baseten raised three billion dollars.")
 
 
+WHITE_CIRCLE = (
+    "AI safety startup White Circle raises $60m at a $500m valuation. "
+    "Former OpenAI staff joined the round."
+)
+
+
+def test_white_circle_possessive_and_ordinary_words_are_not_false_names():
+    entities = ["White Circle"]
+    assert story.unsourced_hook_nouns("OPENAI'S INSIDERS.", WHITE_CIRCLE, entities=entities) == []
+    assert story.unsourced_hook_nouns("OpenAI’s staff backed White Circle.", WHITE_CIRCLE, entities=entities) == []
+    assert story.unsourced_hook_nouns("ANGELS BACKED WHITE CIRCLE.", WHITE_CIRCLE, entities=entities) == []
+    assert story.unsourced_hook_nouns("$60M VALUATION. MONTHS AFTER ITS LAST ROUND.", WHITE_CIRCLE, entities=entities) == []
+    missed = story.unsourced_hook_nouns("NVIDIA DIDN'T BACK WHITE CIRCLE.", WHITE_CIRCLE, entities=entities)
+    assert [n.lower() for n in missed] == ["nvidia"]
+    narr, hook = story.safe_hook("White Circle", "$60M", "Seed")
+    assert narr.startswith("White Circle raised $60M")
+    assert story.hook_judgment(hook) is False
+    assert story.unsourced_hook_nouns(hook, WHITE_CIRCLE, entities=entities) == []
+    assert story.unsourced_hook_nouns(narr, WHITE_CIRCLE, entities=entities) == []
+
+
 def test_titles_and_youtube_summary_and_the_name_lead():
     deal = {"format": "deal", "company": {"name": "Baseten"},
             "investors": [{"name": "Altimeter", "lead": True}],
