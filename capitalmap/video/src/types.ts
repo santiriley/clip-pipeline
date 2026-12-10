@@ -55,6 +55,8 @@ export type Episode = {
   question?: string;
   /** control or story-shape. Drives pace and the A/B tag. */
   scriptVariant?: string;
+  /** roundup episodes use the short scene join. Deal episodes leave this unset. */
+  format?: string;
   /** famous-stake, origin, deal, carousel, yc, roundup. investor-map is reserved and not set here. */
   testFormat?: string;
   /** name: first frame is the famous name plus the amount chip. place: the map punch-in stays. */
