@@ -162,7 +162,7 @@ class Draft(BaseModel):
                            "say the same thing as the spoken hook without repeating it word for word. No connector words "
                            "(and, or, that, but). Leave a duplicate of the on-screen amount chip out when the line is "
                            "already the number.")
-    cover_word: str = Field(default="", description="The cover's one giant word: the whole story in ONE word, capitals, "
+    cover_word: str = Field(description="The cover's one giant word: the whole story in ONE word, capitals, "
                             "at most 8 characters, a full stop allowed. A verb or the stake, e.g. 'ARMED.', 'BACKED.', "
                             "'$3B', 'BANNED.', 'HIRED.', 'DOUBLED.'. Never the company name, never a judgment.")
     cover_face: str = Field(default="", description="The English Wikipedia article title of the single most famous PERSON "

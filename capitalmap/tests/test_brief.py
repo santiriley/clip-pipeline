@@ -115,7 +115,7 @@ def fake_draft(**over):
         amount_usd_millions=30, amount_display="$30M", amount_evidence="x", valuation_display="$1B",
         investors=[InvestorOut(name="Sequoia Capital", lead=True, city=CityRef(name="Menlo Park", country="US"), city_from_knowledge=True),
                    InvestorOut(name="Lux Capital", lead=False, city=CityRef(name="New York", country="US"), city_from_knowledge=True)],
-        kicker="SERIES A · ROBOTICS", headline="Robots unload trucks in 40 min", hook_text="SEQUOIA BETS ON TRUCK ROBOTS",
+        kicker="SERIES A · ROBOTICS", headline="Robots unload trucks in 40 min", hook_text="SEQUOIA BETS ON TRUCK ROBOTS", cover_word="ROBOTS.",
         chart_title="", chart_points=[], chart_footnote="", take="Warehouses are the next robot market.",
         question="Would you trust a robot with your groceries?", first_comment="Our take: yes.",
         scenes=[SceneOut(kind=k, narration=f"{k} line.") for k in ("hook", "map", "deal", "take")],
