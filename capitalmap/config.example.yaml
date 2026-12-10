@@ -38,6 +38,21 @@ posting:
   carousel_slots: ["10:30", "15:30"]
   yc_slots: ["10:30"]         # ET: "Explaining this YC startup", in the slot the carousels had
   disclosure: ""
+  # Posting-time test (Dec 2026 growth push). While enabled, each kind of video walks through its candidate times
+  # (Costa Rica time), one step per video, instead of the fixed slots above, so every hour gets tried. The ledger
+  # logs each post's slot (columns kind, slot_local, platform_times) and the stats issue compares views by hour.
+  # Same-day first: a candidate that is already past today is skipped for the next one in the rotation.
+  # Baseline (Dec 5-9): 7:30 AM deals averaged ~1.1k views, 11:30 AM ~400, the 4:30 PM reel ~480 (n=6, confounded by hooks).
+  time_test:
+    enabled: true
+    timezone: America/Costa_Rica
+    deal: ["07:30", "09:00", "11:30", "13:30", "16:00", "18:30", "20:30"]
+    yc: ["09:30", "12:30", "15:00", "19:00"]
+    roundup: ["16:30", "18:00", "19:30", "21:00"]
+    # Optional: a platform with its own list gets its own rotated time on the same day. Each distinct time is one
+    # more Postiz create call (30 calls an hour, shared with uploads and stats), so keep this to one or two platforms.
+    platforms: {}
+    #   youtube: ["10:00", "14:00", "19:00"]
   hashtags: ["#venturecapital", "#startups", "#funding", "#tech"]
   platforms:
     tiktok:
