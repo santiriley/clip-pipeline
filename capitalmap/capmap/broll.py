@@ -27,6 +27,7 @@ from pydantic import BaseModel, Field
 
 from . import sourceshot
 from .fetch import LOCKED, news_search
+from . import longform
 from .longform import UA, _wm
 
 MAX_BEAT = 3.0  # seconds on one shot before a cut
@@ -152,8 +153,8 @@ def _commons_video(cfg, query: str, n: int = 2) -> list[dict]:
         url = info["url"]
         ders = [d for d in info.get("derivatives") or [] if d.get("src") and 360 <= (d.get("height") or 0) <= 1080
                 and "video" in (d.get("type") or "")]
-        if ders:  # closest to 720p, mp4 over webm
-            url = min(ders, key=lambda d: (abs((d.get("height") or 0) - 720), "mp4" not in d.get("type", "")))["src"]
+        if ders:  # closest to 720p, WebM over MP4 (a cut-off WebM still plays; an MP4 often keeps its index at the end)
+            url = min(ders, key=lambda d: (abs((d.get("height") or 0) - 720), "webm" not in d.get("type", "")))["src"]
         elif (info.get("size") or 0) > 400_000_000:
             continue
         artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()[:40]
@@ -178,14 +179,54 @@ def _site_videos(cfg, page: str, limit: int = 2) -> list[str]:
     return list(dict.fromkeys(urls))[:limit]
 
 
+VIDEO_BYTES = 60_000_000
+
+
+def _fetch_video(url: str, dest: Path) -> float:
+    """Download up to VIDEO_BYTES of a video politely (Wikimedia answers bursts with 429, so ffmpeg can't stream it):
+    the share of the file we got, 0 on failure. A cut-off WebM/MP4 still plays from the start."""
+    import time
+    import requests
+    for attempt in range(4):
+        wait = longform._last[0] + 3.0 - time.time()
+        if wait > 0:
+            time.sleep(wait)
+        longform._last[0] = time.time()
+        try:
+            with requests.get(url, headers=UA, stream=True, timeout=60) as r:
+                if r.status_code == 429:
+                    time.sleep(min(120, int(r.headers.get("Retry-After") or 20) * (attempt + 1)))
+                    continue
+                r.raise_for_status()
+                total = int(r.headers.get("content-length") or 0)
+                got = 0
+                with open(dest, "wb") as f:
+                    for chunk in r.iter_content(1 << 16):
+                        f.write(chunk)
+                        got += len(chunk)
+                        if got >= VIDEO_BYTES:
+                            break
+                return 1.0 if not total or got >= total else got / total
+        except Exception as e:  # noqa: BLE001
+            print(f"    video download failed {url[:90]}: {type(e).__name__} {str(e)[:100]}", flush=True)
+            return 0
+    print(f"    video download gave up after 429s: {url[:90]}", flush=True)
+    return 0
+
+
 def _clip(url: str, folder: Path, n: int, duration: float = 0):
     """A 4-second silent H.264 cut from a quarter of the way in (skipping title cards), 1080 wide, plus a still from
     its middle for the picker: (clip, still, w, h) or None."""
     from PIL import Image
-    start = max(1.0, min(duration * 0.25, duration - 5)) if duration else 2.0
-    out, still = folder / f"v{n}.mp4", folder / f"v{n}.jpg"
+    raw, out, still = folder / f"v{n}.src", folder / f"v{n}.mp4", folder / f"v{n}.jpg"
+    share = _fetch_video(url, raw)
+    if not share:
+        raw.unlink(missing_ok=True)
+        return None
+    have = duration * share if duration else 0
+    start = max(1.0, min(have * 0.25, have - 5)) if have > 8 else (1.0 if have else 2.0)
     try:
-        subprocess.run([_ffmpeg(), "-loglevel", "error", "-y", "-user_agent", UA["User-Agent"], "-ss", f"{start:.1f}", "-i", url, "-t", "4", "-an",
+        subprocess.run([_ffmpeg(), "-loglevel", "error", "-y", "-ss", f"{start:.1f}", "-i", str(raw), "-t", "4", "-an",
                         "-vf", "scale='min(1080,iw)':-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
                         "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)],
                        check=True, timeout=180, capture_output=True)
@@ -198,6 +239,8 @@ def _clip(url: str, folder: Path, n: int, duration: float = 0):
         out.unlink(missing_ok=True)
         still.unlink(missing_ok=True)
         return None
+    finally:
+        raw.unlink(missing_ok=True)
     if out.stat().st_size < 50_000 or w < 480:
         out.unlink(missing_ok=True)
         still.unlink(missing_ok=True)
