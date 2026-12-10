@@ -120,7 +120,10 @@ def build_caption(title: str, posting: dict) -> str:
     if posting.get("disclosure"):
         parts.insert(0, posting["disclosure"])
     tags = " ".join(posting.get("hashtags", []))
-    return " ".join(p for p in parts if p) + ("\n\n" + tags if tags else "")
+    text = " ".join(p for p in parts if p) + ("\n\n" + tags if tags else "")
+    from .captions import reject_service_price
+    reject_service_price(text, posting=posting)
+    return text
 
 
 IMAGE_PLATFORMS = {"instagram", "facebook", "x", "linkedin", "linkedin-page", "threads"}
@@ -134,6 +137,8 @@ def build_body(media: dict | list[dict], caption: str, title: str, when: datetim
     platforms by their config name (the posting-time test sends platforms with different times separately);
     `captions` gives a platform (by config name) its own text, still in the same request; `comments` adds the
     account's own first comment under the post on those platforms (Postiz posts it right after the post)."""
+    from .captions import reject_service_price
+    reject_service_price(caption, title, *((captions or {}).values()), *((comments or {}).values()), posting=posting)
     media = media if isinstance(media, list) else [media]
     posts = []
     for name, p in posting.get("platforms", {}).items():
