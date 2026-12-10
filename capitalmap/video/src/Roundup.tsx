@@ -4,6 +4,7 @@ import { Captions } from "./Captions";
 import { Globe } from "./Globe";
 import { fitCamera, lerpLonLat, ll } from "./geo";
 import { C, FONT, FPS, MONO } from "./theme";
+import { edgeVolume } from "./seam";
 import { layout, sceneWords } from "./timing";
 import { Beat, City, Episode, Investor, Scene } from "./types";
 import { Media } from "./scenes/Broll";
@@ -106,7 +107,7 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
               </Sequence>
             ))}
             {s.kind === "outro" && <Outro ep={ep} />}
-            {s.audio && !silent && <Audio src={staticFile(s.audio)} trimBefore={Math.round((s.audioOffsetSec ?? 0) * FPS)} />}
+            {s.audio && !silent && <Audio src={staticFile(s.audio)} trimBefore={Math.round((s.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames)} />}
             {!silent && <Captions words={sceneWords(sc)} keywords={keywords} />}
           </Sequence>
         );

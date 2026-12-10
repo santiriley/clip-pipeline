@@ -4,10 +4,13 @@ import { FPS } from "./theme";
 const WPS = 2.8; // narration speed estimate when there is no audio yet
 const PAD = 0.35; // breath between scenes, seconds
 
-type Pace = { scriptVariant?: string };
+type Pace = { scriptVariant?: string; format?: string; scenes?: { kind: string }[] };
 
-/** Story-shape episodes cut sooner between scenes. Control keeps the original breath. */
-export const scenePad = (ep?: Pace): number => (ep?.scriptVariant === "story-shape" ? 0.12 : PAD);
+/** Story-shape and the roundup use a short join. A deal keeps the original 0.35s breath between scenes. */
+export const scenePad = (ep?: Pace): number => {
+  if (ep?.scriptVariant === "story-shape" || ep?.format === "roundup" || ep?.scenes?.some((s) => s.kind === "intro")) return 0.12;
+  return PAD;
+};
 
 export const sceneSeconds = (s: Scene, ep?: Pace): number => {
   const pad = scenePad(ep);

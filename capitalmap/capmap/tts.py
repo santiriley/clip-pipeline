@@ -127,6 +127,27 @@ def quiet_breaths(path: Path, words: list[dict], gain: float = BREATH_GAIN) -> i
     return len(spans)
 
 
+def split_alignment(words: list[dict], scene_texts: list[str]) -> list[list[dict]]:
+    """Give each scene the alignment words for its own text, timed from zero.
+
+    One ElevenLabs call returns words for the whole script. Scenes are split by
+    walking that list in order, one token per narration word. A scene with no
+    remaining words gets an empty list. Times are shifted so each scene starts at 0.
+    """
+    idx = 0
+    out = []
+    for text in scene_texts:
+        n = len((text or "").split())
+        chunk = words[idx:idx + n]
+        idx += n
+        if not chunk:
+            out.append([])
+            continue
+        origin = chunk[0]["start"]
+        out.append([{**w, "start": round(w["start"] - origin, 3), "end": round(w["end"] - origin, 3)} for w in chunk])
+    return out
+
+
 def voice_speed(cfg, ep: dict | None = None) -> float:
     """Control pace is voice.speed. A story-shape episode uses its own speed when config sets one."""
     from .story import voice_speed as _speed
@@ -141,6 +162,11 @@ def narrate(cfg, ep: dict, log=print) -> dict:
     public = Path(cfg["render"]["video_dir"]) / "public" / "episodes" / ep["id"]
     public.mkdir(parents=True, exist_ok=True)
     narrations = [spoken(s["narration"]) for s in ep["scenes"]]
+    # single_take is off by default. One call costs about the same characters as the
+    # scenes do today (ElevenLabs bills the text, not the number of requests) and uses
+    # 1 request instead of one per scene: about 4-5 for a deal, about 10 for a roundup.
+    if v.get("single_take"):
+        return _narrate_single(cfg, ep, v, narrations, log)
     for i, s in enumerate(ep["scenes"]):
         r = requests.post(
             API.format(voice=v["voice_id"]),
@@ -180,4 +206,67 @@ def narrate(cfg, ep: dict, log=print) -> dict:
             s["durationSec"] = file_len
         n = len(s["narration"].split())
         log(f"  scene {i} ({s['kind']}): {s['durationSec']:.1f}s spoken ({n / max(s['durationSec'], 0.1):.1f} words/s; file {file_len:.1f}s; {breaths} pauses quieted)")
+    return ep
+
+
+def _stamp(s: dict, f: Path, words: list[dict], quiet: bool, log) -> None:
+    breaths = quiet_breaths(f, words) if quiet else 0
+    file_len = duration(f)
+    if words:
+        lead = lead_in(words)
+        s["audioOffsetSec"] = round(lead, 3)
+        s["words"] = [{**w, "start": w["start"] - lead, "end": w["end"] - lead} for w in words]
+        s["durationSec"] = round(words[-1]["end"] - lead + 0.15, 3)
+    else:
+        s["audioOffsetSec"] = 0
+        s["words"] = []
+        s["durationSec"] = file_len
+    n = len(s["narration"].split())
+    log(f"  scene {s['kind']}: {s['durationSec']:.1f}s spoken ({n / max(s['durationSec'], 0.1):.1f} words/s; file {file_len:.1f}s; {breaths} pauses quieted)")
+
+
+def _narrate_single(cfg, ep: dict, v: dict, narrations: list[str], log) -> dict:
+    """One ElevenLabs request for the whole episode, then one file per scene."""
+    key = os.getenv("ELEVENLABS_API_KEY", "")
+    public = Path(cfg["render"]["video_dir"]) / "public" / "episodes" / ep["id"]
+    r = requests.post(
+        API.format(voice=v["voice_id"]),
+        headers={"xi-api-key": key, "Content-Type": "application/json"},
+        json={
+            "text": " ".join(narrations),
+            "model_id": v.get("model_id", "eleven_multilingual_v2"),
+            "voice_settings": {"stability": float(v.get("stability", 0.65)), "similarity_boost": 0.75, "speed": voice_speed(cfg, ep)},
+        },
+        timeout=180,
+    )
+    if r.status_code >= 400:
+        raise SystemExit(f"ElevenLabs {r.status_code}: {r.text[:300]}")
+    data = r.json()
+    whole = public / "take.mp3"
+    whole.write_bytes(base64.b64decode(data["audio_base64"]))
+    words = words_from_alignment(data.get("alignment") or {"characters": [], "character_start_times_seconds": [], "character_end_times_seconds": []})
+    idx = 0
+    ranges = []
+    for text in narrations:
+        n = len(text.split())
+        chunk = words[idx:idx + n]
+        idx += n
+        if chunk:
+            ranges.append((max(0.0, chunk[0]["start"] - 0.02), chunk[-1]["end"] + 0.08))
+        else:
+            ranges.append(None)
+    scenes = split_alignment(words, narrations)
+    for i, s in enumerate(ep["scenes"]):
+        f = public / f"{i}.mp3"
+        if ranges[i] is None:
+            f.write_bytes(b"")
+            _stamp(s, f, [], False, log)
+        else:
+            a, b = ranges[i]
+            subprocess.run(
+                ["ffmpeg", "-y", "-loglevel", "error", "-i", str(whole), "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-c:a", "libmp3lame", "-q:a", "4", str(f)],
+                check=True,
+            )
+            _stamp(s, f, scenes[i], bool(v.get("quiet_breaths", True)), log)
+        s["audio"] = f"episodes/{ep['id']}/{i}.mp3"
     return ep
