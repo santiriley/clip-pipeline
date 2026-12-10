@@ -1,0 +1,3 @@
+characters: 1109
+duration_seconds: 86.366667
+lufs: -22.99
