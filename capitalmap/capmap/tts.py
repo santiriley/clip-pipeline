@@ -1,5 +1,13 @@
-"""Narration with word timings, one ElevenLabs call per scene."""
+"""Narration with word timings, one ElevenLabs call per scene.
+
+The raw MP3 and alignment JSON are stored under data/tts-cache, keyed by the request (text, voice, model,
+settings, and the neighbouring text when it is sent). A hit copies that audio and skips the API, so ducking,
+trimming, and pads can change without buying the same line again. ci/data.sh save keeps the cache on the
+data branch; the preview workflow also restores it with actions/cache.
+"""
 import base64
+import hashlib
+import json
 import os
 import re
 import shutil
@@ -92,42 +100,117 @@ def quiet_breaths(path: Path, words: list[dict], gain: float = 0.04) -> int:
     return len(spans)
 
 
+def voice_settings(v: dict) -> dict:
+    """The settings sent to ElevenLabs. These are part of the cache key."""
+    return {
+        "stability": float(v.get("stability", 0.65)),
+        "similarity_boost": float(v.get("similarity_boost", 0.75)),
+        "speed": float(v.get("speed", 1.12)),
+    }
+
+
+def speech_body(text: str, model_id: str, settings: dict, previous_text, next_text) -> dict:
+    return {
+        "text": text,
+        "model_id": model_id,
+        # 1.0 is ElevenLabs' default pace; Santi found it slow. Range 0.7-1.2.
+        # Higher stability reads steadier, with fewer gasps and breaths (0.5 let them through).
+        "voice_settings": settings,
+        # Neighbouring scenes as context keeps the read sounding like one take.
+        "previous_text": previous_text,
+        "next_text": next_text,
+    }
+
+
+def speech_key(voice_id: str, body: dict) -> str:
+    """sha256 of everything that changes the audio ElevenLabs returns."""
+    payload = {
+        "text": body["text"],
+        "voice_id": voice_id,
+        "model_id": body["model_id"],
+        "voice_settings": body["voice_settings"],
+        "previous_text": body.get("previous_text"),
+        "next_text": body.get("next_text"),
+    }
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def cache_dir(cfg) -> Path:
+    return Path(cfg["work_dir"]) / "tts-cache"
+
+
+class ElevenLabs:
+    """Thin client so tests can substitute a fake and prove the cache skips the network."""
+
+    def __init__(self, api_key: str):
+        self.api_key = api_key
+
+    def synthesize(self, voice_id: str, body: dict) -> tuple[bytes, dict]:
+        r = requests.post(
+            API.format(voice=voice_id),
+            headers={"xi-api-key": self.api_key, "Content-Type": "application/json"},
+            json=body,
+            timeout=120,
+        )
+        if r.status_code >= 400:
+            raise SystemExit(f"ElevenLabs {r.status_code}: {r.text[:300]}")
+        data = r.json()
+        alignment = data.get("alignment") or {
+            "characters": [], "character_start_times_seconds": [], "character_end_times_seconds": [],
+        }
+        return base64.b64decode(data["audio_base64"]), alignment
+
+
+def cached_speech(client, folder: Path, voice_id: str, body: dict) -> tuple[bytes, dict, bool]:
+    """Return (raw mp3, alignment, hit). The files are the API response, before ducking or trimming."""
+    folder.mkdir(parents=True, exist_ok=True)
+    key = speech_key(voice_id, body)
+    mp3, meta = folder / f"{key}.mp3", folder / f"{key}.json"
+    if mp3.is_file() and meta.is_file():
+        try:
+            return mp3.read_bytes(), json.loads(meta.read_text()), True
+        except ValueError:
+            pass
+    audio, alignment = client.synthesize(voice_id, body)
+    mp3.write_bytes(audio)
+    meta.write_text(json.dumps(alignment))
+    return audio, alignment, False
+
+
 def voice_speed(cfg, ep: dict | None = None) -> float:
     """Control pace is voice.speed. A story-shape episode uses its own speed when config sets one."""
     from .story import voice_speed as _speed
     return _speed(cfg, ep)
 
 
-def narrate(cfg, ep: dict, log=print) -> dict:
-    key = os.getenv("ELEVENLABS_API_KEY", "")
+def narrate(cfg, ep: dict, log=print, client=None) -> dict:
     v = cfg.get("voice", {})
-    if not key or not v.get("voice_id"):
-        raise SystemExit("Set ELEVENLABS_API_KEY in .env and voice.voice_id in config.yaml first.")
+    if client is None:
+        key = os.getenv("ELEVENLABS_API_KEY", "")
+        if not key or not v.get("voice_id"):
+            raise SystemExit("Set ELEVENLABS_API_KEY in .env and voice.voice_id in config.yaml first.")
+        client = ElevenLabs(key)
+    elif not v.get("voice_id"):
+        raise SystemExit("Set voice.voice_id in config.yaml first.")
     public = Path(cfg["render"]["video_dir"]) / "public" / "episodes" / ep["id"]
     public.mkdir(parents=True, exist_ok=True)
+    folder = cache_dir(cfg)
+    settings = voice_settings(v)
+    # Story-shape uses its own pace. The speed is inside the cache key, so the two variants do not share a file.
+    settings = {**settings, "speed": voice_speed(cfg, ep)}
+    model_id = v.get("model_id", "eleven_multilingual_v2")
     narrations = [spoken(s["narration"]) for s in ep["scenes"]]
     for i, s in enumerate(ep["scenes"]):
-        r = requests.post(
-            API.format(voice=v["voice_id"]),
-            headers={"xi-api-key": key, "Content-Type": "application/json"},
-            json={
-                "text": narrations[i],
-                "model_id": v.get("model_id", "eleven_multilingual_v2"),
-                # 1.0 is ElevenLabs' default pace; Santi found it slow. Range 0.7-1.2.
-                # Higher stability reads steadier, with fewer gasps and breaths (0.5 let them through).
-                "voice_settings": {"stability": float(v.get("stability", 0.65)), "similarity_boost": 0.75, "speed": voice_speed(cfg, ep)},
-                # Neighbouring scenes as context keeps the read sounding like one take.
-                "previous_text": " ".join(narrations[:i])[-500:] or None,
-                "next_text": " ".join(narrations[i + 1:])[:500] or None,
-            },
-            timeout=120,
+        body = speech_body(
+            narrations[i], model_id, settings,
+            " ".join(narrations[:i])[-500:] or None,
+            " ".join(narrations[i + 1:])[:500] or None,
         )
-        if r.status_code >= 400:
-            raise SystemExit(f"ElevenLabs {r.status_code}: {r.text[:300]}")
-        data = r.json()
+        audio, alignment, hit = cached_speech(client, folder, v["voice_id"], body)
         f = public / f"{i}.mp3"
-        f.write_bytes(base64.b64decode(data["audio_base64"]))
-        words = words_from_alignment(data.get("alignment") or {"characters": [], "character_start_times_seconds": [], "character_end_times_seconds": []})
+        f.write_bytes(audio)
+        words = words_from_alignment(alignment)
         if narrations[i] != s["narration"]:
             words = written_words(words, s["narration"])
         breaths = quiet_breaths(f, words) if v.get("quiet_breaths", True) else 0
@@ -144,5 +227,5 @@ def narrate(cfg, ep: dict, log=print) -> dict:
             s["words"] = []
             s["durationSec"] = file_len
         n = len(s["narration"].split())
-        log(f"  scene {i} ({s['kind']}): {s['durationSec']:.1f}s spoken ({n / max(s['durationSec'], 0.1):.1f} words/s; file {file_len:.1f}s; {breaths} pauses quieted)")
+        log(f"  scene {i} ({s['kind']}): {s['durationSec']:.1f}s spoken ({n / max(s['durationSec'], 0.1):.1f} words/s; file {file_len:.1f}s; {breaths} pauses quieted){' [tts cache]' if hit else ''}")
     return ep

@@ -20,4 +20,8 @@ Everything runs on GitHub Actions and Postiz Cloud. The only manual step is the 
 | `capitalmap/sources.yaml`, `capitalmap/funds.yaml` | News feeds and tracked fund portfolios |
 | `.github/workflows/capmap-daily.yml` | Morning run: drafts issue |
 | `.github/workflows/capmap-approve.yml` | "approve N" comment: render and schedule |
-| `capmap-data` branch | Pipeline state (inbox, drafts, digests, ledger, portfolio snapshots) |
+| `.github/workflows/capmap-preview.yml` | Manual test renders (`workflow_dispatch` only) |
+| `.github/workflows/capmap-customer.yml` | Customer video from a founder's brief |
+| `.github/workflows/capmap-longform.yml` | Long-form YouTube episode |
+| `.github/workflows/capmap-stats.yml` | Nightly stats issue |
+| `capmap-data` branch | Pipeline state (inbox, drafts, digests, ledger, portfolio snapshots, TTS cache) |

@@ -23,6 +23,8 @@ import subprocess
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
+from .notes import skipped
+
 from pydantic import BaseModel, Field
 
 from . import sourceshot
@@ -416,7 +418,7 @@ def plan(cfg, ep: dict, log=print) -> dict:
     try:
         return _plan(cfg, ep, log)
     except Exception as e:  # noqa: BLE001
-        log(f"  b-roll skipped: {type(e).__name__}: {str(e)[:200]}")
+        skipped(f"b-roll: {type(e).__name__}: {str(e)[:200]}", log)
         return ep
 
 
@@ -446,6 +448,7 @@ def _plan(cfg, ep: dict, log) -> dict:
     shutil.rmtree(folder, ignore_errors=True)
     cands = candidates(cfg, ep, [s.commons_query for s in shots.values()], folder, log)
     if not cands:
+        skipped(f"b-roll for {ep.get('id', 'video')}: no usable pictures", log)
         return ep
     content = []
     for i, c in enumerate(cands):
@@ -528,7 +531,7 @@ def plan_roundup(cfg, ep: dict, log=print) -> dict:
     try:
         return _plan_roundup(cfg, ep, log)
     except Exception as e:  # noqa: BLE001
-        log(f"  roundup b-roll skipped: {type(e).__name__}: {str(e)[:200]}")
+        skipped(f"roundup b-roll: {type(e).__name__}: {str(e)[:200]}", log)
         return ep
 
 
@@ -587,6 +590,7 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
             seen.add(digest)
             found.append({"path": got[0], "w": got[1], "h": got[2], "credit": credit})
         if not found:
+            skipped(f"roundup b-roll for {d['company']}: no usable pictures", log)
             summary.append("0")
             continue
         content = []

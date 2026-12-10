@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 
 from .fetch import LOCKED, article_text, load_inbox
 from .geocode import Geocoder
+from .notes import skipped
 from .write import META, STYLE, CityRef, _client
 
 # The deal format's voice and accuracy rules, without its one-deal structure and example script.
@@ -148,7 +149,7 @@ def _draft(cfg, log, mode: str) -> dict | None:
     if mode != "daily":  # a week of stories: the better outlets first
         pool = [i for i in pool if i.get("tier", 3) <= 2] or pool
     if len(pool) < MIN_DEALS:
-        log(f"  roundup: only {len(pool)} stories in the window, no reel today")
+        skipped(f"roundup: only {len(pool)} stories in the window, no reel today", log)
         return None
     skip = set()
     if mode == "daily":  # companies getting their own video today stay out of today's reel
@@ -177,7 +178,7 @@ def _draft(cfg, log, mode: str) -> dict | None:
     )
     d = msg.parsed_output
     if msg.stop_reason == "refusal" or not d or not d.usable:
-        log(f"  roundup: skipped ({d.skip_reason if d else 'writer declined'})")
+        skipped(f"roundup: {d.skip_reason if d else 'writer declined'}", log)
         return None
     by_id = {i["id"]: (i, b) for i, b in zip(pool, blocks)}
     geo = Geocoder(cfg)
@@ -200,10 +201,10 @@ def _draft(cfg, log, mode: str) -> dict | None:
                       "country": x.country_code.upper()[:2],
                       "city": {"name": x.city.name, "lat": ll[0], "lon": ll[1]}, "narration": x.narration})
     if mode == "special" and not d.theme_title.strip():
-        log("  roundup: special has no theme title, no reel today")
+        skipped("roundup: special has no theme title, no reel today", log)
         return None
     if len(deals) < MIN_DEALS or META.search(d.intro + " " + d.outro):
-        log(f"  roundup: only {len(deals)} deals survived the checks, no reel today")
+        skipped(f"roundup: only {len(deals)} deals survived the checks, no reel today", log)
         return None
     today = datetime.now()
     ep = {

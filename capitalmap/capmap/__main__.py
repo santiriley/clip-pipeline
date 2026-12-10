@@ -16,8 +16,8 @@
   python -m capmap integrations       # Postiz channel ids
   python -m capmap render ID --silent # preview a video without narration (no ElevenLabs needed)
   python -m capmap sample             # narrate + render the bundled Baseten sample (tests your voice setup)
-  python -m capmap preview ID         # rewrite a past deal with today's writer, narrate, render, upload (never posts)
-  python -m capmap preview --yc       # same for a fresh "Explaining this YC startup" episode
+  python -m capmap preview [ID]       # rewrite an unposted deal (newest if no id), narrate, render, upload (never posts)
+  python -m capmap preview --yc       # same for the newest unposted YC draft, or a fresh candidate if none
   python -m capmap yc                 # draft an "Explaining this YC startup" episode now (normally Thursdays)
   python -m capmap customer validate briefs/example.yaml   # check a paying founder's brief (no API keys needed)
   python -m capmap customer script briefs/example.yaml     # Claude writes the script from the brief (review it)
@@ -31,6 +31,7 @@ from datetime import datetime
 from pathlib import Path
 
 from . import config, fetch, write
+from .notes import skipped
 
 
 
@@ -48,7 +49,7 @@ def _set_status(cfg, ep_id: str, status: str) -> dict:
 LEDGER_FIELDS = ["logged_at", "episode", "video", "scheduled_for", "postiz_post_ids", "status",
                  "kind", "slot_local", "platform_times", "cta", "format", "script_variant", "test_format"]
 
-# Videos that count toward posting.max_videos_per_day. Carousels are slides, not a video slot.
+# Videos that count toward posting.max_videos_per_day. Ids ending in -carousel are old slide posts, not a video slot.
 VIDEO_KINDS = {"deal", "yc", "roundup", "investor-map", "origin"}
 
 
@@ -65,6 +66,56 @@ def kind_of(ep_id: str) -> str:
     if re.match(r"\d{4}-\d{2}-\d{2}-yc-", ep_id):
         return "yc"
     return "deal"
+
+
+def _load_json(path: Path) -> dict | None:
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def newest_unposted(cfg, kind: str) -> dict | None:
+    """Newest deal or YC draft that has not been posted or rejected. Customer videos are left out."""
+    folder = cfg["work_dir"] / "drafts"
+    if not folder.exists():
+        return None
+    rows = []
+    for path in folder.glob("*.json"):
+        d = _load_json(path)
+        if not d:
+            continue
+        ep = d.get("episode") or {}
+        if not ep.get("id") or ep.get("customer"):
+            continue
+        if d.get("review", {}).get("status") in ("posted", "rejected"):
+            continue
+        got = ep.get("format") or kind_of(ep["id"])
+        if got != kind:
+            continue
+        rows.append((path.stat().st_mtime, ep["id"], d))
+    if not rows:
+        return None
+    rows.sort()
+    return rows[-1][2]
+
+
+def newest_unposted_roundup(cfg) -> str:
+    """Id of the newest roundup draft that has not been posted or rejected, or ''."""
+    folder = cfg["work_dir"] / "roundups"
+    if not folder.exists():
+        return ""
+    rows = []
+    for path in folder.glob("*.json"):
+        d = _load_json(path)
+        if not d or d.get("review", {}).get("status") in ("posted", "rejected"):
+            continue
+        rid = (d.get("episode") or {}).get("id") or path.stem
+        rows.append((path.stat().st_mtime, rid))
+    if not rows:
+        return ""
+    rows.sort()
+    return rows[-1][1]
 
 
 def _rows(cfg) -> list[dict]:
@@ -206,49 +257,12 @@ def _report_length(ep: dict) -> None:
     log(f"  narration: {secs:.1f}s{note}")
 
 
-def phone_caption(cfg, ep: dict) -> str:
-    """Caption for posting by hand: the hook, the deal in one line, the credit, hashtags."""
-    d = ep["deal"]
-    leads = [i["name"] for i in ep["investors"] if i["lead"]]
-    line = f"{ep['company']['name']} raised {d['amount']} ({d['round']})"
-    if d.get("valuation"):
-        line += f" at {d['valuation']}"
-    if leads:
-        line += f", led by {' + '.join(leads)}"
-    from .captions import closing_line, with_lines
-    from .story import hashtags_for, marker_lines
-    tags = " ".join(hashtags_for(ep, cfg["posting"]))
-    outlet = re.sub(r" \(.*\)$", "", ep["source"]["name"])  # "AlleyWatch (NYC daily funding report)" -> "AlleyWatch"
-    text = (
-        f"{ep['headline']}{closing_line(ep)}\n\n{line}.\n\n{ep['take']}\n\n"
-        f"Source: {outlet}\n"
-        f"Not investment advice. AI voice.\n\n{tags}\n"
-    )
-    return with_lines(text, marker_lines(ep))
-
-
-def save_for_phone(cfg, ep: dict, video: Path) -> None:
-    """No Postiz yet: put the video and a ready-to-paste caption on the Desktop to post from the phone."""
-    import shutil
-    # One folder per day: ~/Desktop/Capital Map/posts/YYYY-MM-DD/ (episode ids start with the date).
-    import re
-    m = re.match(r"\d{4}-\d{2}-\d{2}", ep["id"])
-    day = m.group(0) if m else __import__("datetime").date.today().isoformat()
-    out = Path.home() / "Desktop" / "Capital Map" / "posts" / day
-    out.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(video, out / video.name)
-    (out / f"{ep['id']}.txt").write_text(phone_caption(cfg, ep))
-    _ledger(cfg, {"episode": ep["id"], "video": str(video), "scheduled_for": "", "postiz_post_ids": "", "status": "manual",
-                  "script_variant": ep.get("scriptVariant") or "control", "test_format": ep.get("testFormat") or "deal"})
-    log(f"  ready to post by hand: {out / video.name} + {ep['id']}.txt")
-
-
 def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "") -> None:
     if ep.get("format") == "investor-map":
         from .investor_map import publish
         return publish(cfg, ep, video, first_comment, log, _schedule, len(_live(cfg)))
     if not cfg["posting"].get("api_key"):
-        return save_for_phone(cfg, ep, video)
+        raise SystemExit("POSTIZ_API_KEY is not set. The video is rendered; nothing was scheduled.")
     posting = cfg["posting"]
     if ep.get("format") == "roundup":
         from .roundup import caption as roundup_caption
@@ -334,23 +348,6 @@ def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slot
         log(f"  preview {label}: {media[0]['path']}")
 
 
-def post_carousel(cfg, ep: dict) -> None:
-    """Static slides of the same deal for Instagram, Facebook and X, at their own slot. Never blocks the video."""
-    posting = cfg["posting"]
-    if not posting.get("carousels", True) or not posting.get("api_key"):
-        return
-    from .postiz import IMAGE_PLATFORMS
-    from .render import render_slides
-    try:
-        slides = render_slides(cfg, ep, log)
-        caption = phone_caption(cfg, ep).replace("AI voice.", "").replace("Not investment advice. ", "Not investment advice.")
-        _schedule(cfg, ep["id"] + "-carousel", slides, caption, ep["headline"], posting.get("carousel_slots", ["10:30", "15:30"]),
-                  f"{ep['company']['name']} slides", only=IMAGE_PLATFORMS,
-                  extra={"script_variant": ep.get("scriptVariant") or "control", "test_format": "carousel"})
-    except Exception as e:
-        log(f"  carousel failed (video unaffected): {e}")
-
-
 def main() -> None:
     ap = argparse.ArgumentParser(prog="capmap", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=None)
@@ -415,25 +412,25 @@ def main() -> None:
                     if yc.draft(cfg, log):
                         log("YC explainer drafted")
                 except Exception as e:
-                    log(f"  YC explainer failed: {e}")
+                    skipped(f"YC explainer ({e})", log)
             from . import formats
             if formats.origin_enabled(cfg):
                 try:  # origin stories are opt-in; a failure must not stop the deal drafts
                     if formats.draft_origin(cfg, log):
                         log("origin story drafted")
                 except Exception as e:
-                    log(f"  origin story failed: {e}")
+                    skipped(f"origin story ({e})", log)
             from . import roundup
             try:  # the 24h reel is extra; never let it stop the deal drafts
                 roundup.draft(cfg, log)
             except Exception as e:
-                log(f"  roundup failed: {e}")
+                skipped(f"roundup ({e})", log)
             from . import investor_map
             if investor_map.due(cfg):
                 try:  # the sector map is extra; never let it stop the deal drafts
                     investor_map.draft(cfg, log)
                 except Exception as e:
-                    log(f"  investor map failed: {e}")
+                    skipped(f"investor map ({e})", log)
         for ep in eps:
             log(f"draft ready: {cfg['work_dir'] / 'drafts' / (ep['id'] + '.md')}")
         if not eps:
@@ -519,14 +516,28 @@ def main() -> None:
 
 def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> None:
     """A full test of today's writer and template on real material: rewrite (or draft), narrate, render, then upload
-    the MP4 to Postiz media for a tappable link. Nothing is scheduled; run without saving the data branch."""
+    the MP4 to Postiz media for a tappable link. Nothing is scheduled; run without saving the data branch.
+    With no id, the newest unposted draft of that kind is used (a fresh YC candidate if none is unposted)."""
     from .render import render
     from .sourceshot import attach
     from .tts import narrate
     if yc_episode:
         from . import yc
+        if not yc_company:
+            picked = newest_unposted(cfg, "yc")
+            if picked:
+                yc_company = picked["episode"]["company"]["name"]
+                log(f"preview yc: {yc_company} (newest unposted draft {picked['episode']['id']})")
+            else:
+                log("preview yc: no unposted YC draft; drafting a fresh candidate")
         ep = yc.draft(cfg, log, company=yc_company)
     else:
+        if not ep_id:
+            picked = newest_unposted(cfg, "deal")
+            if not picked:
+                raise SystemExit("preview: no unposted deal draft. Pass a draft id.")
+            ep_id = picked["episode"]["id"]
+            log(f"preview deal: {ep_id} (newest unposted)")
         d = write.load_draft(cfg, ep_id)
         item = next((i for i in fetch.load_inbox(cfg) if i["id"] == d["review"]["inbox_id"]), None)
         if not item:
@@ -563,10 +574,10 @@ def preview_roundup(cfg, rid: str = "") -> None:
     from .render import render
     from .tts import narrate
     if not rid:
-        files = sorted((cfg["work_dir"] / "roundups").glob("*.json"))
-        if not files:
-            raise SystemExit("preview-roundup: no roundup drafts")
-        rid = files[-1].stem
+        rid = newest_unposted_roundup(cfg)
+        if not rid:
+            raise SystemExit("preview-roundup: no unposted roundup draft")
+        log(f"preview roundup: {rid} (newest unposted)")
     ep = roundup.refresh(roundup.load(cfg, rid)["episode"])
     ep["id"] = "preview-" + ep["id"]
     log(f"script roundup {rid}:")
@@ -603,9 +614,10 @@ def make(cfg, ep_id: str) -> None:
                          f"python -m capmap customer render {d['episode']['customer']['brief']} --post")
     if d["review"]["status"] != "approved":
         raise SystemExit(f"{ep_id} is '{d['review']['status']}'. Approve it first: python -m capmap approve {ep_id}")
-    bad = [s for sc in d["episode"]["scenes"] for s in __import__("re").split(r"(?<=[.!?])\s+", sc["narration"])
+    bad = [s for sc in d["episode"]["scenes"] for s in re.split(r"(?<=[.!?])\s+", sc["narration"])
            if write.META.search(s)]
     if bad:
+        skipped(f"{ep_id} not made: narration talks about its source or sounds machine-written: {bad[0][:160]}", log)
         raise SystemExit(f"{ep_id} not made: narration talks about its source or sounds machine-written: {bad}")
     ep = attach(cfg, narrate(cfg, d["episode"], log), log)
     from .broll import plan as broll
@@ -617,7 +629,6 @@ def make(cfg, ep_id: str) -> None:
     _set_status(cfg, ep_id, "posted")
     if d["review"].get("first_comment"):
         log(f"  first comment {ep['company']['name']}: {d['review']['first_comment']}")
-    post_carousel(cfg, ep)
 
 
 def validate_brief(path: str) -> None:
@@ -694,6 +705,7 @@ def make_roundup(cfg, rid: str) -> None:
     d = roundup.load(cfg, rid)
     bad = [s for sc in d["episode"]["scenes"] for s in re.split(r"(?<=[.!?])\s+", sc["narration"]) if write.META.search(s)]
     if bad:
+        skipped(f"{rid} not made: narration talks about its source or sounds machine-written: {bad[0][:160]}", log)
         raise SystemExit(f"{rid} not made: narration talks about its source or sounds machine-written: {bad}")
     ep = narrate(cfg, roundup.refresh(d["episode"]), log)
     from .broll import plan_roundup
