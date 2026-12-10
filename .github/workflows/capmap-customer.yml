@@ -1,0 +1,122 @@
+# Customer deal mode: a paying founder's brief (capitalmap/briefs/*.yaml) replaces the daily news pick and renders the
+# same deal video. Run by hand only (Actions > Capital Map customer video > Run workflow). Never runs on push or PR.
+#   stage=validate  checks the brief (free)
+#   stage=script    Claude writes the script from the brief; review it in the run log / artifact (~1 Claude call)
+#   stage=render    narrates (ElevenLabs, ~900 credits; none with silent) and renders the saved script
+#   stage=both      script + render in one go
+# The MP4 and the script are uploaded as the run's artifact for delivery. Nothing goes to Postiz unless `post` is
+# ticked: the Postiz key is only given to the job when it is.
+name: Capital Map customer video
+
+on:
+  workflow_dispatch:
+    inputs:
+      brief:
+        description: "Brief file under capitalmap/, e.g. briefs/acme-series-a.yaml"
+        required: true
+      stage:
+        description: "validate (free), script (Claude), render (ElevenLabs + render), or both"
+        type: choice
+        options: [validate, script, render, both]
+        default: script
+      silent:
+        description: "Render without narration (no ElevenLabs credits)"
+        type: boolean
+        default: false
+      rewrite:
+        description: "Render: write a fresh script even if one is saved"
+        type: boolean
+        default: false
+      post:
+        description: "ALSO schedule it on the public Capital Map channels (off: the video is only for the customer)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Shares the lock with the daily and approve runs: they all save to the capmap-data branch.
+concurrency: capmap
+
+jobs:
+  customer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: capitalmap
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: capitalmap/requirements.txt
+      - run: pip install -r requirements.txt
+      # The brief can be committed under capitalmap/briefs/ or kept on the capmap-data branch (data/briefs/...).
+      - run: ci/data.sh restore && cp config.example.yaml config.yaml
+      - name: Validate the brief
+        env:
+          BRIEF: ${{ inputs.brief }}
+        run: python -m capmap customer validate "$BRIEF"
+      - uses: actions/setup-node@v4
+        if: inputs.stage == 'render' || inputs.stage == 'both'
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: capitalmap/video/package-lock.json
+      - if: inputs.stage == 'render' || inputs.stage == 'both'
+        run: npm ci --no-fund --no-audit && npx remotion browser ensure
+        working-directory: capitalmap/video
+      - name: Write the script
+        if: inputs.stage == 'script' || inputs.stage == 'both'
+        env:
+          BRIEF: ${{ inputs.brief }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+        run: python -m capmap customer script "$BRIEF"
+      - name: Narrate and render
+        if: inputs.stage == 'render' || inputs.stage == 'both'
+        env:
+          BRIEF: ${{ inputs.brief }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # b-roll picks (and the script, if none is saved)
+          ELEVENLABS_API_KEY: ${{ !inputs.silent && secrets.ELEVENLABS_API_KEY || '' }}
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          # Only handed over when posting was asked for, so a customer video can't reach the public channels by accident.
+          POSTIZ_API_KEY: ${{ inputs.post && secrets.POSTIZ_API_KEY || '' }}
+          POSTIZ_API_URL: https://api.postiz.com/public/v1
+          POSTIZ_YOUTUBE_ID: ${{ vars.POSTIZ_YOUTUBE_ID }}
+          POSTIZ_INSTAGRAM_ID: ${{ vars.POSTIZ_INSTAGRAM_ID }}
+          POSTIZ_TIKTOK_ID: ${{ vars.POSTIZ_TIKTOK_ID }}
+          POSTIZ_X_ID: ${{ vars.POSTIZ_X_ID }}
+          POSTIZ_FACEBOOK_ID: ${{ vars.POSTIZ_FACEBOOK_ID }}
+          POSTING_MODE: ${{ vars.POSTING_MODE || 'draft' }}
+        run: |
+          args=()
+          [ "${{ inputs.silent }}" = "true" ] && args+=(--silent)
+          [ "${{ inputs.rewrite }}" = "true" ] && args+=(--rewrite)
+          [ "${{ inputs.post }}" = "true" ] && args+=(--post)
+          python -m capmap customer render "$BRIEF" "${args[@]}"
+      - name: Collect the delivery files
+        if: always() && inputs.stage != 'validate'
+        env:
+          BRIEF: ${{ inputs.brief }}
+        run: |
+          id="customer-$(basename "${BRIEF%.*}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' | cut -c1-48)"
+          mkdir -p "$RUNNER_TEMP/delivery"
+          cp data/drafts/"$id".md data/drafts/"$id".json "$RUNNER_TEMP/delivery/" 2>/dev/null || true
+          cp data/videos/"$id".mp4 "$RUNNER_TEMP/delivery/" 2>/dev/null || true
+          ls -la "$RUNNER_TEMP/delivery"
+          if [ -f "$RUNNER_TEMP/delivery/$id.md" ]; then cat "$RUNNER_TEMP/delivery/$id.md" >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.stage != 'validate'
+        with:
+          name: capital-map-customer
+          path: ${{ runner.temp }}/delivery/
+          if-no-files-found: ignore
+          retention-days: 30
+      # Keeps the script (and any hand edits made on capmap-data) for the render stage and for remakes.
+      - if: always() && inputs.stage != 'validate'
+        env:
+          BRIEF: ${{ inputs.brief }}
+        run: ci/data.sh save "customer ${BRIEF} (${{ inputs.stage }})"

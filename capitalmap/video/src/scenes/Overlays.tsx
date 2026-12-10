@@ -17,13 +17,52 @@ export const Hook: React.FC<{ ep: Episode; words: Word[] }> = ({ ep, words }) =>
   const { durationInFrames } = useVideoConfig();
   const cardAt = hookCardAt(durationInFrames);
   const withImage = !!ep.source.image;
+  // Older drafts have no hookText: the short on-screen headline stands in, so no video opens on a bare map.
+  const hookText = ep.hookText || (ep.series ? "" : (ep.headline || "").toUpperCase().slice(0, 44));
+  const stake = stakeText(ep, hookText);
   return (
     <>
       {ep.series && <SeriesTag text={ep.series} cardAt={cardAt} />}
-      {ep.hookText && <HookBanner text={ep.hookText} cardAt={cardAt} />}
+      {hookText ? <HookBanner text={hookText} cardAt={cardAt} stake={stake} /> : stake && <StakeChip text={stake} cardAt={cardAt} top={1130} />}
       <HeadlineCard ep={ep} words={words} top={withImage ? 690 : 820} delay={cardAt} />
       {withImage && <MediaInset ep={ep} top={1040} delay={cardAt + 10} />}
     </>
+  );
+};
+
+/**
+ * The money on screen from frame 0: "$60M · SERIES A" in the brand green, right under the hook line, so a viewer
+ * with the sound off gets the stake before the narrator reaches the number. Skipped for series episodes (the YC
+ * standard deal is not news), for rounds without a sourced amount, and when the hook line already says the amount.
+ */
+export const stakeText = (ep: Episode, hookText: string): string => {
+  if (ep.series || !ep.deal?.amount || ((ep.deal.amountValue ?? 0) < 0.95 && !/^[€£]/.test(ep.deal.amount))) return "";
+  const amt = ep.deal.amount.trim().toUpperCase();
+  if (hookText.toUpperCase().includes(amt)) return "";
+  const round = (ep.deal.round || "").trim().toUpperCase();
+  const withRound = round && !/^(UNDISCLOSED|FUNDING|FUNDING ROUND|ROUND|VENTURE ROUND)$/.test(round) ? `${amt} · ${round}` : amt;
+  return withRound.length <= 22 ? withRound : amt;
+};
+
+/** The chip itself (inside the hook banner's column, or on its own when an episode has no hook line). */
+const Stake: React.FC<{ text: string; opacity: number }> = ({ text, opacity }) => {
+  const [amt, ...rest] = text.split(" · ");
+  return (
+    <div style={{ marginTop: 18, opacity, background: C.money, color: "#05080D", fontFamily: FONT, fontWeight: 900, borderRadius: 14,
+      padding: "6px 26px 8px", display: "flex", alignItems: "baseline", gap: 18, boxShadow: "0 10px 40px rgba(0,0,0,0.55)" }}>
+      <span style={{ fontSize: 84, letterSpacing: -3, lineHeight: 1 }}>{amt}</span>
+      {rest.length > 0 && <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 40, letterSpacing: 2 }}>{rest.join(" · ")}</span>}
+    </div>
+  );
+};
+
+const StakeChip: React.FC<{ text: string; cardAt: number; top: number }> = ({ text, cardAt, top }) => {
+  const f = useCurrentFrame();
+  const o = interpolate(f, [cardAt - 6, cardAt + 4], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top, display: "flex", justifyContent: "center" }}>
+      <Stake text={text} opacity={o} />
+    </div>
   );
 };
 
@@ -41,7 +80,7 @@ const SeriesTag: React.FC<{ text: string; cardAt: number }> = ({ text, cardAt })
 };
 
 /** The hook in 3-5 words: huge mid-frame from the first frame (and on the grid cover), then the top banner. */
-const HookBanner: React.FC<{ text: string; cardAt: number }> = ({ text, cardAt }) => {
+const HookBanner: React.FC<{ text: string; cardAt: number; stake?: string }> = ({ text, cardAt, stake }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const clampX = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -56,10 +95,10 @@ const HookBanner: React.FC<{ text: string; cardAt: number }> = ({ text, cardAt }
   const size = interpolate(move, [0, 1], [big, small]);
   const top = interpolate(move, [0, 1], [1130, 46]);
   return (
-    <div style={{ position: "absolute", left: 50, right: 50, top, display: "flex", justifyContent: "center", opacity: out }}>
+    <div style={{ position: "absolute", left: 50, right: 50, top, display: "flex", flexDirection: "column", alignItems: "center", opacity: out,
+      transform: `scale(${1.06 - 0.06 * settle})`, transformOrigin: "50% 0%" }}>
       <div
         style={{
-          transform: `scale(${1.06 - 0.06 * settle})`,
           background: "#FFFFFF",
           color: "#05080D",
           fontFamily: FONT,
@@ -76,6 +115,7 @@ const HookBanner: React.FC<{ text: string; cardAt: number }> = ({ text, cardAt }
       >
         {text}
       </div>
+      {stake && move < 1 && <Stake text={stake} opacity={1 - move} />}
     </div>
   );
 };

@@ -79,6 +79,10 @@ day you may get none.
   site and open news. Shows on the issue as its own number. `writer.yc.days` sets the days, `writer.yc.months` the
   window; `python -m capmap yc` drafts one by hand.
 - **Carousels**: off since Dec 10, 2026 (2 to 4 views each). `posting.carousels: true` turns them back on.
+- **Customer videos** (paid, `briefs/`): a founder's brief (company, round, investors, logo, HQ, key facts) replaces
+  the news pick and renders the same deal video for delivery. Never posted unless asked (`--post`). Run it with
+  `python -m capmap customer script|render briefs/<file>.yaml` or the "Capital Map customer video" workflow; see
+  [briefs/README.md](briefs/README.md).
 - **Test renders**: a pull request that changes the writer or the deal template gets a comment with two narrated test
   videos (a past deal rewritten by the new writer, and a YC explainer), uploaded to Postiz media but never posted.
 
@@ -125,6 +129,12 @@ cd video && npx remotion studio    # live-edit the template
 ```
 
 Without `POSTIZ_API_KEY`, `make` saves the MP4 and caption to `~/Desktop/Capital Map/posts/<date>/` for posting by hand.
+
+## Tests
+
+```bash
+pip install pytest && python -m pytest tests     # from capitalmap/; no network or API keys
+```
 
 ## Costs
 

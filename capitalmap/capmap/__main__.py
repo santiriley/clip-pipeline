@@ -19,6 +19,9 @@
   python -m capmap preview ID         # rewrite a past deal with today's writer, narrate, render, upload (never posts)
   python -m capmap preview --yc       # same for a fresh "Explaining this YC startup" episode
   python -m capmap yc                 # draft an "Explaining this YC startup" episode now (normally Thursdays)
+  python -m capmap customer validate briefs/example.yaml   # check a paying founder's brief (no API keys needed)
+  python -m capmap customer script briefs/example.yaml     # Claude writes the script from the brief (review it)
+  python -m capmap customer render briefs/example.yaml     # narrate + render that script; never posts unless --post
 """
 import argparse
 import csv
@@ -320,7 +323,15 @@ def main() -> None:
     r = sub.add_parser("render")
     r.add_argument("id")
     r.add_argument("--silent", action="store_true", help="skip narration; captions use estimated timing")
+    cu = sub.add_parser("customer", help="customer deal mode: a founder's brief replaces the news pick (see briefs/README.md)")
+    cu.add_argument("action", choices=["validate", "script", "render"])
+    cu.add_argument("brief", help="brief file (YAML or JSON), e.g. briefs/example.yaml")
+    cu.add_argument("--silent", action="store_true", help="render: skip narration (no ElevenLabs credits)")
+    cu.add_argument("--rewrite", action="store_true", help="render: write a fresh script even if one is saved")
+    cu.add_argument("--post", action="store_true", help="render: ALSO schedule it on the public channels (off by default)")
     args = ap.parse_args()
+    if args.cmd == "customer" and args.action == "validate":  # no config or API keys needed
+        return validate_brief(args.brief)
     cfg = config.load(args.config)
 
     if args.cmd == "check-feeds":
@@ -428,6 +439,8 @@ def main() -> None:
         preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company)
     elif args.cmd == "preview-roundup":
         preview_roundup(cfg, args.id)
+    elif args.cmd == "customer":
+        customer(cfg, args.action, args.brief, silent=args.silent, rewrite=args.rewrite, post=args.post)
     elif args.cmd == "integrations":
         from .postiz import Postiz
         for i in Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).integrations():
@@ -505,6 +518,9 @@ def make(cfg, ep_id: str) -> None:
     from .sourceshot import attach
     from .tts import narrate
     d = write.load_draft(cfg, ep_id)
+    if d["episode"].get("customer"):
+        raise SystemExit(f"{ep_id} is a customer video, delivered privately. To also post it publicly: "
+                         f"python -m capmap customer render {d['episode']['customer']['brief']} --post")
     if d["review"]["status"] != "approved":
         raise SystemExit(f"{ep_id} is '{d['review']['status']}'. Approve it first: python -m capmap approve {ep_id}")
     bad = [s for sc in d["episode"]["scenes"] for s in __import__("re").split(r"(?<=[.!?])\s+", sc["narration"])
@@ -522,6 +538,73 @@ def make(cfg, ep_id: str) -> None:
     if d["review"].get("first_comment"):
         log(f"  first comment {ep['company']['name']}: {d['review']['first_comment']}")
     post_carousel(cfg, ep)
+
+
+def validate_brief(path: str) -> None:
+    from . import brief as cb
+    b, p = cb.load(path)
+    log(f"{p.name}: valid. {b.company.name}, {b.round.display()} {b.round.stage}, {len(b.investors)} investors, "
+        f"{len(b.key_facts)} key facts. Draft id: {cb.episode_id(p)}")
+    for w in b.warnings():
+        log(f"  note: {w}")
+
+
+def customer(cfg, action: str, path: str, silent: bool = False, rewrite: bool = False, post: bool = False) -> None:
+    """Customer deal mode. `script`: Claude writes the episode from the brief and saves it for review.
+    `render`: narrate (unless --silent), add logo + b-roll, render the MP4 to data/videos/. Posting only with --post."""
+    from . import brief as cb
+    from .render import render
+    from .sourceshot import attach
+    b, p = cb.load(path)
+    for w in b.warnings():
+        log(f"  note: {w}")
+    ep_id = cb.episode_id(p)
+    have = write.draft_paths(cfg, ep_id)[0].exists()
+    if action == "script" or rewrite or not have:
+        if action == "render" and not have:
+            log(f"  no saved script for {ep_id}: writing one first")
+        ep = cb.write_script(cfg, b, p, log)
+        if not ep:
+            raise SystemExit(f"{p.name}: no usable script (see the log above)")
+        log(f"script {ep['company']['name']}:")
+        log(f"  on screen: {ep.get('hookText', '')}")
+        for s in ep["scenes"]:
+            log(f"  {s['kind'].upper()}: {s['narration']}")
+        log(f"  question: {ep.get('question', '')}")
+        log(f"script ready: {write.draft_paths(cfg, ep_id)[1]}")
+        if action == "script":
+            log(f"Edit drafts/{ep_id}.json if needed, then: python -m capmap customer render {path}")
+            return
+    d = write.load_draft(cfg, ep_id)
+    ep = d["episode"]
+    bad = [s for sc in ep["scenes"] for s in re.split(r"(?<=[.!?])\s+", sc["narration"]) if write.META.search(s)]
+    if bad:
+        raise SystemExit(f"{ep_id} not rendered: narration talks about its source or sounds machine-written: {bad}")
+    if silent:
+        ep = {**ep, "scenes": [{k: v for k, v in s.items() if k not in ("audio", "words", "durationSec", "audioOffsetSec")}
+                               for s in ep["scenes"]]}
+    else:
+        from .tts import narrate
+        ep = narrate(cfg, ep, log)
+    ep = cb.attach_logo(cfg, attach(cfg, ep, log), b, p, log)
+    from .broll import plan as broll
+    ep = broll(cfg, ep, log)
+    _report_length(ep)
+    d["review"]["status"] = "rendered"
+    write.save_draft(cfg, ep, d["review"])
+    video = render(cfg, ep, log)
+    log(f"customer video: {video}")
+    if not post:
+        log("  not posted: customer videos go to the customer. Add --post to also schedule it on the public channels.")
+        return
+    posting = cfg["posting"]
+    if not posting.get("api_key"):
+        raise SystemExit("--post needs POSTIZ_API_KEY; the video is rendered but nothing was scheduled")
+    title = f"{ep['company']['name']} raised {ep['deal']['amount']}. Here's who wrote the checks."
+    _schedule(cfg, ep_id, [video], cb.customer_caption(cfg, ep), title,
+              posting.get("customer_slots") or posting.get("slots", ["19:30"]), ep["company"]["name"])
+    d["review"]["status"] = "posted"
+    write.save_draft(cfg, ep, d["review"])
 
 
 def make_roundup(cfg, rid: str) -> None:

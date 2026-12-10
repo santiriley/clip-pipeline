@@ -45,6 +45,12 @@ so every word must earn its place, and the first three seconds decide whether an
    like a billboard announcing it.
    Example shape: "NVIDIA sells the shovels of the AI gold rush. But the fastest-growing shovel company just raised
    from someone else."
+   Our Dec 2026 numbers on this account: openers that named a known institution or stake first won (UK Ministry of
+   Defence: 1.9k views; a16z: 880), openers that led with abstract math for an unknown company lost ("$450M to $2B
+   in seven months": 660 with almost nothing on Instagram; "In June, Baseten raised...": 150). So the known name
+   or stake comes first, and the round's amount is spoken by the end of the second sentence, never later: the
+   viewer who stays two seconds must already have the number. The amount is also shown on screen from the first
+   frame on its own green chip, under hook_text.
 2. map: who raised, from where, how much, and who wrote the lead checks (the video shows arcs from each investor's city).
    Name one or two notable other investors if the text lists them.
 3. deal: the round terms that matter, what the company actually does in plain language, and one concrete customer
@@ -131,7 +137,9 @@ class Draft(BaseModel):
                            "gets with the sound off. The best-known name in the story (company, investor or product) plus one of: "
                            "the stakes, the outcome, or what just changed, e.g. 'A16Z BETS ON AI TEXT' or 'BROKE IN MARCH $2B NOW'. "
                            "It must say the same thing as the spoken hook without repeating it word for word. No punctuation "
-                           "except quotation marks or parentheses, no connector words (and, or, that, but), no company jargon.")
+                           "except quotation marks or parentheses, no connector words (and, or, that, but), no company jargon. "
+                           "Leave the round's dollar amount out of it: the video shows the amount on its own chip right "
+                           "under this line, so spend the words on the name and the stake.")
     chart_title: str
     chart_points: list[ChartPointOut]
     chart_footnote: str
@@ -142,6 +150,9 @@ class Draft(BaseModel):
                                "characters, e.g. 'Our take: yes, the brakes are the next big market. Yes or no?'")
     scenes: list[SceneOut]
     facts_to_check: list[str] = Field(description="Anything a careful editor should verify before posting")
+    company_x_handle: str = Field(default="", description="The company's own X (Twitter) handle, e.g. '@pangramlabs', "
+                                  "ONLY if it appears verbatim in the source text (as @handle or an x.com/twitter.com "
+                                  "link). Never from memory or a guess: empty string if the text doesn't show it.")
 
 
 class PickItem(BaseModel):
@@ -325,7 +336,12 @@ def write_one(cfg, item: dict, log=print) -> dict | None:
             return None
         bad = meta_lines(d)
         if not bad:
-            return assemble(cfg, item, d, log)
+            ep = assemble(cfg, item, d, log)
+            h = verified_handle(d.company_x_handle, [text or ""] + [e["text"] for e in extra])
+            if ep and h:  # only a handle the article itself prints; capmap/tags.py tags it on X
+                ep["company"]["handles"] = {"x": h}
+                save_draft(cfg, ep, load_draft(cfg, ep["id"])["review"])
+            return ep
         log(f"  {item['title'][:60]}: meta/AI lines in narration, rewriting: {bad}")
         messages = messages + [
             {"role": "assistant", "content": d.model_dump_json()},
@@ -336,6 +352,16 @@ def write_one(cfg, item: dict, log=print) -> dict | None:
         ]
     log(f"  {item['title'][:60]}: skipped (narration still had meta lines after a rewrite)")
     return None
+
+
+def verified_handle(handle: str, texts: list[str]) -> str:
+    """'@name' if that X handle is printed in one of the source texts (as @name or an x.com/twitter.com link), else ''."""
+    m = re.fullmatch(r"@?([A-Za-z0-9_]{1,15})", (handle or "").strip())
+    if not m:
+        return ""
+    name = m.group(1)
+    rx = re.compile(r"(?:(?<![\w.])@|(?:twitter|x)\.com/)" + re.escape(name) + r"(?![\w])", re.I)
+    return f"@{name}" if any(rx.search(t or "") for t in texts) else ""
 
 
 def _slug(s: str) -> str:

@@ -19,6 +19,8 @@ from pathlib import Path
 
 import requests
 
+from .growth import cta_of, daily_series, kind_of_content, section
+
 FIRST_DAY = "2026-12-04"  # first Capital Map posts
 PLATFORMS = {"youtube": "YT", "instagram": "IG", "instagram-standalone": "IG", "tiktok": "TT", "tiktok-business": "TT", "x": "X",
              "facebook": "FB", "linkedin-page": "LI", "threads": "TH"}
@@ -134,6 +136,8 @@ def update(state: Path, budget: int, log=print) -> None:
             "state": p.get("state"),
             "url": p.get("releaseURL") or rec.get("url", ""),
             "title": clean_title(p.get("content", "")) or rec.get("title", ""),
+            "kind": kind_of_content(p.get("content", "")),
+            "cta": cta_of(html.unescape(re.sub(r"<[^>]+>", " ", p.get("content", "")))),
             "deleted": False,
         })
     seen = {p["id"] for p in listed.get("posts", [])} if isinstance(listed, dict) else set()
@@ -166,6 +170,29 @@ def update(state: Path, budget: int, log=print) -> None:
         log(f"  {rec['platform']} {rec['title'][:40]}: views={v} {flat}")
         time.sleep(1)
     save(state, posts)
+    try:  # channel totals (YT watch time, followers): once a day, 1 + one call per channel
+        channels(api, state, t, log)
+    except RateLimited as e:
+        log(f"channel analytics rate limited: {e}")
+    except Exception as e:
+        log(f"channel analytics failed: {e}")
+
+
+def channels(api, state: Path, t: datetime, log=print) -> None:
+    f = state / "channels.json"
+    old = json.loads(f.read_text()) if f.exists() else {}
+    if old.get("checked") and t - _dt(old["checked"]) < timedelta(hours=20):
+        return
+    out = {"checked": t.isoformat(), "channels": {}}
+    for i in api.get("/integrations"):
+        plat = PLATFORMS.get(i.get("providerIdentifier", i.get("identifier", "")), "")
+        if not plat or i.get("disabled"):
+            continue
+        raw = api.get(f"/analytics/{i['id']}", date="30")
+        out["channels"][plat] = daily_series(raw if isinstance(raw, list) else raw.get("data", raw.get("analytics", [])))
+        time.sleep(1)
+    f.write_text(json.dumps(out, indent=1, sort_keys=True))
+    log(f"channel analytics: {', '.join(out['channels'])}")
 
 
 def _fmt(n) -> str:
@@ -217,6 +244,8 @@ def report(state: Path, out: Path, tz: str = "America/Costa_Rica") -> None:
         lines += ["", "</details>"]
     lines += ["", "Posted by hand outside Postiz (the first Narrative and Riverlane videos, some early IG posts) "
               "can't be tracked here."]
+    ch = state / "channels.json"
+    lines = section(posts, tz, channels=json.loads(ch.read_text()).get("channels") if ch.exists() else None) + lines
     out.write_text("\n".join(lines) + "\n")
 
 
