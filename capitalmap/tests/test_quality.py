@@ -19,6 +19,30 @@ def test_the_writer_schema_asks_for_a_visual_every_few_seconds():
     assert "callout" in desc
 
 
+def test_a_missing_or_broken_beat_list_does_not_drop_the_draft():
+    from capmap.write import CityRef, Draft, InvestorOut, SceneOut
+    base = dict(
+        usable=True, skip_reason="", company_name="White Circle", company_what="AI security",
+        company_city=CityRef(name="Paris", country="FR"), company_site="", round="Seed",
+        amount_usd_millions=60, amount_display="$60M", amount_evidence="raised 60", valuation_display="",
+        investors=[InvestorOut(name="OpenAI", lead=True, city=CityRef(name="San Francisco", country="US"), city_from_knowledge=False)],
+        kicker="SEED", headline="OpenAI angels", hook_text="OPENAI ANGELS",
+        chart_title="", chart_points=[], chart_footnote="", take="The checks moved.", question="People backed it.",
+        first_comment="Send this to a founder who is raising.",
+        scenes=[SceneOut(kind="hook", narration="People from OpenAI backed White Circle.")],
+        facts_to_check=[],
+    )
+    assert Draft.model_validate(base).visuals == []
+    assert Draft.model_validate({**base, "visuals": "not a list"}).visuals == []
+    mixed = Draft.model_validate({**base, "visuals": [
+        {"at_seconds": "soon", "kind": "nope", "text": "x"},
+        "nope",
+        {"at_seconds": 4.5, "kind": "callout", "text": "Paris", "place": "Paris"},
+    ]})
+    assert [b.text for b in mixed.visuals] == ["Paris"]
+    assert mixed.company_name == "White Circle"
+
+
 def test_the_prompt_asks_for_a_puzzle_a_rehook_and_a_loop():
     assert "How or Why" in STYLE
     assert "75%" in STYLE

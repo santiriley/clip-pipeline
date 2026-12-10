@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 import anthropic
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from .fetch import article_text, corroborate, load_inbox, mark
 from .geocode import Geocoder
@@ -173,6 +173,20 @@ class Draft(BaseModel):
                                  "company's current city.")
     scenes: list[SceneOut]
     visuals: list[VisualBeatOut] = Field(default_factory=list, description="A visual event every 2 to 4 seconds for the whole video: country fills, dashed callouts, counting numbers, price-tag props. Only places and numbers the source states. No end card.")
+
+    @field_validator("visuals", mode="before")
+    @classmethod
+    def _drop_bad_beats(cls, value):
+        """A missing or broken beat list must not sink the episode. Bad items are dropped."""
+        if not isinstance(value, list):
+            return []
+        good = []
+        for item in value:
+            try:
+                good.append(item if isinstance(item, VisualBeatOut) else VisualBeatOut.model_validate(item))
+            except Exception:
+                continue
+        return good
     facts_to_check: list[str] = Field(description="Anything a careful editor should verify before posting")
     company_x_handle: str = Field(default="", description="The company's own X (Twitter) handle, e.g. '@pangramlabs', "
                                   "ONLY if it appears verbatim in the source text (as @handle or an x.com/twitter.com "
@@ -381,14 +395,18 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
     floor = story.script_spec(cfg)["story_shape" if variant == "story-shape" else "control"]["min_words"]
     system = story.with_variant(STYLE, cfg, variant) + (("\n" + rules) if rules else "")
     for attempt in range(2):
-        msg = _client().messages.parse(
-            model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
-            max_tokens=16000,
-            output_config={"effort": "high"},
-            system=system,
-            messages=messages,
-            output_format=Draft,
-        )
+        try:
+            msg = _client().messages.parse(
+                model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
+                max_tokens=16000,
+                output_config={"effort": "high"},
+                system=system,
+                messages=messages,
+                output_format=Draft,
+            )
+        except Exception as e:
+            skipped(f"{item['title'][:60]}: writer reply could not be read ({type(e).__name__})", log)
+            return None
         if msg.stop_reason == "refusal" or not msg.parsed_output:
             skipped(f"{item['title'][:60]}: writer declined", log)
             return None
@@ -589,7 +607,11 @@ def draft_day(cfg, log=print) -> list[dict]:
             if len(out) >= target:
                 break
             log(f"  writing: {item['title'][:80]}")
-            ep = write_one(cfg, item, log, variant=story.script_variant(cfg, n0 + len(out)))
+            try:
+                ep = write_one(cfg, item, log, variant=story.script_variant(cfg, n0 + len(out)))
+            except Exception as e:
+                skipped(f"{item['title'][:60]}: writer failed ({type(e).__name__})", log)
+                ep = None
             if ep and ep["company"]["name"].strip().lower() in covered(cfg):
                 skipped(f"{ep['company']['name']} was already covered", log)
                 draft_paths(cfg, ep["id"])[0].unlink(missing_ok=True)
