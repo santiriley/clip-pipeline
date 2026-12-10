@@ -18,7 +18,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 // The first frames are the grid cover on Instagram/TikTok: show the hook once the headline card is in (frozen,
 // silent), so the profile grid shows the headline instead of a bare map. 2 frames = 1/15 s, invisible in playback.
-const COVER_FRAMES = 2;
+const COVER_FRAMES = 0;
 const COVER_AT = Math.round(1.8 * FPS);
 
 export const CapitalMap: React.FC<Episode> = (ep) => {
@@ -166,7 +166,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
             ) : (
               O && <O ep={ep} words={sceneWords(scene)} />
             )}
-            {scene.audio && !silent && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames)} />}
+            {scene.audio && !silent && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames, index > 0)} />}
             {!silent && <Captions words={sceneWords(scene)} keywords={keywords} />}
           </Sequence>
         );

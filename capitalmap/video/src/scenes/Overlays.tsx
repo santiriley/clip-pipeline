@@ -93,23 +93,20 @@ const SeriesTag: React.FC<{ text: string; cardAt: number }> = ({ text, cardAt })
   );
 };
 
-/** The hook in 3-5 words: huge mid-frame from the first frame (and on the grid cover), then the top banner. */
+/** The hook line holds the lower middle, then leaves before the headline card arrives so the two never share the frame. */
 const HookBanner: React.FC<{ text: string; cardAt: number; stake?: string }> = ({ text, cardAt, stake }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const clampX = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   const out = interpolate(f, [durationInFrames - 8, durationInFrames], [1, 0], clampX);
-  // Fully drawn on frame 0 (no fade-in: the first frame is what the feed judges), with a small settle.
   const settle = spring({ frame: f, fps, config: { damping: 14, stiffness: 260 } });
-  const move = interpolate(f, [cardAt - 6, cardAt + 8], [0, 1], { ...clampX, easing: Easing.inOut(Easing.cubic) });
-  // Width-fit: ~0.6em per uppercase character, 940px wide, at most two lines.
+  // Gone two frames before the card's delay, so the banner and the card do not overlap.
+  const leave = interpolate(f, [Math.max(0, cardAt - 12), Math.max(1, cardAt - 2)], [1, 0], clampX);
   const fits = (px: number, lines: number) => text.length * 0.6 * px <= 940 * lines * 0.92;
-  const big = fits(132, 1) ? 132 : fits(118, 2) ? 118 : fits(96, 2) ? 96 : 80;
-  const small = fits(88, 1) ? 88 : fits(72, 2) ? 72 : 58;
-  const size = interpolate(move, [0, 1], [big, small]);
-  const top = interpolate(move, [0, 1], [1130, 46]);
+  const size = fits(132, 1) ? 132 : fits(118, 2) ? 118 : fits(96, 2) ? 96 : 80;
+  if (leave <= 0) return null;
   return (
-    <div style={{ position: "absolute", left: 50, right: 50, top, display: "flex", flexDirection: "column", alignItems: "center", opacity: out,
+    <div style={{ position: "absolute", left: 50, right: 50, top: 860, display: "flex", flexDirection: "column", alignItems: "center", opacity: out * leave,
       transform: `scale(${1.06 - 0.06 * settle})`, transformOrigin: "50% 0%" }}>
       <div
         style={{
@@ -121,7 +118,7 @@ const HookBanner: React.FC<{ text: string; cardAt: number; stake?: string }> = (
           lineHeight: 1.0,
           letterSpacing: -2,
           textAlign: "center",
-          padding: `${interpolate(move, [0, 1], [16, 10])}px ${interpolate(move, [0, 1], [34, 28])}px ${interpolate(move, [0, 1], [22, 14])}px`,
+          padding: "16px 34px 22px",
           borderRadius: 16,
           boxShadow: "0 14px 50px rgba(0,0,0,0.6)",
           maxWidth: 980,
@@ -129,7 +126,7 @@ const HookBanner: React.FC<{ text: string; cardAt: number; stake?: string }> = (
       >
         {text}
       </div>
-      {stake && move < 1 && <Stake text={stake} opacity={1 - move} />}
+      {stake ? <Stake text={stake} opacity={1} /> : null}
     </div>
   );
 };

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { displayDate } from "./src/dates.ts";
 import { spokenUnits, timeLit, wordPaint } from "./src/highlight.ts";
 
 const near = (a: number, b: number) => assert.ok(Math.abs(a - b) < 0.02, `${a} vs ${b}`);
@@ -34,3 +35,7 @@ assert.equal(done[2].bridge, false);
 
 // The old Math.round path is gone: halfway across the sentence is half the words, not a whole step.
 near(timeLit(10, 0.5, 0.05, 0.9), 10 * ((0.5 - 0.05) / 0.85));
+
+assert.equal(displayDate("Dec 10, 2026"), "DEC 10, 2026");
+assert.equal(displayDate("10 DEC 2026"), "DEC 10, 2026");
+assert.equal(displayDate("2026-12-10T12:00:00Z"), "DEC 10, 2026");

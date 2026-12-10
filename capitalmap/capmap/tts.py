@@ -69,6 +69,8 @@ def written_words(words: list[dict], text: str) -> list[dict]:
 BREATH_GAP = 0.12  # only real pauses. Shorter gaps are consonants; ducking them chops the line.
 BREATH_GAIN = 0.35  # quieter than speech. 0.04 muted the pause into a hole, so the next word gasped.
 LEAD_KEEP = 0.02  # seconds of audio kept before the first word. 0.08 left the inhale in.
+PAUSE_CAP = 0.38  # a pause in the middle of a line is kept this long, not the full breath
+PAUSE_FADE = 0.04  # fade at each side of a cut so the join is not a click
 
 
 def lead_in(words: list[dict]) -> float:
@@ -108,6 +110,82 @@ def breath_volume_expr(spans: list[tuple[float, float]], gain: float = BREATH_GA
             parts.append(f"{down}*{up}")
     inner = parts[0] if len(parts) == 1 else "max(" + "\\,".join(parts) + ")"
     return f"1-{depth:.3f}*({inner})"
+
+
+def excess_cuts(words: list[dict], cap: float = PAUSE_CAP) -> list[tuple[float, float]]:
+    """Middle of a line only: the slice of a long gap that is past the cap, in original seconds."""
+    cuts = []
+    for a, b in zip(words, words[1:]):
+        gap = b["start"] - a["end"]
+        if gap <= cap + 0.04:
+            continue
+        left = a["end"] + cap / 2
+        right = b["start"] - cap / 2
+        if right - left >= 0.05:
+            cuts.append((round(left, 3), round(right, 3)))
+    return cuts
+
+
+def shift_words_for_cuts(words: list[dict], cuts: list[tuple[float, float]]) -> list[dict]:
+    """Move each word back by the silence removed before it, so captions stay on the voice."""
+    def shift(t: float) -> float:
+        removed = 0.0
+        for a, b in cuts:
+            if t >= b:
+                removed += b - a
+            elif t > a:
+                return round(a - removed, 3)
+        return round(t - removed, 3)
+
+    return [{**w, "start": shift(w["start"]), "end": shift(w["end"])} for w in words]
+
+
+def tighten_pauses(path: Path, words: list[dict], cap: float = PAUSE_CAP) -> tuple[list[dict], int]:
+    """Cut mid-line pauses down to about 0.38s, with a short fade on each side of the splice.
+
+    Returns the words on the new timeline. The file is unchanged when there is nothing to cut
+    or ffmpeg is missing.
+    """
+    cuts = excess_cuts(words, cap)
+    if not cuts:
+        return words, 0
+    try:
+        import imageio_ffmpeg
+        ff = imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:  # noqa: BLE001
+        ff = shutil.which("ffmpeg")
+    if not ff:
+        return words, 0
+    file_len = duration(path) or (words[-1]["end"] + 0.5)
+    bounds = []
+    cursor = 0.0
+    for a, b in cuts:
+        bounds.append((cursor, a))
+        cursor = b
+    bounds.append((cursor, max(file_len, cursor + 0.05)))
+    parts, labels = [], []
+    for i, (a, b) in enumerate(bounds):
+        dur = max(0.05, b - a)
+        chain = f"atrim=start={a:.3f}:end={b:.3f},asetpts=PTS-STARTPTS"
+        if i > 0:
+            chain += f",afade=t=in:st=0:d={PAUSE_FADE:.3f}"
+        if i < len(bounds) - 1:
+            chain += f",afade=t=out:st={max(0.0, dur - PAUSE_FADE):.3f}:d={PAUSE_FADE:.3f}"
+        parts.append(f"[0:a]{chain}[s{i}]")
+        labels.append(f"[s{i}]")
+    fc = ";".join(parts) + ";" + "".join(labels) + f"concat=n={len(labels)}:v=0:a=1[out]"
+    tmp = path.with_suffix(".tight" + path.suffix)
+    codec = ["-c:a", "libmp3lame", "-b:a", "192k"] if path.suffix == ".mp3" else ["-c:a", "pcm_s16le"]
+    try:
+        subprocess.run(
+            [ff, "-loglevel", "error", "-y", "-i", str(path), "-filter_complex", fc, "-map", "[out]", *codec, str(tmp)],
+            check=True, timeout=120, capture_output=True,
+        )
+        tmp.replace(path)
+    except Exception:  # noqa: BLE001
+        tmp.unlink(missing_ok=True)
+        return words, 0
+    return shift_words_for_cuts(words, cuts), len(cuts)
 
 
 def quiet_breaths(path: Path, words: list[dict], gain: float = BREATH_GAIN) -> int:
@@ -275,6 +353,8 @@ def narrate(cfg, ep: dict, log=print, client=None) -> dict:
         if narrations[i] != s["narration"]:
             words = written_words(words, s["narration"])
         breaths = quiet_breaths(f, words) if v.get("quiet_breaths", True) else 0
+        if words:
+            words, _ = tighten_pauses(f, words)
         s["audio"] = f"episodes/{ep['id']}/{i}.mp3"
         file_len = duration(f)
         if words:
@@ -294,6 +374,8 @@ def narrate(cfg, ep: dict, log=print, client=None) -> dict:
 
 def _stamp(s: dict, f: Path, words: list[dict], quiet: bool, log) -> None:
     breaths = quiet_breaths(f, words) if quiet else 0
+    if words:
+        words, _ = tighten_pauses(f, words)
     file_len = duration(f)
     if words:
         lead = lead_in(words)

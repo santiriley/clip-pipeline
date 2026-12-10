@@ -1,5 +1,5 @@
 """Where the roundup inhales sit, and that we duck and trim them. No ElevenLabs, no ffmpeg."""
-from capmap.tts import BREATH_GAIN, LEAD_KEEP, breath_spans, breath_volume_expr, lead_in
+from capmap.tts import BREATH_GAIN, LEAD_KEEP, PAUSE_CAP, breath_spans, breath_volume_expr, excess_cuts, lead_in, shift_words_for_cuts
 
 
 def words(*pairs):
@@ -30,6 +30,24 @@ def test_ordinary_gap_under_the_threshold_is_left_alone():
     # 100ms is still under the 120ms bar. Ducking it is what made the cuts gasp.
     assert breath_spans(words((0.20, 0.40), (0.50, 0.70)))[0][0] == 0.0
     assert len(breath_spans(words((0.20, 0.40), (0.50, 0.70)))) == 2
+
+
+def test_a_long_midline_pause_is_capped_and_the_words_shift_with_it():
+    words = [
+        {"text": "circle.", "start": 2.18, "end": 2.58},
+        {"text": "Now", "start": 3.08, "end": 3.30},
+        {"text": "it's", "start": 3.30, "end": 3.52},
+    ]
+    cuts = excess_cuts(words)
+    assert len(cuts) == 1
+    removed = cuts[0][1] - cuts[0][0]
+    assert abs((3.08 - 2.58) - PAUSE_CAP - removed) < 0.02
+    shifted = shift_words_for_cuts(words, cuts)
+    assert abs((shifted[1]["start"] - shifted[0]["end"]) - PAUSE_CAP) < 0.02
+    # The word after the pause moves by the same amount as the pause itself.
+    assert abs((words[2]["start"] - shifted[2]["start"]) - removed) < 0.001
+    # A short gap is not a cut.
+    assert excess_cuts([{"text": "a", "start": 0, "end": 0.2}, {"text": "b", "start": 0.4, "end": 0.6}]) == []
 
 
 def test_duck_fades_instead_of_muting_the_pause():
