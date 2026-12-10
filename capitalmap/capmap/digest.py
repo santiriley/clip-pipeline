@@ -39,6 +39,14 @@ def _roundup(cfg, day: str) -> dict | None:
     return None
 
 
+def _pace(cfg) -> str:
+    n = cfg["posting"].get("deals_per_day")
+    if not n:
+        return ""
+    return (f" Up to {n} deal videos go out per day, at least {cfg['posting'].get('min_gap_minutes', 0)} minutes apart; "
+            "extra approvals roll to the next day.")
+
+
 def build(cfg, day: str | None = None) -> tuple[str, dict]:
     """Markdown for every still-unreviewed draft from `day` (default today), numbered from 1; the day's
     "Last 24 hours" reel, if there is one, takes the last number."""
@@ -58,7 +66,7 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
     every = " ".join(mapping)
     slides = " Each approved deal also gets a 4-slide carousel (Instagram, Facebook, X)." if cfg["posting"].get("carousels") else ""
     out = [f"Capital Map drafts for **{day}**. Reply `approve {every}` to render and schedule all of them, list only the "
-           f"numbers you want, or `skip`.{slides}", ""]
+           f"numbers you want, or `skip`.{slides}{_pace(cfg)}", ""]
     for n, d in enumerate(drafts, 1):
         ep, rv = d["episode"], d["review"]
         words = sum(len(s["narration"].split()) for s in ep["scenes"])

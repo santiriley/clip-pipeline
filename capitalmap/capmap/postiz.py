@@ -47,23 +47,34 @@ def rotate(seq: list, k: int) -> list:
 
 
 def next_slot(slots: list[str], tz: str, taken: set[str], rotation: int | None = None,
-              now: datetime | None = None) -> datetime:
+              now: datetime | None = None, per_day: int | None = None, day_counts: dict | None = None,
+              min_gap_minutes: int = 0) -> datetime:
     """First configured HH:MM slot in the future that isn't already used.
 
     rotation=None keeps the old order (earliest free slot of the day). With a number (the posting-time test), each
     day's slots are tried starting from position `rotation`, so consecutive videos land on different times of day
-    while still going out the same day when one of the rotated times is still ahead."""
+    while still going out the same day when one of the rotated times is still ahead.
+
+    per_day caps videos of this kind per local day (day_counts: {date: already scheduled}); min_gap_minutes keeps
+    every post at least that far from any taken one (deals, the YC explainer and the reel never stack up)."""
     zone = ZoneInfo(tz)
     now = now.astimezone(zone) if now else datetime.now(zone)
     order = sorted(slots) if rotation is None else rotate(sorted(slots), rotation)
     taken_at = _instants(taken)
+    gap = timedelta(minutes=min_gap_minutes or 0)
+    counts = dict(day_counts or {})
     for day in range(0, 60):
         d = (now + timedelta(days=day)).date()
+        if per_day is not None and counts.get(d, 0) >= per_day:
+            continue
         for s in order:
             h, m = map(int, s.split(":"))
             t = datetime(d.year, d.month, d.day, h, m, tzinfo=zone)
-            if t > now + timedelta(minutes=10) and t.isoformat() not in taken and t not in taken_at:
-                return t
+            if t <= now + timedelta(minutes=10) or t.isoformat() in taken or t in taken_at:
+                continue
+            if gap and any(abs(t - x) < gap for x in taken_at):
+                continue
+            return t
     raise RuntimeError("No free slot in the next 60 days")
 
 

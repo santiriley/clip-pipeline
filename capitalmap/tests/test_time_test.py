@@ -142,3 +142,29 @@ def test_schedule_one_request_per_time_and_logs_slot(tmp_path, monkeypatch):
     assert row["kind"] == "deal" and row["slot_local"].endswith(CR)
     assert set(__import__("json").loads(row["platform_times"])) == {"tiktok", "instagram", "youtube"}
     assert len(row["postiz_post_ids"].split(",")) == 3
+
+
+def test_per_day_cap_rolls_to_tomorrow():
+    slots = ["07:30", "11:30", "16:00"]
+    t = next_slot(slots, CR, set(), now=at(10, 7), per_day=2, day_counts={at(10, 0).date(): 2})
+    assert t == at(11, 7, 30)
+
+
+def test_min_gap_skips_slots_next_to_other_videos():
+    slots = ["09:00", "11:30", "16:00"]
+    taken = {at(10, 9, 30).isoformat()}  # the YC explainer
+    assert next_slot(slots, CR, taken, now=at(10, 7), min_gap_minutes=90) == at(10, 11, 30)
+    assert next_slot(slots, CR, taken, now=at(10, 7), min_gap_minutes=180) == at(10, 16)
+    assert next_slot(slots, CR, taken, now=at(10, 7)) == at(10, 9)
+
+
+def test_schedule_respects_deals_per_day(tmp_path, monkeypatch):
+    import capmap.postiz as pz
+    monkeypatch.setattr(pz, "Postiz", FakePostiz)
+    platforms = {"tiktok": {"integration_id": "t", "settings": {"__type": "tiktok"}}}
+    cfg = cfg_for(tmp_path, api_url="u", api_key="k", platforms=platforms, deals_per_day=2, min_gap_minutes=60,
+                  timezone=CR, slots=["07:30", "11:30", "16:00", "20:00"])
+    for i in range(3):
+        cli._schedule(cfg, f"2099-01-01-co{i}", [tmp_path / "v.mp4"], "cap", "t", cfg["posting"]["slots"], "x")
+    days = [datetime.fromisoformat(r["scheduled_for"]).date() for r in cli._rows(cfg)]
+    assert days[0] == days[1] and days[2] > days[1]

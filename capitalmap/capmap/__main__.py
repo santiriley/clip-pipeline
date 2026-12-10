@@ -121,6 +121,21 @@ def _rotation(cfg, kind: str) -> int:
     return sum(1 for r in _live(cfg) if (r.get("kind") or kind_of(r.get("episode", ""))) == kind)
 
 
+def _per_day(cfg, kind: str, tz: str) -> dict:
+    """{local date: videos of this kind already scheduled that day}."""
+    from zoneinfo import ZoneInfo
+    out: dict = {}
+    for r in _live(cfg):
+        if (r.get("kind") or kind_of(r.get("episode", ""))) != kind:
+            continue
+        try:
+            d = datetime.fromisoformat(r["scheduled_for"]).astimezone(ZoneInfo(tz)).date()
+        except ValueError:
+            continue
+        out[d] = out.get(d, 0) + 1
+    return out
+
+
 def time_plan(cfg, kind: str, slots: list[str]) -> tuple[list[str], str, int | None, dict]:
     """(slots, timezone, rotation, per-platform lists) for the next video of `kind`. With posting.time_test.enabled,
     the test's candidate times for the kind replace the fixed slots and rotate one step per video."""
@@ -228,7 +243,9 @@ def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slot
     api = Postiz(posting["api_url"], posting["api_key"])
     kind = kind_of(ep_id)
     slots, tz, rotation, lists = time_plan(cfg, kind, slots)
-    when = next_slot(slots, tz, _taken(cfg), rotation)
+    per_day = posting.get("deals_per_day") if kind == "deal" else None
+    when = next_slot(slots, tz, _taken(cfg), rotation, per_day=per_day, day_counts=_per_day(cfg, kind, tz),
+                     min_gap_minutes=posting.get("min_gap_minutes", 0))
     names = [n for n, p in posting.get("platforms", {}).items() if p.get("integration_id")
              and (not only or p.get("settings", {}).get("__type", n) in only)]
     times = platform_times(when, names, lists, tz, rotation or 0, _taken_by_platform(cfg)) if lists else {n: when for n in names}

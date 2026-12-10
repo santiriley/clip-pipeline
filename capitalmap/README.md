@@ -18,7 +18,7 @@ feeds + news search  >  Claude picks and writes the best deal + the daily reel  
 | ~5:47 AM | `capmap-daily` opens an issue titled **Capital Map drafts YYYY-MM-DD** with 2 numbered drafts (script, sources, review notes). |
 | When you're up | Comment `approve 1 2` (the deal and the daily reel), any subset, or `skip`. Only the repo owner's comment counts. |
 | ~10 min later | `capmap-approve` renders the videos, schedules them in Postiz, comments on the issue with a ▶️ preview link per video, and closes the issue. |
-| 7:30 AM / 11:30 AM | Postiz publishes (08:30 and 12:30 ET). Approvals after a slot has passed roll to the next free slot. |
+| Rotating (CR) | Postiz publishes. While `posting.time_test` is on, each video takes the next candidate time for its kind (deals 7:30 AM-8:30 PM CR), up to `deals_per_day` deals a day, 90+ minutes apart; with it off, the fixed slots (08:30, 12:30, 17:00 ET). Approvals after a slot has passed roll to the next free slot. |
 
 **Watching before it posts:** tap the ▶️ links in the bot's comment on the issue. They're the exact files Postiz will
 post. To stop one, open Postiz (app or postiz.com, capitalmap.hq account) and delete that post before its slot.
