@@ -101,7 +101,7 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
 
 def parse(comment: str) -> list[str] | None:
     """'approve 1 3' / 'approve 1,3' -> ['1', '3']; 'skip' -> []; anything else -> None."""
-    c = comment.strip().lower()
+    c = comment.strip().splitlines()[0].strip().lower() if comment.strip() else ""  # first line only: apps can append footers
     if re.match(r"^(skip|none|no)\b", c):
         return []
     m = re.match(r"^(?:approve|remake)\s+([\d,\s]+)$", c)
