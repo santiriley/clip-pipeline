@@ -1,0 +1,35 @@
+# Social handles Capital Map may tag in captions. Only handles checked against a real source go here: never guess one.
+# Each entry: name (as it appears in our episodes), aliases, one handle per platform, and where it was checked.
+# A missing platform means "unknown": that platform's caption simply leaves the name untagged.
+#
+# X handles below were looked up with the X API on Dec 10, 2026 (official name + bio match; verified_type noted).
+# Instagram / TikTok / YouTube / Facebook handles are left empty until someone checks them on the platform.
+# Companies are mostly tagged from their own website's social links (capmap/tags.py), so they rarely need a row.
+entities:
+  - {name: Andreessen Horowitz, aliases: [a16z, "Andreessen Horowitz (a16z)", a16z crypto], x: "@a16z", source: "x.com/a16z (business)", checked: 2026-12-10}
+  - {name: Sequoia Capital, aliases: [Sequoia], x: "@sequoia", source: "x.com/sequoia (business)", checked: 2026-12-10}
+  - {name: Y Combinator, aliases: [YC], x: "@ycombinator", source: "x.com/ycombinator (business)", checked: 2026-12-10}
+  - {name: Founders Fund, x: "@foundersfund", source: "x.com/foundersfund (business)", checked: 2026-12-10}
+  - {name: General Catalyst, x: "@generalcatalyst", source: "x.com/generalcatalyst (blue)", checked: 2026-12-10}
+  - {name: Lightspeed, aliases: [Lightspeed Venture Partners], x: "@lightspeedvp", source: "x.com/lightspeedvp (business)", checked: 2026-12-10}
+  - {name: Khosla Ventures, x: "@khoslaventures", source: "x.com/khoslaventures (blue)", checked: 2026-12-10}
+  - {name: Index Ventures, x: "@IndexVentures", source: "x.com/IndexVentures (business)", checked: 2026-12-10}
+  - {name: Accel, x: "@Accel", source: "x.com/Accel (business)", checked: 2026-12-10}
+  - {name: Kleiner Perkins, x: "@kleinerperkins", source: "x.com/kleinerperkins (business)", checked: 2026-12-10}
+  - {name: Greylock, aliases: [Greylock Partners], x: "@GreylockVC", source: "x.com/GreylockVC (blue)", checked: 2026-12-10}
+  - {name: Elad Gil, x: "@eladgil", source: "x.com/eladgil (blue)", checked: 2026-12-10}
+  - {name: Menlo Ventures, x: "@MenloVentures", source: "x.com/MenloVentures (business)", checked: 2026-12-10}
+  - {name: Benchmark, aliases: [Benchmark Capital], x: "@benchmark", source: "x.com/benchmark (business)", checked: 2026-12-10}
+  - {name: Bessemer Venture Partners, aliases: [Bessemer], x: "@BessemerVP", source: "x.com/BessemerVP (business)", checked: 2026-12-10}
+  - {name: Insight Partners, x: "@insightpartners", source: "x.com/insightpartners (business)", checked: 2026-12-10}
+  - {name: First Round Capital, aliases: [First Round], x: "@firstround", source: "x.com/firstround (business)", checked: 2026-12-10}
+  - {name: IVP, aliases: [Institutional Venture Partners], x: "@IVP", source: "x.com/IVP (blue)", checked: 2026-12-10}
+  - {name: Peak XV Partners, aliases: [Peak XV], x: "@peakxvpartners", source: "x.com/peakxvpartners (business)", checked: 2026-12-10}
+  - {name: Ribbit Capital, x: "@RibbitCapital", source: "x.com/RibbitCapital (blue)", checked: 2026-12-10}
+  - {name: GV, aliases: [Google Ventures], x: "@GVteam", source: "x.com/GVteam (business)", checked: 2026-12-10}
+  - {name: Balderton Capital, aliases: [Balderton], x: "@balderton", source: "x.com/balderton (name + bio match, not verified)", checked: 2026-12-10}
+  - {name: Creandum, x: "@creandum", source: "x.com/creandum (blue)", checked: 2026-12-10}
+  - {name: Point Nine, aliases: [Point Nine Capital], x: "@PointNineCap", source: "x.com/PointNineCap (blue)", checked: 2026-12-10}
+  - {name: NVIDIA, x: "@nvidia", source: "x.com/nvidia (business)", checked: 2026-12-10}
+  - {name: OpenAI, x: "@OpenAI", source: "x.com/OpenAI (business)", checked: 2026-12-10}
+  - {name: Anthropic, x: "@AnthropicAI", source: "x.com/AnthropicAI (business)", checked: 2026-12-10}

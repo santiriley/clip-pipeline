@@ -3,7 +3,8 @@ work_dir: ./data
 
 writer:
   model: claude-opus-5-5
-  target_drafts: 1            # single-deal drafts in the morning issue (the 24h reel is the main post); one per slot
+  target_drafts: 3            # single-deal drafts in the morning issue, so there are 2-3 to pick from (was 1 until the Dec 2026
+                              # growth push; each extra draft is one more Claude writer call, only approved ones cost narration)
   lookback_hours: 30          # first window; widens to the values below if fewer than target_drafts pass
   widen_lookback_hours: [30, 54, 78]
   regions: [US, EU]
@@ -32,7 +33,9 @@ render:
 posting:
   mode: draft                  # draft = lands in Postiz for you to release. Keep it that way.
   timezone: America/New_York
-  slots: ["08:30", "12:30"]   # ET: US morning / EU afternoon, and US lunch / EU evening
+  slots: ["08:30", "12:30", "17:00"]   # ET: fixed deal slots when time_test is off (US morning, lunch, after work)
+  deals_per_day: 2            # most deal videos per day; approving more rolls the extras to the next day
+  min_gap_minutes: 90         # no two videos (deal, YC explainer, reel) within this many minutes of each other
   roundup_slots: ["17:30"]    # ET: the daily reel (24 hours; Sun = last 7 days, Wed = themed special), same time every day
   carousels: false            # 4-slide carousels: off since Dec 10, 2026 (2-4 views each). true turns them back on.
   carousel_slots: ["10:30", "15:30"]
@@ -41,6 +44,40 @@ posting:
   # Customer deal mode (briefs/): only used with `customer render --post`. Customer videos are never posted by default.
   customer_disclosure: "Paid partnership with {company}."
   customer_slots: []          # empty = the deal video slots above
+  # Tag the featured startup and its lead investors so they see (and reshare) the video. Handles come only from
+  # handles.yaml (checked by hand), the company's own website links, or the source article (verbatim); unknown names
+  # stay untagged. Facebook is left out: Page posts made through the API don't turn @names into mentions.
+  tags:
+    enabled: true
+    platforms: [x, instagram, tiktok, youtube]
+    from_company_site: true
+    max: 4
+  # Comment-bait line under every caption (Dec 2026: 0 comments on 40+ posts). Rotates one variant per video; the
+  # ledger's cta column says which one ran, so the stats can compare them. offer: the paid-video line, shown only once
+  # offer_link is set (landing page / Stripe), e.g. "Want one of these for your round? Founders order here: {LINK}".
+  # first_comment_platforms: post the draft's first_comment as the account's own first comment on these platforms
+  # (Postiz supports it on X, Facebook, Instagram; try one draft before turning it on). [] = owner posts it by hand.
+  cta:
+    enabled: true
+    variants: []               # [] = the built-in rotation in capmap/captions.py
+    offer: ""
+    offer_link: ""
+    first_comment_platforms: []
+  # Posting-time test (Dec 2026 growth push). While enabled, each kind of video walks through its candidate times
+  # (Costa Rica time), one step per video, instead of the fixed slots above, so every hour gets tried. The ledger
+  # logs each post's slot (columns kind, slot_local, platform_times) and the stats issue compares views by hour.
+  # Same-day first: a candidate that is already past today is skipped for the next one in the rotation.
+  # Baseline (Dec 5-9): 7:30 AM deals averaged ~1.1k views, 11:30 AM ~400, the 4:30 PM reel ~480 (n=6, confounded by hooks).
+  time_test:
+    enabled: true
+    timezone: America/Costa_Rica
+    deal: ["07:30", "09:00", "11:30", "13:30", "16:00", "18:30", "20:30"]
+    yc: ["09:30", "12:30", "15:00", "19:00"]
+    roundup: ["16:30", "18:00", "19:30", "21:00"]
+    # Optional: a platform with its own list gets its own rotated time on the same day. Each distinct time is one
+    # more Postiz create call (30 calls an hour, shared with uploads and stats), so keep this to one or two platforms.
+    platforms: {}
+    #   youtube: ["10:00", "14:00", "19:00"]
   hashtags: ["#venturecapital", "#startups", "#funding", "#tech"]
   platforms:
     tiktok:

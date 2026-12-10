@@ -45,25 +45,109 @@ def _set_status(cfg, ep_id: str, status: str) -> dict:
     return d
 
 
+LEDGER_FIELDS = ["logged_at", "episode", "video", "scheduled_for", "postiz_post_ids", "status",
+                 "kind", "slot_local", "platform_times", "cta"]
+
+
+def kind_of(ep_id: str) -> str:
+    """deal / yc / roundup / carousel, from the episode id (2026-12-10-yc-icarus, 2026-12-10-roundup, ...)."""
+    if ep_id.endswith("-carousel"):
+        return "carousel"
+    if re.search(r"(^|-)roundup$", ep_id) or "-roundup-" in ep_id:
+        return "roundup"
+    if re.match(r"\d{4}-\d{2}-\d{2}-yc-", ep_id):
+        return "yc"
+    return "deal"
+
+
+def _rows(cfg) -> list[dict]:
+    p = cfg["work_dir"] / "ledger.csv"
+    if not p.exists():
+        return []
+    with p.open() as f:
+        return list(csv.DictReader(f))
+
+
 def _ledger(cfg, row: dict) -> None:
     p = cfg["work_dir"] / "ledger.csv"
-    fields = ["logged_at", "episode", "video", "scheduled_for", "postiz_post_ids", "status"]
+    header = LEDGER_FIELDS
+    if p.exists():
+        with p.open() as f:
+            header = next(csv.reader(f), [])
+    if header != LEDGER_FIELDS:
+        rows = _rows(cfg)
+        # Older ledgers have fewer columns: rewrite once with the full header (old rows keep blanks).
+        with p.open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=LEDGER_FIELDS, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows)
     new = not p.exists()
     with p.open("a", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=fields)
+        w = csv.DictWriter(f, fieldnames=LEDGER_FIELDS, extrasaction="ignore")
         if new:
             w.writeheader()
-        w.writerow({"logged_at": datetime.now().isoformat(timespec="seconds"), **row})
+        w.writerow({"logged_at": datetime.now().isoformat(timespec="seconds"), "kind": kind_of(row.get("episode", "")), **row})
+
+
+def _live(cfg) -> list[dict]:
+    """Ledger rows whose posts are still scheduled or out (not deleted by a remake)."""
+    rows = _rows(cfg)
+    gone = {r["postiz_post_ids"] for r in rows if r.get("status") == "deleted"}
+    return [r for r in rows if r.get("scheduled_for") and r.get("postiz_post_ids") not in gone]
 
 
 def _taken(cfg) -> set[str]:
-    p = cfg["work_dir"] / "ledger.csv"
-    if not p.exists():
-        return set()
-    with p.open() as f:
-        rows = list(csv.DictReader(f))
-    gone = {r["postiz_post_ids"] for r in rows if r.get("status") == "deleted"}
-    return {r["scheduled_for"] for r in rows if r.get("scheduled_for") and r.get("postiz_post_ids") not in gone}
+    out = set()
+    for r in _live(cfg):
+        out.add(r["scheduled_for"])
+        out |= set(_platform_times(r).values())
+    return out
+
+
+def _platform_times(r: dict) -> dict[str, str]:
+    try:
+        return json.loads(r.get("platform_times") or "{}")
+    except ValueError:
+        return {}
+
+
+def _taken_by_platform(cfg) -> dict[str, set[str]]:
+    out: dict[str, set[str]] = {}
+    for r in _live(cfg):
+        for name, t in _platform_times(r).items():
+            out.setdefault(name, set()).add(t)
+    return out
+
+
+def _rotation(cfg, kind: str) -> int:
+    """How many videos of this kind have been scheduled: the posting-time test's position for the next one."""
+    return sum(1 for r in _live(cfg) if (r.get("kind") or kind_of(r.get("episode", ""))) == kind)
+
+
+def _per_day(cfg, kind: str, tz: str) -> dict:
+    """{local date: videos of this kind already scheduled that day}."""
+    from zoneinfo import ZoneInfo
+    out: dict = {}
+    for r in _live(cfg):
+        if (r.get("kind") or kind_of(r.get("episode", ""))) != kind:
+            continue
+        try:
+            d = datetime.fromisoformat(r["scheduled_for"]).astimezone(ZoneInfo(tz)).date()
+        except ValueError:
+            continue
+        out[d] = out.get(d, 0) + 1
+    return out
+
+
+def time_plan(cfg, kind: str, slots: list[str]) -> tuple[list[str], str, int | None, dict]:
+    """(slots, timezone, rotation, per-platform lists) for the next video of `kind`. With posting.time_test.enabled,
+    the test's candidate times for the kind replace the fixed slots and rotate one step per video."""
+    posting = cfg["posting"]
+    tt = posting.get("time_test") or {}
+    if not tt.get("enabled") or not tt.get(kind):
+        return slots, posting.get("timezone", "UTC"), None, {}
+    lists = {name: v for name, v in (tt.get("platforms") or {}).items() if isinstance(v, list) and v}
+    return tt[kind], tt.get("timezone", posting.get("timezone", "UTC")), _rotation(cfg, kind), lists
 
 
 def unschedule(cfg, ep_id: str) -> int:
@@ -128,7 +212,7 @@ def save_for_phone(cfg, ep: dict, video: Path) -> None:
     log(f"  ready to post by hand: {out / video.name} + {ep['id']}.txt")
 
 
-def cmd_post(cfg, ep: dict, video: Path) -> None:
+def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "") -> None:
     if not cfg["posting"].get("api_key"):
         return save_for_phone(cfg, ep, video)
     posting = cfg["posting"]
@@ -149,21 +233,52 @@ def cmd_post(cfg, ep: dict, video: Path) -> None:
         caption = build_caption(f"{ep['headline']}. Source: {ep['source']['name']}.{q}", posting)
         if ep.get("format") != "yc":
             slots, label = posting.get("slots", ["19:30"]), ep["company"]["name"]
-    _schedule(cfg, ep["id"], [video], caption, title, slots, label)
+    from . import captions as cta
+    caption, variant = cta.apply(posting, caption, len(_live(cfg)))
+    c = cta.settings(posting)
+    comments = {n: first_comment for n in c["first_comment_platforms"]} if first_comment and c["enabled"] else None
+    from .tags import captions_by_platform
+    try:  # tagging is a bonus; never let a website fetch stop the post
+        per_platform = captions_by_platform(cfg, ep, caption, log)
+    except Exception as e:
+        log(f"  tags skipped: {e}")
+        per_platform = {}
+    _schedule(cfg, ep["id"], [video], caption, title, slots, label, extra={"cta": variant}, comments=comments,
+              captions=per_platform or None)
 
 
 def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slots: list[str], label: str,
-              only: set[str] | None = None) -> None:
-    from .postiz import Postiz, build_body, next_slot
+              only: set[str] | None = None, captions: dict[str, str] | None = None, extra: dict | None = None,
+              comments: dict[str, str] | None = None) -> None:
+    """Upload once, then one Postiz create per distinct posting time (normally one for every platform).
+    `captions` overrides the caption per platform name; `comments` adds the account's first comment per platform
+    name; `extra` adds ledger columns."""
+    from zoneinfo import ZoneInfo
+    from .postiz import Postiz, build_body, group_times, next_slot, platform_times
     posting = cfg["posting"]
     api = Postiz(posting["api_url"], posting["api_key"])
-    when = next_slot(slots, posting.get("timezone", "UTC"), _taken(cfg))
+    kind = kind_of(ep_id)
+    slots, tz, rotation, lists = time_plan(cfg, kind, slots)
+    per_day = posting.get("deals_per_day") if kind == "deal" else None
+    when = next_slot(slots, tz, _taken(cfg), rotation, per_day=per_day, day_counts=_per_day(cfg, kind, tz),
+                     min_gap_minutes=posting.get("min_gap_minutes", 0))
+    names = [n for n, p in posting.get("platforms", {}).items() if p.get("integration_id")
+             and (not only or p.get("settings", {}).get("__type", n) in only)]
+    times = platform_times(when, names, lists, tz, rotation or 0, _taken_by_platform(cfg)) if lists else {n: when for n in names}
     media = [api.upload(f) for f in files]
-    res = api.create(build_body(media, caption, title, when, posting, only=only))
-    ids = ",".join(str(r.get("postId")) for r in res) if isinstance(res, list) else str(res)
-    _ledger(cfg, {"episode": ep_id, "video": str(files[0]), "scheduled_for": when.isoformat(), "postiz_post_ids": ids,
-                  "status": posting.get("mode", "draft")})
-    log(f"  Postiz {posting.get('mode', 'draft')} for {when:%a %b %d %H:%M} ({ids})")
+    ids = []
+    for t, group in group_times(times):
+        res = api.create(build_body(media, caption, title, t, posting, only=only, names=group, captions=captions,
+                                    comments=comments))
+        ids += [str(r.get("postId")) for r in res] if isinstance(res, list) else [str(res)]
+    local = when.astimezone(ZoneInfo(tz))
+    _ledger(cfg, {"episode": ep_id, "video": str(files[0]), "scheduled_for": when.isoformat(), "postiz_post_ids": ",".join(ids),
+                  "status": posting.get("mode", "draft"), "slot_local": f"{local:%a %H:%M} {tz}",
+                  "platform_times": json.dumps({n: t.isoformat() for n, t in sorted(times.items())}), **(extra or {})})
+    log(f"  Postiz {posting.get('mode', 'draft')} for {when:%a %b %d %H:%M}{' (time test: ' + f'{local:%H:%M} {tz})' if rotation is not None else ''} ({','.join(ids)})")
+    for n, t in sorted(times.items()):
+        if t != when:
+            log(f"    {n}: {t:%a %b %d %H:%M}")
     if media and media[0].get("path"):
         log(f"  preview {label}: {media[0]['path']}")
 
@@ -418,7 +533,7 @@ def make(cfg, ep_id: str) -> None:
     _report_length(ep)
     write.save_draft(cfg, ep, d["review"])
     video = render(cfg, ep, log)
-    cmd_post(cfg, ep, video)
+    cmd_post(cfg, ep, video, first_comment=d["review"].get("first_comment", ""))
     _set_status(cfg, ep_id, "posted")
     if d["review"].get("first_comment"):
         log(f"  first comment {ep['company']['name']}: {d['review']['first_comment']}")
