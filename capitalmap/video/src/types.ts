@@ -6,8 +6,13 @@ export type Word = { text: string; start: number; end: number };
 
 export type SceneKind = "hook" | "map" | "deal" | "chart" | "take";
 
+/** A shot inside a scene (seconds from the scene start): a b-roll picture, the scene's card, or the bare globe. */
+export type Beat = { kind: "image" | "card" | "globe"; from: number; to: number; image?: string; w?: number; h?: number; credit?: string };
+
 export type Scene = {
   kind: SceneKind;
+  /** Shots chosen after narration (capmap/broll.py). Without them the scene's card runs for the whole scene. */
+  shots?: Beat[];
   narration: string;
   /** Path under public/, e.g. "episodes/2026-12-04-baseten/0.mp3". Optional: silent preview without it. */
   audio?: string;

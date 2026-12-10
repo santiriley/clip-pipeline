@@ -169,14 +169,20 @@ def _texts(cfg, c: dict, log=print) -> tuple[str, list[dict]]:
     return primary, extra
 
 
-def draft(cfg, log=print) -> dict | None:
+def draft(cfg, log=print, company: str = "") -> dict | None:
     """Today's YC explainer draft, or None. Never raises past the caller's guard for a bad directory answer."""
     y = cfg.get("writer", {}).get("yc", {})
-    pool = candidates(cfg, months=y.get("months", 24), log=log)
-    if not pool:
+    pool = candidates(cfg, months=y.get("months", 24), limit=100000 if company else 80, log=log)
+    if company:  # a named company (tests, or a hand pick): skip the picker
+        want = company.strip().lower()
+        pool = [c for c in pool if want in (c.get("slug", "").lower(), c.get("name", "").strip().lower())]
+        chosen = [(c, YCPick(slug=c["slug"], appeal=0, reason="picked by hand")) for c in pool[:1]]
+    else:
+        chosen = pick(cfg, pool, log=log)
+    if not chosen:
         log("  YC: no candidates")
         return None
-    for c, p in pick(cfg, pool, log=log):
+    for c, p in chosen:
         log(f"  YC writing: {c['name']} ({c.get('batch', '')}, appeal {p.appeal})")
         primary, extra = _texts(cfg, c, log)
         if len(primary) + sum(len(e["text"]) for e in extra) < MIN_TEXT or len(primary) < 200:

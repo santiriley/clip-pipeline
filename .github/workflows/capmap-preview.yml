@@ -10,6 +10,8 @@ on:
       - .github/workflows/capmap-preview.yml
       - capitalmap/capmap/write.py
       - capitalmap/capmap/yc.py
+      - capitalmap/capmap/broll.py
+      - capitalmap/video/src/scenes/Broll.tsx
       - capitalmap/video/src/CapitalMap.tsx
       - capitalmap/video/src/scenes/Overlays.tsx
 
@@ -31,6 +33,7 @@ jobs:
         working-directory: capitalmap
     env:
       PREVIEW_DEAL: 2026-12-09-white-circle
+      PREVIEW_YC: icarus
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -57,7 +60,7 @@ jobs:
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: |
           python -m capmap preview "$PREVIEW_DEAL" 2>&1 | tee "$RUNNER_TEMP/deal.log" || true
-          python -m capmap preview --yc 2>&1 | tee "$RUNNER_TEMP/yc.log" || true
+          python -m capmap preview --yc-company "$PREVIEW_YC" 2>&1 | tee "$RUNNER_TEMP/yc.log" || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -79,7 +82,7 @@ jobs:
               echo
               echo '```'
               sed -n '/^script /,/first comment/p' "$RUNNER_TEMP/$f.log" | cut -c1-400
-              grep -E "narration:|Error|error|skipped" "$RUNNER_TEMP/$f.log" | tail -5 || true
+              grep -E "narration:|b-roll|Error|error|skipped" "$RUNNER_TEMP/$f.log" | tail -5 || true
               echo '```'
             done
           } > "$RUNNER_TEMP/comment.md"

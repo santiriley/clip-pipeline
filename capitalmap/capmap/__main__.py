@@ -175,6 +175,7 @@ def main() -> None:
     pv = sub.add_parser("preview", help="test render of the current writer + template; uploads the MP4, never posts")
     pv.add_argument("id", nargs="?", default="")
     pv.add_argument("--yc", action="store_true")
+    pv.add_argument("--yc-company", default="", help="with --yc: this company (name or YC slug) instead of a fresh pick")
     r = sub.add_parser("render")
     r.add_argument("id")
     r.add_argument("--silent", action="store_true", help="skip narration; captions use estimated timing")
@@ -279,14 +280,14 @@ def main() -> None:
             make(cfg, ep_id)
         log(f"made: {', '.join(ids) or 'nothing (skipped)'}")
     elif args.cmd == "preview":
-        preview(cfg, args.id, args.yc)
+        preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company)
     elif args.cmd == "integrations":
         from .postiz import Postiz
         for i in Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).integrations():
             log(f"{i.get('providerIdentifier', i.get('identifier', '?')):<22} {i.get('id')}  {i.get('name', '')}")
 
 
-def preview(cfg, ep_id: str, yc_episode: bool = False) -> None:
+def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> None:
     """A full test of today's writer and template on real material: rewrite (or draft), narrate, render, then upload
     the MP4 to Postiz media for a tappable link. Nothing is scheduled; run without saving the data branch."""
     from .render import render
@@ -294,7 +295,7 @@ def preview(cfg, ep_id: str, yc_episode: bool = False) -> None:
     from .tts import narrate
     if yc_episode:
         from . import yc
-        ep = yc.draft(cfg, log)
+        ep = yc.draft(cfg, log, company=yc_company)
     else:
         d = write.load_draft(cfg, ep_id)
         item = next((i for i in fetch.load_inbox(cfg) if i["id"] == d["review"]["inbox_id"]), None)
@@ -313,6 +314,8 @@ def preview(cfg, ep_id: str, yc_episode: bool = False) -> None:
     log(f"  question: {ep.get('question', '')}")
     log(f"  first comment: {rv.get('first_comment', '')}")
     ep = attach(cfg, narrate(cfg, ep, log), log)
+    from .broll import plan as broll
+    ep = broll(cfg, ep, log)
     _report_length(ep)
     video = render(cfg, ep, log)
     if cfg["posting"].get("api_key"):
@@ -335,6 +338,8 @@ def make(cfg, ep_id: str) -> None:
     if bad:
         raise SystemExit(f"{ep_id} not made: narration talks about its source or sounds machine-written: {bad}")
     ep = attach(cfg, narrate(cfg, d["episode"], log), log)
+    from .broll import plan as broll
+    ep = broll(cfg, ep, log)
     _report_length(ep)
     write.save_draft(cfg, ep, d["review"])
     video = render(cfg, ep, log)
