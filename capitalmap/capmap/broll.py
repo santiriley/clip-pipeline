@@ -211,7 +211,11 @@ def _fetch_video(url: str, dest: Path) -> float:
             print(f"    video download failed {url[:90]}: {type(e).__name__} {str(e)[:100]}", flush=True)
             return 0
     print(f"    video download gave up after 429s: {url[:90]}", flush=True)
+    _throttled[0] += 1
     return 0
+
+
+_throttled = [0]  # Wikimedia gave up on us this many times this run: after 2, skip the remaining videos
 
 
 def _clip(url: str, folder: Path, n: int, duration: float = 0):
@@ -311,9 +315,15 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
     for page, credit, origin in pages:
         if origin == "company":
             vids += [(u, credit.replace("Image", "Video"), "company video", 0) for u in _site_videos(cfg, page)]
+    _throttled[0] = 0
     for u, credit, origin, dur in vids:
         if sum(1 for c in found if c.get("video")) >= 8:
             break
+        if _throttled[0] >= 2 and "wikimedia.org" in u:
+            if _throttled[0] == 2:
+                log("    Wikimedia is rate-limiting video downloads: skipping the rest of its videos")
+                _throttled[0] += 1
+            continue
         got = _clip(u, folder, len(found), dur)
         if got:
             found.append({"path": got[1], "video": got[0], "w": got[2], "h": got[3], "credit": credit, "origin": origin, "url": u})
