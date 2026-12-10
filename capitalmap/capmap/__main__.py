@@ -550,6 +550,7 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> 
     rv = write.load_draft(cfg, ep["id"])["review"]
     log(f"script {ep['company']['name']}:")
     log(f"  on screen: {ep.get('hookText', '')}")
+    log(f"  cover: {(ep.get('punch') or {}).get('word', '(none)')} / {(ep.get('punch') or {}).get('label', '')} / face {(ep.get('punch') or {}).get('face', '-')}")
     for s in ep["scenes"]:
         log(f"  {s['kind'].upper()}: {s['narration']}")
     log(f"  question: {ep.get('question', '')}")
@@ -659,6 +660,7 @@ def customer(cfg, action: str, path: str, silent: bool = False, rewrite: bool = 
             raise SystemExit(f"{p.name}: no usable script (see the log above)")
         log(f"script {ep['company']['name']}:")
         log(f"  on screen: {ep.get('hookText', '')}")
+        log(f"  cover: {(ep.get('punch') or {}).get('word', '(none)')} / {(ep.get('punch') or {}).get('label', '')} / face {(ep.get('punch') or {}).get('face', '-')}")
         for s in ep["scenes"]:
             log(f"  {s['kind'].upper()}: {s['narration']}")
         log(f"  question: {ep.get('question', '')}")
