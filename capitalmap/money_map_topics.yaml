@@ -5,34 +5,68 @@ topics:
   - id: alaska
     title: "How did the US buy Alaska for $7.2 million?"
     category: history
-    hook: "How did this check buy Alaska?"
+    hook: "How did 7.2 million dollars buy Alaska?"
     stake: "The price was 7.2 million dollars."
     card: "ALASKA $7.2M"
-    payoff: "A 7.2 million dollar check, paid in Washington, is how the United States bought Alaska."
+    payoff: "That is how 7.2 million dollars bought Alaska."
     amount_display: "$7.2M"
     places:
       - {id: washington, name: Washington, lat: 38.9072, lon: -77.0369}
       - {id: sitka, name: Sitka, lat: 57.0531, lon: -135.33}
       - {id: petersburg, name: St. Petersburg, lat: 59.9311, lon: 30.3609}
     facts:
+      - text: "Russia offered to sell Alaska to the United States in 1859."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: washington
+      - text: "The looming Civil War delayed the sale."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: washington
+      - text: "The price was 7.2 million dollars."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: washington
+      - text: "On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell."
+        source_url: "https://www.loc.gov/collections/meeting-of-frontiers/articles-and-essays/alaska/the-alaska-purchase/"
+        place: petersburg
+      - text: "He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million."
+        source_url: "https://www.loc.gov/collections/meeting-of-frontiers/articles-and-essays/alaska/the-alaska-purchase/"
+        place: petersburg
       - text: "On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars."
         source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
         place: washington
+      - text: "The Senate approved the treaty on 9 April 1867."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: washington
+      - text: "President Andrew Johnson signed the treaty on 28 May 1867."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: washington
+      - text: "Alaska was formally transferred on 18 October 1867."
+        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+        place: sitka
       - text: "The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl."
         source_url: "https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska"
         place: washington
       - text: "That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre."
         source_url: "https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska"
         place: sitka
-      - text: "The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867."
+      - text: "The purchase ended Russia's presence in North America and ensured United States access to the Pacific northern rim."
         source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
         place: sitka
-      - text: "In St. Petersburg the tsar had set 5 million dollars as the lowest price he would take, and the agreed price was 7.2 million."
-        source_url: "https://www.loc.gov/collections/meeting-of-frontiers/articles-and-essays/alaska/the-alaska-purchase/"
-        place: petersburg
-      - text: "The purchase ended Russia's presence in North America and was signed as a treaty of cession, not as a lease."
-        source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
-        place: washington
+    script:
+      - {kind: hook, place: washington, narration: "How did 7.2 million dollars buy Alaska?"}
+      - {kind: map, place: washington, narration: "Russia offered the sale in 1859."}
+      - {kind: map, place: washington, narration: "The looming Civil War delayed the sale."}
+      - {kind: deal, place: washington, narration: "The price was 7.2 million dollars."}
+      - {kind: map, place: petersburg, narration: "On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell."}
+      - {kind: map, place: petersburg, narration: "He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million."}
+      - {kind: map, place: washington, narration: "On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars."}
+      - {kind: map, place: washington, narration: "The Senate approved the treaty on 9 April 1867."}
+      - {kind: map, place: washington, narration: "President Andrew Johnson signed the treaty on 28 May 1867."}
+      - {kind: map, place: sitka, narration: "Alaska was formally transferred on 18 October 1867."}
+      - {kind: map, place: washington, narration: "The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl."}
+      - {kind: map, place: sitka, narration: "So how did 7.2 million dollars buy the Pacific northern rim?"}
+      - {kind: map, place: sitka, narration: "That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre."}
+      - {kind: map, place: sitka, narration: "The purchase ended Russia's presence in North America and ensured United States access to the Pacific northern rim."}
+      - {kind: take, place: washington, narration: "That is how 7.2 million dollars bought Alaska."}
 
   - id: louisiana
     title: "How did Napoleon sell Louisiana for $15 million?"

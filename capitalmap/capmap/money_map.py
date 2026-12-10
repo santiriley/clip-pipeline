@@ -56,6 +56,27 @@ class Place(BaseModel):
     lon: float = Field(ge=-180, le=180)
 
 
+class ScriptLine(BaseModel):
+    """One spoken scene. Used when a topic has a written script instead of the fallback fact list."""
+
+    model_config = ConfigDict(extra="forbid")
+    kind: str
+    place: str
+    narration: str
+
+    @field_validator("kind")
+    @classmethod
+    def _kind(cls, v: str) -> str:
+        if v not in ("hook", "map", "deal", "take"):
+            raise ValueError("script kind must be hook, map, deal, or take")
+        return v
+
+    @field_validator("narration")
+    @classmethod
+    def _narr(cls, v: str) -> str:
+        return " ".join(v.split())
+
+
 class Fact(BaseModel):
     model_config = ConfigDict(extra="forbid")
     text: str = Field(min_length=1, max_length=400)
@@ -95,7 +116,9 @@ class Topic(BaseModel):
     payoff: str
     amount_display: str = Field(min_length=1)
     places: list[Place] = Field(min_length=2, max_length=5)
-    facts: list[Fact] = Field(min_length=4, max_length=8)
+    facts: list[Fact] = Field(min_length=4, max_length=12)
+    # Optional written script. When present, these scenes are the episode. The fallback path never invents filler.
+    script: list[ScriptLine] = Field(default_factory=list)
 
     @field_validator("category")
     @classmethod
@@ -135,6 +158,12 @@ class Topic(BaseModel):
         for f in self.facts:
             if f.place and f.place not in known:
                 raise ValueError(f"fact place '{f.place}' is not in places")
+        if self.script:
+            if self.script[0].kind != "hook" or self.script[-1].kind != "take":
+                raise ValueError("a written script opens on a hook and ends on a take")
+            for s in self.script:
+                if s.place not in known:
+                    raise ValueError(f"script place '{s.place}' is not in places")
         # Every number on screen or in the spoken frame has to already be in a sourced fact.
         allowed = _nums(" ".join(f.text for f in self.facts))
         for label, text in (("title", self.title), ("card", self.card), ("amount", self.amount_display),
@@ -142,6 +171,10 @@ class Topic(BaseModel):
             extra = _nums(text) - allowed
             if extra:
                 raise ValueError(f"{label} has numbers that are not in the facts: {sorted(extra)}")
+        for s in self.script:
+            extra = _nums(s.narration) - allowed
+            if extra:
+                raise ValueError(f"script line has numbers that are not in the facts: {sorted(extra)}")
         return self
 
 
@@ -237,76 +270,99 @@ def rotation(topics: list[Topic]) -> list[Topic]:
     return out
 
 
-def _pad_line(places: list[Place], i: int) -> tuple[str, str]:
-    """A map swing that names only places already on the topic. No new fact."""
-    n = len(places)
-    a = places[i % n]
-    b = places[(i + 1) % n]
-    if n >= 3:
-        c = places[(i + 2) % n]
-        return f"The pins run from {a.name} to {b.name}, then on to {c.name}.", b.id
-    return f"The pins run from {a.name} back across the map to {b.name}.", b.id
+def _norm_line(s: str) -> str:
+    s = (s or "").lower().replace(".", " ")
+    s = re.sub(r"[^a-z0-9 ]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 
-def _pad(places: list[Place], i: int) -> dict:
-    line, place = _pad_line(places, i)
-    return {"kind": "map", "place": place, "narration": line}
+def _mask_places(s: str, names: list[str]) -> str:
+    """Swap place names for PLACE so 'from A to B' and 'from B to A' compare as the same template."""
+    out = f" {_norm_line(s)} "
+    for name in sorted(names, key=len, reverse=True):
+        n = _norm_line(name)
+        if n:
+            out = out.replace(f" {n} ", " PLACE ")
+    return re.sub(r"\s+", " ", out).strip()
+
+
+def lines_too_alike(a: str, b: str, names: list[str] | None = None) -> bool:
+    """True when two scene lines are the same sentence, or the same template with the places rotated."""
+    na, nb = _norm_line(a), _norm_line(b)
+    if not na or not nb:
+        return False
+    if na == nb:
+        return True
+    names = names or []
+    if _mask_places(a, names) == _mask_places(b, names) and "PLACE" in _mask_places(a, names):
+        return True
+    ta, tb = set(na.split()), set(nb.split())
+    if min(len(ta), len(tb)) >= 8 and len(ta | tb):
+        if len(ta & tb) / len(ta | tb) >= 0.8:
+            return True
+    return False
+
+
+def repeated_pair(lines: list[str], names: list[str] | None = None) -> tuple[str, str] | None:
+    for i, a in enumerate(lines):
+        for b in lines[i + 1:]:
+            if lines_too_alike(a, b, names):
+                return a, b
+    return None
 
 
 def build_scenes(topic: Topic) -> list[dict]:
-    """Scenes whose narration is only the topic's own lines, plus place-name cuts."""
-    a, b = topic.places[0], topic.places[1]
-    scenes = [
-        {"kind": "hook", "place": a.id, "narration": topic.hook},
-        {"kind": "map", "place": a.id, "narration": f"Start in {a.name}."},
-        {"kind": "map", "place": b.id, "narration": f"Then look at {b.name}."},
-        {"kind": "deal", "place": a.id, "narration": topic.stake},
-    ]
+    """Scenes from the written script, or one scene per sourced fact. Never pads with rotating place lines."""
+    if topic.script:
+        return [{"kind": s.kind, "place": s.place, "narration": s.narration} for s in topic.script]
+    home = topic.places[0]
+    scenes = [{"kind": "hook", "place": home.id, "narration": topic.hook}]
+    if topic.stake:
+        scenes.append({"kind": "deal", "place": home.id, "narration": topic.stake})
     for fact in topic.facts:
-        scenes.append({"kind": "map", "place": fact.place or a.id, "narration": fact.text})
+        scenes.append({"kind": "map", "place": fact.place or home.id, "narration": fact.text})
     scenes.append({"kind": "take", "place": topic.places[-1].id, "narration": topic.payoff})
-    i = 0
-    while episode_seconds(scenes) < TARGET_LO and i < 12:
-        trial = scenes[:-1] + [_pad(topic.places, i), scenes[-1]]
-        if episode_seconds(trial) > TARGET_HI:
-            break
-        scenes = trial
-        i += 1
     return scenes
 
 
 def allowed_lines(topic: Topic) -> set[str]:
-    lines = {topic.hook, topic.stake, topic.payoff, *[f.text for f in topic.facts]}
-    names = [p.name for p in topic.places]
-    for name in names:
-        lines.add(f"Start in {name}.")
-        lines.add(f"Then look at {name}.")
-    for i in range(len(topic.places) * 3):
-        line, _place = _pad_line(topic.places, i)
-        lines.add(line)
-    return lines
+    if topic.script:
+        return {s.narration for s in topic.script}
+    return {topic.hook, topic.stake, topic.payoff, *[f.text for f in topic.facts]}
 
 
 def check_script(ep: dict, topic: Topic) -> None:
-    """Refuse a script that adds a sentence or a number the topic file does not contain."""
+    """Refuse a script that adds a number, repeats a line, or pads with rotating place filler.
+
+    A written script is held to 75-90 seconds and three opening cuts. The fallback path speaks each
+    sourced fact once and stops, even when that is shorter than 75 seconds.
+    """
     from .write import META
     allowed = allowed_lines(topic)
-    blob = _blob(topic)
-    known = _nums(blob)
-    for scene in ep["scenes"]:
-        line = scene["narration"]
+    known = _nums(" ".join(f.text for f in topic.facts))
+    names = [p.name for p in topic.places]
+    narrations = [s["narration"] for s in ep["scenes"]]
+    pair = repeated_pair(narrations, names)
+    if pair:
+        raise ValueError(f"script repeats a line: {pair[0]} || {pair[1]}")
+    for line in narrations:
+        if re.search(r"\bpins run\b", line, re.I):
+            raise ValueError(f"script uses place-rotation filler: {line}")
         if line not in allowed:
             raise ValueError(f"narration is not in the topic file: {line}")
         if META.search(line):
             raise ValueError(f"narration talks about its source: {line}")
         extra = _nums(line) - known
         if extra:
-            raise ValueError(f"narration adds numbers that are not in the topic: {sorted(extra)}")
+            raise ValueError(f"narration adds numbers that are not in the facts: {sorted(extra)}")
     seconds = episode_seconds(ep["scenes"])
-    if not (TARGET_LO <= seconds <= TARGET_HI):
-        raise ValueError(f"money map script is {seconds:.1f}s; it must be {TARGET_LO}-{TARGET_HI}s")
-    if visual_changes_before(ep["scenes"]) < 3:
-        raise ValueError("the first 10 seconds need at least 3 visual changes")
+    if topic.script:
+        if not (TARGET_LO <= seconds <= TARGET_HI):
+            raise ValueError(f"money map script is {seconds:.1f}s; it must be {TARGET_LO}-{TARGET_HI}s")
+        if visual_changes_before(ep["scenes"]) < 3:
+            raise ValueError("the first 10 seconds need at least 3 visual changes")
+    elif seconds > TARGET_HI:
+        raise ValueError(f"money map script is {seconds:.1f}s; it must be at most {TARGET_HI}s")
     if not ep["headline"].endswith("?") or not ep["headline"].startswith(("How", "Why")):
         raise ValueError("puzzle title must be a How/Why question")
 
@@ -324,6 +380,7 @@ def hashtags(topic: Topic) -> list[str]:
 def build_episode(topic: Topic, today: date) -> tuple[dict, dict]:
     scenes = build_scenes(topic)
     home = topic.places[0]
+    take = scenes[-1]["narration"]
     investors = [{
         "name": p.name,
         "lead": i == 0,
@@ -355,7 +412,8 @@ def build_episode(topic: Topic, today: date) -> tuple[dict, dict]:
         "places": places,
         "facts": facts,
         "hashtags": hashtags(topic),
-        "take": topic.payoff,
+        "take": take,
+        "allowed_lines": [s["narration"] for s in scenes],
         "question": "",
         "youtube": {"title": topic.title[:100], "description": description},
         "source": _source(topic),
@@ -625,6 +683,54 @@ def produce(cfg, draft_obj: dict, log=print, silent: bool = False):
     return ep, video
 
 
+def tts_requests(ep: dict, voice: dict | None = None) -> list[dict]:
+    """The ElevenLabs with-timestamps bodies narrate() would send, one per scene. No network."""
+    from .tts import spoken
+    voice = voice or {}
+    narrations = [spoken(s["narration"]) for s in ep["scenes"]]
+    settings = {
+        "stability": float(voice.get("stability", 0.65)),
+        "similarity_boost": 0.75,
+        "speed": float(voice.get("speed", 1.12)),
+    }
+    model = voice.get("model_id", "eleven_multilingual_v2")
+    out = []
+    for i, text in enumerate(narrations):
+        out.append({
+            "index": i,
+            "kind": ep["scenes"][i]["kind"],
+            "place": ep["scenes"][i].get("place"),
+            "chars": len(text),
+            "request": {
+                "text": text,
+                "model_id": model,
+                "voice_settings": settings,
+                "previous_text": " ".join(narrations[:i])[-500:] or None,
+                "next_text": " ".join(narrations[i + 1:])[:500] or None,
+            },
+        })
+    return out
+
+
+def attach_scene_audio(scene: dict, payload: dict, audio_rel: str) -> dict:
+    """Apply an ElevenLabs with-timestamps response to one scene. Does not call the API or edit the mp3."""
+    from .tts import words_from_alignment
+    alignment = payload.get("alignment") or payload
+    words = words_from_alignment({
+        "characters": alignment.get("characters") or [],
+        "character_start_times_seconds": alignment.get("character_start_times_seconds") or [],
+        "character_end_times_seconds": alignment.get("character_end_times_seconds") or [],
+    })
+    scene["audio"] = audio_rel
+    if not words:
+        raise ValueError("alignment has no words")
+    lead = max(0.0, words[0]["start"] - 0.08)
+    scene["audioOffsetSec"] = round(lead, 3)
+    scene["words"] = [{**w, "start": round(w["start"] - lead, 3), "end": round(w["end"] - lead, 3)} for w in words]
+    scene["durationSec"] = round(words[-1]["end"] - lead + 0.15, 3)
+    return scene
+
+
 def _topic_for_episode(ep: dict) -> Topic:
     """Rebuild the topic constraint from the episode when the draft is rendered later.
 
@@ -634,8 +740,14 @@ def _topic_for_episode(ep: dict) -> Topic:
     places = ep.get("places") or []
     facts = ep.get("facts") or []
     hook = next(s["narration"] for s in ep["scenes"] if s["kind"] == "hook")
-    stake = next(s["narration"] for s in ep["scenes"] if s["kind"] == "deal")
+    stake = next((s["narration"] for s in ep["scenes"] if s["kind"] == "deal"), hook)
     payoff = ep.get("take") or ep["scenes"][-1]["narration"]
+    home = places[0]["id"] if places else "place"
+    saved = ep.get("allowed_lines") or []
+    script = [{"kind": "map", "place": home, "narration": line} for line in saved]
+    if script:
+        script[0]["kind"] = "hook"
+        script[-1]["kind"] = "take"
     raw = {
         "id": ep.get("topic_id") or ep["id"].split("-money-map-", 1)[-1],
         "title": ep["headline"],
@@ -647,5 +759,6 @@ def _topic_for_episode(ep: dict) -> Topic:
         "amount_display": ep.get("amountDisplay") or ep["deal"]["amount"],
         "places": [{"id": p["id"], "name": p["name"], "lat": p["lat"], "lon": p["lon"]} for p in places],
         "facts": [{"text": f["text"], "source_url": f["source_url"], "place": f.get("place") or ""} for f in facts],
+        "script": script,
     }
     return Topic.model_validate(raw)

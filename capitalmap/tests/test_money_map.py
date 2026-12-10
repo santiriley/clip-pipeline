@@ -13,8 +13,9 @@ from capmap import config, digest
 from capmap.growth import format_of_content, kind_of_content
 from capmap.investor_map import slot_budget
 from capmap.money_map import (
-    FORMAT, build_episode, caption_for, check_script, draft, due, episode_seconds, load_catalog,
-    load_topics, looks_historic, next_topic, rotation, settings, used_ids, visual_changes_before,
+    FORMAT, attach_scene_audio, build_episode, caption_for, check_script, draft, due, episode_seconds,
+    lines_too_alike, load_catalog, load_topics, looks_historic, next_topic, repeated_pair, rotation,
+    settings, tts_requests, used_ids, visual_changes_before,
 )
 from capmap.postiz import next_slot
 
@@ -49,18 +50,57 @@ def test_catalog_is_thirty_sourced_topics():
             assert f.source_url.startswith("https://")
 
 
-def test_every_script_is_75_to_90_seconds_and_cuts_three_times_up_front():
+def test_fallback_scripts_do_not_pad_and_do_not_repeat_lines():
+    pins = [
+        "The pins run from Washington to Sitka, then on to St. Petersburg.",
+        "The pins run from Sitka to St. Petersburg, then on to Washington.",
+        "The pins run from St. Petersburg to Washington, then on to Sitka.",
+    ]
+    assert repeated_pair(pins, ["Washington", "Sitka", "St. Petersburg"])
+    assert lines_too_alike("Start in Washington.", "Start in Sitka.", ["Washington", "Sitka"])
     for topic in load_catalog():
         ep, review = build_episode(topic, START)
-        seconds = episode_seconds(ep["scenes"])
-        assert 75 <= seconds <= 90, (topic.id, seconds)
-        assert visual_changes_before(ep["scenes"], 10) >= 3, topic.id
+        lines = [s["narration"] for s in ep["scenes"]]
+        assert repeated_pair(lines, [p.name for p in topic.places]) is None, topic.id
+        assert not any("pins run" in line.lower() for line in lines)
+        assert not any(line.startswith("Start in ") or line.startswith("Then look at ") for line in lines)
+        # No filler. A thin fact list stays short instead of inventing extra scenes.
+        if not topic.script:
+            assert len(ep["scenes"]) == 3 + len(topic.facts)
+            assert episode_seconds(ep["scenes"]) <= 90
         assert ep["format"] == FORMAT
         assert ep["test_format"] == "money_map"
         assert review["test_format"] == "money_map"
         assert ep["id"] == f"2026-12-14-money-map-{topic.id}"
-        # The spoken lines are the topic file, not a paraphrase that could add a figure.
         check_script(ep, topic)
+
+
+def test_alaska_sample_is_a_full_puzzle_without_filler():
+    topic = next(t for t in load_catalog() if t.id == "alaska")
+    ep, _ = build_episode(topic, START)
+    lines = [s["narration"] for s in ep["scenes"]]
+    words = sum(len(line.split()) for line in lines)
+    assert 190 <= words <= 230, words
+    assert 75 <= episode_seconds(ep["scenes"]) <= 90
+    assert visual_changes_before(ep["scenes"], 10) >= 3
+    assert lines[0].startswith("How ")
+    assert "7.2 million" in lines[-1] and "Alaska" in lines[-1]
+    total = words
+    before = 0
+    rehook_at = None
+    for line in lines:
+        if line.lower().startswith("so how"):
+            rehook_at = before / total
+            break
+        before += len(line.split())
+    assert rehook_at is not None and 0.65 <= rehook_at <= 0.85, rehook_at
+    # Every scene is pinned, and the saved TTS file is this script.
+    assert all(s.get("place") for s in ep["scenes"])
+    saved = json.loads((config.HERE / "samples" / "money-map" / "alaska-tts.json").read_text())
+    assert saved["character_count"] == sum(len(s["request"]["text"]) for s in saved["scenes"])
+    assert [s["request"]["text"] for s in saved["scenes"]] == lines
+    assert saved["voice_id"] == "IKne3meq5aSn9XLyUdCD"
+    assert saved["voice_settings"]["speed"] == 1.12
 
 
 def test_a_line_that_is_not_in_the_topic_file_is_refused():
@@ -182,7 +222,8 @@ def test_historic_brief_in_briefs_validates_and_can_be_drafted(tmp_path):
     topics = load_topics(sample)
     assert len(topics) == 1 and topics[0].id == "alaska-sample"
     ep, _ = build_episode(topics[0], START)
-    assert 75 <= episode_seconds(ep["scenes"]) <= 90
+    assert episode_seconds(ep["scenes"]) <= 90
+    assert not any("pins run" in s["narration"].lower() for s in ep["scenes"])
     cfg = cfg_for(tmp_path)
     saved = draft(cfg, log=lambda *_a, **_k: None, today=START, topic=topics[0])
     assert saved["topic_id"] == "alaska-sample"
@@ -191,3 +232,18 @@ def test_historic_brief_in_briefs_validates_and_can_be_drafted(tmp_path):
     assert "alaska-sample" in used_ids(cfg)
     text = json.dumps(json.loads((cfg["work_dir"] / "drafts" / f"{saved['id']}.json").read_text()))
     assert "99 billion" not in text
+    assert "pins run" not in text
+
+
+def test_attach_scene_audio_uses_the_alignment_and_no_network(tmp_path):
+    payload = {"alignment": {
+        "characters": list("Hi there"),
+        "character_start_times_seconds": [0.10, 0.20, 0.30, 0.50, 0.60, 0.70, 0.80, 0.90],
+        "character_end_times_seconds": [0.20, 0.30, 0.40, 0.60, 0.70, 0.80, 0.90, 1.00],
+    }}
+    scene = {"kind": "hook", "narration": "Hi there"}
+    attach_scene_audio(scene, payload, "episodes/sample/0.mp3")
+    assert scene["audio"] == "episodes/sample/0.mp3"
+    assert [w["text"] for w in scene["words"]] == ["Hi", "there"]
+    assert scene["audioOffsetSec"] == 0.02
+    assert scene["durationSec"] == 1.13

@@ -1,6 +1,6 @@
 {
   "episode_id": "2026-12-14-money-map-alaska",
-  "endpoint": "POST https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps",
+  "endpoint": "POST https://api.elevenlabs.io/v1/text-to-speech/IKne3meq5aSn9XLyUdCD/with-timestamps",
   "voice_id": "IKne3meq5aSn9XLyUdCD",
   "model_id": "eleven_multilingual_v2",
   "voice_settings": {
@@ -12,16 +12,16 @@
     "xi-api-key": "<ELEVENLABS_API_KEY>",
     "Content-Type": "application/json"
   },
-  "character_count": 1078,
-  "note": "One request per scene, in order. previous_text is the prior narration, last 500 characters. next_text is the following narration, first 500 characters. Character count is the sum of request.text only.",
+  "character_count": 1109,
+  "note": "One request per scene, in order. previous_text is the prior narration, last 500 characters. next_text is the following narration, first 500 characters. character_count is the sum of request.text only. No rotating place filler.",
   "scenes": [
     {
       "index": 0,
       "kind": "hook",
       "place": "washington",
-      "chars": 30,
+      "chars": 39,
       "request": {
-        "text": "How did this check buy Alaska?",
+        "text": "How did 7.2 million dollars buy Alaska?",
         "model_id": "eleven_multilingual_v2",
         "voice_settings": {
           "stability": 0.65,
@@ -29,41 +29,41 @@
           "speed": 1.12
         },
         "previous_text": null,
-        "next_text": "Start in Washington. Then look at Sitka. The price was 7.2 million dollars. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The Senate approved the treaty on 9 April 1867, and Alaska was f"
+        "next_text": "Russia offered the sale in 1859. The looming Civil War delayed the sale. The price was 7.2 million dollars. On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell. He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The Senate approved the tre"
       }
     },
     {
       "index": 1,
       "kind": "map",
       "place": "washington",
-      "chars": 20,
+      "chars": 32,
       "request": {
-        "text": "Start in Washington.",
+        "text": "Russia offered the sale in 1859.",
         "model_id": "eleven_multilingual_v2",
         "voice_settings": {
           "stability": 0.65,
           "similarity_boost": 0.75,
           "speed": 1.12
         },
-        "previous_text": "How did this check buy Alaska?",
-        "next_text": "Then look at Sitka. The price was 7.2 million dollars. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred o"
+        "previous_text": "How did 7.2 million dollars buy Alaska?",
+        "next_text": "The looming Civil War delayed the sale. The price was 7.2 million dollars. On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell. He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The Senate approved the treaty on 9 April 1867. President An"
       }
     },
     {
       "index": 2,
       "kind": "map",
-      "place": "sitka",
-      "chars": 19,
+      "place": "washington",
+      "chars": 39,
       "request": {
-        "text": "Then look at Sitka.",
+        "text": "The looming Civil War delayed the sale.",
         "model_id": "eleven_multilingual_v2",
         "voice_settings": {
           "stability": 0.65,
           "similarity_boost": 0.75,
           "speed": 1.12
         },
-        "previous_text": "How did this check buy Alaska? Start in Washington.",
-        "next_text": "The price was 7.2 million dollars. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867. I"
+        "previous_text": "How did 7.2 million dollars buy Alaska? Russia offered the sale in 1859.",
+        "next_text": "The price was 7.2 million dollars. On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell. He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The Senate approved the treaty on 9 April 1867. President Andrew Johnson signed the treaty on 28 May"
       }
     },
     {
@@ -79,12 +79,46 @@
           "similarity_boost": 0.75,
           "speed": 1.12
         },
-        "previous_text": "How did this check buy Alaska? Start in Washington. Then look at Sitka.",
-        "next_text": "On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867. In St. Petersburg the tsar had set 5"
+        "previous_text": "How did 7.2 million dollars buy Alaska? Russia offered the sale in 1859. The looming Civil War delayed the sale.",
+        "next_text": "On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell. He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The Senate approved the treaty on 9 April 1867. President Andrew Johnson signed the treaty on 28 May 1867. Alaska was formally transfer"
       }
     },
     {
       "index": 4,
+      "kind": "map",
+      "place": "petersburg",
+      "chars": 118,
+      "request": {
+        "text": "On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell.",
+        "model_id": "eleven_multilingual_v2",
+        "voice_settings": {
+          "stability": 0.65,
+          "similarity_boost": 0.75,
+          "speed": 1.12
+        },
+        "previous_text": "How did 7.2 million dollars buy Alaska? Russia offered the sale in 1859. The looming Civil War delayed the sale. The price was 7.2 million dollars.",
+        "next_text": "He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The Senate approved the treaty on 9 April 1867. President Andrew Johnson signed the treaty on 28 May 1867. Alaska was formally transferred on 18 October 1867. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 an"
+      }
+    },
+    {
+      "index": 5,
+      "kind": "map",
+      "place": "petersburg",
+      "chars": 113,
+      "request": {
+        "text": "He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million.",
+        "model_id": "eleven_multilingual_v2",
+        "voice_settings": {
+          "stability": 0.65,
+          "similarity_boost": 0.75,
+          "speed": 1.12
+        },
+        "previous_text": "How did 7.2 million dollars buy Alaska? Russia offered the sale in 1859. The looming Civil War delayed the sale. The price was 7.2 million dollars. On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell.",
+        "next_text": "On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The Senate approved the treaty on 9 April 1867. President Andrew Johnson signed the treaty on 28 May 1867. Alaska was formally transferred on 18 October 1867. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. So how did 7.2 million dollars buy the Pacific northern rim? That check bought ne"
+      }
+    },
+    {
+      "index": 6,
       "kind": "map",
       "place": "washington",
       "chars": 131,
@@ -96,12 +130,63 @@
           "similarity_boost": 0.75,
           "speed": 1.12
         },
-        "previous_text": "How did this check buy Alaska? Start in Washington. Then look at Sitka. The price was 7.2 million dollars.",
-        "next_text": "The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867. In St. Petersburg the tsar had set 5 million dollars as the lowest price he would take, and the agreed price was 7.2 million. The purchase ended Russia's presence in No"
+        "previous_text": "How did 7.2 million dollars buy Alaska? Russia offered the sale in 1859. The looming Civil War delayed the sale. The price was 7.2 million dollars. On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell. He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million.",
+        "next_text": "The Senate approved the treaty on 9 April 1867. President Andrew Johnson signed the treaty on 28 May 1867. Alaska was formally transferred on 18 October 1867. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. So how did 7.2 million dollars buy the Pacific northern rim? That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The purchase ended Russia's presence in North Americ"
       }
     },
     {
-      "index": 5,
+      "index": 7,
+      "kind": "map",
+      "place": "washington",
+      "chars": 47,
+      "request": {
+        "text": "The Senate approved the treaty on 9 April 1867.",
+        "model_id": "eleven_multilingual_v2",
+        "voice_settings": {
+          "stability": 0.65,
+          "similarity_boost": 0.75,
+          "speed": 1.12
+        },
+        "previous_text": "million dollars buy Alaska? Russia offered the sale in 1859. The looming Civil War delayed the sale. The price was 7.2 million dollars. On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell. He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars.",
+        "next_text": "President Andrew Johnson signed the treaty on 28 May 1867. Alaska was formally transferred on 18 October 1867. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. So how did 7.2 million dollars buy the Pacific northern rim? That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The purchase ended Russia's presence in North America and ensured United States access to the Pacifi"
+      }
+    },
+    {
+      "index": 8,
+      "kind": "map",
+      "place": "washington",
+      "chars": 58,
+      "request": {
+        "text": "President Andrew Johnson signed the treaty on 28 May 1867.",
+        "model_id": "eleven_multilingual_v2",
+        "voice_settings": {
+          "stability": 0.65,
+          "similarity_boost": 0.75,
+          "speed": 1.12
+        },
+        "previous_text": "ale in 1859. The looming Civil War delayed the sale. The price was 7.2 million dollars. On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell. He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The Senate approved the treaty on 9 April 1867.",
+        "next_text": "Alaska was formally transferred on 18 October 1867. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. So how did 7.2 million dollars buy the Pacific northern rim? That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The purchase ended Russia's presence in North America and ensured United States access to the Pacific northern rim. That is how 7.2 million dollars bought Alas"
+      }
+    },
+    {
+      "index": 9,
+      "kind": "map",
+      "place": "sitka",
+      "chars": 51,
+      "request": {
+        "text": "Alaska was formally transferred on 18 October 1867.",
+        "model_id": "eleven_multilingual_v2",
+        "voice_settings": {
+          "stability": 0.65,
+          "similarity_boost": 0.75,
+          "speed": 1.12
+        },
+        "previous_text": "ice was 7.2 million dollars. On 16 December 1866 Emperor Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell. He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The Senate approved the treaty on 9 April 1867. President Andrew Johnson signed the treaty on 28 May 1867.",
+        "next_text": "The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. So how did 7.2 million dollars buy the Pacific northern rim? That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The purchase ended Russia's presence in North America and ensured United States access to the Pacific northern rim. That is how 7.2 million dollars bought Alaska."
+      }
+    },
+    {
+      "index": 10,
       "kind": "map",
       "place": "washington",
       "chars": 127,
@@ -113,12 +198,29 @@
           "similarity_boost": 0.75,
           "speed": 1.12
         },
-        "previous_text": "How did this check buy Alaska? Start in Washington. Then look at Sitka. The price was 7.2 million dollars. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars.",
-        "next_text": "That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867. In St. Petersburg the tsar had set 5 million dollars as the lowest price he would take, and the agreed price was 7.2 million. The purchase ended Russia's presence in North America and was signed as a treaty of cession, not as a lease. The pins run from Washington to Sitka, then on to St. Petersb"
+        "previous_text": "eror Alexander II met his ministers in the Winter Palace in St. Petersburg and decided to sell. He set 5 million dollars as the lowest price he would take, and the Russian side bid the price up to 7.2 million. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The Senate approved the treaty on 9 April 1867. President Andrew Johnson signed the treaty on 28 May 1867. Alaska was formally transferred on 18 October 1867.",
+        "next_text": "So how did 7.2 million dollars buy the Pacific northern rim? That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The purchase ended Russia's presence in North America and ensured United States access to the Pacific northern rim. That is how 7.2 million dollars bought Alaska."
       }
     },
     {
-      "index": 6,
+      "index": 11,
+      "kind": "map",
+      "place": "sitka",
+      "chars": 60,
+      "request": {
+        "text": "So how did 7.2 million dollars buy the Pacific northern rim?",
+        "model_id": "eleven_multilingual_v2",
+        "voice_settings": {
+          "stability": 0.65,
+          "similarity_boost": 0.75,
+          "speed": 1.12
+        },
+        "previous_text": "lowest price he would take, and the Russian side bid the price up to 7.2 million. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The Senate approved the treaty on 9 April 1867. President Andrew Johnson signed the treaty on 28 May 1867. Alaska was formally transferred on 18 October 1867. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl.",
+        "next_text": "That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The purchase ended Russia's presence in North America and ensured United States access to the Pacific northern rim. That is how 7.2 million dollars bought Alaska."
+      }
+    },
+    {
+      "index": 12,
       "kind": "map",
       "place": "sitka",
       "chars": 99,
@@ -130,126 +232,41 @@
           "similarity_boost": 0.75,
           "speed": 1.12
         },
-        "previous_text": "How did this check buy Alaska? Start in Washington. Then look at Sitka. The price was 7.2 million dollars. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl.",
-        "next_text": "The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867. In St. Petersburg the tsar had set 5 million dollars as the lowest price he would take, and the agreed price was 7.2 million. The purchase ended Russia's presence in North America and was signed as a treaty of cession, not as a lease. The pins run from Washington to Sitka, then on to St. Petersburg. The pins run from Sitka to St. Petersburg, then on to Washington. The pins run from St. Petersb"
-      }
-    },
-    {
-      "index": 7,
-      "kind": "map",
-      "place": "sitka",
-      "chars": 103,
-      "request": {
-        "text": "The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867.",
-        "model_id": "eleven_multilingual_v2",
-        "voice_settings": {
-          "stability": 0.65,
-          "similarity_boost": 0.75,
-          "speed": 1.12
-        },
-        "previous_text": "How did this check buy Alaska? Start in Washington. Then look at Sitka. The price was 7.2 million dollars. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre.",
-        "next_text": "In St. Petersburg the tsar had set 5 million dollars as the lowest price he would take, and the agreed price was 7.2 million. The purchase ended Russia's presence in North America and was signed as a treaty of cession, not as a lease. The pins run from Washington to Sitka, then on to St. Petersburg. The pins run from Sitka to St. Petersburg, then on to Washington. The pins run from St. Petersburg to Washington, then on to Sitka. A 7.2 million dollar check, paid in Washington, is how the United S"
-      }
-    },
-    {
-      "index": 8,
-      "kind": "map",
-      "place": "petersburg",
-      "chars": 125,
-      "request": {
-        "text": "In St. Petersburg the tsar had set 5 million dollars as the lowest price he would take, and the agreed price was 7.2 million.",
-        "model_id": "eleven_multilingual_v2",
-        "voice_settings": {
-          "stability": 0.65,
-          "similarity_boost": 0.75,
-          "speed": 1.12
-        },
-        "previous_text": ". The price was 7.2 million dollars. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867.",
-        "next_text": "The purchase ended Russia's presence in North America and was signed as a treaty of cession, not as a lease. The pins run from Washington to Sitka, then on to St. Petersburg. The pins run from Sitka to St. Petersburg, then on to Washington. The pins run from St. Petersburg to Washington, then on to Sitka. A 7.2 million dollar check, paid in Washington, is how the United States bought Alaska."
-      }
-    },
-    {
-      "index": 9,
-      "kind": "map",
-      "place": "washington",
-      "chars": 108,
-      "request": {
-        "text": "The purchase ended Russia's presence in North America and was signed as a treaty of cession, not as a lease.",
-        "model_id": "eleven_multilingual_v2",
-        "voice_settings": {
-          "stability": 0.65,
-          "similarity_boost": 0.75,
-          "speed": 1.12
-        },
-        "previous_text": "ton to buy Alaska for 7.2 million dollars. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867. In St. Petersburg the tsar had set 5 million dollars as the lowest price he would take, and the agreed price was 7.2 million.",
-        "next_text": "The pins run from Washington to Sitka, then on to St. Petersburg. The pins run from Sitka to St. Petersburg, then on to Washington. The pins run from St. Petersburg to Washington, then on to Sitka. A 7.2 million dollar check, paid in Washington, is how the United States bought Alaska."
-      }
-    },
-    {
-      "index": 10,
-      "kind": "map",
-      "place": "sitka",
-      "chars": 65,
-      "request": {
-        "text": "The pins run from Washington to Sitka, then on to St. Petersburg.",
-        "model_id": "eleven_multilingual_v2",
-        "voice_settings": {
-          "stability": 0.65,
-          "similarity_boost": 0.75,
-          "speed": 1.12
-        },
-        "previous_text": "llars, dated 1 August 1868 and payable to Edouard de Stoeckl. That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867. In St. Petersburg the tsar had set 5 million dollars as the lowest price he would take, and the agreed price was 7.2 million. The purchase ended Russia's presence in North America and was signed as a treaty of cession, not as a lease.",
-        "next_text": "The pins run from Sitka to St. Petersburg, then on to Washington. The pins run from St. Petersburg to Washington, then on to Sitka. A 7.2 million dollar check, paid in Washington, is how the United States bought Alaska."
-      }
-    },
-    {
-      "index": 11,
-      "kind": "map",
-      "place": "petersburg",
-      "chars": 65,
-      "request": {
-        "text": "The pins run from Sitka to St. Petersburg, then on to Washington.",
-        "model_id": "eleven_multilingual_v2",
-        "voice_settings": {
-          "stability": 0.65,
-          "similarity_boost": 0.75,
-          "speed": 1.12
-        },
-        "previous_text": " check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867. In St. Petersburg the tsar had set 5 million dollars as the lowest price he would take, and the agreed price was 7.2 million. The purchase ended Russia's presence in North America and was signed as a treaty of cession, not as a lease. The pins run from Washington to Sitka, then on to St. Petersburg.",
-        "next_text": "The pins run from St. Petersburg to Washington, then on to Sitka. A 7.2 million dollar check, paid in Washington, is how the United States bought Alaska."
-      }
-    },
-    {
-      "index": 12,
-      "kind": "map",
-      "place": "washington",
-      "chars": 65,
-      "request": {
-        "text": "The pins run from St. Petersburg to Washington, then on to Sitka.",
-        "model_id": "eleven_multilingual_v2",
-        "voice_settings": {
-          "stability": 0.65,
-          "similarity_boost": 0.75,
-          "speed": 1.12
-        },
-        "previous_text": "at less than 2 cents an acre. The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867. In St. Petersburg the tsar had set 5 million dollars as the lowest price he would take, and the agreed price was 7.2 million. The purchase ended Russia's presence in North America and was signed as a treaty of cession, not as a lease. The pins run from Washington to Sitka, then on to St. Petersburg. The pins run from Sitka to St. Petersburg, then on to Washington.",
-        "next_text": "A 7.2 million dollar check, paid in Washington, is how the United States bought Alaska."
+        "previous_text": "e up to 7.2 million. On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars. The Senate approved the treaty on 9 April 1867. President Andrew Johnson signed the treaty on 28 May 1867. Alaska was formally transferred on 18 October 1867. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. So how did 7.2 million dollars buy the Pacific northern rim?",
+        "next_text": "The purchase ended Russia's presence in North America and ensured United States access to the Pacific northern rim. That is how 7.2 million dollars bought Alaska."
       }
     },
     {
       "index": 13,
-      "kind": "take",
-      "place": "petersburg",
-      "chars": 87,
+      "kind": "map",
+      "place": "sitka",
+      "chars": 115,
       "request": {
-        "text": "A 7.2 million dollar check, paid in Washington, is how the United States bought Alaska.",
+        "text": "The purchase ended Russia's presence in North America and ensured United States access to the Pacific northern rim.",
         "model_id": "eleven_multilingual_v2",
         "voice_settings": {
           "stability": 0.65,
           "similarity_boost": 0.75,
           "speed": 1.12
         },
-        "previous_text": "April 1867, and Alaska was formally transferred on 18 October 1867. In St. Petersburg the tsar had set 5 million dollars as the lowest price he would take, and the agreed price was 7.2 million. The purchase ended Russia's presence in North America and was signed as a treaty of cession, not as a lease. The pins run from Washington to Sitka, then on to St. Petersburg. The pins run from Sitka to St. Petersburg, then on to Washington. The pins run from St. Petersburg to Washington, then on to Sitka.",
+        "previous_text": "in Washington to buy Alaska for 7.2 million dollars. The Senate approved the treaty on 9 April 1867. President Andrew Johnson signed the treaty on 28 May 1867. Alaska was formally transferred on 18 October 1867. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. So how did 7.2 million dollars buy the Pacific northern rim? That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre.",
+        "next_text": "That is how 7.2 million dollars bought Alaska."
+      }
+    },
+    {
+      "index": 14,
+      "kind": "take",
+      "place": "washington",
+      "chars": 46,
+      "request": {
+        "text": "That is how 7.2 million dollars bought Alaska.",
+        "model_id": "eleven_multilingual_v2",
+        "voice_settings": {
+          "stability": 0.65,
+          "similarity_boost": 0.75,
+          "speed": 1.12
+        },
+        "previous_text": "w Johnson signed the treaty on 28 May 1867. Alaska was formally transferred on 18 October 1867. The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl. So how did 7.2 million dollars buy the Pacific northern rim? That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre. The purchase ended Russia's presence in North America and ensured United States access to the Pacific northern rim.",
         "next_text": null
       }
     }
