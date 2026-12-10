@@ -108,9 +108,9 @@ const FirmCard: React.FC<{ firm: Firm }> = ({ firm }) => (
     <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 28, letterSpacing: 3, color: C.money }}>{firm.city.name.toUpperCase()}</div>
     <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 72, lineHeight: 1, letterSpacing: -1.5, color: "#F4F7FB", marginTop: 8 }}>{firm.name}</div>
     {firm.deals.slice(0, 2).map((d) => (
-      <div key={d.company + d.round} style={{ marginTop: 22, background: "rgba(8,14,24,0.82)", borderLeft: `8px solid ${d.role === "led" ? C.lead : C.other}`, padding: "16px 22px" }}>
-        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 26, letterSpacing: 2, color: d.role === "led" ? C.lead : C.other }}>
-          {d.role === "led" ? "LED" : "JOINED"} · {d.round.toUpperCase()}{d.amount ? ` · ${d.amount}` : ""}
+      <div key={d.company + d.round} style={{ marginTop: 22, background: "rgba(8,14,24,0.82)", borderLeft: `8px solid ${C.money}`, padding: "16px 22px" }}>
+        <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 26, letterSpacing: 2, color: C.money }}>
+          BACKED · {d.round.toUpperCase()}{d.amount ? ` · ${d.amount}` : ""}
         </div>
         <div style={{ fontFamily: FONT, fontWeight: 750, fontSize: 40, color: "#F4F7FB", marginTop: 4 }}>{d.company}</div>
       </div>

@@ -461,10 +461,35 @@ def _poss(name: str) -> str:
     return name + ("'" if name.endswith("s") else "'s")
 
 
-def hook_line(n: int, sector_name: str) -> str:
-    """Name-and-number hook. The only claims are the count and the sector, both from the fact sheet."""
-    word = _count_word(n).capitalize()
-    return f"{word} firms write the first checks in {sector_name}."
+def when_phrase(deals: list[dict], today: date) -> str:
+    """A time claim only when every deal's published date supports it. Otherwise no time claim."""
+    dates = []
+    for d in deals:
+        raw = d.get("published") or ""
+        try:
+            dt = datetime.fromisoformat(raw)
+        except ValueError:
+            return ""
+        dates.append(dt.date())
+    if not dates:
+        return ""
+    if all(dt.year == today.year and dt.month == today.month for dt in dates):
+        return "this month"
+    span = (today - min(dates)).days
+    if span < 0:
+        return ""
+    if span == 0:
+        return "today"
+    return f"in the last {_count_word(span)} days"
+
+
+def hook_line(n: int, sector_name: str, when: str = "") -> str:
+    """Paradox opener, then a count the fact sheet supports. The time words come from when_phrase."""
+    word = _count_word(n)
+    line = f"Everyone pitches the same famous firms. These {word} wrote the first checks in {sector_name}"
+    if when:
+        line += f" {when}"
+    return line + "."
 
 
 def _round_said(rnd: str) -> str:
@@ -480,10 +505,10 @@ def firm_narration(row: dict) -> str:
     firm = row["firm"]
     bits = [f"{firm['name']}, out of {firm['city']}."]
     for d in row["deals"]:
-        verb = "led" if d["role"] == "led" else "joined"
         money = speak_amount(d["amount"])
         figure = f"a {_as_adjective(money)} " if money else "the "
-        bits.append(f"It {verb} {figure}{_round_said(d['round'])} for {d['company']}.")
+        # Role stays on the deal record. Aggregator "led by" lines disagree with company announcements.
+        bits.append(f"It backed {figure}{_round_said(d['round'])} for {d['company']}.")
     return " ".join(bits)
 
 
@@ -508,13 +533,13 @@ def story(rows: list[dict], sector_name: str) -> str:
     """YouTube description: a short retelling of the same facts, then the save line."""
     sentences = [f"{MARKER} in {sector_name}."]
     for deal in _unique_deals(rows):
-        parts = []
+        backers = []
         for row in rows:
             for d in row["deals"]:
-                if d["url"] == deal["url"] and d["company"] == deal["company"] and d["role"]:
-                    parts.append((row, d["role"]))
-        leads = [r for r, role in parts if role == "led"]
-        joined = [r for r, role in parts if role != "led"]
+                if d["url"] == deal["url"] and d["company"] == deal["company"]:
+                    backers.append(row)
+        if not backers:
+            continue
         amt = f"{deal['amount']} " if deal["amount"] else ""
         owned = _poss(deal["company"])
 
@@ -525,10 +550,7 @@ def story(rows: list[dict], sector_name: str) -> str:
                 return f"{names} in {cities.pop()}"
             return ", ".join(f"{r['firm']['name']} in {r['firm']['city']}" for r in group)
 
-        if leads:
-            sentences.append(f"{who(leads)} led {owned} {amt}{deal['round']}.")
-        if joined:
-            sentences.append(f"{who(joined)} joined {owned} {amt}{deal['round']}.")
+        sentences.append(f"{who(backers)} backed {owned} {amt}{deal['round']}.")
     sentences.append(SAVE_LINE)
     return " ".join(sentences)
 
@@ -551,6 +573,8 @@ def check_script(ep: dict, rows: list[dict]) -> None:
             raise ValueError(f"script dropped {company}")
     if SAVE_LINE not in narration:
         raise ValueError("script is missing the save line")
+    if re.search(r"\b(led|joined)\b", narration, re.I):
+        raise ValueError("investor map narration assigns a lead or a participant")
     # A catalog firm that was not selected must not be named.
     for firm in load_headquarters():
         if firm["name"] not in selected and _hit(firm["name"], narration):
@@ -562,7 +586,7 @@ def build_episode(chosen: dict, today: date) -> tuple[dict, dict]:
     rows = chosen["firms"]
     n = len(rows)
     deals = _unique_deals(rows)
-    hook = hook_line(n, sector["name"])
+    hook = hook_line(n, sector["name"], when_phrase(deals, today))
     scenes = [{"kind": "hook", "narration": hook}]
     for row in rows:
         scenes.append({"kind": "map", "narration": firm_narration(row), "firm": row["firm"]["name"]})
@@ -615,7 +639,8 @@ def build_episode(chosen: dict, today: date) -> tuple[dict, dict]:
     for r in rows:
         facts.append(f"{r['firm']['name']} city {r['firm']['city']} ({r['firm']['basis']}): {r['firm']['source_url']}")
         for d in r["deals"]:
-            facts.append(f"{r['firm']['name']} {d['role']} {d['company']} {d['amount']} {d['round']}: \"{d['quote']}\" {d['url']}")
+            # role is kept on the deal for the record. The quote is the source's wording, not a claim we publish.
+            facts.append(f"{r['firm']['name']} (parsed role {d['role']}, not spoken) {d['company']} {d['amount']} {d['round']}: \"{d['quote']}\" {d['url']}")
     review = {
         "status": "draft",
         "format": FORMAT,
@@ -627,6 +652,9 @@ def build_episode(chosen: dict, today: date) -> tuple[dict, dict]:
         "hashtags": tags,
     }
     check_script(ep, rows)
+    public = ep["youtube"]["description"] + "\n" + caption_for(ep)
+    if re.search(r"\b(led|joined)\b", public, re.I):
+        raise ValueError("caption or YouTube description assigns a lead or a participant")
     return ep, review
 
 
@@ -635,9 +663,8 @@ def caption_for(ep: dict) -> str:
     lines = [f"{MARKER} in {ep['sector']['name']}.", ""]
     for firm in ep["firms"]:
         for d in firm["deals"]:
-            verb = "led" if d["role"] == "led" else "joined"
             amt = f"{d['amount']} " if d["amount"] else ""
-            lines.append(f"{firm['name']} ({firm['city']['name']}) {verb} {_poss(d['company'])} {amt}{d['round']}.")
+            lines.append(f"{firm['name']} ({firm['city']['name']}) backed {_poss(d['company'])} {amt}{d['round']}.")
     lines += ["", SAVE_LINE, "", " ".join(ep["hashtags"])]
     return "\n".join(lines).strip() + "\n"
 
@@ -676,7 +703,7 @@ def digest_lines(n: int, ep: dict, rv: dict) -> list[str]:
     for firm in ep["firms"]:
         for d in firm["deals"]:
             lines.append(
-                f"- {firm['name']} ({firm['city']['name']}, {d['role']}): {d['company']} {d['amount']} {d['round']} "
+                f"- {firm['name']} ({firm['city']['name']}) backed {d['company']} {d['amount']} {d['round']} "
                 f"([{d['source']}]({d['url']}))"
             )
     lines += ["", "**Check:**"]

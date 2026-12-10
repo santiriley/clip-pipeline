@@ -1,11 +1,11 @@
-HOOK: Five firms write the first checks in AI.
-MAP: Y Combinator, out of Mountain View. It joined a four million dollar seed round for Gojiberry.
-MAP: Decibel, out of Menlo Park. It led a twenty million dollar Series A for Zo Computer.
-MAP: Lightspeed Venture Partners, out of Menlo Park. It led a twenty million dollar Series A for Zo Computer.
-MAP: Motive Partners, out of New York. It joined a twenty-eight million dollar Series A for Obin AI.
-MAP: Andreessen Horowitz, out of Menlo Park. It led a fifty million dollar Series A for Pangram Labs.
+HOOK: Everyone pitches the same famous firms. These five wrote the first checks in AI this month.
+MAP: Y Combinator, out of Mountain View. It backed a four million dollar seed round for Gojiberry.
+MAP: Decibel, out of Menlo Park. It backed a twenty million dollar Series A for Zo Computer.
+MAP: Lightspeed Venture Partners, out of Menlo Park. It backed a twenty million dollar Series A for Zo Computer.
+MAP: Motive Partners, out of New York. It backed a twenty-eight million dollar Series A for Obin AI.
+MAP: Andreessen Horowitz, out of Menlo Park. It backed a fifty million dollar Series A for Pangram Labs.
 TAKE: That is five firms and four seed and Series A rounds in AI. Save this before you raise.
 
-Who writes the first checks in AI. Y Combinator in Mountain View joined Gojiberry's $4 million Seed. Decibel and Lightspeed Venture Partners in Menlo Park led Zo Computer's $20M Series A. Motive Partners in New York joined Obin AI's $28M Series A. Andreessen Horowitz in Menlo Park led Pangram Labs' $50M Series A. Save this before you raise.
+Who writes the first checks in AI. Y Combinator in Mountain View backed Gojiberry's $4 million Seed. Decibel and Lightspeed Venture Partners in Menlo Park backed Zo Computer's $20M Series A. Motive Partners in New York backed Obin AI's $28M Series A. Andreessen Horowitz in Menlo Park backed Pangram Labs' $50M Series A. Save this before you raise.
 
 #ai #ycombinator #decibel #lightspeedventurepartners #motivepartners #andreessenhorowitz #venturecapital

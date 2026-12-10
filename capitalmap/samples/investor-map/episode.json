@@ -4,7 +4,7 @@
   "date": "Dec 10, 2026",
   "series": "WHO WRITES THE FIRST CHECKS",
   "kicker": "AI \u00b7 FIRST CHECKS",
-  "headline": "Five firms write the first checks in AI.",
+  "headline": "Everyone pitches the same famous firms. These five wrote the first checks in AI this month.",
   "hookText": "FIRST CHECKS IN AI",
   "sector": {
     "id": "ai",
@@ -197,41 +197,41 @@
   "question": "",
   "youtube": {
     "title": "Who writes the first checks in AI",
-    "description": "Who writes the first checks in AI. Y Combinator in Mountain View joined Gojiberry's $4 million Seed. Decibel and Lightspeed Venture Partners in Menlo Park led Zo Computer's $20M Series A. Motive Partners in New York joined Obin AI's $28M Series A. Andreessen Horowitz in Menlo Park led Pangram Labs' $50M Series A. Save this before you raise."
+    "description": "Who writes the first checks in AI. Y Combinator in Mountain View backed Gojiberry's $4 million Seed. Decibel and Lightspeed Venture Partners in Menlo Park backed Zo Computer's $20M Series A. Motive Partners in New York backed Obin AI's $28M Series A. Andreessen Horowitz in Menlo Park backed Pangram Labs' $50M Series A. Save this before you raise."
   },
   "source": {
     "name": "Tech.eu",
     "url": "https://tech.eu/2026/12/10/from-prospecting-to-revenue-y-combinator-backed-gojiberry-raises-4m-for-ai-powered-sales/",
-    "title": "From prospecting to revenue: Y Combinator-backed Gojiberry raises $4M for AI-powered sales"
+    "title": ""
   },
   "scenes": [
     {
       "kind": "hook",
-      "narration": "Five firms write the first checks in AI."
+      "narration": "Everyone pitches the same famous firms. These five wrote the first checks in AI this month."
     },
     {
       "kind": "map",
-      "narration": "Y Combinator, out of Mountain View. It joined a four million dollar seed round for Gojiberry.",
+      "narration": "Y Combinator, out of Mountain View. It backed a four million dollar seed round for Gojiberry.",
       "firm": "Y Combinator"
     },
     {
       "kind": "map",
-      "narration": "Decibel, out of Menlo Park. It led a twenty million dollar Series A for Zo Computer.",
+      "narration": "Decibel, out of Menlo Park. It backed a twenty million dollar Series A for Zo Computer.",
       "firm": "Decibel"
     },
     {
       "kind": "map",
-      "narration": "Lightspeed Venture Partners, out of Menlo Park. It led a twenty million dollar Series A for Zo Computer.",
+      "narration": "Lightspeed Venture Partners, out of Menlo Park. It backed a twenty million dollar Series A for Zo Computer.",
       "firm": "Lightspeed Venture Partners"
     },
     {
       "kind": "map",
-      "narration": "Motive Partners, out of New York. It joined a twenty-eight million dollar Series A for Obin AI.",
+      "narration": "Motive Partners, out of New York. It backed a twenty-eight million dollar Series A for Obin AI.",
       "firm": "Motive Partners"
     },
     {
       "kind": "map",
-      "narration": "Andreessen Horowitz, out of Menlo Park. It led a fifty million dollar Series A for Pangram Labs.",
+      "narration": "Andreessen Horowitz, out of Menlo Park. It backed a fifty million dollar Series A for Pangram Labs.",
       "firm": "Andreessen Horowitz"
     },
     {

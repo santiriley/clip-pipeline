@@ -2,6 +2,7 @@
 
 No network. Run from capitalmap/: python3 -m pytest
 """
+import re
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
@@ -9,7 +10,7 @@ from capmap import __main__ as cli
 from capmap.growth import format_of_content, kind_of_content
 from capmap.investor_map import (
     SAVE_LINE, build_episode, caption_for, choose, city_point, due, extract_deals,
-    hashtags, load_headquarters, slot_budget, youtube_text,
+    hashtags, load_headquarters, slot_budget, when_phrase, youtube_text,
 )
 from capmap.postiz import next_slot
 
@@ -139,12 +140,28 @@ def test_script_uses_only_the_supplied_facts():
     assert "$" not in narration
     assert SAVE_LINE in narration
     assert "good investment" not in narration.lower() and "smart bet" not in narration.lower()
+    assert narration.startswith("Everyone pitches the same famous firms. These five wrote the first checks in AI this month.")
+    blob = narration + caption_for(ep) + youtube_text(ep)
+    assert not re.search(r"\b(led|joined)\b", blob, re.I)
+    assert "backed" in narration and "backed" in caption_for(ep) and "backed" in youtube_text(ep)
+    # The parsed role stays on the deal. It is not what the video says.
+    assert any(d["role"] in ("led", "joined") for f in ep["firms"] for d in f["deals"])
     assert ep["format"] == "investor-map"
     assert ep["id"].endswith("-investor-map-ai")
     assert review["format"] == "investor-map"
-    blob = narration + caption_for(ep) + youtube_text(ep)
     assert "per video" not in blob.lower()
     assert "pricing" not in blob.lower()
+
+
+def test_time_claim_is_this_month_only_when_every_deal_is():
+    chosen, _ = choose(items(), CATALOG)
+    deals = [d for row in chosen["firms"] for d in row["deals"]]
+    assert when_phrase(deals, date(2026, 12, 12)) == "this month"
+    older = dict(deals[0])
+    older["published"] = "2026-11-02T12:00:00+00:00"
+    assert when_phrase([older, *deals[1:]], date(2026, 12, 12)) == "in the last forty days"
+    ep, _ = build_episode(chosen, date(2026, 12, 12))
+    assert "this month" in ep["scenes"][0]["narration"]
 
 
 def test_format_tag_on_caption_stats_and_ledger(tmp_path):
