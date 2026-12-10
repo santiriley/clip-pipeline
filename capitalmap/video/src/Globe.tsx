@@ -1,9 +1,10 @@
 import React, { useMemo } from "react";
-import { geoDistance, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
+import { geoArea, geoDistance, geoInterpolate, geoOrthographic, geoPath } from "d3-geo";
 import { staticFile } from "remotion";
 import { Earth } from "./Earth";
 import { Flag, hasFlag } from "./Flags";
 import { BORDERS, LAND, US_STATES, countryOf, ll } from "./geo";
+import ISO2 from "./iso2.json";
 import { C, FPS, MONO, W } from "./theme";
 import { City, Investor, Landing, VisualBeat } from "./types";
 
@@ -220,9 +221,28 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
             <path d={path(LAND) ?? ""} fill="#2A3D52" />
           </g>
         )}
-        {fills.map(({ f, color }, i) => (
-          <path key={i} d={path(f) ?? ""} fill={color} fillOpacity={tint} stroke={color} strokeOpacity={0.9} strokeWidth={stroke * 1.6} />
-        ))}
+        {fills.map(({ f, color }, i) => {
+          // motionmedialabs fills the countries in the story with their flags: the company's strongly, investors' lighter.
+          const code = (ISO2 as Record<string, string>)[String(f.id)];
+          const d = path(f) ?? "";
+          if (!code || !flags || !d) return <path key={i} d={d} fill={color} fillOpacity={tint} stroke={color} strokeOpacity={0.9} strokeWidth={stroke * 1.6} />;
+          // Size the flag to the mainland (the biggest polygon), so Alaska or overseas islands don't stretch it.
+          const main = f.geometry?.type === "MultiPolygon"
+            ? f.geometry.coordinates.map((c: any) => ({ type: "Polygon", coordinates: c })).reduce((a: any, b: any) => (geoArea(b) > geoArea(a) ? b : a))
+            : f;
+          const [[x0, y0], [x1, y1]] = path.bounds(main);
+          const pid = `flag-${i}-${code}`;
+          return (
+            <g key={i}>
+              <defs>
+                <pattern id={pid} patternUnits="userSpaceOnUse" x={x0} y={y0} width={Math.max(1, x1 - x0)} height={Math.max(1, y1 - y0)}>
+                  <image href={staticFile(`flags/${code}.svg`)} x={0} y={0} width={Math.max(1, x1 - x0)} height={Math.max(1, y1 - y0)} preserveAspectRatio="xMidYMid slice" />
+                </pattern>
+              </defs>
+              <path d={d} fill={`url(#${pid})`} fillOpacity={i === 0 && company ? 0.8 : 0.5} stroke="#FFFFFF" strokeOpacity={0.9} strokeWidth={stroke * 1.6} />
+            </g>
+          );
+        })}
         <path d={path(BORDERS) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={stroke} />
         {showStates && <path d={path(US_STATES) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={stroke * 0.7} />}
 

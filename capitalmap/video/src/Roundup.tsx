@@ -104,7 +104,8 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
             ))}
             {s.kind === "outro" && <Outro ep={ep} />}
             {s.audio && !silent && <Audio src={staticFile(s.audio)} trimBefore={Math.round((s.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames, index > 0)} />}
-            {!silent && <Captions words={sceneWords(sc)} keywords={keywords} />}
+            {/* Below the deal card (it ends near 1640), not over its "Led by" line. */}
+            {!silent && <Captions words={sceneWords(sc)} keywords={keywords} top={s.kind === "deal" ? 1690 : 1500} />}
           </Sequence>
         );
       })}

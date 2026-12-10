@@ -6,7 +6,8 @@
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render CapitalMap",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postinstall": "node -e \"require('fs').cpSync('node_modules/flag-icons/flags/4x3','public/flags',{recursive:true})\""
   },
   "dependencies": {
     "@iconify-json/ph": "^1.2.2",
