@@ -64,7 +64,7 @@ day you may get none.
   **themed special** ("THE AI BUBBLE") built from the week's rounds, falling back to the 24-hour reel if no theme has
   5 real rounds. It draws on tier 1-3 outlets and press wires, but each amount must be quoted from that deal's own
   text or the deal is dropped; under 5 deals means no reel that day.
-- **Deal video** (1 a day, 08:30 ET): one round explained on the globe, 45 to 55 seconds (130-150 words). Picked for a
+- **Deal video** (1 a day, `posting.deals_per_day`, 08:30 ET when the time test is off): one round explained on the globe, 45 to 55 seconds (130-150 words). Picked for a
   mainstream audience (appeal score 1-10 on the issue): a name people know or a stake they feel beats abstract
   numbers. Leans US: a US deal within 1 appeal point of a European top pick goes first (2 points after two European
   videos in a row); a clearly stronger European story still wins.
@@ -75,6 +75,7 @@ day you may get none.
 - **Comments**: every deal and YC video ends on a yes/no question (on screen and in the caption). The issue shows a
   suggested first comment for you to post once the video is live; the approve report repeats it.
 - **Who writes the first checks in [sector]** (`format=investor-map`, Tue/Thu/Sat by default, `writer.investor_map`): 3 to 5 firms that led or joined a seed, pre-seed, or Series A in one sector, pinned at the headquarters in `funds.yaml`. Firms and deals come only from fetched articles. Fewer than 3 firms and that day is skipped. It is a numbered draft on the same morning issue; `approve N` narrates it, renders the `InvestorMap` composition, and schedules it in Postiz with the other videos. `posting.max_videos_per_day` (4) counts it with the deals, the YC explainer, and the reel.
+- **Money Map** (`format=money_map`, `test_format=money_map`, one a day from 2026-12-14, `money_map` in config): a historic or mainstream money deal told as a How/Why geography puzzle, 75 to 90 seconds, from the 30 hand-curated topics in `money_map_topics.yaml` (not the news feeds). Sports topics are mixed in so a full week of the run has 2 or 3. The script may use only the topic file. It is a numbered draft on the same morning issue; `approve N` narrates it, renders `MoneyMap`, and schedules it at 23:00 Costa Rica. Nothing posts before that approval. It counts toward the cap of 4. With one VC deal, the YC explainer, and the reel, that cap is full, so an investor-map video on Tue/Thu/Sat posts the same day only when one of those is not also scheduled. The cap is never raised.
 - **Explaining this YC startup** (1 a day, 10:30 ET, the slot the carousels had): one active US/European company from
   a Y Combinator batch of the last 24 months (YC's public directory), explained on the map from its YC page, its own
   site and open news. Shows on the issue as its own number. `writer.yc.days` sets the days, `writer.yc.months` the

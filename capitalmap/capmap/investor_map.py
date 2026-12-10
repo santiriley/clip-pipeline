@@ -111,16 +111,29 @@ def due(cfg, today: date | None = None) -> bool:
     return today.strftime("%a") in set(s["days"])
 
 
+def _kind_cap(posting: dict, kind: str) -> int | None:
+    """Per-kind daily cap. Deals use deals_per_day. Money Map defaults to one a day. 0 or below means no kind cap."""
+    if kind == "deal":
+        raw = (posting or {}).get("deals_per_day")
+    elif kind == "money_map":
+        raw = (posting or {}).get("money_map_per_day", 1)
+    else:
+        return None
+    if raw is None or raw == "":
+        return None
+    raw = int(raw)
+    return raw if raw > 0 else None
+
+
 def slot_budget(posting: dict, kind: str, kind_counts: dict, all_counts: dict) -> tuple[int | None, dict]:
     """(per_day, day_counts) for next_slot.
 
-    A day is full when this kind's own cap is hit (deals_per_day) or the day already has max_videos_per_day
-    videos of any kind. The returned count marks a full day as already at per_day so the slot finder skips it.
+    A day is full when this kind's own cap is hit (deals_per_day, or one Money Map) or the day already has
+    max_videos_per_day videos of any kind. The returned count marks a full day as already at per_day so the
+    slot finder skips it. The owner cap of 4 is never raised.
     """
     cap = _video_cap(posting or {})
-    kind_cap = (posting or {}).get("deals_per_day") if kind == "deal" else None
-    if kind_cap is not None:
-        kind_cap = int(kind_cap)
+    kind_cap = _kind_cap(posting, kind)
     if cap is None and kind_cap is None:
         return None, {}
     per = cap if cap is not None else kind_cap

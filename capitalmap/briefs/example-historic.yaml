@@ -1,0 +1,28 @@
+# Schema sample for a historic-deal brief. Not part of the 30-topic Money Map rotation.
+# The live list is money_map_topics.yaml. Check this file with:
+#   python -m capmap customer validate briefs/example-historic.yaml
+type: historic
+id: alaska-sample
+title: "How did the US buy Alaska for $7.2 million?"
+category: history
+hook: "How did this check buy Alaska?"
+stake: "The price was 7.2 million dollars."
+card: "ALASKA $7.2M"
+payoff: "A 7.2 million dollar check, paid in Washington, is how the United States bought Alaska."
+amount_display: "$7.2M"
+places:
+  - {id: washington, name: Washington, lat: 38.9072, lon: -77.0369}
+  - {id: sitka, name: Sitka, lat: 57.0531, lon: -135.33}
+facts:
+  - text: "On 30 March 1867 William Seward and Russian minister Edouard de Stoeckl agreed in Washington to buy Alaska for 7.2 million dollars."
+    source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+    place: washington
+  - text: "The National Archives holds the cancelled check for 7.2 million dollars, dated 1 August 1868 and payable to Edouard de Stoeckl."
+    source_url: "https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska"
+    place: washington
+  - text: "That check bought nearly 600,000 square miles, which the Archives put at less than 2 cents an acre."
+    source_url: "https://www.archives.gov/milestone-documents/check-for-the-purchase-of-alaska"
+    place: sitka
+  - text: "The Senate approved the treaty on 9 April 1867, and Alaska was formally transferred on 18 October 1867."
+    source_url: "https://history.state.gov/milestones/1866-1898/alaska-purchase"
+    place: sitka

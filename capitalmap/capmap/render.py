@@ -41,7 +41,9 @@ def render_slides(cfg, ep: dict, log=print) -> list[Path]:
 def render(cfg, ep: dict, log=print) -> Path:
     vd, props = _prep(cfg, ep)
     out = cfg["work_dir"] / "videos" / f"{ep['id']}.mp4"
-    comp = {"roundup": "Roundup", "longform": "Longform", "investor-map": "InvestorMap"}.get(ep.get("format", ""), "CapitalMap")
+    comp = {
+        "roundup": "Roundup", "longform": "Longform", "investor-map": "InvestorMap", "money_map": "MoneyMap",
+    }.get(ep.get("format", ""), "CapitalMap")
     # A long frame timeout survives a slow or throttled machine; caffeinate keeps a Mac awake for the whole render.
     cmd = ["npx", "remotion", "render", comp, str(out), f"--props={props}", "--timeout=120000"]
     if comp == "Longform":

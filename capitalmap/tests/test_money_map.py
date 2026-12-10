@@ -1,0 +1,196 @@
+"""Money Map: curated topics, fact-only scripts, cadence, the daily cap, and the format tag.
+
+No network. Run from capitalmap/: python3 -m pytest
+"""
+import json
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+
+import yaml
+
+from capmap import __main__ as cli
+from capmap import config, digest
+from capmap.growth import format_of_content, kind_of_content
+from capmap.investor_map import slot_budget
+from capmap.money_map import (
+    FORMAT, build_episode, caption_for, check_script, draft, due, episode_seconds, load_catalog,
+    load_topics, looks_historic, next_topic, rotation, settings, used_ids, visual_changes_before,
+)
+from capmap.postiz import next_slot
+
+HERE_CFG = config.HERE / "config.example.yaml"
+CR = ZoneInfo("America/Costa_Rica")
+START = date(2026, 12, 14)
+
+
+def cfg_for(tmp_path):
+    raw = yaml.safe_load(HERE_CFG.read_text())
+    raw["work_dir"] = str(tmp_path / "data")
+    path = tmp_path / "config.yaml"
+    path.write_text(yaml.safe_dump(raw))
+    return config.load(str(path))
+
+
+def test_catalog_is_thirty_sourced_topics():
+    topics = load_catalog()
+    assert len(topics) == 30
+    assert len({t.id for t in topics}) == 30
+    sports = [t for t in topics if t.category == "sports"]
+    assert len(sports) == 9
+    assert {t.category for t in topics} <= {"history", "modern", "sports"}
+    for t in topics:
+        assert t.title.startswith(("How", "Why")) and t.title.endswith("?")
+        assert t.hook.startswith(("How", "Why"))
+        assert len(t.places) >= 2
+        for p in t.places:
+            assert -90 <= p.lat <= 90 and -180 <= p.lon <= 180
+        assert t.facts
+        for f in t.facts:
+            assert f.source_url.startswith("https://")
+
+
+def test_every_script_is_75_to_90_seconds_and_cuts_three_times_up_front():
+    for topic in load_catalog():
+        ep, review = build_episode(topic, START)
+        seconds = episode_seconds(ep["scenes"])
+        assert 75 <= seconds <= 90, (topic.id, seconds)
+        assert visual_changes_before(ep["scenes"], 10) >= 3, topic.id
+        assert ep["format"] == FORMAT
+        assert ep["test_format"] == "money_map"
+        assert review["test_format"] == "money_map"
+        assert ep["id"] == f"2026-12-14-money-map-{topic.id}"
+        # The spoken lines are the topic file, not a paraphrase that could add a figure.
+        check_script(ep, topic)
+
+
+def test_a_line_that_is_not_in_the_topic_file_is_refused():
+    topic = load_catalog()[0]
+    ep, _ = build_episode(topic, START)
+    ep["scenes"][-1]["narration"] = "The secret price was 99 billion dollars."
+    try:
+        check_script(ep, topic)
+    except ValueError as e:
+        assert "not in the topic file" in str(e)
+    else:
+        raise AssertionError("extra sentence was accepted")
+
+
+def test_rotation_spaces_sports_at_two_or_three_a_week_without_repeats():
+    order = rotation(load_catalog())
+    assert len(order) == 30
+    assert len({t.id for t in order}) == 30
+    for week in range(4):
+        chunk = order[week * 7:(week + 1) * 7]
+        sports = sum(t.category == "sports" for t in chunk)
+        assert 2 <= sports <= 3, (week, sports, [t.id for t in chunk])
+    cats = [t.category for t in order]
+    assert not any(a == "sports" and b == "sports" for a, b in zip(cats, cats[1:]))
+
+
+def test_drafts_walk_the_rotation_once_and_then_stop(tmp_path):
+    cfg = cfg_for(tmp_path)
+    assert not due(cfg, START - timedelta(days=1))
+    assert draft(cfg, log=lambda *_a, **_k: None, today=START - timedelta(days=1)) is None
+    assert due(cfg, START)
+    seen = []
+    day = START
+    for _ in range(30):
+        ep = draft(cfg, log=lambda *_a, **_k: None, today=day)
+        assert ep is not None
+        again = draft(cfg, log=lambda *_a, **_k: None, today=day)
+        assert again["id"] == ep["id"]
+        seen.append(ep["topic_id"])
+        day += timedelta(days=1)
+    assert seen == [t.id for t in rotation(load_catalog())]
+    assert len(used_ids(cfg)) == 30
+    assert next_topic(load_catalog(), used_ids(cfg)) is None
+    assert draft(cfg, log=lambda *_a, **_k: None, today=day) is None
+
+
+def test_disabled_and_before_start_do_not_draft(tmp_path):
+    cfg = cfg_for(tmp_path)
+    cfg["money_map"]["enabled"] = False
+    assert not due(cfg, START)
+    cfg["money_map"]["enabled"] = True
+    cfg["money_map"]["start"] = "2026-12-20"
+    assert not due(cfg, START)
+    assert due(cfg, date(2026, 12, 20))
+
+
+def test_format_tag_on_caption_stats_ledger_and_digest(tmp_path):
+    topic = next(t for t in load_catalog() if t.id == "alaska")
+    ep, _ = build_episode(topic, START)
+    cap = caption_for(ep)
+    assert cap.lower().startswith("money map:")
+    assert format_of_content(cap) == "money_map"
+    assert kind_of_content(cap) == "money_map"
+    assert format_of_content("Who writes the first checks in AI.") == "investor-map"
+    assert format_of_content("Baseten raised $3B. Source: TechCrunch.") == ""
+    assert cli.kind_of(ep["id"]) == "money_map"
+    cfg = cfg_for(tmp_path)
+    saved = draft(cfg, log=lambda *_a, **_k: None, today=START)
+    body, mapping = digest.build(cfg, START.isoformat())
+    assert "test_format=money_map" in body
+    assert saved["id"] in mapping.values()
+    cli._ledger(cfg, {"episode": saved["id"], "video": "v.mp4", "scheduled_for": "2026-12-14T05:00:00+00:00",
+                      "postiz_post_ids": "p1", "status": "draft"})
+    row = cli._rows(cfg)[-1]
+    assert row["kind"] == "money_map"
+    assert row["format"] == "money_map"
+
+
+def test_evening_slot_does_not_collide_and_the_cap_stays_at_four():
+    raw = yaml.safe_load(HERE_CFG.read_text())
+    assert raw["posting"]["max_videos_per_day"] == 4
+    assert raw["posting"]["deals_per_day"] == 1
+    assert raw["money_map"]["enabled"] is True
+    assert str(raw["money_map"]["start"]) == "2026-12-14"
+    assert raw["money_map"]["per_day"] == 1
+    slot = raw["money_map"]["slots_cr"]
+    assert slot == ["23:00"]
+    others = []
+    for key in ("deal", "yc", "roundup", "investor-map"):
+        others += raw["posting"]["time_test"][key]
+    assert "23:00" not in others
+
+    def minutes(hhmm):
+        h, m = map(int, hhmm.split(":"))
+        return h * 60 + m
+
+    assert min(abs(minutes("23:00") - minutes(s)) for s in others) >= 90
+    # Investor map still only Tue/Thu/Sat. 14 Dec 2026 is a Monday, so it is not due that day.
+    from capmap.investor_map import due as investor_due
+    assert date(2026, 12, 14).strftime("%a") == "Mon"
+    assert not investor_due({"writer": {}}, START)
+    assert investor_due({"writer": {}}, date(2026, 12, 15))  # Tuesday
+
+    day = START
+    now = datetime(2026, 12, 14, 8, 0, tzinfo=CR)
+    posting = {"max_videos_per_day": 4, "money_map_per_day": 1, "deals_per_day": 1}
+    per, counts = slot_budget(posting, "money_map", {}, {day: 4})
+    assert next_slot(["23:00"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=now).date() > day
+    per, counts = slot_budget(posting, "money_map", {day: 1}, {day: 1})
+    assert next_slot(["23:00"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=now).date() > day
+    per, counts = slot_budget(posting, "money_map", {}, {day: 3})
+    assert next_slot(["23:00"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=now).date() == day
+    # A third deal still cannot land on a day that already has its one deal, even under the cap of 4.
+    per, counts = slot_budget(posting, "deal", {day: 1}, {day: 1})
+    assert next_slot(["07:30", "11:30"], "America/Costa_Rica", set(), per_day=per, day_counts=counts, now=now).date() > day
+
+
+def test_historic_brief_in_briefs_validates_and_can_be_drafted(tmp_path):
+    sample = config.HERE / "briefs" / "example-historic.yaml"
+    assert looks_historic(sample)
+    assert not looks_historic(config.HERE / "briefs" / "example.yaml")
+    topics = load_topics(sample)
+    assert len(topics) == 1 and topics[0].id == "alaska-sample"
+    ep, _ = build_episode(topics[0], START)
+    assert 75 <= episode_seconds(ep["scenes"]) <= 90
+    cfg = cfg_for(tmp_path)
+    saved = draft(cfg, log=lambda *_a, **_k: None, today=START, topic=topics[0])
+    assert saved["topic_id"] == "alaska-sample"
+    # The catalog's Alaska topic is still unused.
+    assert "alaska" not in used_ids(cfg)
+    assert "alaska-sample" in used_ids(cfg)
+    text = json.dumps(json.loads((cfg["work_dir"] / "drafts" / f"{saved['id']}.json").read_text()))
+    assert "99 billion" not in text
