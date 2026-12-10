@@ -38,6 +38,40 @@ def duration(path: Path) -> float:
         return 0.0
 
 
+BREATH_GAP = 0.12  # a pause between words longer than this is where ElevenLabs puts its audible in-breaths
+
+
+def quiet_breaths(path: Path, words: list[dict], gain: float = 0.04) -> int:
+    """Turn down the pauses between words (where the voice breathes in) to near silence, keeping every timing.
+    Returns how many pauses were treated; leaves the file alone if ffmpeg isn't there or fails."""
+    spans = []
+    for a, b in zip(words, words[1:]):
+        if b["start"] - a["end"] > BREATH_GAP:
+            spans.append((a["end"] + 0.03, b["start"] - 0.02))
+    if words:
+        spans.append((words[-1]["end"] + 0.05, 9999))
+    spans = [(x, y) for x, y in spans if y - x > 0.05]
+    if not spans:
+        return 0
+    try:
+        import imageio_ffmpeg
+        ff = imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:  # noqa: BLE001
+        ff = shutil.which("ffmpeg")
+    if not ff:
+        return 0
+    chain = ",".join(f"volume={gain}:enable='between(t,{x:.3f},{y:.3f})'" for x, y in spans)
+    tmp = path.with_suffix(".q.mp3")
+    try:
+        subprocess.run([ff, "-loglevel", "error", "-y", "-i", str(path), "-af", chain, "-c:a", "libmp3lame",
+                        "-b:a", "192k", str(tmp)], check=True, timeout=120, capture_output=True)
+        tmp.replace(path)
+    except Exception:  # noqa: BLE001
+        tmp.unlink(missing_ok=True)
+        return 0
+    return len(spans)
+
+
 def narrate(cfg, ep: dict, log=print) -> dict:
     key = os.getenv("ELEVENLABS_API_KEY", "")
     v = cfg.get("voice", {})
@@ -54,7 +88,8 @@ def narrate(cfg, ep: dict, log=print) -> dict:
                 "text": s["narration"],
                 "model_id": v.get("model_id", "eleven_multilingual_v2"),
                 # 1.0 is ElevenLabs' default pace; Santi found it slow. Range 0.7-1.2.
-                "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "speed": float(v.get("speed", 1.12))},
+                # Higher stability reads steadier, with fewer gasps and breaths (0.5 let them through).
+                "voice_settings": {"stability": float(v.get("stability", 0.65)), "similarity_boost": 0.75, "speed": float(v.get("speed", 1.12))},
                 # Neighbouring scenes as context keeps the read sounding like one take.
                 "previous_text": " ".join(narrations[:i])[-500:] or None,
                 "next_text": " ".join(narrations[i + 1:])[:500] or None,
@@ -67,6 +102,7 @@ def narrate(cfg, ep: dict, log=print) -> dict:
         f = public / f"{i}.mp3"
         f.write_bytes(base64.b64decode(data["audio_base64"]))
         words = words_from_alignment(data.get("alignment") or {"characters": [], "character_start_times_seconds": [], "character_end_times_seconds": []})
+        breaths = quiet_breaths(f, words) if v.get("quiet_breaths", True) else 0
         s["audio"] = f"episodes/{ep['id']}/{i}.mp3"
         file_len = duration(f)
         if words:
@@ -80,5 +116,5 @@ def narrate(cfg, ep: dict, log=print) -> dict:
             s["words"] = []
             s["durationSec"] = file_len
         n = len(s["narration"].split())
-        log(f"  scene {i} ({s['kind']}): {s['durationSec']:.1f}s spoken ({n / max(s['durationSec'], 0.1):.1f} words/s; file {file_len:.1f}s)")
+        log(f"  scene {i} ({s['kind']}): {s['durationSec']:.1f}s spoken ({n / max(s['durationSec'], 0.1):.1f} words/s; file {file_len:.1f}s; {breaths} pauses quieted)")
     return ep
