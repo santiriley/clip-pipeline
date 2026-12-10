@@ -27,6 +27,12 @@ class Postiz:
             mime = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}.get(path.suffix.lower(), "video/mp4")
             return self._check(self.s.post(f"{self.url}/upload", files={"file": (path.name, f, mime)}, timeout=600))
 
+    def delete(self, post_id: str):
+        """Delete a scheduled post (Postiz removes its whole group: every channel of that upload)."""
+        r = self.s.delete(f"{self.url}/posts/{post_id}", timeout=30)
+        if r.status_code >= 400 and r.status_code != 404:
+            raise RuntimeError(f"Postiz DELETE {post_id} -> {r.status_code}: {r.text[:300]}")
+
     def create(self, body: dict):
         return self._check(self.s.post(f"{self.url}/posts", json=body, timeout=60))
 

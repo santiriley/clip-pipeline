@@ -58,7 +58,32 @@ def _taken(cfg) -> set[str]:
     if not p.exists():
         return set()
     with p.open() as f:
-        return {r["scheduled_for"] for r in csv.DictReader(f) if r.get("scheduled_for")}
+        rows = list(csv.DictReader(f))
+    gone = {r["postiz_post_ids"] for r in rows if r.get("status") == "deleted"}
+    return {r["scheduled_for"] for r in rows if r.get("scheduled_for") and r.get("postiz_post_ids") not in gone}
+
+
+def unschedule(cfg, ep_id: str) -> int:
+    """Delete an episode's scheduled Postiz posts (for a remake) and free their slot. Returns posts deleted."""
+    from .postiz import Postiz
+    p = cfg["work_dir"] / "ledger.csv"
+    if not p.exists():
+        return 0
+    with p.open() as f:
+        rows = list(csv.DictReader(f))
+    gone = {r["postiz_post_ids"] for r in rows if r.get("status") == "deleted"}
+    live = [r for r in rows if r.get("episode") == ep_id and r.get("postiz_post_ids") and r["postiz_post_ids"] not in gone]
+    posting = cfg["posting"]
+    api = Postiz(posting["api_url"], posting["api_key"])
+    n = 0
+    for r in live:
+        for pid in r["postiz_post_ids"].split(","):
+            api.delete(pid.strip())
+            n += 1
+        _ledger(cfg, {"episode": ep_id, "video": r.get("video", ""), "scheduled_for": "",
+                      "postiz_post_ids": r["postiz_post_ids"], "status": "deleted"})
+        log(f"  remake {ep_id}: deleted the posts scheduled for {r.get('scheduled_for')}")
+    return n
 
 
 def _report_length(ep: dict) -> None:
@@ -107,7 +132,7 @@ def cmd_post(cfg, ep: dict, video: Path) -> None:
     if ep.get("format") == "roundup":
         from .roundup import caption as roundup_caption
         from .roundup import nice
-        title = f"{nice(ep.get('title') or 'The last 24 hours in venture')} ({ep['date']})"
+        title = f"{nice(ep.get('title') or 'The last 24 hours in VC')} ({ep['date']})"
         caption = roundup_caption(cfg, ep)
         slots, label = posting.get("roundup_slots", ["17:30"]), "Last 24 hours"
     else:
@@ -171,6 +196,7 @@ def main() -> None:
     ad = sub.add_parser("approve-digest", help="'approve 1 3' from the digest: approve, make and send those")
     ad.add_argument("comment")
     ad.add_argument("--day", default="", help="digest date, YYYY-MM-DD (from the issue title)")
+    sub.add_parser("preview-roundup", help="test render of a roundup draft (latest if no id); uploads, never posts").add_argument("id", nargs="?", default="")
     sub.add_parser("integrations", help="list Postiz channel ids for config / repo variables")
     pv = sub.add_parser("preview", help="test render of the current writer + template; uploads the MP4, never posts")
     pv.add_argument("id", nargs="?", default="")
@@ -271,8 +297,12 @@ def main() -> None:
             raise SystemExit("Reply with `approve 1 3` or `skip`.")
         day = args.day or None
         ids = digest.resolve(cfg, nums, day) if nums else []
-        digest.reject_rest(cfg, ids, day)
+        remake = args.comment.strip().lower().startswith("remake")
+        if not remake:
+            digest.reject_rest(cfg, ids, day)
         for ep_id in ids:
+            if remake:  # take the scheduled version down first, so the new one gets its slot
+                unschedule(cfg, ep_id.split(":", 1)[1] if ep_id.startswith("roundup:") else ep_id)
             if ep_id.startswith("roundup:"):
                 make_roundup(cfg, ep_id.split(":", 1)[1])
                 continue
@@ -281,6 +311,8 @@ def main() -> None:
         log(f"made: {', '.join(ids) or 'nothing (skipped)'}")
     elif args.cmd == "preview":
         preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company)
+    elif args.cmd == "preview-roundup":
+        preview_roundup(cfg, args.id)
     elif args.cmd == "integrations":
         from .postiz import Postiz
         for i in Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).integrations():
@@ -326,6 +358,33 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> 
         log(f"preview saved: {video}")
 
 
+def preview_roundup(cfg, rid: str = "") -> None:
+    """Re-render a saved roundup draft (the latest by default) with today's template, b-roll and opener; upload only."""
+    from . import roundup
+    from .broll import plan_roundup
+    from .render import render
+    from .tts import narrate
+    if not rid:
+        files = sorted((cfg["work_dir"] / "roundups").glob("*.json"))
+        if not files:
+            raise SystemExit("preview-roundup: no roundup drafts")
+        rid = files[-1].stem
+    ep = roundup.refresh(roundup.load(cfg, rid)["episode"])
+    ep["id"] = "preview-" + ep["id"]
+    log(f"script roundup {rid}:")
+    for s in ep["scenes"]:
+        log(f"  {s['kind'].upper()}: {s['narration']}")
+    ep = plan_roundup(cfg, narrate(cfg, ep, log), log)
+    _report_length(ep)
+    video = render(cfg, ep, log)
+    if cfg["posting"].get("api_key"):
+        from .postiz import Postiz
+        m = Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).upload(video)
+        log(f"preview Last 24 hours: {m.get('path')}")
+    else:
+        log(f"preview saved: {video}")
+
+
 def make(cfg, ep_id: str) -> None:
     from .render import render
     from .sourceshot import attach
@@ -358,7 +417,9 @@ def make_roundup(cfg, rid: str) -> None:
     bad = [s for sc in d["episode"]["scenes"] for s in re.split(r"(?<=[.!?])\s+", sc["narration"]) if write.META.search(s)]
     if bad:
         raise SystemExit(f"{rid} not made: narration talks about its source or sounds machine-written: {bad}")
-    ep = narrate(cfg, d["episode"], log)
+    ep = narrate(cfg, roundup.refresh(d["episode"]), log)
+    from .broll import plan_roundup
+    ep = plan_roundup(cfg, ep, log)
     _report_length(ep)
     d["review"]["status"] = "approved"
     roundup.save(cfg, ep, d["review"])

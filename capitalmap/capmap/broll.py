@@ -500,3 +500,133 @@ def _plan(cfg, ep: dict, log) -> dict:
             if c.get("video"):
                 c["video"].unlink(missing_ok=True)
     return ep
+
+
+# The 24-hour reel: one footage box per deal, above its card, showing what the company makes or works on.
+
+class DealShot(BaseModel):
+    deal: int
+    shows: str = Field(description="What the footage shows, under 7 words; it is the on-screen label, e.g. "
+                       "'F-35 fighter jets', 'Natural gas plant', 'Car dealership service bay'")
+    queries: list[str] = Field(description="1-2 Wikimedia Commons searches (2-4 words) for real footage or a photo "
+                               "of a specific, nameable subject this company works on: the machine, the product type, "
+                               "the place, e.g. 'F-35 assembly line', 'LNG tanker', 'Tesla service center'. Never "
+                               "money, keyboards, screens, offices or other generic props")
+
+
+class DealShots(BaseModel):
+    shots: list[DealShot]
+
+
+class DealPick(BaseModel):
+    images: list[int] = Field(description="Up to 2 candidate numbers that literally show what this company makes or "
+                              "works on, best first; empty if none fits")
+
+
+def plan_roundup(cfg, ep: dict, log=print) -> dict:
+    """Footage for each deal of a narrated roundup (scene["shots"]). Never fails the render."""
+    try:
+        return _plan_roundup(cfg, ep, log)
+    except Exception as e:  # noqa: BLE001
+        log(f"  roundup b-roll skipped: {type(e).__name__}: {str(e)[:200]}")
+        return ep
+
+
+def _plan_roundup(cfg, ep: dict, log) -> dict:
+    from .write import _client
+    deals = ep["deals"]
+    scenes = {s["deal"]: s for s in ep["scenes"] if s["kind"] == "deal" and s.get("deal") is not None}
+    model = cfg.get("writer", {}).get("model", "claude-opus-5-5")
+    listing = "\n".join(f"{n}. {d['company']} ({d['what']}): {scenes[n]['narration'] if n in scenes else ''}"
+                        for n, d in enumerate(deals))
+    msg = _client().messages.parse(
+        model=model, max_tokens=2000, output_config={"effort": "low"},
+        messages=[{"role": "user", "content": (
+            "A fast news reel reads one funding round per line. For each, say what footage should play so the viewer "
+            "sees what the company does (the jet, the factory, the product, the place), and give Wikimedia Commons "
+            "searches for it. Specific named things find real footage; never cash or generic office scenes.\n\n"
+            + listing)}],
+        output_format=DealShots,
+    )
+    plans = {s.deal: s for s in (msg.parsed_output.shots if msg.parsed_output else [])}
+    public = Path(cfg["render"]["video_dir"]) / "public"
+    root = public / "episodes" / ep["id"] / "broll"
+    shutil.rmtree(root, ignore_errors=True)
+    _throttled[0] = 0
+    summary = []
+    for n, d in enumerate(deals):
+        sc, sp = scenes.get(n), plans.get(n)
+        if not sc or not sp or not sc.get("durationSec"):
+            summary.append("-")
+            continue
+        folder = root / f"d{n}"
+        folder.mkdir(parents=True, exist_ok=True)
+        queries = [q for q in sp.queries if q][:2]
+        found = []
+        vids = [v for q in queries for v in _commons_video(cfg, q, n=2)]
+        for v in vids[:3]:
+            if _throttled[0] >= 2:
+                break
+            got = _clip(v["url"], folder, len(found), v["duration"])
+            if got:
+                found.append({"path": got[1], "video": got[0], "w": got[2], "h": got[3], "credit": "Video: " + v["credit"]})
+        urls = []
+        if d.get("url"):
+            urls += [(u, f"Image: {urlparse(d['url']).netloc.replace('www.', '')}") for u in _img_urls(cfg, d["url"], 1)]
+        urls += [(c["url"], "Photo: " + c["credit"]) for q in queries for c in _commons(cfg, q, n=2)]
+        seen = set()
+        for u, credit in urls:
+            if len(found) >= 7:
+                break
+            got = _load(cfg, u, folder, len(found))
+            if not got:
+                continue
+            digest = hashlib.md5(got[0].read_bytes()).hexdigest()
+            if digest in seen:
+                continue
+            seen.add(digest)
+            found.append({"path": got[0], "w": got[1], "h": got[2], "credit": credit})
+        if not found:
+            summary.append("0")
+            continue
+        content = []
+        for i, c in enumerate(found):
+            kind = "VIDEO CLIP, a still from it" if c.get("video") else "photo"
+            content += [{"type": "text", "text": f"Candidate {i} ({kind}; {c['credit']}):"},
+                        {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": _thumb(c["path"])}}]
+        content.append({"type": "text", "text": (
+            f"{d['company']}: {d['what']}. Narration: {sc['narration']}\nIt should show: {sp.shows}.\n\n"
+            "Pick up to 2 candidates that literally show what this company makes or works on, best first. A VIDEO CLIP "
+            "of the right subject beats any photo. No logos, no text-heavy graphics, no blurry pictures, no watermarks, "
+            "no generic stock (handshakes, people typing, offices, skylines, cash), no person unless the picture's own "
+            "source makes clear who it is and they matter to this deal. Empty if nothing truly fits.")})
+        pick = _client().messages.parse(model=model, max_tokens=500, output_config={"effort": "low"},
+                                        messages=[{"role": "user", "content": content}], output_format=DealPick)
+        idx = [i for i in (pick.parsed_output.images if pick.parsed_output else []) if 0 <= i < len(found)]
+        idx = list(dict.fromkeys(idx))[:2]
+        dur = float(sc["durationSec"])
+        if dur < 5 and len(idx) > 1:
+            idx = idx[:1]
+        shots = []
+        start = 0.2
+        seg = (dur - start) / max(1, len(idx))
+        for k, i in enumerate(idx):
+            c = found[i]
+            b = {"kind": "image", "from": round(start + k * seg, 3), "to": round(start + (k + 1) * seg, 3),
+                 "image": c["path"].relative_to(public).as_posix(), "w": c["w"], "h": c["h"],
+                 "credit": c["credit"], "label": sp.shows}
+            if c.get("video"):
+                b["video"] = c["video"].relative_to(public).as_posix()
+            shots.append(b)
+        sc["shots"] = shots
+        keep = {found[i]["path"] for i in idx}
+        for c in found:
+            if c["path"] not in keep:
+                c["path"].unlink(missing_ok=True)
+                if c.get("video"):
+                    c["video"].unlink(missing_ok=True)
+        summary.append("".join("V" if s.get("video") else "P" for s in shots) or "0")
+        for s in shots:
+            log(f"    {d['company']}: {'VIDEO ' if s.get('video') else ''}{s['label']} ({s['credit']})")
+    log(f"  roundup b-roll per deal: {' '.join(summary)} (V video, P photo, 0 none)")
+    return ep

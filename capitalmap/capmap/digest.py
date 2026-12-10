@@ -89,7 +89,7 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
         ep = ru["episode"]
         words = sum(len(s["narration"].split()) for s in ep["scenes"])
         from .roundup import nice
-        out += [f"## {len(drafts) + 1}. {nice(ep.get('title') or 'The last 24 hours in venture')} ({len(ep['deals'])} deals, ~{round(words / 2.8)}s)", ""]
+        out += [f"## {len(drafts) + 1}. {nice(ep.get('title') or 'The last 24 hours in VC')} ({len(ep['deals'])} deals, ~{round(words / 2.8)}s)", ""]
         out += [f"- {x['company']}: {x['amount']} {x['round']}" + (f", led by {x['lead']}" if x["lead"] else "")
                 + f" ([{x['source']}]({x.get('url', '')}))" for x in ep["deals"]]
         out += ["", "**Check:** amounts per source: " + "; ".join(f"{k}: \"{v}\"" for k, v in ru["review"]["amount_evidence"].items()),
@@ -104,7 +104,7 @@ def parse(comment: str) -> list[str] | None:
     c = comment.strip().lower()
     if re.match(r"^(skip|none|no)\b", c):
         return []
-    m = re.match(r"^approve\s+([\d,\s]+)$", c)
+    m = re.match(r"^(?:approve|remake)\s+([\d,\s]+)$", c)
     if not m:
         return None
     return [x for x in re.split(r"[,\s]+", m[1]) if x]

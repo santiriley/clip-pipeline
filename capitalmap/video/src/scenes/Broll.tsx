@@ -8,7 +8,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const UNIT = { left: 130, width: 820, top: 760, media: 470 };
 
 /** One picture or clip filling the media box, always moving: footage plays muted with a gentle push, stills a stronger one. */
-const Media: React.FC<{ beat: Beat; index: number; t: number }> = ({ beat, index, t }) => {
+export const Media: React.FC<{ beat: Beat; index: number; t: number }> = ({ beat, index, t }) => {
   const push = index % 2 === 0;
   const dir = index % 4 < 2 ? 1 : -1;
   const amt = beat.video ? 0.05 : 0.14;

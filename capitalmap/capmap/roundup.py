@@ -58,7 +58,9 @@ Aim for 8 to 10 deals: the bundle is the point, every viewer should find one dea
   biggest US deal unless a European one is clearly the bigger story.
 - Each deal line, staccato: who, what they do in plain words, how much, which round, who led, plus one sharp detail
   if there's room. No filler between deals ("next up", "meanwhile").
-- The intro hooks with the day's total or its standout deal, not "here are today's deals". Name a single theme
+- The narrator opens with the series name ("The last 24 hours in VC." / "The last 7 days in VC."); it is added
+  for you, so the intro is the line right after it and never repeats it. The intro hooks with the day's total or its
+  standout deal, not "here are today's deals". Name a single theme
   only if most of the deals really share it; never force one onto a mixed day. The outro is a market thesis that ends in
   a yes/no question anyone can answer in one word in the comments ("Is this an AI bubble?"). Never a verdict on a company, round or price.
 - Every amount must be quoted exactly from that deal's own text (amount_evidence). If a deal's text doesn't state it,
@@ -81,10 +83,14 @@ behind it, set usable to false.
 """
 
 MODES = {  # mode: (window hours, extra rules, on-screen title)
-    "daily": (26, "", "THE LAST 24 HOURS IN VENTURE"),
-    "week": (7 * 24, WEEK_RULES, "THE LAST 7 DAYS IN VENTURE"),
+    "daily": (26, "", "THE LAST 24 HOURS IN VC"),
+    "week": (7 * 24, WEEK_RULES, "THE LAST 7 DAYS IN VC"),
     "special": (7 * 24, SPECIAL_RULES, ""),
 }
+
+
+# Spoken over the big series title, word for word what's on screen (motionmedialabs: "The last 24 hours in geopolitics").
+OPENER = {"daily": "The last 24 hours in VC. ", "week": "The last 7 days in VC. "}
 
 
 def mode_for(day: datetime) -> str:
@@ -118,7 +124,7 @@ def save(cfg, ep: dict, review: dict) -> None:
     j, md = paths(cfg, ep["id"])
     j.write_text(json.dumps({"episode": ep, "review": review}, indent=2))
     words = sum(len(s["narration"].split()) for s in ep["scenes"])
-    lines = [f"# {nice(ep.get('title') or 'The last 24 hours in venture')}: {ep['date']}", "", f"Status: **{review['status']}** · {words} words", ""]
+    lines = [f"# {nice(ep.get('title') or 'The last 24 hours in VC')}: {ep['date']}", "", f"Status: **{review['status']}** · {words} words", ""]
     for s in ep["scenes"]:
         lines.append(f"**{s['kind'].upper()}:** {s['narration']}  ")
     md.write_text("\n".join(lines) + "\n")
@@ -208,12 +214,23 @@ def _draft(cfg, log, mode: str) -> dict | None:
         "mode": mode,
         "title": title or d.theme_title.strip().upper()[:32],
         "deals": [{k: v for k, v in x.items() if k != "narration"} for x in deals],
-        "scenes": [{"kind": "intro", "narration": d.intro}]
+        "scenes": [{"kind": "intro", "narration": OPENER.get(mode, "") + d.intro}]
         + [{"kind": "deal", "deal": n, "narration": x["narration"]} for n, x in enumerate(deals)]
         + [{"kind": "outro", "narration": d.outro}],
     }
     save(cfg, ep, {"status": "draft", "amount_evidence": {x.company: x.amount_evidence for x in d.deals}})
     log(f"  roundup ({mode}) drafted: {len(deals)} deals")
+    return ep
+
+
+def refresh(ep: dict) -> dict:
+    """Bring a draft written under an older format up to date: the series title and its spoken opener."""
+    mode = ep.get("mode", "daily")
+    if mode in OPENER:
+        ep["title"] = MODES[mode][2]
+        intro = ep["scenes"][0]
+        if intro["kind"] == "intro" and not intro["narration"].lower().startswith(OPENER[mode].strip().lower()[:-1]):
+            intro["narration"] = OPENER[mode] + intro["narration"]
     return ep
 
 
@@ -234,7 +251,7 @@ def caption(cfg, ep: dict) -> str:
     """motionmedialabs-style: what the format is, one flag bullet per deal, the closing question. No hashtags."""
     secs = round(sum(len(s["narration"].split()) for s in ep["scenes"]) / 2.8 / 10) * 10
     mode = ep.get("mode", "daily")
-    head = {"daily": "Breaking down the last 24 hours in venture", "week": "Breaking down the last 7 days in venture"}.get(
+    head = {"daily": "Breaking down the last 24 hours in VC", "week": "Breaking down the last 7 days in VC"}.get(
         mode, f"{nice(ep.get('title', ''))}: the rounds behind it")
     lines = [f"{head} in {secs} seconds 🌍", ""]
     for x in ep["deals"]:

@@ -5,7 +5,8 @@ import { Globe } from "./Globe";
 import { fitCamera, lerpLonLat, ll } from "./geo";
 import { C, FONT, FPS, MONO } from "./theme";
 import { layout, sceneWords } from "./timing";
-import { City, Episode, Investor, Scene } from "./types";
+import { Beat, City, Episode, Investor, Scene } from "./types";
+import { Media } from "./scenes/Broll";
 
 export type RoundupDeal = {
   company: string;
@@ -24,7 +25,7 @@ export type RoundupEp = {
   format: "roundup";
   date: string;
   kicker: string;
-  /** On-screen series title: "THE LAST 24 HOURS IN VENTURE", "THE LAST 7 DAYS IN VENTURE", or a special's theme. */
+  /** On-screen series title: "THE LAST 24 HOURS IN VC", "THE LAST 7 DAYS IN VC", or a special's theme. */
   title?: string;
   mode?: "daily" | "week" | "special";
   deals: RoundupDeal[];
@@ -54,10 +55,11 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
   const all = fitCamera(ep.deals.map((d) => d.city));
   // US + Europe centroids land near Greenland; keep the wide shot at Atlantic latitudes so both coasts read.
   const wide = { center: [all.center[0], Math.min(all.center[1], 46)] as [number, number], R: Math.min(all.R * 0.95, 900) };
+  // With footage up, the pin rides higher so the box (above the deal card) doesn't cover it.
   const target = (i: number) => {
     const s = timed[i].scene as unknown as RoundupEp["scenes"][number];
-    if (s.kind === "deal" && s.deal !== undefined) return { center: ll(ep.deals[s.deal].city), R: 1500 };
-    return wide;
+    if (s.kind === "deal" && s.deal !== undefined) return { center: ll(ep.deals[s.deal].city), R: 1500, cy: s.shots?.length ? 400 : CY };
+    return { ...wide, cy: CY };
   };
 
   const idx = Math.max(0, timed.findIndex((t) => frame >= t.from && frame < t.from + t.frames));
@@ -68,6 +70,7 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
   const z = interpolate(local, [0, 0.35], [0, 1], { ...clamp, easing: ease });
   const center = lerpLonLat(from.center, to.center, z);
   const R = Math.exp(interpolate(z, [0, 1], [Math.log(from.R), Math.log(to.R)]));
+  const cy = interpolate(z, [0, 1], [from.cy, to.cy]);
 
   const scene = cur.scene as unknown as RoundupEp["scenes"][number];
   const focus = scene.kind === "deal" && scene.deal !== undefined ? ep.deals[scene.deal] : undefined;
@@ -80,12 +83,13 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
       <Globe
         center={center}
         R={R}
-        cy={CY}
+        cy={cy}
         company={focus ? { name: focus.company, what: focus.what, city: focus.city } : undefined}
         investors={pins}
         arcs={pins.map(() => 0)}
-        labels={1}
-        layoutCam={{ center: to.center, R: to.R, cy: CY }}
+        // The cover is the title alone over the globe: pin labels fade in once the first deal starts.
+        labels={scene.kind === "intro" ? 0 : idx === 1 ? interpolate(frame - cur.from, [0, 10], [0, 1], clamp) : 1}
+        layoutCam={{ center: to.center, R: to.R, cy: to.cy }}
         pulse={frame}
         dim={scene.kind === "outro" ? 0.55 : 0}
       />
@@ -93,9 +97,14 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
         const s = sc as unknown as RoundupEp["scenes"][number];
         return (
           <Sequence key={index} from={f0} durationInFrames={frames} layout="none">
-            {s.kind === "intro" && <Title title={ep.title || "THE LAST 24 HOURS IN VENTURE"} />}
+            {s.kind === "intro" && <Title title={ep.title || "THE LAST 24 HOURS IN VC"} />}
             {s.kind === "intro" && <Intro ep={ep} />}
             {s.kind === "deal" && s.deal !== undefined && <DealCard ep={ep} n={s.deal} />}
+            {s.kind === "deal" && (s.shots ?? []).map((b, i, all) => (
+              <Sequence key={`b${i}`} from={Math.round(b.from * FPS)} durationInFrames={Math.max(1, Math.round((b.to - b.from) * FPS))} layout="none">
+                <Footage beat={b} index={i} prev={all[i - 1]} last={i === all.length - 1} />
+              </Sequence>
+            ))}
             {s.kind === "outro" && <Outro ep={ep} />}
             {s.audio && !silent && <Audio src={staticFile(s.audio)} trimBefore={Math.round((s.audioOffsetSec ?? 0) * FPS)} />}
             {!silent && <Captions words={sceneWords(sc)} keywords={keywords} />}
@@ -127,7 +136,7 @@ const Title: React.FC<{ title: string }> = ({ title }) => {
   const s = spring({ frame: f, fps, config: { damping: 16, stiffness: 220 } });
   const out = interpolate(f, [durationInFrames - 8, durationInFrames], [1, 0], clamp);
   const shadow = "0 4px 18px rgba(0,0,0,0.85)";
-  const series = /^THE LAST (\d+) (\w+) IN VENTURE$/.exec(title);
+  const series = /^THE LAST (\d+) (\w+) IN (VENTURE|VC)$/.exec(title);
   if (!series) {
     // A special: its theme, big, with a small series label above it.
     // One line at up to 96px if it fits the width (~0.62em per capital), else two lines at 72px: either way the
@@ -140,14 +149,51 @@ const Title: React.FC<{ title: string }> = ({ title }) => {
       </div>
     );
   }
+  // The series cover, motionmedialabs-style: "THE LAST / 24 HOURS / IN VC" big over the globe, the number in green.
+  const word = series[2];
+  const big = Math.min(210, 940 / ((series[1].length + 1 + word.length) * 0.6));
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 24, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#FFFFFF", opacity: Math.min(1, s * 1.4) * out, transform: `scale(${0.92 + 0.08 * s})`, textShadow: shadow }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 22, lineHeight: 1 }}>
-        <span style={{ fontSize: 58, letterSpacing: -1 }}>THE LAST</span>
-        <span style={{ fontSize: 116, color: C.money, letterSpacing: -5 }}>{series[1]}</span>
-        <span style={{ fontSize: 58, letterSpacing: -1 }}>{series[2]}</span>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 380, textAlign: "center", fontFamily: FONT, fontWeight: 900, color: "#FFFFFF", opacity: Math.min(1, s * 1.4) * out, transform: `scale(${0.9 + 0.1 * s})`, textShadow: "0 6px 28px rgba(0,0,0,0.9)" }}>
+      <div style={{ fontSize: 72, letterSpacing: 2, lineHeight: 1 }}>THE LAST</div>
+      <div style={{ fontSize: big, letterSpacing: -6, lineHeight: 0.95, marginTop: 6 }}>
+        <span style={{ color: C.money }}>{series[1]}</span> {word}
       </div>
-      <div style={{ marginTop: 0, fontSize: 58, letterSpacing: -1, lineHeight: 1 }}>IN VENTURE</div>
+      <div style={{ margin: "10px auto 0", width: 620, height: 8, borderRadius: 4, background: C.money }} />
+      <div style={{ fontSize: 96, letterSpacing: 2, lineHeight: 1, marginTop: 16 }}>IN VC</div>
+    </div>
+  );
+};
+
+/** The deal's footage, in a labeled box sitting right above its card (same family as the singles' footage box). */
+const Footage: React.FC<{ beat: Beat; index: number; prev?: Beat; last: boolean }> = ({ beat, index, prev, last }) => {
+  const f = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  if (!beat.image) return null;
+  const first = !prev;
+  const enter = first ? spring({ frame: f - 3, fps, config: { damping: 15, stiffness: 170 } }) : 1;
+  const leave = last ? interpolate(f, [durationInFrames - 6, durationInFrames], [1, 0], clamp) : 1;
+  const sc = Math.min(enter, leave);
+  const wipe = first ? 1 : interpolate(f, [0, 7], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const t = f / Math.max(1, durationInFrames);
+  const label = (beat.label || "").toUpperCase();
+  const credit = (beat.credit || "").replace(/^(Photo|Image|Video): /, "");
+  return (
+    <div style={{ position: "absolute", left: 60, right: 60, top: 625, opacity: Math.min(1, sc * 1.3), transform: `translateY(${(1 - sc) * 70}px) scale(${0.92 + 0.08 * sc})` }}>
+      <div style={{ borderRadius: 14, overflow: "hidden", background: "#0A0A0A", boxShadow: "0 24px 60px rgba(0,0,0,0.6)" }}>
+        <div style={{ padding: "10px 18px", display: "flex", alignItems: "center", justifyContent: "space-between", fontFamily: MONO, fontWeight: 800 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 22, color: "#FFFFFF", letterSpacing: 1 }}>
+            <div style={{ width: 10, height: 10, borderRadius: 5, background: beat.video ? "#FF3B30" : C.key }} />
+            {label.length > 36 ? label.slice(0, 35) + "…" : label}
+          </div>
+          <div style={{ fontSize: 15, color: "#9A9A9A", letterSpacing: 0.5, maxWidth: 380, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{credit.toUpperCase()}</div>
+        </div>
+        <div style={{ position: "relative", height: 430, margin: "0 8px 8px", borderRadius: 8, overflow: "hidden", background: "#000" }}>
+          {!first && prev?.image && <Media beat={{ ...prev, video: undefined }} index={index - 1} t={1} />}
+          <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0)` }}>
+            <Media beat={beat} index={index} t={t} />
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
