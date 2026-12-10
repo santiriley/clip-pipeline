@@ -74,6 +74,7 @@ jobs:
           BRIEF: ${{ inputs.brief }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}  # optional stock footage
         run: python -m capmap customer script "$BRIEF"
       - name: Narrate and render
         if: inputs.stage == 'render' || inputs.stage == 'both'
@@ -82,6 +83,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # b-roll picks (and the script, if none is saved)
           ELEVENLABS_API_KEY: ${{ !inputs.silent && secrets.ELEVENLABS_API_KEY || '' }}
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}  # optional stock footage
           # Only handed over when posting was asked for, so a customer video can't reach the public channels by accident.
           POSTIZ_API_KEY: ${{ inputs.post && secrets.POSTIZ_API_KEY || '' }}
           POSTIZ_API_URL: https://api.postiz.com/public/v1
