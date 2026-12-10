@@ -1,0 +1,20 @@
+{
+  "_about": "Weekly views targets for the Dec 2026 growth push (prove views before charging $299/video). Weeks start Monday, Costa Rica time; a post's lifetime views count toward the week it was published. Edit freely: capmap/growth.py reads this file for the stats issue.",
+  "timezone": "America/Costa_Rica",
+  "baseline": {
+    "label": "Dec 4-10, 2026 (first posting week, all posts so far), Postiz channel analytics read Dec 10",
+    "total": 5300, "TT": 2700, "IG": 2350, "YT": 160, "FB": 116, "X": 13
+  },
+  "weeks": [
+    {"week_of": "2026-12-14", "total": 8000,  "TT": 4000, "IG": 2950, "YT": 650,  "FB": 320, "X": 80},
+    {"week_of": "2026-12-21", "total": 10000, "TT": 5000, "IG": 3700, "YT": 800,  "FB": 400, "X": 100},
+    {"week_of": "2026-12-28", "total": 12000, "TT": 6000, "IG": 4450, "YT": 950,  "FB": 480, "X": 120},
+    {"week_of": "2027-01-04", "total": 15000, "TT": 7500, "IG": 5500, "YT": 1200, "FB": 600, "X": 200}
+  ],
+  "secondary": {
+    "comments_per_week": 10,
+    "shares_saves_per_week": 30,
+    "yt_avg_view_seconds": 25,
+    "new_followers_by_2027-01-10": 50
+  }
+}
