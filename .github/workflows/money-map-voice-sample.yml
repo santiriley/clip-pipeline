@@ -1,0 +1,99 @@
+# One voiced Alaska sample. Runs only when money-map-voice-sample is pushed.
+# The commit that adds the mp4 uses [skip ci], and a checkout that already has the mp4
+# exits before any ElevenLabs call.
+name: Money Map Alaska voice sample
+
+on:
+  push:
+    branches:
+      - money-map-voice-sample
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mm-voice
+  cancel-in-progress: false
+
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Idempotency guard
+        id: guard
+        run: |
+          if [ -f capitalmap/samples/money-map/alaska-voiced.mp4 ]; then
+            echo "alaska-voiced.mp4 already in the checkout. Not calling ElevenLabs."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: capitalmap/requirements.txt
+
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != 'true'
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: capitalmap/video/package-lock.json
+
+      - name: Install Python dependencies
+        if: steps.guard.outputs.skip != 'true'
+        working-directory: capitalmap
+        run: pip install -r requirements.txt
+
+      - name: Install ffmpeg and the Remotion browser
+        if: steps.guard.outputs.skip != 'true'
+        working-directory: capitalmap/video
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          npm ci --no-fund --no-audit && npx remotion browser ensure
+
+      - name: Narrate the 15 Alaska scenes
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python capitalmap/scripts/fetch_alaska_voice.py --out "$RUNNER_TEMP/alaska-audio" | tee "$RUNNER_TEMP/voice.log"
+
+      - name: Render the mp4
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          python capitalmap/scripts/render_sample_from_audio.py "$RUNNER_TEMP/alaska-audio" \
+            --episode capitalmap/samples/money-map/episode.json \
+            --out capitalmap/samples/money-map/alaska-voiced.mp4
+
+      - name: QA script if present
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          qa=$(ls capitalmap/scripts/qa*.py 2>/dev/null || true)
+          if [ -z "$qa" ]; then
+            echo "No QA script present."
+          else
+            for f in $qa; do
+              echo "QA $f"
+              python "$f" capitalmap/samples/money-map/alaska-voiced.mp4 || true
+            done
+          fi
+
+      - name: Measure and commit
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          mp4=capitalmap/samples/money-map/alaska-voiced.mp4
+          chars=$(awk '/^CHARACTERS /{print $2}' "$RUNNER_TEMP/voice.log")
+          dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$mp4")
+          lufs=$(ffmpeg -hide_banner -i "$mp4" -af loudnorm=print_format=json -f null - 2>&1 | python -c 'import json,re,sys; t=sys.stdin.read(); blocks=re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", t, re.S); print(json.loads(blocks[-1])["input_i"])')
+          printf 'characters: %s\nduration_seconds: %s\nlufs: %s\n' "$chars" "$dur" "$lufs" > capitalmap/samples/money-map/alaska-voiced.txt
+          echo "characters=$chars duration=$dur lufs=$lufs"
+          git add capitalmap/samples/money-map/alaska-voiced.mp4 capitalmap/samples/money-map/alaska-voiced.txt
+          git -c user.name=capmap-bot -c user.email=capmap-bot@users.noreply.github.com commit -m "Add voiced Alaska sample [skip ci]"
+          git push
