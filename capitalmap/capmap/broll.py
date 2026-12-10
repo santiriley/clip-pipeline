@@ -42,9 +42,10 @@ SKIP_IMG = re.compile(r"logo|icon|favicon|sprite|badge|avatar|placeholder|pixel|
 class ShotPlan(BaseModel):
     sentence: int
     shows: str = Field(description="What the picture should show, concretely, in under 7 words; it is also the on-screen label over the picture, e.g. 'Lockheed U-2 spy plane', 'Lovable app builder'")
-    commons_query: str = Field(description="2-4 word Wikimedia Commons search for a real photo of it, e.g. "
-                               "'Lockheed U-2', 'solar powered aircraft', 'data center servers'. Empty if only the "
-                               "company's own images could show it (its product UI, its team)")
+    commons_query: str = Field(description="2-4 word Wikimedia Commons search for real footage or a photo of a "
+                               "specific, nameable subject, e.g. 'Lockheed U-2', 'Airbus Zephyr', 'Emmanuel Macron', "
+                               "'Nvidia H100'. Never money, banknotes, keyboards, screens, offices or other generic "
+                               "props. Empty if only the company's own images could show it (its product UI, its team)")
 
 
 class ShotPlans(BaseModel):
@@ -130,28 +131,38 @@ def _ffmpeg() -> str:
 
 
 def _commons_video(cfg, query: str, n: int = 2) -> list[dict]:
-    """Free-licensed video files for a search: [{url, credit, duration}]."""
+    """Free-licensed video files for a search: [{url, credit, duration}]. The url is Commons' own transcode at about
+    720p when there is one (originals can be 4K and hundreds of MB; ffmpeg reads only the 4 s it needs)."""
     try:
         r = _wm(COMMONS, params={
             "action": "query", "generator": "search", "gsrnamespace": 6, "gsrsearch": f"{query} filetype:video",
-            "gsrlimit": n * 4, "prop": "imageinfo", "iiprop": "url|extmetadata|size|mediatype", "format": "json"})
+            "gsrlimit": n * 4, "prop": "videoinfo", "viprop": "url|extmetadata|size|derivatives", "format": "json"})
         pages = sorted((r.json().get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
     except Exception as e:  # noqa: BLE001
-        print(f"    commons search '{query}' failed: {type(e).__name__} {str(e)[:120]}", flush=True)
+        print(f"    commons video search '{query}' failed: {type(e).__name__} {str(e)[:120]}", flush=True)
         return []
     out = []
     for p in pages:
-        info = (p.get("imageinfo") or [{}])[0]
+        info = (p.get("videoinfo") or [{}])[0]
         meta = info.get("extmetadata", {})
         lic = re.sub(r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", ""))
-        size, dur = info.get("size") or 0, float(info.get("duration") or 0)
-        if not lic or re.search(r"fair use|non-free", lic, re.I) or size > 400_000_000 or (dur and dur < 5):
+        dur = float(info.get("duration") or 0)
+        if not lic or re.search(r"fair use|non-free", lic, re.I) or (dur and dur < 5) or not info.get("url"):
+            continue
+        url = info["url"]
+        ders = [d for d in info.get("derivatives") or [] if d.get("src") and 360 <= (d.get("height") or 0) <= 1080
+                and "video" in (d.get("type") or "")]
+        if ders:  # closest to 720p, mp4 over webm
+            url = min(ders, key=lambda d: (abs((d.get("height") or 0) - 720), "mp4" not in d.get("type", "")))["src"]
+        elif (info.get("size") or 0) > 400_000_000:
             continue
         artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()[:40]
-        out.append({"url": info.get("url"), "duration": dur,
+        out.append({"url": url, "duration": dur, "title": p.get("title", ""),
                     "credit": f"{artist}, {lic}, Wikimedia Commons" if artist else f"{lic}, Wikimedia Commons"})
         if len(out) >= n:
             break
+    print(f"    commons video '{query}': {len(pages)} results, {len(out)} usable "
+          f"{[v['title'][5:60] for v in out]}", flush=True)
     return out
 
 
@@ -181,7 +192,9 @@ def _clip(url: str, folder: Path, n: int, duration: float = 0):
         subprocess.run([_ffmpeg(), "-loglevel", "error", "-y", "-ss", "1.5", "-i", str(out), "-frames:v", "1", str(still)],
                        check=True, timeout=60, capture_output=True)
         w, h = Image.open(still).size
-    except Exception:
+    except Exception as e:  # noqa: BLE001
+        err = getattr(e, "stderr", b"") or b""
+        print(f"    clip failed {url[:90]}: {type(e).__name__} {err.decode(errors='ignore').strip()[-160:]}", flush=True)
         out.unlink(missing_ok=True)
         still.unlink(missing_ok=True)
         return None
@@ -369,7 +382,9 @@ def _plan(cfg, ep: dict, log) -> dict:
         messages=[{"role": "user", "content": (
             f"A short video about {who}. For each narration sentence, say what a picture on screen should show so the "
             "viewer sees what is being said (the product, the machine, the place, the customer, the problem). Then a "
-            "Wikimedia Commons search that would find a real photo of that subject.\n\n" + listing)}],
+            "Wikimedia Commons search that would find real footage or a real photo of that subject. Search for specific named "
+            "things (the aircraft model, the leader, the landmark, the chip), the kind of subject news footage exists "
+            "for; a sentence about money or valuation shows the investor or the product, never cash.\n\n" + listing)}],
         output_format=ShotPlans,
     )
     shots = {s.sentence: s for s in (msg.parsed_output.shots if msg.parsed_output else [])}
