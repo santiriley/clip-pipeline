@@ -22,15 +22,18 @@ Accuracy is the brand. Every number, name, date and city must come from the sour
 investor's headquarters city, which you may take from general knowledge and must flag. If the text doesn't support a
 fact, leave it out. Never guess a valuation. "Reportedly" when the source says reported.
 
-Structure, 180 to 210 words of narration in total. The narrator reads about 2.8 words a second, and the video must
-land between 62 and 78 seconds (TikTok pays only on 60+; longer loses viewers), so stay inside that range:
-1. hook: two to four short, punchy sentences, under 25 words in total, built as a curiosity loop where each line
-   makes the viewer need the next one:
+Structure, 130 to 150 words of narration in total. The narrator reads about 2.8 words a second, and the video must
+land between 45 and 55 seconds. Our own Reels data: viewers who get past the first seconds mostly stay to the end,
+so every word must earn its place, and the first three seconds decide whether anyone hears the rest.
+1. hook: two to four short, punchy sentences, under 22 words in total, built as a curiosity loop where each line
+   makes the viewer need the next one. The first sentence is 8 words or fewer and carries the stake: a name people
+   know plus what is at stake (money, power, risk, jobs, a fight), never scene-setting. Bad first line: "People from
+   OpenAI and Anthropic backed this Paris startup." Good: "OpenAI's own people are paying to police AI."
    a. Lean-in: set the context in a line a non-investor gets at once, through something people already know (a brand,
       a famous investor, a product they use: OpenAI, a16z, NVIDIA, Ray-Ban...), a pain point, or a surprising number.
    b. Turn: a contrast word ("But", "Yet", "Except") that sets up the reveal.
    c. Snapback: the non-obvious angle, in the opposite direction from the lean-in (what most coverage misses).
-   Give a first real payoff (the number or the twist) within about four seconds. Short sentences first; let them get
+   Give a first real payoff (the number or the twist) within about two seconds. Short sentences first; let them get
    longer later in the script. The source article's headline is on screen during the hook, so don't repeat it word for word.
    Name the subject (a proper noun people know) in the first five words. Specific beats vague: "two months after its
    last round", not "recently". No empty teasers ("something crazy just happened", "you won't believe this"): give
@@ -49,7 +52,9 @@ land between 62 and 78 seconds (TikTok pays only on 60+; longer loses viewers), 
    An opinion, clearly marked as one by its tone. Take a clear side on the market or thesis
    (e.g. "inference is the new land grab", "climate hardware is back"), no hedging both ways. Never judge whether this
    company, round or price is a good or bad investment: no buy/sell, overvalued/undervalued or "smart bet" verdicts.
-   End with a short, pointed question about the trend that invites people to argue in the comments.
+   End with a yes/no question about the trend that anyone can answer in one word ("Would you trust an AI to
+   police another AI?"), not an open essay question ("Where does the value land?"). The same question goes in
+   `question`.
    Stances are opinion only: every fact in every scene still comes from the source text.
 
 Sound like a person who knows this market, never like a model reading a document:
@@ -59,7 +64,7 @@ Sound like a person who knows this market, never like a model reading a document
 - No stock AI framing: no "Here's my read", "Here's the thing", "Let's dive in", "In a world where", "It's worth
   noting", "It's worth sitting with that", "What most people miss", "At the end of the day", "The timing is the
   story", "So here's the question". Vary how each take opens and closes.
-- If the source is too thin to write 180 words of real substance (no product, no customer, no context), set usable
+- If the source is too thin to write 130 words of real substance (no product, no customer, no context), set usable
   to false instead of padding.
 
 The bar: this posted script is what good sounds like. Match its density and confidence, not its wording.
@@ -74,7 +79,8 @@ three billion, at a seventy eight billion dollar valuation. Defense startup Cove
 TAKE: The money is moving down the stack. Three of this week's top ten were AI infrastructure. Apps get the
 headlines. Pipes get the checks. Is the real AI money in the apps, or in the pipes they run on?
 Why it works: every sentence carries a fact or a point, nothing explains what the script can or can't see, and the
-take is a market thesis, not a verdict on the company.
+take is a market thesis, not a verdict on the company. It ran long (190 words): today it would lose the chart scene,
+and its closing question would be yes/no: "Are the pipes the better bet than the apps?"
 """
 
 
@@ -118,7 +124,7 @@ class Draft(BaseModel):
     investors: list[InvestorOut] = Field(description="Leads first, at most 5 in total")
     kicker: str = Field(description="UPPERCASE label, e.g. 'SERIES B · FINTECH', under 32 characters")
     headline: str = Field(description="On-screen hook card, under 40 characters")
-    hook_text: str = Field(description="Big bold on-screen text for the first seconds: 3 to 6 words that a non-investor "
+    hook_text: str = Field(description="Big bold on-screen text for the first seconds: 3 to 5 words that a non-investor "
                            "gets with the sound off. The best-known name in the story (company, investor or product) plus one of: "
                            "the stakes, the outcome, or what just changed, e.g. 'A16Z BETS ON AI TEXT' or 'BROKE IN MARCH $2B NOW'. "
                            "It must say the same thing as the spoken hook without repeating it word for word. No punctuation "
@@ -126,7 +132,11 @@ class Draft(BaseModel):
     chart_title: str
     chart_points: list[ChartPointOut]
     chart_footnote: str
-    take: str = Field(description="On-screen version of the take, under 120 characters")
+    take: str = Field(description="On-screen version of the take, under 90 characters, without the question")
+    question: str = Field(description="The take's closing yes/no question, under 70 characters, e.g. 'Would you trust AI to police AI?'")
+    first_comment: str = Field(description="A first comment for the account to post under the video right after it goes "
+                               "live: the account's own one-line answer to the question plus a nudge, under 150 "
+                               "characters, e.g. 'Our take: yes, the brakes are the next big market. Yes or no?'")
     scenes: list[SceneOut]
     facts_to_check: list[str] = Field(description="Anything a careful editor should verify before posting")
 
@@ -135,6 +145,8 @@ class PickItem(BaseModel):
     id: str
     appeal: int = Field(default=5, description="1-10: would someone who doesn't work in venture stop scrolling for this?")
     company: str = Field(description="The company that raised, exactly as named in the headline")
+    company_country: str = Field(default="", description="ISO 3166 alpha-2 code of the company's home country if you "
+                                 "know it from the headline, summary or general knowledge (e.g. 'US', 'GB', 'FR'), else empty")
     lead_investor: str = Field(default="", description="The lead investor if the headline or summary names one, else empty")
     reason: str
 
@@ -187,8 +199,13 @@ def pick(cfg, log=print, n=None, lookback=None, leads=False) -> list[dict]:
             "VCs: would someone who doesn't work in venture stop scrolling? What wins on this account (our own numbers): "
             "defense and national security, AI that people use or worry about, consumer brands and products people know, "
             "famous investors or founders (a16z, Sequoia, NVIDIA, OpenAI alumni), wild valuation jumps or comebacks, a "
-            "fight or a controversy. What stalls: B2B infrastructure, developer tools, niche enterprise software, "
-            "unless the number or the twist is extraordinary. Score each pick's appeal from 1 to 10. Then prefer big or "
+            "fight or a controversy. The test: can the hook name something a non-investor already knows (a famous fund, "
+            "lab, founder or product) or a stake they feel (war, jobs, money, safety)? Our winners did (Arondite: UK "
+            "military contracts; Pangram: a16z; White Circle: OpenAI insiders). Our flops led with abstract math "
+            "(\"$450M to $2B in seven months\" for an unknown company, a big round for an infrastructure company): give "
+            "those appeal 4 or less unless a known name is in the story. What stalls: B2B infrastructure, developer "
+            "tools, niche enterprise software. US-based companies get a slight edge (most of the audience is in the "
+            "US), but a clearly stronger European story still wins. Score each pick's appeal from 1 to 10. Then prefer big or "
             "surprising rounds and a story that explains well on a map. Skip fund closes, acquisitions, layoffs, "
             "and duplicates (the same deal from two outlets: pick the tier 1 outlet, or the free, fuller one). "
             "Every video shows its source on screen, so prefer tier 1. Return ids from the list.\n\n"
@@ -201,13 +218,46 @@ def pick(cfg, log=print, n=None, lookback=None, leads=False) -> list[dict]:
     by_id = {i["id"]: i for i in pool}
     ranked = [p for p in msg.parsed_output.picks if p.id in by_id]
     ranked.sort(key=lambda p: -p.appeal)  # stable: ties keep the picker's order
+    if not leads:
+        ranked = us_lean(ranked, margin=2 if eu_streak(cfg) else 1, log=log)
     chosen = [by_id[p.id] for p in ranked][:n]
     for c, p in zip(chosen, ranked):
         c["appeal"] = p.appeal
         c["pick_reason"] = p.reason
         c["company"] = p.company
         c["lead_investor"] = p.lead_investor
+        c["company_country"] = p.company_country
     return chosen
+
+
+def is_us(country: str) -> bool:
+    return country.strip().upper() in ("US", "USA", "UNITED STATES")
+
+
+def us_lean(ranked: list, margin: int = 1, log=print) -> list:
+    """Santi's mix rule (Dec 2026): lean US without shutting Europe out. If the top pick isn't US-based and a US pick
+    is within `margin` appeal points of it, the US pick goes first. A clearly stronger European story keeps the slot."""
+    if not ranked or is_us(ranked[0].company_country):
+        return ranked
+    for i, p in enumerate(ranked[1:], 1):
+        if is_us(p.company_country) and ranked[0].appeal - p.appeal <= margin:
+            log(f"  US lean: {p.company} ({p.appeal}) ahead of {ranked[0].company} ({ranked[0].appeal})")
+            return [p] + ranked[:i] + ranked[i + 1:]
+    return ranked
+
+
+def eu_streak(cfg, n: int = 2) -> bool:
+    """True when the last `n` posted single-deal videos were all outside the US: the next one leans US harder."""
+    posted = []
+    for j in sorted((cfg["work_dir"] / "drafts").glob("*.json"), reverse=True):
+        d = json.loads(j.read_text())
+        if d["review"]["status"] == "posted" and d["episode"].get("format", "deal") == "deal":
+            c = d["episode"]["company"]
+            # Older drafts have no country: the map position tells US from Europe.
+            posted.append(is_us(c["country"]) if c.get("country") else c["city"]["lon"] < -30)
+        if len(posted) >= n:
+            break
+    return len(posted) >= n and not any(posted)
 
 
 META = re.compile(
@@ -289,7 +339,8 @@ def _slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
 
 
-def assemble(cfg, item: dict, d: Draft, log=print) -> dict | None:
+def assemble(cfg, item: dict, d: Draft, log=print, extra: dict | None = None) -> dict | None:
+    """The draft as an episode, saved for review. `extra` overrides episode keys (its "deal" is merged)."""
     geo = Geocoder(cfg)
     problems = []
 
@@ -319,7 +370,8 @@ def assemble(cfg, item: dict, d: Draft, log=print) -> dict | None:
         "kicker": d.kicker.upper(),
         "headline": d.headline,
         "hookText": d.hook_text.strip().upper()[:44],
-        "company": {"name": d.company_name, "what": d.company_what, "city": company_city, **({"site": d.company_site} if d.company_site else {})},
+        "company": {"name": d.company_name, "what": d.company_what, "city": company_city,
+                    "country": d.company_city.country, **({"site": d.company_site} if d.company_site else {})},
         "deal": {"amount": d.amount_display, "amountValue": d.amount_usd_millions, "round": d.round,
                  **({"valuation": d.valuation_display} if d.valuation_display else {})},
         "investors": investors,
@@ -327,9 +379,14 @@ def assemble(cfg, item: dict, d: Draft, log=print) -> dict | None:
                       "points": [{"label": p.label, "value": p.value, "display": p.display, "highlight": p.highlight}
                                  for p in d.chart_points]}} if len(d.chart_points) >= 3 else {}),
         "take": d.take,
+        "question": d.question.strip(),
         "source": {"name": item["source"], "url": item["url"]},
         "scenes": scenes,
     }
+    if extra:
+        extra = dict(extra)
+        ep["deal"].update(extra.pop("deal", {}))
+        ep.update(extra)
     review = {
         "status": "draft",
         "inbox_id": item["id"],
@@ -338,6 +395,7 @@ def assemble(cfg, item: dict, d: Draft, log=print) -> dict | None:
         "amount_evidence": d.amount_evidence,
         "chart_evidence": [p.evidence for p in d.chart_points],
         "facts_to_check": d.facts_to_check + problems,
+        "first_comment": d.first_comment.strip(),
     }
     save_draft(cfg, ep, review)
     return ep
@@ -353,7 +411,7 @@ def save_draft(cfg, ep: dict, review: dict) -> None:
     j.write_text(json.dumps({"episode": ep, "review": review}, indent=2))
     words = sum(len(s["narration"].split()) for s in ep["scenes"])
     secs = sum(s.get("durationSec") or 0 for s in ep["scenes"]) or words / 2.8
-    short = " · **under 60s: TikTok won't pay on it, add words**" if secs < 60 else ""
+    short = " · **over 58s: trim it**" if secs > 58 else ""
     lines = [
         f"# {ep['company']['name']}: {ep['deal']['amount']} {ep['deal']['round']}",
         "",
@@ -367,6 +425,10 @@ def save_draft(cfg, ep: dict, review: dict) -> None:
     for s in ep["scenes"]:
         lines += [f"**{s['kind'].upper()}:** {s['narration']}", ""]
     lines += ["## On screen", "", f"- Kicker: {ep['kicker']}", f"- Headline: {ep['headline']}", f"- Take: {ep['take']}"]
+    if ep.get("question"):
+        lines += [f"- Question: {ep['question']}"]
+    if review.get("first_comment"):
+        lines += [f"- First comment (post it yourself once the video is live): {review['first_comment']}"]
     lines += [f"- Map: {ep['company']['name']} in {ep['company']['city']['name']}; "
               + "; ".join(f"{i['name']} ({'lead, ' if i['lead'] else ''}{i['city']['name']})" for i in ep["investors"])]
     if ep.get("chart"):
