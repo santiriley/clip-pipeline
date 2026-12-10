@@ -12,11 +12,11 @@ Title: How did Baseten start?
 
 **HOOK:** Baseten didn't start as a model company. It started as the pipes.
 
-**MAP:** The company is in San Francisco. The checks that explain this round did not come from the shovel maker. They came from Arlington, Virginia, and from Menlo Park. Sands Capital led from Arlington. Altimeter Capital led from Menlo Park. The globe walks that route, and only that route, because those are the cities the example names. No earlier city is added.
+**MAP:** The company is in San Francisco. The checks on this round did not come from the shovel maker. They came from Arlington, Virginia, and from Menlo Park. Sands Capital led from Arlington. Altimeter Capital led from Menlo Park. Those are the only stops on the route.
 
-**DEAL:** What it actually does is the plumbing underneath AI products, not the products themselves. The gap between the Series F and the Series G was a matter of months. Three billion dollars went in. The valuation was thirty billion dollars. That is the whole product story the source gives. There is no garage and no founding year in it, so the script does not invent one.
+**DEAL:** What it actually does is the plumbing underneath AI products, not the products themselves. The gap between the Series F and the Series G was a matter of months. Three billion dollars went in. The valuation was thirty billion dollars. Sands Capital wrote its check from Arlington. Altimeter wrote its check from Menlo Park. Baseten took both in San Francisco. The round is a Series G.
 
-**TAKE:** People file the company under the models. The source says it sells the pipes. Apps get the headlines. Pipes get the checks. That is why the opening is true, and why the checks did not have to come from Nvidia. The payoff is the pipes, not a new model lab.
+**TAKE:** People file the company under the models. It sells the pipes. Apps get the headlines. Pipes get the checks. That is why the opening is true, and why the checks did not have to come from Nvidia. The payoff is the pipes, not a new model lab.
 
 ## Route
 
