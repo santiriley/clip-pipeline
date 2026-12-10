@@ -12,6 +12,8 @@ on:
       - capitalmap/capmap/yc.py
       - capitalmap/capmap/broll.py
       - capitalmap/capmap/tts.py
+      - capitalmap/capmap/roundup.py
+      - capitalmap/video/src/Roundup.tsx
       - capitalmap/video/src/scenes/Broll.tsx
       - capitalmap/video/src/CapitalMap.tsx
       - capitalmap/video/src/scenes/Overlays.tsx
@@ -60,6 +62,7 @@ jobs:
           POSTIZ_API_URL: https://api.postiz.com/public/v1
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: |
+          python -m capmap preview-roundup 2>&1 | tee "$RUNNER_TEMP/roundup.log" || true
           python -m capmap preview "$PREVIEW_DEAL" 2>&1 | tee "$RUNNER_TEMP/deal.log" || true
           python -m capmap preview --yc-company "$PREVIEW_YC" 2>&1 | tee "$RUNNER_TEMP/yc.log" || true
       - name: Contact sheets (a frame every 2.5s) on the capmap-previews branch
@@ -92,12 +95,12 @@ jobs:
         run: |
           {
             echo "**Test renders** (not posted). Log: ${RUN_URL}"
-            for f in deal yc; do
+            for f in roundup deal yc; do
               echo
               grep -oE "^preview [^:]+: https?://[^ ]+" "$RUNNER_TEMP/$f.log" | sed -E 's/^preview ([^:]+): (.*)$/- ▶️ [\1](\2)/' || echo "- $f: no video (see log)"
               echo
               echo '```'
-              sed -n '/^script /,/first comment/p' "$RUNNER_TEMP/$f.log" | cut -c1-400
+              sed -n '/^script /,/first comment/p' "$RUNNER_TEMP/$f.log" | cut -c1-400 | head -14
               grep -E "narration:|b-roll|Error|error|skipped" "$RUNNER_TEMP/$f.log" | tail -5 || true
               echo '```'
             done
