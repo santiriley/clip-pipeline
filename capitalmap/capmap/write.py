@@ -29,6 +29,9 @@ so every word must earn its place, and the first three seconds decide whether an
    makes the viewer need the next one. The first sentence is 8 words or fewer and carries the stake: a name people
    know plus what is at stake (money, power, risk, jobs, a fight), never scene-setting. Bad first line: "People from
    OpenAI and Anthropic backed this Paris startup." Good: "OpenAI's own people are paying to police AI."
+   If the story has a famous name in it (OpenAI, a16z, NVIDIA, a known founder or brand, the military), that name
+   leads the hook and the on-screen hook_text, ahead of the company's city or its valuation. Each hook line must
+   follow from the one before; no unrelated details (seed dates, what the money buys) in the hook.
    a. Lean-in: set the context in a line a non-investor gets at once, through something people already know (a brand,
       a famous investor, a product they use: OpenAI, a16z, NVIDIA, Ray-Ban...), a pain point, or a surprising number.
    b. Turn: a contrast word ("But", "Yet", "Except") that sets up the reveal.
