@@ -67,7 +67,7 @@
     ]
   },
   "review": {
-    "status": "draft",
+    "status": "rejected",
     "inbox_id": "73e9876188f1",
     "pick_reason": "Ten million dollars for AI that handles resident operations for landlords. Renting is relatable, but this is niche B2B software with no known name. Backup only.",
     "appeal": 3,

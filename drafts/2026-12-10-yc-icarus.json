@@ -14,7 +14,8 @@
         "lon": -118.2437
       },
       "country": "USA",
-      "site": "icarus.one"
+      "site": "icarus.one",
+      "logo": "episodes/2026-12-10-yc-icarus/company.svg"
     },
     "deal": {
       "amount": "$500K",
@@ -36,31 +37,779 @@
     "question": "Should the military's eyes in the sky run on sunlight?",
     "source": {
       "name": "Y Combinator",
-      "url": "https://www.ycombinator.com/companies/icarus"
+      "url": "https://www.ycombinator.com/companies/icarus",
+      "title": "Icarus: Stratospheric birds for defense",
+      "logo": "episodes/2026-12-10-yc-icarus/outlet.ico",
+      "image": "episodes/2026-12-10-yc-icarus/image.png"
     },
     "scenes": [
       {
         "kind": "hook",
-        "narration": "Y Combinator just backed a cheaper spy plane. But there's no pilot. It runs on sunlight, at sixty thousand feet."
+        "narration": "Y Combinator just backed a cheaper spy plane. But there's no pilot. It runs on sunlight, at sixty thousand feet.",
+        "audio": "episodes/2026-12-10-yc-icarus/0.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Y",
+            "start": 0.0,
+            "end": 0.209
+          },
+          {
+            "text": "Combinator",
+            "start": 0.255,
+            "end": 0.685
+          },
+          {
+            "text": "just",
+            "start": 0.731,
+            "end": 0.882
+          },
+          {
+            "text": "backed",
+            "start": 0.917,
+            "end": 1.126
+          },
+          {
+            "text": "a",
+            "start": 1.161,
+            "end": 1.184
+          },
+          {
+            "text": "cheaper",
+            "start": 1.231,
+            "end": 1.509
+          },
+          {
+            "text": "spy",
+            "start": 1.544,
+            "end": 1.753
+          },
+          {
+            "text": "plane.",
+            "start": 1.8,
+            "end": 2.183
+          },
+          {
+            "text": "But",
+            "start": 2.473,
+            "end": 2.612
+          },
+          {
+            "text": "there's",
+            "start": 2.635,
+            "end": 2.833
+          },
+          {
+            "text": "no",
+            "start": 2.868,
+            "end": 2.949
+          },
+          {
+            "text": "pilot.",
+            "start": 3.007,
+            "end": 3.46
+          },
+          {
+            "text": "It",
+            "start": 3.855,
+            "end": 3.971
+          },
+          {
+            "text": "runs",
+            "start": 4.017,
+            "end": 4.214
+          },
+          {
+            "text": "on",
+            "start": 4.261,
+            "end": 4.354
+          },
+          {
+            "text": "sunlight,",
+            "start": 4.412,
+            "end": 4.923
+          },
+          {
+            "text": "at",
+            "start": 5.062,
+            "end": 5.213
+          },
+          {
+            "text": "sixty",
+            "start": 5.283,
+            "end": 5.608
+          },
+          {
+            "text": "thousand",
+            "start": 5.654,
+            "end": 5.956
+          },
+          {
+            "text": "feet.",
+            "start": 6.002,
+            "end": 6.873
+          }
+        ],
+        "durationSec": 7.023
       },
       {
         "kind": "map",
-        "narration": "Icarus is based in Los Angeles, out of Y Combinator's Fall 2025 batch. Its pitch: a modern-day U2 spy plane, made autonomous, solar-powered and low-cost."
+        "narration": "Icarus is based in Los Angeles, out of Y Combinator's Fall 2025 batch. Its pitch: a modern-day U2 spy plane, made autonomous, solar-powered and low-cost.",
+        "audio": "episodes/2026-12-10-yc-icarus/1.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Icarus",
+            "start": 0.0,
+            "end": 0.418
+          },
+          {
+            "text": "is",
+            "start": 0.464,
+            "end": 0.546
+          },
+          {
+            "text": "based",
+            "start": 0.604,
+            "end": 0.836
+          },
+          {
+            "text": "in",
+            "start": 0.871,
+            "end": 0.929
+          },
+          {
+            "text": "Los",
+            "start": 0.975,
+            "end": 1.115
+          },
+          {
+            "text": "Angeles,",
+            "start": 1.173,
+            "end": 1.683
+          },
+          {
+            "text": "out",
+            "start": 1.869,
+            "end": 2.032
+          },
+          {
+            "text": "of",
+            "start": 2.078,
+            "end": 2.136
+          },
+          {
+            "text": "Y",
+            "start": 2.241,
+            "end": 2.508
+          },
+          {
+            "text": "Combinator's",
+            "start": 2.577,
+            "end": 3.088
+          },
+          {
+            "text": "Fall",
+            "start": 3.135,
+            "end": 3.367
+          },
+          {
+            "text": "2025",
+            "start": 3.587,
+            "end": 4.423
+          },
+          {
+            "text": "batch.",
+            "start": 4.481,
+            "end": 4.899
+          },
+          {
+            "text": "Its",
+            "start": 5.352,
+            "end": 5.503
+          },
+          {
+            "text": "pitch:",
+            "start": 5.55,
+            "end": 5.968
+          },
+          {
+            "text": "a",
+            "start": 6.258,
+            "end": 6.304
+          },
+          {
+            "text": "modern-day",
+            "start": 6.409,
+            "end": 6.896
+          },
+          {
+            "text": "U2",
+            "start": 7.001,
+            "end": 7.326
+          },
+          {
+            "text": "spy",
+            "start": 7.372,
+            "end": 7.605
+          },
+          {
+            "text": "plane,",
+            "start": 7.651,
+            "end": 8.057
+          },
+          {
+            "text": "made",
+            "start": 8.197,
+            "end": 8.382
+          },
+          {
+            "text": "autonomous,",
+            "start": 8.417,
+            "end": 9.091
+          },
+          {
+            "text": "solar-powered",
+            "start": 9.276,
+            "end": 9.903
+          },
+          {
+            "text": "and",
+            "start": 9.961,
+            "end": 10.182
+          },
+          {
+            "text": "low-cost.",
+            "start": 10.252,
+            "end": 11.424
+          }
+        ],
+        "durationSec": 11.574
       },
       {
         "kind": "deal",
-        "narration": "Icarus calls its aircraft birds. They fly at sixty thousand feet, in the stratosphere, with no one on board. From up there they deliver persistent intelligence and communications, the eyes and links a military needs to stay overhead, not just pass by. The buyer is the military. The pitch is price: a fraction of the cost of existing systems."
+        "narration": "Icarus calls its aircraft birds. They fly at sixty thousand feet, in the stratosphere, with no one on board. From up there they deliver persistent intelligence and communications, the eyes and links a military needs to stay overhead, not just pass by. The buyer is the military. The pitch is price: a fraction of the cost of existing systems.",
+        "audio": "episodes/2026-12-10-yc-icarus/2.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Icarus",
+            "start": 0.0,
+            "end": 0.383
+          },
+          {
+            "text": "calls",
+            "start": 0.441,
+            "end": 0.662
+          },
+          {
+            "text": "its",
+            "start": 0.708,
+            "end": 0.836
+          },
+          {
+            "text": "aircraft",
+            "start": 0.882,
+            "end": 1.3
+          },
+          {
+            "text": "birds.",
+            "start": 1.358,
+            "end": 1.974
+          },
+          {
+            "text": "They",
+            "start": 2.426,
+            "end": 2.589
+          },
+          {
+            "text": "fly",
+            "start": 2.635,
+            "end": 2.833
+          },
+          {
+            "text": "at",
+            "start": 2.879,
+            "end": 2.949
+          },
+          {
+            "text": "sixty",
+            "start": 3.053,
+            "end": 3.344
+          },
+          {
+            "text": "thousand",
+            "start": 3.39,
+            "end": 3.704
+          },
+          {
+            "text": "feet,",
+            "start": 3.75,
+            "end": 3.994
+          },
+          {
+            "text": "in",
+            "start": 4.017,
+            "end": 4.075
+          },
+          {
+            "text": "the",
+            "start": 4.11,
+            "end": 4.18
+          },
+          {
+            "text": "stratosphere,",
+            "start": 4.203,
+            "end": 4.818
+          },
+          {
+            "text": "with",
+            "start": 4.957,
+            "end": 5.12
+          },
+          {
+            "text": "no",
+            "start": 5.178,
+            "end": 5.271
+          },
+          {
+            "text": "one",
+            "start": 5.329,
+            "end": 5.445
+          },
+          {
+            "text": "on",
+            "start": 5.48,
+            "end": 5.55
+          },
+          {
+            "text": "board.",
+            "start": 5.596,
+            "end": 5.991
+          },
+          {
+            "text": "From",
+            "start": 6.525,
+            "end": 6.687
+          },
+          {
+            "text": "up",
+            "start": 6.734,
+            "end": 6.827
+          },
+          {
+            "text": "there",
+            "start": 6.873,
+            "end": 7.082
+          },
+          {
+            "text": "they",
+            "start": 7.129,
+            "end": 7.245
+          },
+          {
+            "text": "deliver",
+            "start": 7.291,
+            "end": 7.581
+          },
+          {
+            "text": "persistent",
+            "start": 7.639,
+            "end": 8.081
+          },
+          {
+            "text": "intelligence",
+            "start": 8.127,
+            "end": 8.638
+          },
+          {
+            "text": "and",
+            "start": 8.661,
+            "end": 8.742
+          },
+          {
+            "text": "communications,",
+            "start": 8.789,
+            "end": 9.671
+          },
+          {
+            "text": "the",
+            "start": 9.961,
+            "end": 10.077
+          },
+          {
+            "text": "eyes",
+            "start": 10.158,
+            "end": 10.425
+          },
+          {
+            "text": "and",
+            "start": 10.472,
+            "end": 10.565
+          },
+          {
+            "text": "links",
+            "start": 10.623,
+            "end": 10.832
+          },
+          {
+            "text": "a",
+            "start": 10.866,
+            "end": 10.901
+          },
+          {
+            "text": "military",
+            "start": 10.959,
+            "end": 11.308
+          },
+          {
+            "text": "needs",
+            "start": 11.354,
+            "end": 11.598
+          },
+          {
+            "text": "to",
+            "start": 11.644,
+            "end": 11.714
+          },
+          {
+            "text": "stay",
+            "start": 11.76,
+            "end": 11.946
+          },
+          {
+            "text": "overhead,",
+            "start": 11.993,
+            "end": 12.527
+          },
+          {
+            "text": "not",
+            "start": 12.678,
+            "end": 12.829
+          },
+          {
+            "text": "just",
+            "start": 12.875,
+            "end": 13.038
+          },
+          {
+            "text": "pass",
+            "start": 13.084,
+            "end": 13.247
+          },
+          {
+            "text": "by.",
+            "start": 13.293,
+            "end": 13.676
+          },
+          {
+            "text": "The",
+            "start": 14.303,
+            "end": 14.419
+          },
+          {
+            "text": "buyer",
+            "start": 14.477,
+            "end": 14.814
+          },
+          {
+            "text": "is",
+            "start": 14.953,
+            "end": 15.116
+          },
+          {
+            "text": "the",
+            "start": 15.162,
+            "end": 15.232
+          },
+          {
+            "text": "military.",
+            "start": 15.278,
+            "end": 15.836
+          },
+          {
+            "text": "The",
+            "start": 16.23,
+            "end": 16.346
+          },
+          {
+            "text": "pitch",
+            "start": 16.404,
+            "end": 16.625
+          },
+          {
+            "text": "is",
+            "start": 16.671,
+            "end": 16.741
+          },
+          {
+            "text": "price:",
+            "start": 16.799,
+            "end": 17.264
+          },
+          {
+            "text": "a",
+            "start": 17.554,
+            "end": 17.6
+          },
+          {
+            "text": "fraction",
+            "start": 17.716,
+            "end": 18.088
+          },
+          {
+            "text": "of",
+            "start": 18.123,
+            "end": 18.169
+          },
+          {
+            "text": "the",
+            "start": 18.216,
+            "end": 18.285
+          },
+          {
+            "text": "cost",
+            "start": 18.332,
+            "end": 18.552
+          },
+          {
+            "text": "of",
+            "start": 18.599,
+            "end": 18.657
+          },
+          {
+            "text": "existing",
+            "start": 18.703,
+            "end": 19.063
+          },
+          {
+            "text": "systems.",
+            "start": 19.11,
+            "end": 20.294
+          }
+        ],
+        "durationSec": 20.444
       },
       {
         "kind": "take",
-        "narration": "Defense is shifting from a few precious aircraft to many cheap ones you can keep in the air. Icarus calls the stratosphere the forgotten frontier. It won't stay forgotten for long. Should the military's eyes in the sky run on sunlight?"
+        "narration": "Defense is shifting from a few precious aircraft to many cheap ones you can keep in the air. Icarus calls the stratosphere the forgotten frontier. It won't stay forgotten for long. Should the military's eyes in the sky run on sunlight?",
+        "audio": "episodes/2026-12-10-yc-icarus/3.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Defense",
+            "start": 0.0,
+            "end": 0.406
+          },
+          {
+            "text": "is",
+            "start": 0.441,
+            "end": 0.522
+          },
+          {
+            "text": "shifting",
+            "start": 0.569,
+            "end": 0.882
+          },
+          {
+            "text": "from",
+            "start": 0.929,
+            "end": 1.068
+          },
+          {
+            "text": "a",
+            "start": 1.115,
+            "end": 1.138
+          },
+          {
+            "text": "few",
+            "start": 1.196,
+            "end": 1.37
+          },
+          {
+            "text": "precious",
+            "start": 1.428,
+            "end": 1.765
+          },
+          {
+            "text": "aircraft",
+            "start": 1.811,
+            "end": 2.229
+          },
+          {
+            "text": "to",
+            "start": 2.45,
+            "end": 2.554
+          },
+          {
+            "text": "many",
+            "start": 2.635,
+            "end": 2.821
+          },
+          {
+            "text": "cheap",
+            "start": 2.868,
+            "end": 3.077
+          },
+          {
+            "text": "ones",
+            "start": 3.135,
+            "end": 3.286
+          },
+          {
+            "text": "you",
+            "start": 3.32,
+            "end": 3.39
+          },
+          {
+            "text": "can",
+            "start": 3.437,
+            "end": 3.541
+          },
+          {
+            "text": "keep",
+            "start": 3.587,
+            "end": 3.75
+          },
+          {
+            "text": "in",
+            "start": 3.796,
+            "end": 3.855
+          },
+          {
+            "text": "the",
+            "start": 3.889,
+            "end": 3.959
+          },
+          {
+            "text": "air.",
+            "start": 4.017,
+            "end": 4.342
+          },
+          {
+            "text": "Icarus",
+            "start": 4.876,
+            "end": 5.236
+          },
+          {
+            "text": "calls",
+            "start": 5.283,
+            "end": 5.503
+          },
+          {
+            "text": "the",
+            "start": 5.55,
+            "end": 5.619
+          },
+          {
+            "text": "stratosphere",
+            "start": 5.666,
+            "end": 6.258
+          },
+          {
+            "text": "the",
+            "start": 6.362,
+            "end": 6.467
+          },
+          {
+            "text": "forgotten",
+            "start": 6.513,
+            "end": 6.92
+          },
+          {
+            "text": "frontier.",
+            "start": 6.978,
+            "end": 7.651
+          },
+          {
+            "text": "It",
+            "start": 7.988,
+            "end": 8.104
+          },
+          {
+            "text": "won't",
+            "start": 8.15,
+            "end": 8.359
+          },
+          {
+            "text": "stay",
+            "start": 8.394,
+            "end": 8.557
+          },
+          {
+            "text": "forgotten",
+            "start": 8.603,
+            "end": 8.951
+          },
+          {
+            "text": "for",
+            "start": 8.998,
+            "end": 9.091
+          },
+          {
+            "text": "long.",
+            "start": 9.137,
+            "end": 9.485
+          },
+          {
+            "text": "Should",
+            "start": 9.88,
+            "end": 10.101
+          },
+          {
+            "text": "the",
+            "start": 10.124,
+            "end": 10.194
+          },
+          {
+            "text": "military's",
+            "start": 10.24,
+            "end": 10.67
+          },
+          {
+            "text": "eyes",
+            "start": 10.728,
+            "end": 10.902
+          },
+          {
+            "text": "in",
+            "start": 10.948,
+            "end": 11.018
+          },
+          {
+            "text": "the",
+            "start": 11.053,
+            "end": 11.122
+          },
+          {
+            "text": "sky",
+            "start": 11.157,
+            "end": 11.401
+          },
+          {
+            "text": "run",
+            "start": 11.471,
+            "end": 11.61
+          },
+          {
+            "text": "on",
+            "start": 11.656,
+            "end": 11.738
+          },
+          {
+            "text": "sunlight?",
+            "start": 11.796,
+            "end": 12.446
+          }
+        ],
+        "durationSec": 12.596
       }
     ],
     "format": "yc",
     "series": "EXPLAINING THIS YC STARTUP"
   },
   "review": {
-    "status": "draft",
+    "status": "posted",
     "inbox_id": "yc-icarus",
     "pick_reason": "A cheap, solar-powered, autonomous modern U2 spy plane flying at 60,000 feet for the military. People can picture it instantly, and the defense angle is bold.",
     "appeal": 9,

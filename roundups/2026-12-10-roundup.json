@@ -139,56 +139,1116 @@
     "scenes": [
       {
         "kind": "intro",
-        "narration": "Nearly 1.2 billion dollars across eight rounds. One Los Angeles company took most of it."
+        "narration": "Nearly 1.2 billion dollars across eight rounds. One Los Angeles company took most of it.",
+        "audio": "episodes/2026-12-10-roundup/0.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Nearly",
+            "start": 0.0,
+            "end": 0.313
+          },
+          {
+            "text": "1.2",
+            "start": 0.383,
+            "end": 1.057
+          },
+          {
+            "text": "billion",
+            "start": 1.161,
+            "end": 1.44
+          },
+          {
+            "text": "dollars",
+            "start": 1.486,
+            "end": 1.753
+          },
+          {
+            "text": "across",
+            "start": 1.788,
+            "end": 2.055
+          },
+          {
+            "text": "eight",
+            "start": 2.113,
+            "end": 2.31
+          },
+          {
+            "text": "rounds.",
+            "start": 2.357,
+            "end": 2.775
+          },
+          {
+            "text": "One",
+            "start": 3.17,
+            "end": 3.367
+          },
+          {
+            "text": "Los",
+            "start": 3.402,
+            "end": 3.564
+          },
+          {
+            "text": "Angeles",
+            "start": 3.611,
+            "end": 3.924
+          },
+          {
+            "text": "company",
+            "start": 3.971,
+            "end": 4.272
+          },
+          {
+            "text": "took",
+            "start": 4.319,
+            "end": 4.493
+          },
+          {
+            "text": "most",
+            "start": 4.54,
+            "end": 4.725
+          },
+          {
+            "text": "of",
+            "start": 4.772,
+            "end": 4.818
+          },
+          {
+            "text": "it.",
+            "start": 4.865,
+            "end": 5.341
+          }
+        ],
+        "durationSec": 5.491
       },
       {
         "kind": "deal",
         "deal": 0,
-        "narration": "Amca rebuilds hard-to-source parts behind jets and munitions. Nine hundred sixty million, Series C, equity led by Andreessen Horowitz."
+        "narration": "Amca rebuilds hard-to-source parts behind jets and munitions. Nine hundred sixty million, Series C, equity led by Andreessen Horowitz.",
+        "audio": "episodes/2026-12-10-roundup/1.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Amca",
+            "start": 0.0,
+            "end": 0.348
+          },
+          {
+            "text": "rebuilds",
+            "start": 0.453,
+            "end": 0.871
+          },
+          {
+            "text": "hard-to-source",
+            "start": 0.94,
+            "end": 1.556
+          },
+          {
+            "text": "parts",
+            "start": 1.591,
+            "end": 1.846
+          },
+          {
+            "text": "behind",
+            "start": 1.892,
+            "end": 2.148
+          },
+          {
+            "text": "jets",
+            "start": 2.229,
+            "end": 2.485
+          },
+          {
+            "text": "and",
+            "start": 2.519,
+            "end": 2.589
+          },
+          {
+            "text": "munitions.",
+            "start": 2.635,
+            "end": 3.216
+          },
+          {
+            "text": "Nine",
+            "start": 3.75,
+            "end": 3.994
+          },
+          {
+            "text": "hundred",
+            "start": 4.029,
+            "end": 4.272
+          },
+          {
+            "text": "sixty",
+            "start": 4.319,
+            "end": 4.598
+          },
+          {
+            "text": "million,",
+            "start": 4.644,
+            "end": 5.027
+          },
+          {
+            "text": "Series",
+            "start": 5.166,
+            "end": 5.55
+          },
+          {
+            "text": "C,",
+            "start": 5.573,
+            "end": 6.06
+          },
+          {
+            "text": "equity",
+            "start": 6.397,
+            "end": 6.734
+          },
+          {
+            "text": "led",
+            "start": 6.78,
+            "end": 6.931
+          },
+          {
+            "text": "by",
+            "start": 6.978,
+            "end": 7.094
+          },
+          {
+            "text": "Andreessen",
+            "start": 7.152,
+            "end": 7.593
+          },
+          {
+            "text": "Horowitz.",
+            "start": 7.651,
+            "end": 9.102
+          }
+        ],
+        "durationSec": 9.252
       },
       {
         "kind": "deal",
         "deal": 1,
-        "narration": "World Mechanics wants to explain what physical-world AI has learned. Thirty million pre-seed led by Andreessen Horowitz. Partners in surgery and security."
+        "narration": "World Mechanics wants to explain what physical-world AI has learned. Thirty million pre-seed led by Andreessen Horowitz. Partners in surgery and security.",
+        "audio": "episodes/2026-12-10-roundup/2.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "World",
+            "start": 0.0,
+            "end": 0.302
+          },
+          {
+            "text": "Mechanics",
+            "start": 0.348,
+            "end": 0.731
+          },
+          {
+            "text": "wants",
+            "start": 0.766,
+            "end": 0.952
+          },
+          {
+            "text": "to",
+            "start": 0.987,
+            "end": 1.045
+          },
+          {
+            "text": "explain",
+            "start": 1.103,
+            "end": 1.451
+          },
+          {
+            "text": "what",
+            "start": 1.498,
+            "end": 1.649
+          },
+          {
+            "text": "physical-world",
+            "start": 1.707,
+            "end": 2.368
+          },
+          {
+            "text": "AI",
+            "start": 2.415,
+            "end": 2.682
+          },
+          {
+            "text": "has",
+            "start": 2.74,
+            "end": 2.844
+          },
+          {
+            "text": "learned.",
+            "start": 2.902,
+            "end": 3.332
+          },
+          {
+            "text": "Thirty",
+            "start": 3.727,
+            "end": 4.063
+          },
+          {
+            "text": "million",
+            "start": 4.122,
+            "end": 4.435
+          },
+          {
+            "text": "pre-seed",
+            "start": 4.505,
+            "end": 4.981
+          },
+          {
+            "text": "led",
+            "start": 5.027,
+            "end": 5.213
+          },
+          {
+            "text": "by",
+            "start": 5.259,
+            "end": 5.375
+          },
+          {
+            "text": "Andreessen",
+            "start": 5.433,
+            "end": 5.921
+          },
+          {
+            "text": "Horowitz.",
+            "start": 5.968,
+            "end": 6.548
+          },
+          {
+            "text": "Partners",
+            "start": 7.082,
+            "end": 7.488
+          },
+          {
+            "text": "in",
+            "start": 7.535,
+            "end": 7.605
+          },
+          {
+            "text": "surgery",
+            "start": 7.663,
+            "end": 8.022
+          },
+          {
+            "text": "and",
+            "start": 8.069,
+            "end": 8.139
+          },
+          {
+            "text": "security.",
+            "start": 8.185,
+            "end": 9.334
+          }
+        ],
+        "durationSec": 9.484
       },
       {
         "kind": "deal",
         "deal": 2,
-        "narration": "Tapstitch lets brands make clothes on demand. Forty two million Series A, with annualized revenue past one hundred fifty million."
+        "narration": "Tapstitch lets brands make clothes on demand. Forty two million Series A, with annualized revenue past one hundred fifty million.",
+        "audio": "episodes/2026-12-10-roundup/3.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Tapstitch",
+            "start": 0.0,
+            "end": 0.569
+          },
+          {
+            "text": "lets",
+            "start": 0.615,
+            "end": 0.801
+          },
+          {
+            "text": "brands",
+            "start": 0.848,
+            "end": 1.173
+          },
+          {
+            "text": "make",
+            "start": 1.231,
+            "end": 1.393
+          },
+          {
+            "text": "clothes",
+            "start": 1.44,
+            "end": 1.753
+          },
+          {
+            "text": "on",
+            "start": 1.8,
+            "end": 1.881
+          },
+          {
+            "text": "demand.",
+            "start": 1.927,
+            "end": 2.415
+          },
+          {
+            "text": "Forty",
+            "start": 2.949,
+            "end": 3.228
+          },
+          {
+            "text": "two",
+            "start": 3.274,
+            "end": 3.437
+          },
+          {
+            "text": "million",
+            "start": 3.506,
+            "end": 3.82
+          },
+          {
+            "text": "Series",
+            "start": 3.889,
+            "end": 4.226
+          },
+          {
+            "text": "A,",
+            "start": 4.284,
+            "end": 4.563
+          },
+          {
+            "text": "with",
+            "start": 4.632,
+            "end": 4.807
+          },
+          {
+            "text": "annualized",
+            "start": 4.888,
+            "end": 5.457
+          },
+          {
+            "text": "revenue",
+            "start": 5.503,
+            "end": 5.84
+          },
+          {
+            "text": "past",
+            "start": 5.886,
+            "end": 6.13
+          },
+          {
+            "text": "one",
+            "start": 6.188,
+            "end": 6.362
+          },
+          {
+            "text": "hundred",
+            "start": 6.397,
+            "end": 6.653
+          },
+          {
+            "text": "fifty",
+            "start": 6.699,
+            "end": 6.943
+          },
+          {
+            "text": "million.",
+            "start": 6.989,
+            "end": 8.081
+          }
+        ],
+        "durationSec": 8.231
       },
       {
         "kind": "deal",
         "deal": 3,
-        "narration": "London's Rivan Industries makes synthetic gas. One hundred million Series B led by Ribbit Capital, eight months after its Series A."
+        "narration": "London's Rivan Industries makes synthetic gas. One hundred million Series B led by Ribbit Capital, eight months after its Series A.",
+        "audio": "episodes/2026-12-10-roundup/4.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "London's",
+            "start": 0.0,
+            "end": 0.418
+          },
+          {
+            "text": "Rivan",
+            "start": 0.476,
+            "end": 0.731
+          },
+          {
+            "text": "Industries",
+            "start": 0.778,
+            "end": 1.219
+          },
+          {
+            "text": "makes",
+            "start": 1.289,
+            "end": 1.509
+          },
+          {
+            "text": "synthetic",
+            "start": 1.649,
+            "end": 2.113
+          },
+          {
+            "text": "gas.",
+            "start": 2.159,
+            "end": 2.635
+          },
+          {
+            "text": "One",
+            "start": 3.262,
+            "end": 3.483
+          },
+          {
+            "text": "hundred",
+            "start": 3.529,
+            "end": 3.785
+          },
+          {
+            "text": "million",
+            "start": 3.831,
+            "end": 4.122
+          },
+          {
+            "text": "Series",
+            "start": 4.18,
+            "end": 4.505
+          },
+          {
+            "text": "B",
+            "start": 4.551,
+            "end": 4.632
+          },
+          {
+            "text": "led",
+            "start": 5.027,
+            "end": 5.248
+          },
+          {
+            "text": "by",
+            "start": 5.294,
+            "end": 5.422
+          },
+          {
+            "text": "Ribbit",
+            "start": 5.538,
+            "end": 5.793
+          },
+          {
+            "text": "Capital,",
+            "start": 5.84,
+            "end": 6.327
+          },
+          {
+            "text": "eight",
+            "start": 6.618,
+            "end": 6.827
+          },
+          {
+            "text": "months",
+            "start": 6.873,
+            "end": 7.14
+          },
+          {
+            "text": "after",
+            "start": 7.187,
+            "end": 7.477
+          },
+          {
+            "text": "its",
+            "start": 7.523,
+            "end": 7.628
+          },
+          {
+            "text": "Series",
+            "start": 7.663,
+            "end": 7.999
+          },
+          {
+            "text": "A.",
+            "start": 8.046,
+            "end": 8.916
+          }
+        ],
+        "durationSec": 9.066
       },
       {
         "kind": "deal",
         "deal": 4,
-        "narration": "Perimeter Compute puts AI chips inside existing buildings with spare power. Forty one million seed led by Prelude Ventures, Jane Street joined."
+        "narration": "Perimeter Compute puts AI chips inside existing buildings with spare power. Forty one million seed led by Prelude Ventures, Jane Street joined.",
+        "audio": "episodes/2026-12-10-roundup/5.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Perimeter",
+            "start": 0.0,
+            "end": 0.453
+          },
+          {
+            "text": "Compute",
+            "start": 0.499,
+            "end": 0.882
+          },
+          {
+            "text": "puts",
+            "start": 0.929,
+            "end": 1.126
+          },
+          {
+            "text": "AI",
+            "start": 1.231,
+            "end": 1.533
+          },
+          {
+            "text": "chips",
+            "start": 1.591,
+            "end": 1.834
+          },
+          {
+            "text": "inside",
+            "start": 1.881,
+            "end": 2.241
+          },
+          {
+            "text": "existing",
+            "start": 2.276,
+            "end": 2.659
+          },
+          {
+            "text": "buildings",
+            "start": 2.705,
+            "end": 3.065
+          },
+          {
+            "text": "with",
+            "start": 3.088,
+            "end": 3.216
+          },
+          {
+            "text": "spare",
+            "start": 3.251,
+            "end": 3.506
+          },
+          {
+            "text": "power.",
+            "start": 3.541,
+            "end": 3.971
+          },
+          {
+            "text": "Forty",
+            "start": 4.598,
+            "end": 4.853
+          },
+          {
+            "text": "one",
+            "start": 4.923,
+            "end": 5.074
+          },
+          {
+            "text": "million",
+            "start": 5.12,
+            "end": 5.433
+          },
+          {
+            "text": "seed",
+            "start": 5.492,
+            "end": 5.759
+          },
+          {
+            "text": "led",
+            "start": 5.817,
+            "end": 5.968
+          },
+          {
+            "text": "by",
+            "start": 6.014,
+            "end": 6.118
+          },
+          {
+            "text": "Prelude",
+            "start": 6.188,
+            "end": 6.548
+          },
+          {
+            "text": "Ventures,",
+            "start": 6.583,
+            "end": 7.105
+          },
+          {
+            "text": "Jane",
+            "start": 7.21,
+            "end": 7.477
+          },
+          {
+            "text": "Street",
+            "start": 7.5,
+            "end": 7.755
+          },
+          {
+            "text": "joined.",
+            "start": 7.802,
+            "end": 8.916
+          }
+        ],
+        "durationSec": 9.066
       },
       {
         "kind": "deal",
         "deal": 5,
-        "narration": "DealerCopilot, Charleston, brings AI to car dealership service desks. Five million seed led by Autotech Ventures, past one million in recurring revenue."
+        "narration": "DealerCopilot, Charleston, brings AI to car dealership service desks. Five million seed led by Autotech Ventures, past one million in recurring revenue.",
+        "audio": "episodes/2026-12-10-roundup/6.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "DealerCopilot,",
+            "start": 0.0,
+            "end": 0.929
+          },
+          {
+            "text": "Charleston,",
+            "start": 1.033,
+            "end": 1.637
+          },
+          {
+            "text": "brings",
+            "start": 1.858,
+            "end": 2.136
+          },
+          {
+            "text": "AI",
+            "start": 2.206,
+            "end": 2.601
+          },
+          {
+            "text": "to",
+            "start": 2.659,
+            "end": 2.728
+          },
+          {
+            "text": "car",
+            "start": 2.798,
+            "end": 2.995
+          },
+          {
+            "text": "dealership",
+            "start": 3.053,
+            "end": 3.471
+          },
+          {
+            "text": "service",
+            "start": 3.529,
+            "end": 3.82
+          },
+          {
+            "text": "desks.",
+            "start": 3.855,
+            "end": 4.307
+          },
+          {
+            "text": "Five",
+            "start": 4.841,
+            "end": 5.155
+          },
+          {
+            "text": "million",
+            "start": 5.19,
+            "end": 5.468
+          },
+          {
+            "text": "seed",
+            "start": 5.526,
+            "end": 5.886
+          },
+          {
+            "text": "led",
+            "start": 5.944,
+            "end": 6.095
+          },
+          {
+            "text": "by",
+            "start": 6.142,
+            "end": 6.258
+          },
+          {
+            "text": "Autotech",
+            "start": 6.327,
+            "end": 6.722
+          },
+          {
+            "text": "Ventures,",
+            "start": 6.769,
+            "end": 7.279
+          },
+          {
+            "text": "past",
+            "start": 7.419,
+            "end": 7.697
+          },
+          {
+            "text": "one",
+            "start": 7.755,
+            "end": 7.93
+          },
+          {
+            "text": "million",
+            "start": 7.964,
+            "end": 8.278
+          },
+          {
+            "text": "in",
+            "start": 8.382,
+            "end": 8.487
+          },
+          {
+            "text": "recurring",
+            "start": 8.533,
+            "end": 8.893
+          },
+          {
+            "text": "revenue.",
+            "start": 8.94,
+            "end": 10.263
+          }
+        ],
+        "durationSec": 10.413
       },
       {
         "kind": "deal",
         "deal": 6,
-        "narration": "radEmploy matches medical imaging staff with employers using AI. Two million from backers including a16z Speedrun and Esther Dyson."
+        "narration": "radEmploy matches medical imaging staff with employers using AI. Two million from backers including a16z Speedrun and Esther Dyson.",
+        "audio": "episodes/2026-12-10-roundup/7.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "radEmploy",
+            "start": 0.0,
+            "end": 0.511
+          },
+          {
+            "text": "matches",
+            "start": 0.58,
+            "end": 0.906
+          },
+          {
+            "text": "medical",
+            "start": 0.975,
+            "end": 1.3
+          },
+          {
+            "text": "imaging",
+            "start": 1.347,
+            "end": 1.625
+          },
+          {
+            "text": "staff",
+            "start": 1.672,
+            "end": 1.962
+          },
+          {
+            "text": "with",
+            "start": 2.067,
+            "end": 2.241
+          },
+          {
+            "text": "employers",
+            "start": 2.287,
+            "end": 2.74
+          },
+          {
+            "text": "using",
+            "start": 2.81,
+            "end": 3.077
+          },
+          {
+            "text": "AI.",
+            "start": 3.181,
+            "end": 3.866
+          },
+          {
+            "text": "Two",
+            "start": 4.586,
+            "end": 4.772
+          },
+          {
+            "text": "million",
+            "start": 4.841,
+            "end": 5.12
+          },
+          {
+            "text": "from",
+            "start": 5.166,
+            "end": 5.306
+          },
+          {
+            "text": "backers",
+            "start": 5.352,
+            "end": 5.712
+          },
+          {
+            "text": "including",
+            "start": 5.793,
+            "end": 6.235
+          },
+          {
+            "text": "a16z",
+            "start": 6.304,
+            "end": 7.175
+          },
+          {
+            "text": "Speedrun",
+            "start": 7.361,
+            "end": 7.837
+          },
+          {
+            "text": "and",
+            "start": 7.941,
+            "end": 8.092
+          },
+          {
+            "text": "Esther",
+            "start": 8.197,
+            "end": 8.406
+          },
+          {
+            "text": "Dyson.",
+            "start": 8.452,
+            "end": 9.381
+          }
+        ],
+        "durationSec": 9.531
       },
       {
         "kind": "deal",
         "deal": 7,
-        "narration": "Bigged, San Francisco, predicts how a Meta ad will perform before it runs. One million pre-seed led by super set."
+        "narration": "Bigged, San Francisco, predicts how a Meta ad will perform before it runs. One million pre-seed led by super set.",
+        "audio": "episodes/2026-12-10-roundup/8.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Bigged,",
+            "start": 0.0,
+            "end": 0.453
+          },
+          {
+            "text": "San",
+            "start": 0.557,
+            "end": 0.743
+          },
+          {
+            "text": "Francisco,",
+            "start": 0.789,
+            "end": 1.451
+          },
+          {
+            "text": "predicts",
+            "start": 1.591,
+            "end": 1.939
+          },
+          {
+            "text": "how",
+            "start": 1.985,
+            "end": 2.113
+          },
+          {
+            "text": "a",
+            "start": 2.159,
+            "end": 2.183
+          },
+          {
+            "text": "Meta",
+            "start": 2.252,
+            "end": 2.473
+          },
+          {
+            "text": "ad",
+            "start": 2.543,
+            "end": 2.728
+          },
+          {
+            "text": "will",
+            "start": 2.775,
+            "end": 2.926
+          },
+          {
+            "text": "perform",
+            "start": 2.961,
+            "end": 3.262
+          },
+          {
+            "text": "before",
+            "start": 3.309,
+            "end": 3.541
+          },
+          {
+            "text": "it",
+            "start": 3.576,
+            "end": 3.646
+          },
+          {
+            "text": "runs.",
+            "start": 3.68,
+            "end": 4.122
+          },
+          {
+            "text": "One",
+            "start": 4.516,
+            "end": 4.725
+          },
+          {
+            "text": "million",
+            "start": 4.772,
+            "end": 5.062
+          },
+          {
+            "text": "pre-seed",
+            "start": 5.132,
+            "end": 5.631
+          },
+          {
+            "text": "led",
+            "start": 5.735,
+            "end": 5.921
+          },
+          {
+            "text": "by",
+            "start": 5.968,
+            "end": 6.072
+          },
+          {
+            "text": "super",
+            "start": 6.142,
+            "end": 6.409
+          },
+          {
+            "text": "set.",
+            "start": 6.444,
+            "end": 7.338
+          }
+        ],
+        "durationSec": 7.488
       },
       {
         "kind": "outro",
-        "narration": "Most of today's money went to things you can touch: parts, gas, chips, clothes. Is the next venture boom in physical goods?"
+        "narration": "Most of today's money went to things you can touch: parts, gas, chips, clothes. Is the next venture boom in physical goods?",
+        "audio": "episodes/2026-12-10-roundup/9.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Most",
+            "start": 0.0,
+            "end": 0.232
+          },
+          {
+            "text": "of",
+            "start": 0.279,
+            "end": 0.325
+          },
+          {
+            "text": "today's",
+            "start": 0.372,
+            "end": 0.685
+          },
+          {
+            "text": "money",
+            "start": 0.731,
+            "end": 0.929
+          },
+          {
+            "text": "went",
+            "start": 0.975,
+            "end": 1.149
+          },
+          {
+            "text": "to",
+            "start": 1.184,
+            "end": 1.231
+          },
+          {
+            "text": "things",
+            "start": 1.277,
+            "end": 1.498
+          },
+          {
+            "text": "you",
+            "start": 1.544,
+            "end": 1.625
+          },
+          {
+            "text": "can",
+            "start": 1.672,
+            "end": 1.788
+          },
+          {
+            "text": "touch:",
+            "start": 1.846,
+            "end": 2.299
+          },
+          {
+            "text": "parts,",
+            "start": 2.543,
+            "end": 3.053
+          },
+          {
+            "text": "gas,",
+            "start": 3.193,
+            "end": 3.657
+          },
+          {
+            "text": "chips,",
+            "start": 3.762,
+            "end": 4.214
+          },
+          {
+            "text": "clothes.",
+            "start": 4.4,
+            "end": 4.969
+          },
+          {
+            "text": "Is",
+            "start": 5.503,
+            "end": 5.654
+          },
+          {
+            "text": "the",
+            "start": 5.7,
+            "end": 5.77
+          },
+          {
+            "text": "next",
+            "start": 5.84,
+            "end": 6.049
+          },
+          {
+            "text": "venture",
+            "start": 6.107,
+            "end": 6.397
+          },
+          {
+            "text": "boom",
+            "start": 6.42,
+            "end": 6.618
+          },
+          {
+            "text": "in",
+            "start": 6.664,
+            "end": 6.734
+          },
+          {
+            "text": "physical",
+            "start": 6.815,
+            "end": 7.187
+          },
+          {
+            "text": "goods?",
+            "start": 7.245,
+            "end": 7.755
+          }
+        ],
+        "durationSec": 7.905
       }
     ]
   },
   "review": {
-    "status": "draft",
+    "status": "posted",
     "amount_evidence": {
       "Amca": "Amca, America's engineering company, has raised $960 million",
       "World Mechanics": "officially launched today with $30 million in pre-seed funding",
