@@ -47,6 +47,8 @@ Frame the opening as a How or Why puzzle the source itself can answer. Only sour
    c. Snapback: the non-obvious angle, in the opposite direction from the lean-in (what most coverage misses).
    Give a first real payoff (the number or the twist) within about two seconds. Short sentences first; let them get
    longer later in the script. The source article's headline is on screen during the hook, so don't repeat it word for word.
+   One number at most in the hook (the round's amount); every other figure waits for the body. hook_text must make
+   sense to someone scrolling with the sound off.
    Name the subject (a proper noun people know) in the first five words. Specific beats vague: "two months after its
    last round", not "recently". No empty teasers ("something crazy just happened", "you won't believe this"): give
    just enough that the viewer can guess, then break the guess. Urgency only when it's real (announced this week, a
@@ -223,7 +225,11 @@ PICK_RULES = (
     "still wins. Score each pick's appeal from 1 to 10. Then prefer big or surprising rounds and a story that explains "
     "well on a map. Skip fund closes and layoffs. Do not skip acquisitions or mergers: a named buyer or a mega deal "
     "stays in the pool. Skip duplicates (the same deal from two outlets: pick the tier 1 outlet, or the free, fuller one). "
-    "Every video shows its source on screen, so prefer tier 1."
+    "Every video shows its source on screen, so prefer tier 1. "
+    "Two more checks before scoring: proof (is there something real to show on screen: a product people can see, "
+    "hardware, a launch or demo video, a famous founder, news footage? A pure back-office software story with "
+    "nothing to film loses 1-2 points) and expiry (a story that's stale tomorrow, like a round announced today, beats "
+    "one that could run any week)."
 )
 
 
