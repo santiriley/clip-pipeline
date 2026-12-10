@@ -220,7 +220,9 @@ def draft(cfg, log=print, company: str = "") -> dict | None:
                     "pick_reason": p.reason, "appeal": p.appeal}
             ep = assemble(cfg, item, d, log, extra={
                 "id": f"{datetime.now():%Y-%m-%d}-yc-{_slug(c['name'])}", "format": "yc", "series": SERIES,
-                "deal": {"round": d.round if d.round.upper().startswith("YC") else short_batch(c.get("batch", ""))}})
+                "deal": {"round": d.round if d.round.upper().startswith("YC") else short_batch(c.get("batch", "")),
+                         # Under $1M is YC's own standard deal, not news: the card shows the batch instead.
+                         **({} if (d.amount_usd_millions or 0) >= 1 else {"amount": "", "amountValue": 0})}})
             if ep:
                 log(f"  YC drafted: {c['name']}")
                 return ep
