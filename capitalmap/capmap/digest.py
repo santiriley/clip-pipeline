@@ -64,9 +64,8 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
         return f"No usable deals for {day}.", mapping
 
     every = " ".join(mapping)
-    slides = " Each approved deal also gets a 4-slide carousel (Instagram, Facebook, X)." if cfg["posting"].get("carousels") else ""
     out = [f"Capital Map drafts for **{day}**. Reply `approve {every}` to render and schedule all of them, list only the "
-           f"numbers you want, or `skip`.{slides}{_pace(cfg)}", ""]
+           f"numbers you want, or `skip`.{_pace(cfg)}", ""]
     for n, d in enumerate(drafts, 1):
         ep, rv = d["episode"], d["review"]
         if ep.get("format") == "investor-map":

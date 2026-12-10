@@ -5,3 +5,9 @@ data/
 vendor/
 __pycache__/
 *.pyc
+
+# Sample renders stay out of the tree. Git history still has the copies removed from capitalmap/samples/.
+samples/**/*.mp4
+samples/**/*.png
+capitalmap/samples/**/*.mp4
+capitalmap/samples/**/*.png

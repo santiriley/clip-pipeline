@@ -1,6 +1,6 @@
 """Explaining this YC startup: one company from a Y Combinator batch of the last two years, explained on the map.
 
-Daily by default (writer.yc.days), in the slot the carousels had (posting.yc_slots, 10:30 ET), as an extra draft on
+Daily by default (writer.yc.days), in posting.yc_slots (10:30 ET), as an extra draft on
 the morning issue. Approved like any deal video. Candidates come from YC's public company directory (the same
 yc-oss JSON the fund tracker reads); facts come only from the company's YC page, its own site and open news articles.
 """

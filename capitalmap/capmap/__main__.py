@@ -49,7 +49,7 @@ def _set_status(cfg, ep_id: str, status: str) -> dict:
 LEDGER_FIELDS = ["logged_at", "episode", "video", "scheduled_for", "postiz_post_ids", "status",
                  "kind", "slot_local", "platform_times", "cta", "format"]
 
-# Videos that count toward posting.max_videos_per_day. Carousels are slides, not a video slot.
+# Videos that count toward posting.max_videos_per_day. Ids ending in -carousel are old slide posts, not a video slot.
 VIDEO_KINDS = {"deal", "yc", "roundup", "investor-map"}
 
 
@@ -254,45 +254,12 @@ def _report_length(ep: dict) -> None:
     log(f"  narration: {secs:.1f}s{note}")
 
 
-def phone_caption(cfg, ep: dict) -> str:
-    """Caption for posting by hand: the hook, the deal in one line, the credit, hashtags."""
-    d = ep["deal"]
-    leads = [i["name"] for i in ep["investors"] if i["lead"]]
-    line = f"{ep['company']['name']} raised {d['amount']} ({d['round']})"
-    if d.get("valuation"):
-        line += f" at {d['valuation']}"
-    if leads:
-        line += f", led by {' + '.join(leads)}"
-    tags = " ".join(cfg["posting"].get("hashtags", []))
-    outlet = re.sub(r" \(.*\)$", "", ep["source"]["name"])  # "AlleyWatch (NYC daily funding report)" -> "AlleyWatch"
-    return (
-        f"{ep['headline']}\n\n{line}.\n\n{ep['take']}\n\n"
-        f"Source: {outlet}\n"
-        f"Not investment advice. AI voice.\n\n{tags}\n"
-    )
-
-
-def save_for_phone(cfg, ep: dict, video: Path) -> None:
-    """No Postiz yet: put the video and a ready-to-paste caption on the Desktop to post from the phone."""
-    import shutil
-    # One folder per day: ~/Desktop/Capital Map/posts/YYYY-MM-DD/ (episode ids start with the date).
-    import re
-    m = re.match(r"\d{4}-\d{2}-\d{2}", ep["id"])
-    day = m.group(0) if m else __import__("datetime").date.today().isoformat()
-    out = Path.home() / "Desktop" / "Capital Map" / "posts" / day
-    out.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(video, out / video.name)
-    (out / f"{ep['id']}.txt").write_text(phone_caption(cfg, ep))
-    _ledger(cfg, {"episode": ep["id"], "video": str(video), "scheduled_for": "", "postiz_post_ids": "", "status": "manual"})
-    log(f"  ready to post by hand: {out / video.name} + {ep['id']}.txt")
-
-
 def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "") -> None:
     if ep.get("format") == "investor-map":
         from .investor_map import publish
         return publish(cfg, ep, video, first_comment, log, _schedule, len(_live(cfg)))
     if not cfg["posting"].get("api_key"):
-        return save_for_phone(cfg, ep, video)
+        raise SystemExit("POSTIZ_API_KEY is not set. The video is rendered; nothing was scheduled.")
     posting = cfg["posting"]
     if ep.get("format") == "roundup":
         from .roundup import caption as roundup_caption
@@ -360,22 +327,6 @@ def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slot
             log(f"    {n}: {t:%a %b %d %H:%M}")
     if media and media[0].get("path"):
         log(f"  preview {label}: {media[0]['path']}")
-
-
-def post_carousel(cfg, ep: dict) -> None:
-    """Static slides of the same deal for Instagram, Facebook and X, at their own slot. Never blocks the video."""
-    posting = cfg["posting"]
-    if not posting.get("carousels", True) or not posting.get("api_key"):
-        return
-    from .postiz import IMAGE_PLATFORMS
-    from .render import render_slides
-    try:
-        slides = render_slides(cfg, ep, log)
-        caption = phone_caption(cfg, ep).replace("AI voice.", "").replace("Not investment advice. ", "Not investment advice.")
-        _schedule(cfg, ep["id"] + "-carousel", slides, caption, ep["headline"], posting.get("carousel_slots", ["10:30", "15:30"]),
-                  f"{ep['company']['name']} slides", only=IMAGE_PLATFORMS)
-    except Exception as e:
-        log(f"  carousel failed (video unaffected): {e}")
 
 
 def main() -> None:
@@ -637,7 +588,7 @@ def make(cfg, ep_id: str) -> None:
                          f"python -m capmap customer render {d['episode']['customer']['brief']} --post")
     if d["review"]["status"] != "approved":
         raise SystemExit(f"{ep_id} is '{d['review']['status']}'. Approve it first: python -m capmap approve {ep_id}")
-    bad = [s for sc in d["episode"]["scenes"] for s in __import__("re").split(r"(?<=[.!?])\s+", sc["narration"])
+    bad = [s for sc in d["episode"]["scenes"] for s in re.split(r"(?<=[.!?])\s+", sc["narration"])
            if write.META.search(s)]
     if bad:
         skipped(f"{ep_id} not made: narration talks about its source or sounds machine-written: {bad[0][:160]}", log)
@@ -652,7 +603,6 @@ def make(cfg, ep_id: str) -> None:
     _set_status(cfg, ep_id, "posted")
     if d["review"].get("first_comment"):
         log(f"  first comment {ep['company']['name']}: {d['review']['first_comment']}")
-    post_carousel(cfg, ep)
 
 
 def validate_brief(path: str) -> None:

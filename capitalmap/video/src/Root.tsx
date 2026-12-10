@@ -2,12 +2,10 @@ import React from "react";
 import { Composition } from "remotion";
 import { ILLOS } from "./scenes/Illustrations";
 import { CapitalMap } from "./CapitalMap";
-import { Carousel, SLIDES } from "./Carousel";
 import { InvestorMap } from "./InvestorMap";
 import { Roundup } from "./Roundup";
 import { LH, LW, Longform } from "./Longform";
 import { LongThumb, TH, TW } from "./LongThumb";
-import sampleLong from "../sample-longform.json";
 import sample from "../sample-episode.json";
 import sampleInvestor from "../../samples/investor-map/episode.json";
 import sampleRoundup from "../sample-roundup.json";
@@ -57,7 +55,7 @@ export const RemotionRoot: React.FC = () => (
     height={LH}
     fps={FPS}
     durationInFrames={300}
-    defaultProps={sampleLong as unknown as Record<string, unknown>}
+    defaultProps={{} as Record<string, unknown>}
     calculateMetadata={({ props }) => ({ durationInFrames: layout(props as unknown as Episode).total })}
   />
   <Composition
@@ -67,16 +65,7 @@ export const RemotionRoot: React.FC = () => (
     height={TH}
     fps={FPS}
     durationInFrames={1}
-    defaultProps={sampleLong as unknown as Record<string, unknown>}
-  />
-  <Composition
-    id="Carousel"
-    component={Carousel as unknown as React.FC<Record<string, unknown>>}
-    width={W}
-    height={1350}
-    fps={FPS}
-    durationInFrames={SLIDES}
-    defaultProps={sample as unknown as Record<string, unknown>}
+    defaultProps={{} as Record<string, unknown>}
   />
   </>
 );

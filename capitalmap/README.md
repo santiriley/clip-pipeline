@@ -15,8 +15,8 @@ feeds + news search  >  Claude picks and writes the best deal + the daily reel  
 
 | Time (Costa Rica) | What happens |
 |---|---|
-| ~5:47 AM | `capmap-daily` opens an issue titled **Capital Map drafts YYYY-MM-DD** with 2 numbered drafts (script, sources, review notes). |
-| When you're up | Comment `approve 1 2` (the deal and the daily reel), any subset, or `skip`. Only the repo owner's comment counts. |
+| ~5:47 AM | `capmap-daily` opens an issue titled **Capital Map drafts YYYY-MM-DD** with the day's numbered drafts (up to `writer.target_drafts` deal drafts, currently 3, plus the reel, the YC explainer, and the investor map when those run). |
+| When you're up | Comment `approve 1 2` (or whichever numbers you want) or `skip`. Up to `posting.deals_per_day` deal videos (2) go out that day; extra approvals roll forward. Only the repo owner's comment counts. |
 | ~10 min later | `capmap-approve` renders the videos, schedules them in Postiz, comments on the issue with a ▶️ preview link per video, and closes the issue. |
 | Rotating (CR) | Postiz publishes. While `posting.time_test` is on, each video takes the next candidate time for its kind (deals 7:30 AM-8:30 PM CR), up to `deals_per_day` deals a day, 90+ minutes apart; with it off, the fixed slots (08:30, 12:30, 17:00 ET). Approvals after a slot has passed roll to the next free slot. |
 
@@ -53,7 +53,7 @@ was announced. A picked company found in a snapshot gets a "portfolio check" not
 `python -m capmap check-funds` shows which pages work.
 
 **Picking the best deal:** Claude ranks about 6 candidates from the last 30 hours for a mainstream audience and writes
-them best first until `writer.target_drafts` (1) pass every check. If none pass, the window widens to 54, then 78 hours, then the portfolio pool. The checks never loosen; on a very slow
+them best first until `writer.target_drafts` (3) pass every check. If none pass, the window widens to 54, then 78 hours, then the portfolio pool. The checks never loosen; on a very slow
 day you may get none.
 
 ## Formats
@@ -64,7 +64,7 @@ day you may get none.
   **themed special** ("THE AI BUBBLE") built from the week's rounds, falling back to the 24-hour reel if no theme has
   5 real rounds. It draws on tier 1-3 outlets and press wires, but each amount must be quoted from that deal's own
   text or the deal is dropped; under 5 deals means no reel that day.
-- **Deal video** (1 a day, 08:30 ET): one round explained on the globe, 45 to 55 seconds (130-150 words). Picked for a
+- **Deal video** (up to 2 a day, `posting.deals_per_day`; fixed slots 08:30 and 12:30 ET when the time test is off): one round explained on the globe, 45 to 55 seconds (130-150 words). Picked for a
   mainstream audience (appeal score 1-10 on the issue): a name people know or a stake they feel beats abstract
   numbers. Leans US: a US deal within 1 appeal point of a European top pick goes first (2 points after two European
   videos in a row); a clearly stronger European story still wins.
@@ -75,17 +75,15 @@ day you may get none.
 - **Comments**: every deal and YC video ends on a yes/no question (on screen and in the caption). The issue shows a
   suggested first comment for you to post once the video is live; the approve report repeats it.
 - **Who writes the first checks in [sector]** (`format=investor-map`, Tue/Thu/Sat by default, `writer.investor_map`): 3 to 5 firms that led or joined a seed, pre-seed, or Series A in one sector, pinned at the headquarters in `funds.yaml`. Firms and deals come only from fetched articles. Fewer than 3 firms and that day is skipped. It is a numbered draft on the same morning issue; `approve N` narrates it, renders the `InvestorMap` composition, and schedules it in Postiz with the other videos. `posting.max_videos_per_day` (4) counts it with the deals, the YC explainer, and the reel.
-- **Explaining this YC startup** (1 a day, 10:30 ET, the slot the carousels had): one active US/European company from
+- **Explaining this YC startup** (1 a day, 10:30 ET): one active US/European company from
   a Y Combinator batch of the last 24 months (YC's public directory), explained on the map from its YC page, its own
   site and open news. Shows on the issue as its own number. `writer.yc.days` sets the days, `writer.yc.months` the
   window; `python -m capmap yc` drafts one by hand.
-- **Carousels**: off since Dec 10, 2026 (2 to 4 views each). `posting.carousels: true` turns them back on.
 - **Customer videos** (paid, `briefs/`): a founder's brief (company, round, investors, logo, HQ, key facts) replaces
   the news pick and renders the same deal video for delivery. Never posted unless asked (`--post`). Run it with
   `python -m capmap customer script|render briefs/<file>.yaml` or the "Capital Map customer video" workflow; see
   [briefs/README.md](briefs/README.md).
-- **Test renders**: a pull request that changes the writer or the deal template gets a comment with two narrated test
-  videos (a past deal rewritten by the new writer, and a YC explainer), uploaded to Postiz media but never posted.
+- **Test renders**: run **Capital Map preview** by hand (`workflow_dispatch`). It rewrites an unposted deal (or a draft id you pass), a YC explainer, and a roundup, narrates them, and uploads the MP4s. Nothing is posted. It does not run when a pull request opens.
 
 ## Guards
 
@@ -107,8 +105,8 @@ day you may get none.
 
 | What | Where |
 |---|---|
-| Workflows | `.github/workflows/capmap-daily.yml` (cron 11:47, 12:17, 12:43, 13:13 UTC; a guard skips the backups once the day's issue exists; also "Run workflow" by hand) and `capmap-approve.yml` |
-| State (inbox, drafts, digests, ledger) | `capmap-data` branch, via `ci/data.sh restore/save` |
+| Workflows | `capmap-daily.yml` (cron 11:47, 12:17, 12:43, 13:13 UTC; a guard skips the backups once the day's issue exists; also "Run workflow" by hand), `capmap-approve.yml`, `capmap-preview.yml` (manual test renders only), `capmap-customer.yml`, `capmap-longform.yml`, `capmap-stats.yml` |
+| State (inbox, drafts, digests, ledger, TTS cache) | `capmap-data` branch, via `ci/data.sh restore/save` |
 | Secrets | `ANTHROPIC_API_KEY`, `ELEVENLABS_API_KEY`, `POSTIZ_API_KEY`, `POSTIZ_API_URL`, `CONTACT_EMAIL` |
 | Variables | `POSTIZ_YOUTUBE_ID`, `POSTIZ_INSTAGRAM_ID`, `POSTIZ_TIKTOK_ID`, `POSTIZ_X_ID`, `POSTIZ_FACEBOOK_ID`, `POSTING_MODE=schedule` |
 
@@ -129,7 +127,7 @@ python -m capmap render <id> --silent   # preview without ElevenLabs credits
 cd video && npx remotion studio    # live-edit the template
 ```
 
-Without `POSTIZ_API_KEY`, `make` saves the MP4 and caption to `~/Desktop/Capital Map/posts/<date>/` for posting by hand.
+`make` writes the MP4 under `data/videos/`. Scheduling it needs `POSTIZ_API_KEY`.
 
 ## Tests
 
@@ -144,5 +142,5 @@ pip install pytest && python -m pytest tests     # from capitalmap/; no network 
 | Claude (Opus 5.5, ~6 candidates scored + 2 to 4 scripts a day) | ~$10 to $20 |
 | ElevenLabs Starter $6 (runs out in ~2 weeks at 2/day); Creator $22 | $6 to $22 |
 | Postiz Cloud | $29 |
-| GitHub Actions (private repo: 2,000 free minutes a month, then billed per minute) | $0 so far |
+| GitHub Actions (public for now; a private repo gets 2,000 free minutes a month, then billed per minute) | $0 so far |
 | Remotion, map data, fonts | $0 |
