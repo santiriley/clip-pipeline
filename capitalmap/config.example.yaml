@@ -41,6 +41,17 @@ posting:
   carousel_slots: ["10:30", "15:30"]
   yc_slots: ["10:30"]         # ET: "Explaining this YC startup", in the slot the carousels had
   disclosure: ""
+  # Comment-bait line under every caption (Dec 2026: 0 comments on 40+ posts). Rotates one variant per video; the
+  # ledger's cta column says which one ran, so the stats can compare them. offer: the paid-video line, shown only once
+  # offer_link is set (landing page / Stripe), e.g. "Want one of these for your round? Founders order here: {LINK}".
+  # first_comment_platforms: post the draft's first_comment as the account's own first comment on these platforms
+  # (Postiz supports it on X, Facebook, Instagram; try one draft before turning it on). [] = owner posts it by hand.
+  cta:
+    enabled: true
+    variants: []               # [] = the built-in rotation in capmap/captions.py
+    offer: ""
+    offer_link: ""
+    first_comment_platforms: []
   # Posting-time test (Dec 2026 growth push). While enabled, each kind of video walks through its candidate times
   # (Costa Rica time), one step per video, instead of the fixed slots above, so every hour gets tried. The ledger
   # logs each post's slot (columns kind, slot_local, platform_times) and the stats issue compares views by hour.

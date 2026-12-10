@@ -209,7 +209,7 @@ def save_for_phone(cfg, ep: dict, video: Path) -> None:
     log(f"  ready to post by hand: {out / video.name} + {ep['id']}.txt")
 
 
-def cmd_post(cfg, ep: dict, video: Path) -> None:
+def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "") -> None:
     if not cfg["posting"].get("api_key"):
         return save_for_phone(cfg, ep, video)
     posting = cfg["posting"]
@@ -230,13 +230,19 @@ def cmd_post(cfg, ep: dict, video: Path) -> None:
         caption = build_caption(f"{ep['headline']}. Source: {ep['source']['name']}.{q}", posting)
         if ep.get("format") != "yc":
             slots, label = posting.get("slots", ["19:30"]), ep["company"]["name"]
-    _schedule(cfg, ep["id"], [video], caption, title, slots, label)
+    from . import captions as cta
+    caption, variant = cta.apply(posting, caption, len(_live(cfg)))
+    c = cta.settings(posting)
+    comments = {n: first_comment for n in c["first_comment_platforms"]} if first_comment and c["enabled"] else None
+    _schedule(cfg, ep["id"], [video], caption, title, slots, label, extra={"cta": variant}, comments=comments)
 
 
 def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slots: list[str], label: str,
-              only: set[str] | None = None, captions: dict[str, str] | None = None, extra: dict | None = None) -> None:
+              only: set[str] | None = None, captions: dict[str, str] | None = None, extra: dict | None = None,
+              comments: dict[str, str] | None = None) -> None:
     """Upload once, then one Postiz create per distinct posting time (normally one for every platform).
-    `captions` overrides the caption per platform name; `extra` adds ledger columns."""
+    `captions` overrides the caption per platform name; `comments` adds the account's first comment per platform
+    name; `extra` adds ledger columns."""
     from zoneinfo import ZoneInfo
     from .postiz import Postiz, build_body, group_times, next_slot, platform_times
     posting = cfg["posting"]
@@ -252,7 +258,8 @@ def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slot
     media = [api.upload(f) for f in files]
     ids = []
     for t, group in group_times(times):
-        res = api.create(build_body(media, caption, title, t, posting, only=only, names=group, captions=captions))
+        res = api.create(build_body(media, caption, title, t, posting, only=only, names=group, captions=captions,
+                                    comments=comments))
         ids += [str(r.get("postId")) for r in res] if isinstance(res, list) else [str(res)]
     local = when.astimezone(ZoneInfo(tz))
     _ledger(cfg, {"episode": ep_id, "video": str(files[0]), "scheduled_for": when.isoformat(), "postiz_post_ids": ",".join(ids),
@@ -503,7 +510,7 @@ def make(cfg, ep_id: str) -> None:
     _report_length(ep)
     write.save_draft(cfg, ep, d["review"])
     video = render(cfg, ep, log)
-    cmd_post(cfg, ep, video)
+    cmd_post(cfg, ep, video, first_comment=d["review"].get("first_comment", ""))
     _set_status(cfg, ep_id, "posted")
     if d["review"].get("first_comment"):
         log(f"  first comment {ep['company']['name']}: {d['review']['first_comment']}")

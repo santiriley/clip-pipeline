@@ -128,11 +128,12 @@ IMAGE_PLATFORMS = {"instagram", "facebook", "x", "linkedin", "linkedin-page", "t
 
 def build_body(media: dict | list[dict], caption: str, title: str, when: datetime, posting: dict,
                only: set[str] | None = None, names: set[str] | None = None,
-               captions: dict[str, str] | None = None) -> dict:
+               captions: dict[str, str] | None = None, comments: dict[str, str] | None = None) -> dict:
     """One request covers every platform for a clip (create-post is rate limited). media can be a list (a carousel);
     `only` limits it to platforms by settings __type (e.g. IMAGE_PLATFORMS for slides); `names` limits it to
     platforms by their config name (the posting-time test sends platforms with different times separately);
-    `captions` gives a platform (by config name) its own text, still in the same request."""
+    `captions` gives a platform (by config name) its own text, still in the same request; `comments` adds the
+    account's own first comment under the post on those platforms (Postiz posts it right after the post)."""
     media = media if isinstance(media, list) else [media]
     posts = []
     for name, p in posting.get("platforms", {}).items():
@@ -153,9 +154,12 @@ def build_body(media: dict | list[dict], caption: str, title: str, when: datetim
             room = 280 - (len(tag2) + 2 if tag2 else 0)
             head = head if len(head) <= room else head[: room - 1].rsplit(" ", 1)[0] + "…"
             text = head + ("\n\n" + tag2 if tag2 else "")
+        value = [{"content": text, "image": [{"id": m["id"], "path": m["path"]} for m in media[:4 if settings.get("__type") == "x" else 10]]}]
+        if (comments or {}).get(name):
+            value.append({"content": comments[name][:280 if settings.get("__type") == "x" else 2000], "image": []})
         posts.append({
             "integration": {"id": p["integration_id"]},
-            "value": [{"content": text, "image": [{"id": m["id"], "path": m["path"]} for m in media[:4 if settings.get("__type") == "x" else 10]]}],
+            "value": value,
             "settings": settings,
         })
     if not posts:
