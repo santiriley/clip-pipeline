@@ -234,7 +234,14 @@ def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "") -> None:
     caption, variant = cta.apply(posting, caption, len(_live(cfg)))
     c = cta.settings(posting)
     comments = {n: first_comment for n in c["first_comment_platforms"]} if first_comment and c["enabled"] else None
-    _schedule(cfg, ep["id"], [video], caption, title, slots, label, extra={"cta": variant}, comments=comments)
+    from .tags import captions_by_platform
+    try:  # tagging is a bonus; never let a website fetch stop the post
+        per_platform = captions_by_platform(cfg, ep, caption, log)
+    except Exception as e:
+        log(f"  tags skipped: {e}")
+        per_platform = {}
+    _schedule(cfg, ep["id"], [video], caption, title, slots, label, extra={"cta": variant}, comments=comments,
+              captions=per_platform or None)
 
 
 def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slots: list[str], label: str,

@@ -41,6 +41,14 @@ posting:
   carousel_slots: ["10:30", "15:30"]
   yc_slots: ["10:30"]         # ET: "Explaining this YC startup", in the slot the carousels had
   disclosure: ""
+  # Tag the featured startup and its lead investors so they see (and reshare) the video. Handles come only from
+  # handles.yaml (checked by hand), the company's own website links, or the source article (verbatim); unknown names
+  # stay untagged. Facebook is left out: Page posts made through the API don't turn @names into mentions.
+  tags:
+    enabled: true
+    platforms: [x, instagram, tiktok, youtube]
+    from_company_site: true
+    max: 4
   # Comment-bait line under every caption (Dec 2026: 0 comments on 40+ posts). Rotates one variant per video; the
   # ledger's cta column says which one ran, so the stats can compare them. offer: the paid-video line, shown only once
   # offer_link is set (landing page / Stripe), e.g. "Want one of these for your round? Founders order here: {LINK}".
