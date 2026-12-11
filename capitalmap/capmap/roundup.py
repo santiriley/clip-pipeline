@@ -33,7 +33,8 @@ class RoundupDeal(BaseModel):
     round: str = Field(description="e.g. 'Series B', 'Seed'")
     lead: str = Field(description="Lead investor, or empty if not stated")
     amount_evidence: str = Field(description="Exact quote from that deal's text stating the amount")
-    narration: str = Field(description="What the narrator says over this deal: 14 to 22 words")
+    narration: str = Field(description="What the narrator says over this deal: 14 to 22 words, ending on what the "
+                           "company does")
 
 
 class RoundupDraft(BaseModel):
@@ -57,8 +58,11 @@ Aim for 8 to 10 deals: the bundle is the point, every viewer should find one dea
   big jumps first; B2B infrastructure later.
 - Geographic mix, leaning US: about 6 in 10 deals US-based when the list allows, never all European. Open on the
   biggest US deal unless a European one is clearly the bigger story.
-- Each deal line, staccato: who, what they do in plain words, how much, which round, who led, plus one sharp detail
-  if there's room. No filler between deals ("next up", "meanwhile").
+- Each deal line, staccato, in this order (Santi, Dec 11: the map shows the company and the money, then a paper page
+  explains what it does, then back to the map for the next company): who, how much, which round, who led, then what
+  the company does in plain words as the line's last sentence, 6 to 12 concrete words a drawing can show ("Its AI
+  reads loan files and drafts the credit memo."). A sharp detail goes before that last sentence if there's room. No
+  filler between deals ("next up", "meanwhile").
 - The narrator opens with the series name ("The last 24 hours in VC." / "The last 7 days in VC."); it is added
   for you, so the intro is the line right after it and never repeats it. The intro hooks with the day's total or its
   standout deal, not "here are today's deals". Name a single theme

@@ -787,6 +787,11 @@ class DealShot(BaseModel):
                                "money, keyboards, screens, offices or other generic props")
     icon: str = Field(default="", description="One Phosphor icon name (kebab-case) for what the company does, e.g. "
                       "'airplane-tilt', 'factory', 'cpu', 't-shirt', 'car', 'heartbeat'")
+    explains: str = Field(default="", description="The exact words of this deal's narration that say what the company "
+                          "does, copied word for word, without its name, the money or the investors, e.g. 'breaks up "
+                          "kidney stones with no anesthesia and no incision'. Empty if the narration never says it")
+    diagram: DiagramSpec | None = Field(default=None, description="An ink drawing on a paper page of what the company "
+                                        "does, built only from those words")
 
 
 class DealShots(BaseModel):
@@ -796,6 +801,51 @@ class DealShots(BaseModel):
 class DealPick(BaseModel):
     images: list[int] = Field(description="Up to 2 candidate numbers that literally show what this company makes or "
                               "works on, best first; empty if none fits")
+
+
+PAGE_LAND = 1.5  # the camera reaches the company's city before its page opens
+PAGE_MIN = 3.0  # a page is up long enough to read its drawing
+PAGE_MAP = 1.6  # and closes in time for the money to be said over the map
+MONEY = re.compile(r"\d|\$|€|£|million|billion|thousand|series|seed|led|valued|round", re.I)
+
+
+def _norm(t: str) -> str:
+    return re.sub(r"[^a-z0-9$%]", "", t.lower())
+
+
+def page_beat(scene: dict, explains: str, diagram: dict | None) -> dict | None:
+    """The roundup deal's paper page: open while the narrator says what the company does, closed again before the
+    scene ends so the map has the money. None when there is nothing to draw or the words aren't in the narration."""
+    if not diagram or diagram.get("kind") in (None, "none", "meter") or not 1 <= len(diagram.get("items") or []) <= 4:
+        return None
+    words = scene.get("words") or []
+    want = [t for t in (_norm(x) for x in explains.split()) if t]
+    if not words or len(want) < 2:
+        return None
+    have = [_norm(w["text"]) for w in words]
+    n, best = len(want), (0.0, -1)
+    for i in range(0, max(1, len(have) - n + 1)):
+        win = have[i:i + n]
+        score = sum(a == b for a, b in zip(win, want)) / n
+        if score > best[0]:
+            best = (score, i)
+    if best[0] < 0.7:
+        return None
+    i = best[1]
+    j = min(len(words), i + n) - 1
+    dur = float(scene.get("durationSec") or words[-1]["end"] + 0.35)
+    a = max(PAGE_LAND, words[i]["start"] - 0.2)
+    # Money said after the explanation (an older line order) gets the map back; otherwise the page runs on until
+    # the camera leaves for the next company.
+    money_after = any(MONEY.search(w["text"]) for w in words[j + 1:])
+    b = min(max(words[j]["end"] + 0.5, a + PAGE_MIN), dur - (PAGE_MAP if money_after else 0.1))
+    if b - a < 2.2:
+        return None
+    d = {**diagram, "items": [{**it, "value": ""} for it in diagram["items"]]}
+    if d["kind"] != "flow":
+        d["blocked"] = -1
+    return {"kind": "diagram", "from": round(a, 3), "to": round(b, 3), "diagram": d,
+            "text": " ".join(w["text"] for w in words[i:j + 1])}
 
 
 def plan_roundup(cfg, ep: dict, log=print) -> dict:
@@ -817,9 +867,17 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
     msg = _client().messages.parse(
         model=model, max_tokens=2000, output_config={"effort": "low"},
         messages=[{"role": "user", "content": (
-            "A fast news reel reads one funding round per line. For each, say what footage should play so the viewer "
-            "sees what the company does (the jet, the factory, the product, the place), and give Wikimedia Commons "
-            "searches for it. Specific named things find real footage; never cash or generic office scenes.\n\n"
+            "A fast news reel reads one funding round per line. Each company gets the map (where it is, how much, who "
+            "led) and then its own paper page that explains what it does with a simple ink diagram (Santi, Dec 11: "
+            "\"map, company beige page with explanation, transition to map, new company, new beige page\"). For each "
+            "deal: copy the words of its narration that say what the company does, and draw them as a diagram (flow, "
+            "stack, compare or checklist, 2-4 items) built only from those words. Pick the kind that fits: a process is "
+            "a flow (who acts, what the product does, what comes out), layers of technology a stack, a before and after "
+            "a compare, a list of what it does a checklist. Money, investors, valuations and cities stay on the map, so "
+            "a diagram never names them and leaves every value empty. Use kind none if the words can't be drawn. "
+            "Also say what footage would show what the company does (the jet, the factory, the product, the place), "
+            "with Wikimedia Commons searches for it, used only when there is no diagram. Specific named things find "
+            "real footage; never cash or generic office scenes.\n\n"
             + listing)}],
         output_format=DealShots,
     )
@@ -833,6 +891,13 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
         sc, sp = scenes.get(n), plans.get(n)
         if not sc or not sp or not sc.get("durationSec"):
             summary.append("-")
+            continue
+        page = page_beat(sc, sp.explains, sp.diagram.model_dump() if sp.diagram else None)
+        if page:
+            sc["shots"] = [page]
+            summary.append("D")
+            log(f"    {d['company']}: page {page['from']:.1f}-{page['to']:.1f}s, {page['diagram']['kind']} "
+                f"'{page['diagram']['title']}'")
             continue
         folder = root / f"d{n}"
         folder.mkdir(parents=True, exist_ok=True)
@@ -908,5 +973,5 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
         summary.append("".join("V" if s.get("video") else "P" for s in shots) or "0")
         for s in shots:
             log(f"    {d['company']}: {'VIDEO ' if s.get('video') else ''}{s['label']} ({s['credit']})")
-    log(f"  roundup b-roll per deal: {' '.join(summary)} (V video, P photo, 0 none)")
+    log(f"  roundup b-roll per deal: {' '.join(summary)} (D paper page, V video, P photo, 0 none)")
     return ep
