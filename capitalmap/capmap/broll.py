@@ -578,12 +578,14 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
 
 
 def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], first: int, cands: list[dict],
-               used_last: list[int], drawn: dict[int, dict] | None = None) -> list[dict]:
+               used_last: list[int], drawn: dict[int, dict] | None = None, settled: bool = False) -> list[dict]:
     """Beats over one scene: seconds relative to the scene start.
 
     The deal scene is the paper page: its receipt stays up on its own, so a sentence there is a diagram when one was
     planned, a taped photo when a picture fits, and otherwise the receipt lines ("card"). The take stays on that page
     until its last sentence (the question): a diagram where one was planned, otherwise the line as a quote.
+    A second deal scene (settled) carries on that page with its receipt already down, so it works like the take:
+    a diagram, otherwise the line as a quote.
     """
     kind = scene["kind"]
     drawn = drawn or {}
@@ -596,7 +598,7 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
             beats.append({"kind": "diagram", "from": start, "to": end, "diagram": drawn[gi], "text": s["text"],
                           "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
             continue
-        if kind == "take" and k < len(sents) - 1:
+        if (kind == "take" and k < len(sents) - 1) or (kind == "deal" and settled):
             # Still on the paper page: the line itself, in big ink, until the question goes back to the map.
             beats.append({"kind": "quote", "from": start, "to": end, "text": s["text"],
                           "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
@@ -673,12 +675,18 @@ def _plan(cfg, ep: dict, log) -> dict:
     scenes = [s for s in ep["scenes"] if s["kind"] in ("map", "deal", "take") and s.get("words")]
     if not scenes:
         return ep
-    per = [(s, [{**x, "scene": s["kind"]} for x in sentences(s)]) for s in scenes]
+    per = [(s, [{**x, "scene": s["kind"], "_scene": s} for x in sentences(s)]) for s in scenes]
     flat = [x for _, ss in per for x in ss]
     # The take reasons on the same paper page until its question (Santi, Dec 11), so its sentences before the last
     # are drawn too; whatever isn't drawn there is set as a quote on the page, never searched for.
     take_idx = [i for i, x in enumerate(flat) if x.get("scene") == "take"]
     take_paper = set(take_idx[:-1])
+    # A deal scene right after another deal scene stays on the same page (no receipt), so its lines are drawn or
+    # quoted like the take's, never searched for.
+    kinds = [s["kind"] for s in ep["scenes"]]
+    settled = {id(s) for s in scenes if s["kind"] == "deal" and ep["scenes"].index(s) > 0
+               and kinds[ep["scenes"].index(s) - 1] == "deal"}
+    take_paper |= {i for i, x in enumerate(flat) if id(x.get("_scene")) in settled}
     explain = {i for i, x in enumerate(flat) if x.get("scene") == "deal"} | take_paper
     listing = "\n".join(f"{i}. {'[explain] ' if i in explain else ''}{x['text']}" for i, x in enumerate(flat))
     model = cfg.get("writer", {}).get("model", "claude-opus-5-5")
@@ -740,7 +748,7 @@ def _plan(cfg, ep: dict, log) -> dict:
     used, keep = [], {}
     first = 0
     for scene, ss in per:
-        scene["shots"] = _beats_for(scene, ss, picks, first, cands, used, drawn)
+        scene["shots"] = _beats_for(scene, ss, picks, first, cands, used, drawn, settled=id(scene) in settled)
         first += len(ss)
     # Copy only the images in use, under stable names, and point the beats at them.
     for scene, _ in per:

@@ -30,3 +30,12 @@ def test_no_page_without_a_drawing_or_the_words():
     assert page_beat(sc, "does the finance work", None) is None
     assert page_beat(sc, "does the finance work", {**FLOW, "kind": "none"}) is None
     assert page_beat(sc, "builds rockets for the moon", FLOW) is None
+
+
+def test_second_deal_scene_stays_on_the_page():
+    from capmap.broll import _beats_for, sentences
+    sc = scene("Lenora runs benefits for employers. It designs plans daily. It costs millions to switch.")
+    sc["kind"] = "deal"
+    sents = sentences(sc)
+    beats = _beats_for(sc, sents, {}, 0, [], [], {0: FLOW}, settled=True)
+    assert [b["kind"] for b in beats] == ["diagram", "quote", "quote"]
