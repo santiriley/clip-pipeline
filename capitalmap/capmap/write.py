@@ -47,6 +47,8 @@ Frame the opening as a How or Why puzzle the source itself can answer. Only sour
    c. Snapback: the non-obvious angle, in the opposite direction from the lean-in (what most coverage misses).
    Give a first real payoff (the number or the twist) within about two seconds. Short sentences first; let them get
    longer later in the script. The source article's headline is on screen during the hook, so don't repeat it word for word.
+   One number at most in the hook (the round's amount); every other figure waits for the body. hook_text must make
+   sense to someone scrolling with the sound off.
    Name the subject (a proper noun people know) in the first five words. Specific beats vague: "two months after its
    last round", not "recently". No empty teasers ("something crazy just happened", "you won't believe this"): give
    just enough that the viewer can guess, then break the guess. Urgency only when it's real (announced this week, a
@@ -160,6 +162,13 @@ class Draft(BaseModel):
                            "say the same thing as the spoken hook without repeating it word for word. No connector words "
                            "(and, or, that, but). Leave a duplicate of the on-screen amount chip out when the line is "
                            "already the number.")
+    cover_word: str = Field(description="The cover's one giant word: the whole story in ONE word, capitals, "
+                            "at most 8 characters, a full stop allowed. A verb or the stake, e.g. 'ARMED.', 'BACKED.', "
+                            "'$3B', 'BANNED.', 'HIRED.', 'DOUBLED.'. Never the company name, never a judgment.")
+    cover_face: str = Field(default="", description="The English Wikipedia article title of the single most famous PERSON "
+                            "the source text names in this story (a founder, a famous backer, a CEO people know: e.g. "
+                            "'Jensen Huang', 'Marc Andreessen'). Empty if the source names no one famous enough to have "
+                            "an article. Never a person the source doesn't name.")
     chart_title: str
     chart_points: list[ChartPointOut]
     chart_footnote: str
@@ -223,7 +232,11 @@ PICK_RULES = (
     "still wins. Score each pick's appeal from 1 to 10. Then prefer big or surprising rounds and a story that explains "
     "well on a map. Skip fund closes and layoffs. Do not skip acquisitions or mergers: a named buyer or a mega deal "
     "stays in the pool. Skip duplicates (the same deal from two outlets: pick the tier 1 outlet, or the free, fuller one). "
-    "Every video shows its source on screen, so prefer tier 1."
+    "Every video shows its source on screen, so prefer tier 1. "
+    "Two more checks before scoring: proof (is there something real to show on screen: a product people can see, "
+    "hardware, a launch or demo video, a famous founder, news footage? A pure back-office software story with "
+    "nothing to film loses 1-2 points) and expiry (a story that's stale tomorrow, like a round announced today, beats "
+    "one that could run any week)."
 )
 
 
@@ -463,6 +476,16 @@ def _slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40]
 
 
+def text_of(item: dict) -> str:
+    return " ".join(str(item.get(k) or "") for k in ("title", "summary", "text", "full_text", "body"))
+
+
+def _cover_label(d: Draft) -> str:
+    """The cover's tilted strip: the amount and round ('$40M SERIES B'), the sourced fact people stop for."""
+    amt = d.amount_display.strip() if d.amount_usd_millions >= 0.95 else ""
+    return " ".join(x for x in (amt, d.round.strip().upper()) if x)[:28]
+
+
 def assemble(cfg, item: dict, d: Draft, log=print, extra: dict | None = None) -> dict | None:
     """The draft as an episode, saved for review. `extra` overrides episode keys (its "deal" is merged)."""
     geo = Geocoder(cfg)
@@ -494,6 +517,9 @@ def assemble(cfg, item: dict, d: Draft, log=print, extra: dict | None = None) ->
         "kicker": d.kicker.upper(),
         "headline": d.headline,
         "hookText": d.hook_text.strip().upper()[:64],
+        **({"punch": {"word": d.cover_word.strip().upper()[:9], "label": _cover_label(d),
+                      **({"face": d.cover_face.strip()} if d.cover_face.strip() else {})}}
+           if d.cover_word.strip() else {}),
         "company": {"name": d.company_name, "what": d.company_what, "city": company_city,
                     "country": d.company_city.country, **({"site": d.company_site} if d.company_site else {})},
         "deal": {"amount": d.amount_display, "amountValue": d.amount_usd_millions, "round": d.round,
@@ -508,6 +534,10 @@ def assemble(cfg, item: dict, d: Draft, log=print, extra: dict | None = None) ->
         "scenes": scenes,
         "visuals": [v.model_dump() for v in d.visuals],
     }
+    face = (ep.get("punch") or {}).get("face", "")
+    if face and face.split()[-1].lower() not in (json.dumps(item) + " " + (text_of(item) or "")).lower():
+        ep["punch"].pop("face")  # only a person the source names
+        problems.append(f"cover face {face} is not in the source: dropped")
     route = []
     for stop in d.route or []:
         c = city(stop)

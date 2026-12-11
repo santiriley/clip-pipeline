@@ -8,3 +8,5 @@ python-dotenv>=1.0
 numpy>=1.26
 pillow>=10.0
 imageio-ffmpeg>=0.5
+yt-dlp>=2025.1
+rembg[cpu]>=2.0  # the cover cut-out (local model, ~170 MB download on first use)

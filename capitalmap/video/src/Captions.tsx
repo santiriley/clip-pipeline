@@ -130,7 +130,7 @@ const Line: React.FC<{
  * The font size is fixed. A single green pill slides onto the spoken word over five frames, with a small scale
  * as it lands. The next chunk fades in over the same five frames.
  */
-export const Captions: React.FC<{ words: Word[]; keywords?: string[] }> = ({ words, keywords = [] }) => {
+export const Captions: React.FC<{ words: Word[]; keywords?: string[]; top?: number }> = ({ words, keywords = [], top = 1500 }) => {
   const t = useCurrentFrame() / FPS;
   const keys = new Set(keywords.map(norm).filter((k) => k.length > 1));
   let cur = -1;
@@ -147,7 +147,7 @@ export const Captions: React.FC<{ words: Word[]; keywords?: string[] }> = ({ wor
   const since = Math.max(0, (t - words[cur].start) * FPS);
   const fade = atStart && prev ? interpolate(since, [0, FADE_FRAMES], [0, 1], { ...clamp, easing: ease }) : 1;
   return (
-    <div style={{ position: "absolute", left: 70, right: 220, top: 1500, height: FONT_SIZE * 1.5 }}>
+    <div style={{ position: "absolute", left: 70, right: 220, top, height: FONT_SIZE * 1.5 }}>
       {prev && fade < 1 ? <Line group={prev} words={words} cur={prev[prev.length - 1]} keys={keys} opacity={1 - fade} slide={false} /> : null}
       <Line group={group} words={words} cur={cur} keys={keys} opacity={fade} slide />
     </div>

@@ -7,6 +7,7 @@ import { Globe } from "./Globe";
 import { coverR, fitCamera, lerpLonLat, ll } from "./geo";
 import { hasMedia } from "./media";
 import { Broll } from "./scenes/Broll";
+import { Punch } from "./scenes/Punch";
 import { Chart, Deal, Hook, Take } from "./scenes/Overlays";
 import { FPS } from "./theme";
 import { edgeVolume } from "./seam";
@@ -234,6 +235,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
           </Sequence>
         );
       })}
+      <Punch ep={ep} />
     </Frame>
   );
 };

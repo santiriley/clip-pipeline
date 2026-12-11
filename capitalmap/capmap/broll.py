@@ -17,9 +17,11 @@ Any failure leaves the episode as it was: the video still renders with the globe
 import base64
 import hashlib
 import io
+import os
 import re
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -34,7 +36,7 @@ from .longform import UA, _wm
 
 MAX_BEAT = 3.0  # seconds on one shot before a cut
 MIN_BEAT = 1.2
-MAP_HOLD = 6.0
+MAP_HOLD = 3.5  # motionmedialabs has its box up within a few seconds
 MAX_USES = 2  # times one picture may appear in a video  # the map scene keeps the globe while the investor arcs draw
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 NUMBER = re.compile(r"\b(\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|"
@@ -51,8 +53,37 @@ class ShotPlan(BaseModel):
                                "props. Empty if only the company's own images could show it (its product UI, its team)")
 
 
+    icon: str = Field(default="", description="One Phosphor icon name (phosphoricons.com, kebab-case) for the thing "
+                      "this sentence is about, e.g. 'airplane-tilt', 'factory', 'cpu', 'rocket-launch', 'shield-check', "
+                      "'currency-dollar', 'robot', 'heartbeat', 'globe-hemisphere-west', 'buildings'")
+
+
 class ShotPlans(BaseModel):
     shots: list[ShotPlan]
+
+
+ICONS = Path(__file__).resolve().parents[1] / "video" / "node_modules" / "@iconify-json" / "ph" / "icons.json"
+_icon_set: dict = {}
+
+
+def icon_svg(name: str) -> str:
+    """The filled Phosphor icon's SVG body (viewBox 0 0 256 256), or "" if the name matches nothing. Accepts close
+    names ('airplane' finds 'airplane-fill'; 'gpu' finds an icon whose name contains it)."""
+    import json
+    if not _icon_set:
+        try:
+            _icon_set.update(json.loads(ICONS.read_text())["icons"])
+        except (OSError, ValueError, KeyError):
+            return ""
+    n = re.sub(r"^(ph:|ph-)", "", (name or "").strip().lower()).replace(" ", "-")
+    n = re.sub(r"-(bold|duotone|fill|light|thin|regular)$", "", n)
+    if not n:
+        return ""
+    for k in (f"{n}-fill", n):
+        if k in _icon_set:
+            return _icon_set[k]["body"]
+    hit = sorted((k for k in _icon_set if k.endswith("-fill") and n in k), key=len)
+    return _icon_set[hit[0]]["body"] if hit else ""
 
 
 class Pick(BaseModel):
@@ -169,16 +200,148 @@ def _commons_video(cfg, query: str, n: int = 2) -> list[dict]:
     return out
 
 
-def _site_videos(cfg, page: str, limit: int = 2) -> list[str]:
+EMBED = re.compile(r"(youtube\.com/(embed/|watch\?v=|shorts/)|youtu\.be/|player\.vimeo\.com/video/|vimeo\.com/\d|"
+                   r"fast\.wistia\.(net|com)/embed|loom\.com/(embed|share)/)", re.I)
+
+
+def _site_videos(cfg, page: str, limit: int = 3) -> list[str]:
+    """Video on a page: its own MP4/WebM files, og:video, and YouTube/Vimeo/Wistia/Loom embeds (fetched with yt-dlp)."""
     soup, final = sourceshot._soup(cfg, page)
     if not soup:
         return []
     urls = []
+    for m in soup.find_all("meta", attrs={"property": re.compile(r"^og:video(:url|:secure_url)?$")}):
+        if m.get("content"):
+            urls.append(urljoin(final, m["content"]))
     for v in soup.find_all(["video", "source"]):
         src = v.get("src") or v.get("data-src") or ""
-        if src and re.search(r"\.(mp4|webm|mov)(\?|$)", src, re.I):
+        if src and re.search(r"\.(mp4|webm|mov|m3u8)(\?|$)", src, re.I):
             urls.append(urljoin(final, src))
+    for tag in soup.find_all(["iframe", "a"]):
+        src = tag.get("src") or tag.get("data-src") or tag.get("href") or ""
+        if src and EMBED.search(src):
+            urls.append(urljoin(final, src.split("?")[0] if "youtube.com/embed" in src else src))
     return list(dict.fromkeys(urls))[:limit]
+
+
+def _ytdlp() -> list[str] | None:
+    exe = shutil.which("yt-dlp")
+    if exe:
+        return [exe]
+    try:
+        import yt_dlp  # noqa: F401
+        import sys
+        return [sys.executable, "-m", "yt_dlp"]
+    except ImportError:
+        return None
+
+
+_yt_blocked = [False]  # YouTube asked this runner to sign in (datacenter IPs): skip its downloads for the rest of the run
+
+
+def _yt_cookies() -> list[str]:
+    """yt-dlp --cookies from the optional YT_COOKIES secret (a Netscape cookies.txt of a throwaway Google account),
+    which gets past YouTube's 'confirm you're not a bot' wall on GitHub's runners."""
+    raw = os.environ.get("YT_COOKIES", "").strip()
+    if not raw:
+        return []
+    path = Path(tempfile.gettempdir()) / "capmap-yt-cookies.txt"
+    if not path.exists():
+        path.write_text(raw if raw.endswith("\n") else raw + "\n")
+    return ["--cookies", str(path)]
+
+
+def _youtube_search(company: str, what: str, n: int = 2) -> list[tuple[str, str, float]]:
+    """The company's own videos and news segments about it on YouTube: [(url, credit, duration)], titles must name it."""
+    yd = _ytdlp()
+    if not yd:
+        return []
+    out = []
+    for q in (f'"{company}" {what}', f'"{company}" startup'):
+        try:
+            r = subprocess.run(yd + ["--flat-playlist", "--no-warnings", "--print", "%(url)s\t%(title)s\t%(duration)s\t%(channel)s",
+                                     f"ytsearch8:{q}"], capture_output=True, text=True, timeout=60)
+        except Exception as e:  # noqa: BLE001
+            print(f"    youtube search failed: {type(e).__name__}", flush=True)
+            return out
+        if r.returncode:
+            print(f"    youtube search failed: {r.stderr.strip()[-160:]}", flush=True)
+            return out
+        for line in r.stdout.splitlines():
+            parts = line.split("\t")
+            if len(parts) < 4:
+                continue
+            url, title, dur, channel = parts[:4]
+            try:
+                d = float(dur)
+            except ValueError:
+                d = 0
+            if company.lower() in title.lower() and 8 <= d <= 3600 and url not in [o[0] for o in out]:
+                out.append((url, f"Video: {channel} (YouTube)", d))
+        if len(out) >= n:
+            break
+    print(f"    youtube: {len(out)} videos naming {company}", flush=True)
+    return out[:n]
+
+
+def _stock(query: str, n: int = 2) -> list[dict]:
+    """Stock footage of a subject from whichever free library has a key set: Pixabay, then Pexels."""
+    return (_pixabay(query, n) or _pexels(query, n))[:n]
+
+
+def _pixabay(query: str, n: int = 2) -> list[dict]:
+    """Free stock footage (Pixabay Content License: free to use, no attribution required). Needs PIXABAY_API_KEY."""
+    import os
+    import requests
+    key = os.getenv("PIXABAY_API_KEY")
+    if not key:
+        return []
+    try:
+        r = requests.get("https://pixabay.com/api/videos/", params={"key": key, "q": query[:100], "per_page": max(3, n * 2),
+                                                                     "safesearch": "true", "order": "popular"}, timeout=30)
+        r.raise_for_status()
+    except Exception as e:  # noqa: BLE001
+        print(f"    pixabay '{query}' failed: {type(e).__name__}", flush=True)
+        return []
+    out = []
+    for h in r.json().get("hits", []):
+        v = h.get("videos") or {}
+        f = next((v[k] for k in ("medium", "large", "small") if (v.get(k) or {}).get("url") and 640 <= (v[k].get("width") or 0) <= 1920), None)
+        if not f or (h.get("duration") or 0) < 5:
+            continue
+        out.append({"url": f["url"], "duration": float(h.get("duration") or 0), "credit": f"Video: {h.get('user', 'Pixabay')} / Pixabay"})
+        if len(out) >= n:
+            break
+    print(f"    pixabay '{query}': {len(out)} clips", flush=True)
+    return out
+
+
+def _pexels(query: str, n: int = 2) -> list[dict]:
+    """Free stock footage of a subject (Pexels license: free to use, no attribution required). Needs PEXELS_API_KEY."""
+    import os
+    import requests
+    key = os.getenv("PEXELS_API_KEY")
+    if not key:
+        return []
+    try:
+        r = requests.get("https://api.pexels.com/videos/search", headers={"Authorization": key},
+                         params={"query": query, "per_page": n * 2, "orientation": "landscape", "size": "medium"}, timeout=30)
+        r.raise_for_status()
+    except Exception as e:  # noqa: BLE001
+        print(f"    pexels '{query}' failed: {type(e).__name__} {str(e)[:100]}", flush=True)
+        return []
+    out = []
+    for v in r.json().get("videos", []):
+        files = [f for f in v.get("video_files", []) if f.get("file_type") == "video/mp4" and 640 <= (f.get("width") or 0) <= 1920]
+        if not files or (v.get("duration") or 0) < 5:
+            continue
+        f = min(files, key=lambda f: abs((f.get("width") or 0) - 1280))
+        out.append({"url": f["link"], "duration": float(v.get("duration") or 0),
+                    "credit": f"Video: {(v.get('user') or {}).get('name', 'Pexels')} / Pexels"})
+        if len(out) >= n:
+            break
+    print(f"    pexels '{query}': {len(out)} clips", flush=True)
+    return out
 
 
 VIDEO_BYTES = 60_000_000
@@ -225,14 +388,40 @@ def _clip(url: str, folder: Path, n: int, duration: float = 0):
     its middle for the picker: (clip, still, w, h) or None."""
     from PIL import Image
     raw, out, still = folder / f"v{n}.src", folder / f"v{n}.mp4", folder / f"v{n}.jpg"
-    share = _fetch_video(url, raw)
-    if not share:
-        raw.unlink(missing_ok=True)
-        return None
-    have = duration * share if duration else 0
-    start = max(1.0, min(have * 0.25, have - 5)) if have > 8 else (1.0 if have else 2.0)
+    if EMBED.search(url) or url.endswith(".m3u8"):
+        # A hosted player: yt-dlp fetches only a 6-second section, from a quarter in (past intros and title cards).
+        yd = _ytdlp()
+        youtube = "youtu" in url
+        if not yd or (youtube and _yt_blocked[0]):
+            return None
+        a = max(2.0, duration * 0.25) if duration else 8.0
+        try:
+            r = subprocess.run(yd + (_yt_cookies() if youtube else []) + ["--no-warnings", "--no-playlist", "-f", "bv*[height<=720][ext=mp4]/bv*[height<=720]/b[height<=720]/b",
+                                     "--download-sections", f"*{a:.0f}-{a + 6:.0f}", "--force-keyframes-at-cuts",
+                                     "-o", str(raw) + ".%(ext)s", url], capture_output=True, text=True, timeout=240)
+            got = sorted(folder.glob(f"v{n}.src.*"))
+            if r.returncode or not got:
+                print(f"    yt-dlp failed {url[:90]}: {r.stderr.strip()[-160:]}", flush=True)
+                if youtube and ("not a bot" in r.stderr or "cookies" in r.stderr):
+                    _yt_blocked[0] = True
+                    print("    YouTube wants a sign-in from this runner: skipping its videos (set YT_COOKIES to fix)", flush=True)
+                for g in got:
+                    g.unlink(missing_ok=True)
+                return None
+            got[0].rename(raw)
+        except Exception as e:  # noqa: BLE001
+            print(f"    yt-dlp failed {url[:90]}: {type(e).__name__}", flush=True)
+            return None
+        start = 0.5
+    else:
+        share = _fetch_video(url, raw)
+        if not share:
+            raw.unlink(missing_ok=True)
+            return None
+        have = duration * share if duration else 0
+        start = max(1.0, min(have * 0.25, have - 5)) if have > 8 else (1.0 if have else 2.0)
     try:
-        subprocess.run([_ffmpeg(), "-loglevel", "error", "-y", "-ss", f"{start:.1f}", "-i", str(raw), "-t", "4", "-an",
+        subprocess.run([_ffmpeg(), "-loglevel", "error", "-y", "-ss", f"{start:.1f}", "-i", str(raw), "-t", "4.5", "-an",
                         "-vf", "scale='min(1080,iw)':-2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
                         "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out)],
                        check=True, timeout=180, capture_output=True)
@@ -308,18 +497,25 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
         title = a["title"].lower()
         if name in title and any(w in title for w in what) and not LOCKED.search(a["url"]):
             pages.append((a["url"], f"Image: {urlparse(a['url']).netloc.replace('www.', '')}", "article"))
-    # Moving footage first: Commons video for each search, and videos on the company's own pages.
+    # Moving footage first, the story's own before anything generic (motionmedialabs plays the outlet's report of
+    # the event): video on the company's pages and the articles, the company's YouTube videos and news segments
+    # about it, then stock footage of the subject (Pexels), then Commons.
     vids = []
     queries = list(dict.fromkeys(q for q in queries if q))[:6]  # Wikimedia allows ~1 call per 3s: keep it to a minute
     log(f"    commons searches: {queries}")
+    for page, credit, origin in pages:
+        vids += [(u, credit.replace("Image", "Video"), f"{origin} video", 0) for u in _site_videos(cfg, page)]
+    what_short = " ".join((ep["company"].get("what") or "").split()[:3])
+    vids += [(u, credit, "youtube video about the company", d) for u, credit, d in _youtube_search(ep["company"]["name"], what_short)]
+    for q in queries:
+        vids += [(v["url"], v["credit"], "stock video", v["duration"]) for v in _stock(q)]
     for q in queries:
         vids += [(v["url"], "Video: " + v["credit"], "commons video", v["duration"]) for v in _commons_video(cfg, q)]
-    for page, credit, origin in pages:
-        if origin == "company":
-            vids += [(u, credit.replace("Image", "Video"), "company video", 0) for u in _site_videos(cfg, page)]
+    vids = list({v[0]: v for v in vids}.values())
+    log(f"    video sources: {len(vids)} ({', '.join(sorted({v[2] for v in vids}))})")
     _throttled[0] = 0
     for u, credit, origin, dur in vids:
-        if sum(1 for c in found if c.get("video")) >= 8:
+        if sum(1 for c in found if c.get("video")) >= 10:
             break
         if _throttled[0] >= 2 and "wikimedia.org" in u:
             if _throttled[0] == 2:
@@ -376,7 +572,10 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
         if kind == "take" and k == len(sents) - 1:
             beats.append({"kind": "card", "from": start, "to": end})
             continue
-        pool = [i for i in picks.get(gi, []) if i < len(cands) and used_last.count(i) < MAX_USES]
+        # This sentence's own picks first; then its neighbours' (the box stays up, like motionmedialabs', instead of
+        # dropping back to an empty map whenever one sentence has no exact match).
+        near = [i for g in (gi - 1, gi + 1, gi - 2, gi + 2) for i in picks.get(g, [])]
+        pool = [i for i in list(dict.fromkeys(picks.get(gi, []) + near)) if i < len(cands) and used_last.count(i) < MAX_USES]
         n = max(1, round((end - start) / MAX_BEAT + 0.49))
         step = (end - start) / n
         for j in range(n):
@@ -393,7 +592,8 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
             img = choice[0]
             pool = pool[1:] + pool[:1] if pool and pool[0] == img else pool
             used_last.append(img)
-            beats.append({"kind": "image", "from": a, "to": z, "img": img, "sent": gi,
+            own = gi if img in picks.get(gi, []) else next((g for g in (gi - 1, gi + 1, gi - 2, gi + 2) if img in picks.get(g, [])), gi)
+            beats.append({"kind": "image", "from": a, "to": z, "img": img, "sent": own,
                           "text": s["text"], "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
     # Merge neighbours of the same non-image kind; fold too-short beats into the previous one.
     merged = []
@@ -415,7 +615,9 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
 
 
 def plan(cfg, ep: dict, log=print) -> dict:
-    """Add scene beats (with b-roll images) to a narrated episode. Never fails the render."""
+    """Add scene beats (with b-roll images) to a narrated episode, plus the cover's cut-out. Never fails the render."""
+    from .punch import attach
+    ep = attach(cfg, ep, log)
     try:
         return _plan(cfg, ep, log)
     except Exception as e:  # noqa: BLE001
@@ -437,7 +639,8 @@ def _plan(cfg, ep: dict, log) -> dict:
         model=model, max_tokens=3000, output_config={"effort": "low"},
         messages=[{"role": "user", "content": (
             f"A short video about {who}. For each narration sentence, say what a picture on screen should show so the "
-            "viewer sees what is being said (the product, the machine, the place, the customer, the problem). Then a "
+            "viewer sees what is being said (the product, the machine, the place, the customer, the problem), and one "
+            "Phosphor icon for it (shown as a badge on the footage). Then a "
             "Wikimedia Commons search that would find real footage or a real photo of that subject. Search for specific named "
             "things (the aircraft model, the leader, the landmark, the chip), the kind of subject news footage exists "
             "for; a sentence about money or valuation shows the investor or the product, never cash.\n\n" + listing)}],
@@ -461,7 +664,9 @@ def _plan(cfg, ep: dict, log) -> dict:
         "show:\n" + "\n".join(f"{i}. {x['text']}  [show: {shots[i].shows if i in shots else '?'}]" for i, x in enumerate(flat))
         + "\n\nFor each sentence, list up to 3 candidates that literally show what it says, best first. Rules: a "
         "VIDEO CLIP of the right subject beats any photo (moving footage is the point: the actual aircraft flying, "
-        "the leader speaking, the place); the company's own product photos and screenshots come next; a Commons photo must show the "
+        "the leader speaking, the place). Best of all is footage of the story itself: the company's own video "
+        "(origin 'company video' or 'youtube video about the company': its product, demo, founders, news segment), "
+        "then 'stock video' or 'commons video' of the exact subject; the company's own product photos and screenshots come next; a Commons photo must show the "
         "actual subject (the right aircraft, place or object), not a loose association; no logos, no text-heavy "
         "graphics, no blurry or tiny pictures, no watermarks; generic stock scenes (handshakes, people typing, "
         "office meetings, a city skyline unless the sentence is about that city, servers unless the sentence is about "
@@ -485,6 +690,9 @@ def _plan(cfg, ep: dict, log) -> dict:
             sp = shots.get(b.pop("sent", -1))
             if sp:
                 b["label"] = sp.shows
+                svg = icon_svg(sp.icon)
+                if svg:
+                    b["icon"] = svg
             if c["path"] not in keep:
                 keep[c["path"]] = len(keep)
             b.update({"image": c["path"].relative_to(public).as_posix(), "w": c["w"], "h": c["h"], "credit": c["credit"]})
@@ -516,6 +724,8 @@ class DealShot(BaseModel):
                                "of a specific, nameable subject this company works on: the machine, the product type, "
                                "the place, e.g. 'F-35 assembly line', 'LNG tanker', 'Tesla service center'. Never "
                                "money, keyboards, screens, offices or other generic props")
+    icon: str = Field(default="", description="One Phosphor icon name (kebab-case) for what the company does, e.g. "
+                      "'airplane-tilt', 'factory', 'cpu', 't-shirt', 'car', 'heartbeat'")
 
 
 class DealShots(BaseModel):
@@ -567,13 +777,15 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
         folder.mkdir(parents=True, exist_ok=True)
         queries = [q for q in sp.queries if q][:2]
         found = []
-        vids = [v for q in queries for v in _commons_video(cfg, q, n=2)]
-        for v in vids[:3]:
-            if _throttled[0] >= 2:
-                break
+        vids = [{"url": u, "credit": c, "duration": du} for u, c, du in _youtube_search(d["company"], " ".join(d["what"].split()[:3]), n=1)]
+        vids += [v for q in queries for v in _stock(q, n=1)]
+        vids += [{**v, "credit": "Video: " + v["credit"]} for q in queries for v in _commons_video(cfg, q, n=1)]
+        for v in vids[:4]:
+            if _throttled[0] >= 2 and "wikimedia.org" in v["url"]:
+                continue
             got = _clip(v["url"], folder, len(found), v["duration"])
             if got:
-                found.append({"path": got[1], "video": got[0], "w": got[2], "h": got[3], "credit": "Video: " + v["credit"]})
+                found.append({"path": got[1], "video": got[0], "w": got[2], "h": got[3], "credit": v["credit"]})
         urls = []
         if d.get("url"):
             urls += [(u, f"Image: {urlparse(d['url']).netloc.replace('www.', '')}") for u in _img_urls(cfg, d["url"], 1)]
@@ -620,6 +832,8 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
             b = {"kind": "image", "from": round(start + k * seg, 3), "to": round(start + (k + 1) * seg, 3),
                  "image": c["path"].relative_to(public).as_posix(), "w": c["w"], "h": c["h"],
                  "credit": c["credit"], "label": sp.shows}
+            if icon_svg(sp.icon):
+                b["icon"] = icon_svg(sp.icon)
             if c.get("video"):
                 b["video"] = c["video"].relative_to(public).as_posix()
             shots.append(b)
