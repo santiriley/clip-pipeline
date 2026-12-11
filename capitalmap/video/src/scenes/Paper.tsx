@@ -158,7 +158,7 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[] }
           <div style={{ marginTop: 26, fontFamily: FONT, fontWeight: 900, fontSize: 110, lineHeight: 1, letterSpacing: -4 }}>{ep.deal.round}</div>
         ) : (
           <div style={{ marginTop: 18, display: "flex", alignItems: "flex-end", gap: 20 }}>
-            <div style={{ display: "flex", alignItems: "flex-start", transform: `scale(${1.12 - 0.12 * numPop})`, transformOrigin: "left bottom" }}>
+            <div style={{ display: "flex", alignItems: "flex-start", transform: `scale(${1.06 - 0.06 * numPop})`, transformOrigin: "left bottom" }}>
               <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: numSize * 0.42, lineHeight: 1, marginTop: numSize * 0.1 }}>{cur}</div>
               <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: numSize, lineHeight: 0.9, letterSpacing: -numSize * 0.045, fontVariantNumeric: "tabular-nums" }}>{digits}</div>
             </div>
