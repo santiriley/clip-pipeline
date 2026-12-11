@@ -1,6 +1,6 @@
 {
  "cmxajgl1b0d65s707egs5yd4z": {
-  "checked": "2026-12-08T18:22:43.911335+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
@@ -10,12 +10,7 @@
    "2026-12-08": 0
   },
   "kind": "deal",
-  "metrics": {
-   "Comments": 0,
-   "Likes": 0,
-   "Shares": 0,
-   "Views": 0
-  },
+  "metrics": {},
   "platform": "TT",
   "publishDate": "2026-12-05T14:59:00.000Z",
   "script_variant": "",
@@ -23,10 +18,10 @@
   "test_format": "",
   "title": "Smaller checks, stronger business",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7715834539737697588",
-  "views": 0
+  "views": null
  },
  "cmxajgl2b0d66s707lb2ygd9p": {
-  "checked": "2026-12-08T18:22:43.911335+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
@@ -36,12 +31,7 @@
    "2026-12-08": 11
   },
   "kind": "deal",
-  "metrics": {
-   "Comments": 0,
-   "Favorites": 0,
-   "Likes": 0,
-   "Views": 11
-  },
+  "metrics": {},
   "platform": "YT",
   "publishDate": "2026-12-05T14:59:00.000Z",
   "script_variant": "",
@@ -49,10 +39,10 @@
   "test_format": "",
   "title": "Smaller checks, stronger business",
   "url": "https://www.youtube.com/watch?v=gcNaW18Lo_w",
-  "views": 11
+  "views": null
  },
  "cmxajgl2m0d67s707dbsomd9g": {
-  "checked": "2026-12-08T18:22:43.911335+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
@@ -62,14 +52,7 @@
    "2026-12-08": 124
   },
   "kind": "deal",
-  "metrics": {
-   "Comments": 0,
-   "Likes": 0,
-   "Reach": 108,
-   "Saves": 1,
-   "Shares": 0,
-   "Views": 124
-  },
+  "metrics": {},
   "platform": "IG",
   "publishDate": "2026-12-05T14:59:00.000Z",
   "script_variant": "",
@@ -77,10 +60,10 @@
   "test_format": "",
   "title": "Smaller checks, stronger business",
   "url": "https://www.instagram.com/reel/DgkjN11K8mk/",
-  "views": 124
+  "views": null
  },
  "cmxajgn770d68s707yewbwmgu": {
-  "checked": "2026-12-08T18:22:43.911335+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
@@ -90,12 +73,7 @@
    "2026-12-08": 0
   },
   "kind": "deal",
-  "metrics": {
-   "Comments": 0,
-   "Likes": 0,
-   "Shares": 0,
-   "Views": 0
-  },
+  "metrics": {},
   "platform": "TT",
   "publishDate": "2026-12-05T14:59:00.000Z",
   "script_variant": "",
@@ -103,10 +81,10 @@
   "test_format": "",
   "title": "Getting found inside AI answers",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7715834774119517461",
-  "views": 0
+  "views": null
  },
  "cmxajgn7i0d69s707rhr5mbew": {
-  "checked": "2026-12-08T18:22:43.911335+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
@@ -116,12 +94,7 @@
    "2026-12-08": 15
   },
   "kind": "deal",
-  "metrics": {
-   "Comments": 0,
-   "Favorites": 0,
-   "Likes": 0,
-   "Views": 15
-  },
+  "metrics": {},
   "platform": "YT",
   "publishDate": "2026-12-05T14:59:00.000Z",
   "script_variant": "",
@@ -129,10 +102,10 @@
   "test_format": "",
   "title": "Getting found inside AI answers",
   "url": "https://www.youtube.com/watch?v=sd8mQAgjqLc",
-  "views": 15
+  "views": null
  },
  "cmxajgn7s0d6as707yiy31wli": {
-  "checked": "2026-12-08T18:22:43.911335+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
@@ -142,14 +115,7 @@
    "2026-12-08": 117
   },
   "kind": "deal",
-  "metrics": {
-   "Comments": 0,
-   "Likes": 1,
-   "Reach": 96,
-   "Saves": 0,
-   "Shares": 1,
-   "Views": 117
-  },
+  "metrics": {},
   "platform": "IG",
   "publishDate": "2026-12-05T14:59:00.000Z",
   "script_variant": "",
@@ -157,17 +123,18 @@
   "test_format": "",
   "title": "Getting found inside AI answers",
   "url": "https://www.instagram.com/reel/DgkjOLNKMhW/",
-  "views": 117
+  "views": null
  },
  "cmxbyolhq016onp08ya1dduf9": {
-  "checked": "2026-12-08T18:22:43.911335+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
   "format": "",
   "group": "90a1da19-accd-449f-bc4b-d995e708cb18",
   "history": {
-   "2026-12-08": 109
+   "2026-12-08": 109,
+   "2026-12-11": 109
   },
   "kind": "deal",
   "metrics": {
@@ -186,14 +153,15 @@
   "views": 109
  },
  "cmxbyoli2016pnp089u811w5n": {
-  "checked": "2026-12-08T18:22:43.911335+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
   "format": "",
   "group": "81bdc0d7-4211-4fca-9fe7-7b2c2ade13d5",
   "history": {
-   "2026-12-08": 15
+   "2026-12-08": 15,
+   "2026-12-11": 15
   },
   "kind": "deal",
   "metrics": {
@@ -212,14 +180,15 @@
   "views": 15
  },
  "cmxbyoliq016rnp08w1fg07zs": {
-  "checked": "2026-12-08T18:22:43.911335+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
   "format": "",
   "group": "918de9e8-d22f-4c22-bf5e-6330baea80fc",
   "history": {
-   "2026-12-08": 7
+   "2026-12-08": 7,
+   "2026-12-11": 7
   },
   "kind": "deal",
   "metrics": {
@@ -240,19 +209,20 @@
   "views": 7
  },
  "cmxbyoliy016snp08kqnv2vlc": {
-  "checked": "2026-12-08T18:22:43.911335+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
   "format": "",
   "group": "3b45e656-ff97-400b-af88-098ead4558b2",
   "history": {
-   "2026-12-08": 16
+   "2026-12-08": 16,
+   "2026-12-11": 17
   },
   "kind": "deal",
   "metrics": {
    "Engagement": 0,
-   "Plays": 16,
+   "Plays": 17,
    "Reactions": 0
   },
   "platform": "FB",
@@ -262,7 +232,7 @@
   "test_format": "",
   "title": "Baseten doubles down: $3B at $30B.",
   "url": "https://www.facebook.com/reel/1649102666420311",
-  "views": 16
+  "views": 17
  },
  "cmxdalkip03ayoi078vrpg7f2": {
   "checked": "2026-12-10T01:52:44.940885+00:00",
@@ -626,7 +596,7 @@
   "views": 0
  },
  "cmxepwud7002zmn07ht3xr88z": {
-  "checked": "2026-12-10T14:31:12.921435+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
@@ -634,7 +604,8 @@
   "group": "3cafcc8a-bcc3-4767-a064-0fa6f82a2555",
   "history": {
    "2026-12-08": 39,
-   "2026-12-10": 453
+   "2026-12-10": 453,
+   "2026-12-11": 453
   },
   "kind": "deal",
   "metrics": {
@@ -653,7 +624,7 @@
   "views": 453
  },
  "cmxepwudi0030mn07o1u4lnda": {
-  "checked": "2026-12-10T14:31:12.921435+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
@@ -661,7 +632,8 @@
   "group": "0a6c961f-d4a0-4d7e-b756-3ba832df5cee",
   "history": {
    "2026-12-08": 0,
-   "2026-12-10": 12
+   "2026-12-10": 12,
+   "2026-12-11": 12
   },
   "kind": "deal",
   "metrics": {
@@ -680,7 +652,7 @@
   "views": 12
  },
  "cmxepwudr0031mn079us4iahq": {
-  "checked": "2026-12-10T14:31:12.921435+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
@@ -688,16 +660,17 @@
   "group": "023f98a6-4015-4bdf-bdd9-8b91a02a39a2",
   "history": {
    "2026-12-08": 39,
-   "2026-12-10": 162
+   "2026-12-10": 162,
+   "2026-12-11": 163
   },
   "kind": "deal",
   "metrics": {
    "Comments": 0,
    "Likes": 1,
-   "Reach": 132,
+   "Reach": 133,
    "Saves": 1,
    "Shares": 2,
-   "Views": 162
+   "Views": 163
   },
   "platform": "IG",
   "publishDate": "2026-12-08T17:30:00.000Z",
@@ -706,10 +679,10 @@
   "test_format": "",
   "title": "$450M to $2B in seven months.",
   "url": "https://www.instagram.com/reel/Dgsi9PcseHR/",
-  "views": 162
+  "views": 163
  },
  "cmxepwue10032mn07qenh9zwn": {
-  "checked": "2026-12-10T14:31:12.921435+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
@@ -717,7 +690,8 @@
   "group": "e27dff10-4485-44b2-8048-7b0a98e971e1",
   "history": {
    "2026-12-08": 1,
-   "2026-12-10": 1
+   "2026-12-10": 1,
+   "2026-12-11": 1
   },
   "kind": "deal",
   "metrics": {
@@ -738,7 +712,7 @@
   "views": 1
  },
  "cmxepwueb0033mn07r5ozn3rn": {
-  "checked": "2026-12-10T14:31:12.921435+00:00",
+  "checked": "2026-12-11T16:35:09.721646+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
@@ -746,7 +720,8 @@
   "group": "b208ffb5-f662-499d-8258-d4dea5cf8acc",
   "history": {
    "2026-12-08": 0,
-   "2026-12-10": 29
+   "2026-12-10": 29,
+   "2026-12-11": 29
   },
   "kind": "deal",
   "metrics": {
@@ -1477,5 +1452,198 @@
   "title": "Solar spy planes at 60,000 feet.",
   "url": "https://www.facebook.com/reel/2197248701163640",
   "views": 0
+ },
+ "cmxizrv0a08j6qr06q6cda3qm": {
+  "checked": "2026-12-11T16:35:09.721646+00:00",
+  "cta": "1: Save this for the next round you watch",
+  "deleted": false,
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-11": 15
+  },
+  "kind": "yc",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 1,
+   "Shares": 0,
+   "Views": 15
+  },
+  "platform": "TT",
+  "publishDate": "2026-12-11T15:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "A tiny robot that stops suicide drones.",
+  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "views": 15
+ },
+ "cmxizrv0t08j7qr06ahr1xags": {
+  "checked": "2026-12-11T16:35:09.721646+00:00",
+  "cta": "1: Save this for the next round you watch",
+  "deleted": false,
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-11": 7
+  },
+  "kind": "yc",
+  "metrics": {
+   "Comments": 0,
+   "Favorites": 0,
+   "Likes": 0,
+   "Views": 7
+  },
+  "platform": "YT",
+  "publishDate": "2026-12-11T15:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "Y Combinator backed a robot that stops drones. The DoW already bought one point six millio",
+  "url": "https://www.youtube.com/watch?v=2gU_RISChXs",
+  "views": 7
+ },
+ "cmxizrv1808j8qr06u58bkb31": {
+  "checked": "2026-12-11T16:35:09.721646+00:00",
+  "cta": "1: Save this for the next round you watch",
+  "deleted": false,
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-11": 78
+  },
+  "kind": "yc",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 1,
+   "Reach": 37,
+   "Saves": 0,
+   "Shares": 0,
+   "Views": 78
+  },
+  "platform": "IG",
+  "publishDate": "2026-12-11T15:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "A tiny robot that stops suicide drones.",
+  "url": "https://www.instagram.com/reel/Dg0DeTWBZEw/",
+  "views": 78
+ },
+ "cmxizrv1z08j9qr062f4ewy5t": {
+  "checked": "2026-12-11T16:35:09.721646+00:00",
+  "cta": "",
+  "deleted": false,
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-11": 2
+  },
+  "kind": "yc",
+  "metrics": {
+   "Bookmarks": 0,
+   "Impressions": 2,
+   "Likes": 0,
+   "Quotes": 0,
+   "Replies": 0,
+   "Retweets": 0
+  },
+  "platform": "X",
+  "publishDate": "2026-12-11T15:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "A tiny robot that stops suicide drones.",
+  "url": "https://twitter.com/capitalmapdaily/status/2131411582735261827",
+  "views": 2
+ },
+ "cmxizrv2g08jaqr06quhkzzuk": {
+  "checked": "2026-12-11T16:35:09.721646+00:00",
+  "cta": "1: Save this for the next round you watch",
+  "deleted": false,
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-11": 4
+  },
+  "kind": "yc",
+  "metrics": {
+   "Engagement": 0,
+   "Plays": 4,
+   "Reactions": 0
+  },
+  "platform": "FB",
+  "publishDate": "2026-12-11T15:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "A tiny robot that stops suicide drones.",
+  "url": "https://www.facebook.com/reel/1464965188566520",
+  "views": 4
+ },
+ "cmxj0di1809rmmx07ttmsw1x7": {
+  "cta": "2: Send this to someone who follows the checks",
+  "deleted": false,
+  "format": "",
+  "kind": "roundup",
+  "platform": "TT",
+  "publishDate": "2026-12-11T22:30:00.000Z",
+  "script_variant": "",
+  "state": "QUEUE",
+  "test_format": "",
+  "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
+  "url": ""
+ },
+ "cmxj0di1n09rnmx07nsgw6wo0": {
+  "cta": "2: Send this to someone who follows the checks",
+  "deleted": false,
+  "format": "",
+  "kind": "roundup",
+  "platform": "YT",
+  "publishDate": "2026-12-11T22:30:00.000Z",
+  "script_variant": "",
+  "state": "QUEUE",
+  "test_format": "",
+  "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
+  "url": ""
+ },
+ "cmxj0di1y09romx07v2l48yd4": {
+  "cta": "2: Send this to someone who follows the checks",
+  "deleted": false,
+  "format": "",
+  "kind": "roundup",
+  "platform": "IG",
+  "publishDate": "2026-12-11T22:30:00.000Z",
+  "script_variant": "",
+  "state": "QUEUE",
+  "test_format": "",
+  "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
+  "url": ""
+ },
+ "cmxj0di2k09rpmx07xcmdnkjt": {
+  "cta": "",
+  "deleted": false,
+  "format": "",
+  "kind": "roundup",
+  "platform": "X",
+  "publishDate": "2026-12-11T22:30:00.000Z",
+  "script_variant": "",
+  "state": "QUEUE",
+  "test_format": "",
+  "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
+  "url": ""
+ },
+ "cmxj0di2v09rqmx07vjtpm37m": {
+  "cta": "2: Send this to someone who follows the checks",
+  "deleted": false,
+  "format": "",
+  "kind": "roundup",
+  "platform": "FB",
+  "publishDate": "2026-12-11T22:30:00.000Z",
+  "script_variant": "",
+  "state": "QUEUE",
+  "test_format": "",
+  "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
+  "url": ""
  }
 }
