@@ -386,7 +386,8 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
     """Beats over one scene: seconds relative to the scene start.
 
     The deal scene is the paper page: its receipt stays up on its own, so a sentence there is a diagram when one was
-    planned, a taped photo when a picture fits, and otherwise the receipt lines ("card").
+    planned, a taped photo when a picture fits, and otherwise the receipt lines ("card"). The take stays on that page
+    until its last sentence (the question): a diagram where one was planned, otherwise the line as a quote.
     """
     kind = scene["kind"]
     drawn = drawn or {}
@@ -395,8 +396,13 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
     for k, s in enumerate(sents):
         gi = first + k
         start, end = s["start"], (sents[k + 1]["start"] if k + 1 < len(sents) else scene["durationSec"])
-        if kind == "deal" and gi in drawn:
+        if kind in ("deal", "take") and gi in drawn and not (kind == "take" and k == len(sents) - 1):
             beats.append({"kind": "diagram", "from": start, "to": end, "diagram": drawn[gi], "text": s["text"],
+                          "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
+            continue
+        if kind == "take" and k < len(sents) - 1:
+            # Still on the paper page: the line itself, in big ink, until the question goes back to the map.
+            beats.append({"kind": "quote", "from": start, "to": end, "text": s["text"],
                           "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
             continue
         if kind == "map" and end <= MAP_HOLD:
@@ -467,7 +473,11 @@ def _plan(cfg, ep: dict, log) -> dict:
         return ep
     per = [(s, [{**x, "scene": s["kind"]} for x in sentences(s)]) for s in scenes]
     flat = [x for _, ss in per for x in ss]
-    explain = {i for i, x in enumerate(flat) if x.get("scene") == "deal"}
+    # The take reasons on the same paper page until its question (Santi, Dec 11), so its sentences before the last
+    # are drawn too; whatever isn't drawn there is set as a quote on the page, never searched for.
+    take_idx = [i for i, x in enumerate(flat) if x.get("scene") == "take"]
+    take_paper = set(take_idx[:-1])
+    explain = {i for i, x in enumerate(flat) if x.get("scene") == "deal"} | take_paper
     listing = "\n".join(f"{i}. {'[explain] ' if i in explain else ''}{x['text']}" for i, x in enumerate(flat))
     model = cfg.get("writer", {}).get("model", "claude-opus-5-5")
     who = f"{ep['company']['name']}: {ep['company']['what']}"
@@ -479,7 +489,8 @@ def _plan(cfg, ep: dict, log) -> dict:
             "Wikimedia Commons search that would find real footage or a real photo of that subject. Search for specific named "
             "things (the aircraft model, the leader, the landmark, the chip), the kind of subject news footage exists "
             "for; a sentence about money or valuation shows the investor or the product, never cash.\n\n"
-            "Sentences marked [explain] say what the company does. They are drawn, not photographed: on a paper page, "
+            "Sentences marked [explain] say what the company does, or why the money matters. They are drawn, not "
+            "photographed: on a paper page, "
             "with simple ink icons, so give each one a diagram (flow, stack, compare, checklist or meter) built only from "
             "what that sentence says, and leave its search empty. People, places and investors stay on the map, so a "
             "diagram never names an investor or a city. Pick the kind that fits the sentence's shape: a process is a "
@@ -494,9 +505,9 @@ def _plan(cfg, ep: dict, log) -> dict:
     shutil.rmtree(folder, ignore_errors=True)
     drawn = {i: s.diagram.model_dump() for i, s in shots.items() if i in explain and s.diagram and s.diagram.kind != "none"
              and 1 <= len(s.diagram.items) <= 4}
-    queries = [s.commons_query for i, s in shots.items() if i not in drawn]
+    queries = [s.commons_query for i, s in shots.items() if i not in drawn and i not in take_paper]
     cands = candidates(cfg, ep, queries, folder, log) if any(q.strip() for q in queries) else []
-    if not cands and not drawn:
+    if not cands and not drawn and not take_paper:
         skipped(f"b-roll for {ep.get('id', 'video')}: no usable pictures", log)
         return ep
     content = []

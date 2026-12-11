@@ -10,7 +10,7 @@ export type SceneKind = "hook" | "map" | "deal" | "chart" | "take";
  * A shot inside a scene (seconds from the scene start): a b-roll picture, the scene's card, or the bare globe.
  * `video` is the extension point for the next visual pass: a clip can play inside this box the same way an image does.
  */
-export type Beat = { kind: "image" | "card" | "globe" | "diagram"; from: number; to: number; image?: string; video?: string; label?: string; text?: string; s0?: number; s1?: number; w?: number; h?: number; credit?: string; diagram?: Diagram };
+export type Beat = { kind: "image" | "card" | "globe" | "diagram" | "quote"; from: number; to: number; image?: string; video?: string; label?: string; text?: string; s0?: number; s1?: number; w?: number; h?: number; credit?: string; diagram?: Diagram };
 
 /**
  * A drawing on the deal scene's paper that explains what the company does, one per narration sentence (chips, models,

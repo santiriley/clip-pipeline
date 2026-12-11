@@ -14,7 +14,18 @@ import { DealPaper } from "./scenes/Paper";
 import { FPS } from "./theme";
 import { edgeVolume } from "./seam";
 import { hookCardAt, layout, sceneWords } from "./timing";
-import { City, Episode, Landing, SceneKind, VisualBeat, Word } from "./types";
+import { Beat, City, Episode, Landing, Scene, SceneKind, VisualBeat, Word } from "./types";
+
+/** Drawings and quotes that go on the paper page (deal and take scenes). */
+const paperBeats = (scene: Scene): Beat[] => (scene.shots || []).filter((b) => b.kind === "diagram" || (b.kind === "quote" && !!b.text));
+/** How long the take stays on the paper: up to its question (its first card), or 0 when it has nothing drawn. */
+const takePaperSec = (scene: Scene): number => {
+  const paper = paperBeats(scene);
+  if (scene.kind !== "take" || !paper.length) return 0;
+  const lastPaper = Math.max(...paper.map((b) => b.from));
+  const q = (scene.shots || []).find((b) => b.kind === "card" && b.from > lastPaper);
+  return q ? q.from : Math.max(...paper.map((b) => b.to));
+};
 
 const OVERLAY: Record<SceneKind, React.FC<{ ep: Episode; words: Word[] }> | null> = { hook: Hook, map: null, deal: null, chart: Chart, take: Take };
 
@@ -123,6 +134,12 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   // it, and surfaces again as the iris closes back into the pin. Map, visual, map, with no hard cut.
   const portals: [number, number][] = [];
   for (const row of timed) {
+    // The take keeps the deal's page open while it reasons (Santi, Dec 11: "continue on the beige thing ... then we
+    // can go to the question"): the same portal runs on until the question, so there is no close and reopen.
+    if (row.scene.kind === "take" && takePaperSec(row.scene) > 0 && portals.length && portals[portals.length - 1][1] === row.from) {
+      portals[portals.length - 1][1] = row.from + Math.round(takePaperSec(row.scene) * FPS);
+      continue;
+    }
     if (row.scene.kind !== "deal" && row.scene.kind !== "chart") continue;
     const shots = row.scene.shots;
     // The deal scene is paper from its first frame to its last: the receipt on top, the explanation drawn below.
@@ -279,10 +296,18 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
             {scene.kind === "deal" ? (
               portal ? (
                 <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]} paper>
-                  <DealPaper ep={ep} words={sceneWords(scene)} shots={scene.shots} />
+                  <DealPaper ep={ep} words={sceneWords(scene)} shots={scene.shots} continues={!!timed[index + 1] && takePaperSec(timed[index + 1].scene) > 0} />
                 </Portal>
               ) : null
-            ) : scene.shots && scene.shots.length ? (
+            ) : null}
+            {scene.kind === "take" && takePaperSec(scene) > 0 && portal ? (
+              <Sequence from={0} durationInFrames={Math.max(1, Math.round(takePaperSec(scene) * FPS))} layout="none">
+                <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]} paper>
+                  <DealPaper ep={ep} words={sceneWords(scene)} shots={paperBeats(scene)} settled />
+                </Portal>
+              </Sequence>
+            ) : null}
+            {scene.kind === "deal" ? null : scene.shots && scene.shots.length ? (
               scene.shots.map((b, k) => {
                 const b0 = Math.round(b.from * FPS);
                 const isLast = k === scene.shots!.length - 1;
@@ -297,7 +322,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
               O && (portal && scene.kind === "chart" ? <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]}><O ep={ep} words={sceneWords(scene)} /></Portal> : <O ep={ep} words={sceneWords(scene)} />)
             )}
             {scene.audio && !silent && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames, index > 0)} />}
-            {!silent && <Captions words={sceneWords(scene)} keywords={keywords} paper={scene.kind === "deal" && !!portal && portal.p >= 0.95} />}
+            {!silent && <Captions words={sceneWords(scene)} keywords={keywords} paper={(scene.kind === "deal" || scene.kind === "take") && !!portal && portal.p >= 0.95} />}
           </Sequence>
         );
       })}

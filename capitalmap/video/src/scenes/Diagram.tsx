@@ -496,6 +496,34 @@ const TapedPhoto: React.FC<{ beat: Beat; f: number; dur: number }> = ({ beat, f,
  * One shot of the deal scene's stage: a diagram drawn in ink, or a taped photo. It slides in from the right as its
  * sentence starts and out to the left as the next takes over, so the page itself never leaves the screen.
  */
+/**
+ * A spoken line set in big ink on the page, each word darkening as it is said: for a take sentence that asks or turns
+ * the story ("So why does a safety lab need GPUs?"), so the page never sits empty between drawings.
+ */
+const Quote: React.FC<{ beat: Beat; words: Word[]; f: number; fps: number }> = ({ beat, words, f, fps }) => {
+  const text = (beat.text || "").trim();
+  const toks = text.split(/\s+/).filter(Boolean);
+  const inBeat = words.filter((w) => w.start >= beat.from - 0.05 && w.start < beat.to);
+  const t = beat.from + f / fps;
+  const size = text.length > 70 ? 70 : text.length > 45 ? 82 : 96;
+  const ask = /\?$/.test(text);
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 70, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center" }}>
+      {ask && <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 0.8, color: GREEN, WebkitTextStroke: `4px ${INK}` }}>?</div>}
+      <div style={{ marginTop: ask ? 24 : 0, fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.04, letterSpacing: -2, color: INK }}>
+        {toks.map((w, i) => {
+          const said = inBeat[i] ? t >= inBeat[i].start - 0.05 : f >= (i / Math.max(1, toks.length)) * (beat.to - beat.from) * fps * 0.8;
+          return (
+            <span key={i} style={{ opacity: said ? 1 : 0.18 }}>
+              {w}{i < toks.length - 1 ? " " : ""}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
 export const StageShot: React.FC<{ beat: Beat; words: Word[]; prev?: Beat; next?: Beat }> = ({ beat, words, next }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -512,6 +540,8 @@ export const StageShot: React.FC<{ beat: Beat; words: Word[]; prev?: Beat; next?
     body = d.kind === "stack" ? <Stack {...props} /> : d.kind === "compare" ? <Compare {...props} /> : d.kind === "checklist" ? <Checklist {...props} /> : d.kind === "meter" ? <Meter {...props} /> : <Flow {...props} dur={durationInFrames} />;
   } else if (beat.kind === "image" && hasMedia(beat)) {
     body = <TapedPhoto beat={beat} f={f} dur={durationInFrames} />;
+  } else if (beat.kind === "quote" && beat.text) {
+    body = <Quote beat={beat} words={words} f={f} fps={fps} />;
   }
   if (!body) return null;
   return (

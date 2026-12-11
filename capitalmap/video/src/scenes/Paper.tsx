@@ -87,8 +87,11 @@ const Line: React.FC<{ label: string; value: string; s: number; strong?: boolean
  * failed b-roll step) the stage shows the receipt lines instead, so the page is never half empty.
  * Every figure comes from the episode's sourced fields.
  */
-export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[] }> = ({ ep, words = [], shots = [] }) => {
-  const f = useCurrentFrame();
+export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; settled?: boolean; continues?: boolean }> = ({ ep, words = [], shots = [], settled = false, continues = false }) => {
+  // settled: the same page carried on into the take, so the receipt is already down (no pop, no stamp, no lines).
+  // continues: the page goes on into the next scene, so it neither fades nor leaves its last drawing to fade.
+  const fr = useCurrentFrame();
+  const f = settled ? fr + 30 * 30 : fr;
   const { fps, durationInFrames } = useVideoConfig();
   const cur = /^[€£]/.test(ep.deal.amount) ? ep.deal.amount[0] : "$";
   const parsed = toMillions(ep.deal.amount);
@@ -109,9 +112,9 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[] }
   const leads = ep.investors.filter((i) => i.lead).map((i) => i.name);
   const others = ep.investors.filter((i) => !i.lead).map((i) => i.name);
   const pop = (d: number) => spring({ frame: f - d, fps, config: { damping: 16, stiffness: 150 } });
-  const stampAt = Math.round(Math.min(1.5 * fps, Math.max(8, durationInFrames - 1.4 * fps)));
-  const kick = stampKick(f, stampAt);
-  const out = interpolate(f, [durationInFrames - 8, durationInFrames], [1, 0], clamp);
+  const stampAt = settled ? -60 : Math.round(Math.min(1.5 * fps, Math.max(8, durationInFrames - 1.4 * fps)));
+  const kick = settled ? 0 : stampKick(fr, stampAt);
+  const out = settled || continues ? 1 : interpolate(fr, [durationInFrames - 8, durationInFrames], [1, 0], clamp);
   const enter = pop(0);
 
   const lines: { label: string; value: string; strong?: boolean }[] = [
@@ -123,10 +126,10 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[] }
   ];
   const short = (n: string) => (n.replace(/ \(.*\)$/, "").length > 14 ? n.split(" ")[0] : n.replace(/ \(.*\)$/, ""));
   const stampLines = leads.length ? [leads.length > 1 ? "CO-LED BY" : "LED BY", short(leads[0])] : [ep.deal.round];
-  const stage = shots.filter((b) => b.kind === "diagram" || (b.kind === "image" && (b.image || b.video)));
+  const stage = shots.filter((b) => b.kind === "diagram" || (b.kind === "quote" && b.text) || (b.kind === "image" && (b.image || b.video)));
   const firstStage = stage.length ? Math.round(stage[0].from * fps) : 1e6; // interpolate refuses Infinity
   // Receipt lines fill the stage until the first diagram, and for the whole scene when there is none.
-  const linesOut = interpolate(f, [firstStage - 8, firstStage], [1, 0], clamp);
+  const linesOut = settled ? 0 : interpolate(fr, [firstStage - 8, firstStage], [1, 0], clamp);
 
   return (
     <div style={{ position: "absolute", inset: 0, opacity: out, transform: `translate(${kick * 9}px, ${kick * -6}px)` }}>
@@ -202,9 +205,10 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[] }
         const a = Math.round(b.from * fps);
         const isLast = k === stage.length - 1;
         const z = isLast ? durationInFrames : Math.round(stage[k + 1].from * fps);
+        const nextB = stage[k + 1] ?? (continues ? b : undefined);
         return (
           <Sequence key={k} from={a} durationInFrames={Math.max(1, z - a)} layout="none">
-            <StageShot beat={b} words={words} prev={stage[k - 1]} next={stage[k + 1]} />
+            <StageShot beat={b} words={words} prev={stage[k - 1]} next={nextB} />
           </Sequence>
         );
       })}

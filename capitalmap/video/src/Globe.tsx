@@ -58,6 +58,15 @@ const H = 1920;
 
 const FS1 = 26;
 const FS2 = 21;
+/** A shared tag lists two names at most ("DST GLOBAL PARTNERS + QUANTUMLIGHT +1"), so it never runs off the frame. */
+export const shortName = (name: string): string => {
+  const parts = name.split(/\s+[+•·]\s+/).filter(Boolean);
+  if (parts.length < 2 || (parts.length === 2 && name.length <= 40)) return name;
+  const two = parts.slice(0, 2).join(" + ");
+  if (parts.length === 2 || two.length > 40) return `${parts[0]} +${parts.length - 1}`;
+  return `${two} +${parts.length - 2}`;
+};
+
 const tagSize = (name: string, place: string) => {
   const w1 = name.length * FS1 * 0.62 + 28;
   const w2 = place.length * FS2 * 0.62 + 22;
@@ -136,7 +145,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
       else out.push({ city: inv.city, name: inv.name, color: inv.lead ? C.lead : C.other, company: false, w: 0, h: 0 });
     });
     if (company) out.push({ city: company.city, name: company.name, color: C.money, company: true, w: 0, h: 0 });
-    out.forEach((g) => Object.assign(g, tagSize(g.name, g.city.name)));
+    out.forEach((g) => Object.assign(g, tagSize(shortName(g.name), g.city.name)));
     return out;
   }, [company, investors, groupRad]);
 
@@ -313,7 +322,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
                 <g key={`g${gi}`} filter="url(#shadow)" opacity={gOp}>
                   {showFlag && <Flag id={fl!} x={p[0] - 30} y={p[1] - 112} />}
                   <Pin x={p[0]} y={p[1]} color={g.color} s={g.company ? 1.15 : 1} />
-                  <Tag x={tx} y={p[1] + off.dy} name={g.name} place={g.city.name} accent={g.color} />
+                  <Tag x={tx} y={p[1] + off.dy} name={shortName(g.name)} place={g.city.name} accent={g.color} />
                 </g>
               );
             })}
@@ -330,10 +339,20 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           const same = (a: string, b: string) => a.trim().toUpperCase() === b.trim().toUpperCase();
           const dup = labels > 0.3 && groups.some((g) => (g.company || investorLabels > 0.3) && same(g.city.name, L.place) && same(g.name, L.text));
           const fade = age > 1.9 ? Math.max(0, (2.4 - age) / 0.5) : 1;
+          // The tag is kept inside the frame (a three-investor landing near the edge ran off it).
+          const lname = shortName(L.text);
+          const lw = tagSize(lname, L.place).w;
+          const lx = Math.max(16, Math.min(xMax - 16 - lw, p[0] + 18));
           return (
-            <g key={`land${i}`} opacity={fade} transform={`translate(${p[0]},${p[1]}) scale(${0.7 + 0.3 * popIn})`}>
-              <Pin x={0} y={0} color={C.money} s={1.35} />
-              {!dup && <Tag x={18} y={-78} name={L.text} place={L.place} accent={C.money} />}
+            <g key={`land${i}`} opacity={fade}>
+              <g transform={`translate(${p[0]},${p[1]}) scale(${0.7 + 0.3 * popIn})`}>
+                <Pin x={0} y={0} color={C.money} s={1.35} />
+              </g>
+              {!dup && (
+                <g transform={`translate(${lx},${p[1] - 78}) scale(${0.85 + 0.15 * popIn})`}>
+                  <Tag x={0} y={0} name={lname} place={L.place} accent={C.money} />
+                </g>
+              )}
             </g>
           );
         })}

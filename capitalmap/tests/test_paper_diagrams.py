@@ -40,3 +40,27 @@ def test_plan_schema_takes_a_diagram_and_defaults_to_none():
     ]})
     assert plans.shots[0].diagram.items[0].value == "400x"
     assert plans.shots[1].diagram is None
+
+
+def take_scene():
+    sents = [
+        {"text": "So why does a safety lab need GPUs?", "start": 0.0, "end": 2.0},
+        {"text": "Each ruling has to land in under a hundred milliseconds.", "start": 2.2, "end": 5.0},
+        {"text": "Safety used to be a policy memo.", "start": 5.2, "end": 7.0},
+        {"text": "Why are angels backing the company that watches AI?", "start": 7.2, "end": 10.0},
+    ]
+    return {"kind": "take", "durationSec": 10.5}, sents
+
+
+def test_take_stays_on_paper_until_the_question():
+    scene, sents = take_scene()
+    beats = _beats_for(scene, sents, {}, 10, [], [], {11: METER})
+    assert [b["kind"] for b in beats] == ["quote", "diagram", "quote", "card"]
+    assert beats[0]["text"].startswith("So why") and beats[1]["diagram"]["kind"] == "meter"
+    assert beats[-1]["from"] == 7.2 and beats[-1]["to"] == 10.5  # the question goes back to the map
+
+
+def test_take_never_draws_its_question():
+    scene, sents = take_scene()
+    beats = _beats_for(scene, sents, {}, 10, [], [], {13: METER})
+    assert beats[-1]["kind"] == "card"
