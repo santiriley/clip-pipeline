@@ -17,6 +17,8 @@ type Props = {
   arcs?: number[];
   /** 0..1: how visible the pins, flags and tags are. */
   labels?: number;
+  /** 0..1, multiplies labels for investor tags only (the hook shows the company's tag alone). */
+  investorLabels?: number;
   /** Camera used to solve tag placement once (the most crowded view). Defaults to the current camera. */
   layoutCam?: { center: [number, number]; R: number; cy: number };
   /** 0..1: the company callout card. */
@@ -98,7 +100,7 @@ const flagColor = (place: string) => {
   return "#E23B2F";
 };
 
-export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, chain = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0, tint = 0.16, landings = [], beats = [], grade, dimColor = C.bg0, raised = false }) => {
+export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, investorLabels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, chain = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0, tint = 0.16, landings = [], beats = [], grade, dimColor = C.bg0, raised = false }) => {
   const cx = cxProp ?? width / 2;
   const xMax = tagMax ?? width;
   const proj = useMemo(
@@ -299,6 +301,8 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           <g opacity={labels}>
             {groups.map((g, gi) => {
               if (!visible(g.city)) return null;
+              const gOp = g.company ? 1 : investorLabels;
+              if (gOp <= 0.01) return null;
               const p = proj(ll(g.city))!;
               const off = offsets[gi];
               const fl = flagFor(g.city);
@@ -306,7 +310,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
               // Flags sit above the pin; skip them where the caption line runs, or where the tag itself sits.
               const showFlag = flags && fl && off.side !== "above" && p[1] - 112 > 340 && !g.hideFlag;
               return (
-                <g key={`g${gi}`} filter="url(#shadow)">
+                <g key={`g${gi}`} filter="url(#shadow)" opacity={gOp}>
                   {showFlag && <Flag id={fl!} x={p[0] - 30} y={p[1] - 112} />}
                   <Pin x={p[0]} y={p[1]} color={g.color} s={g.company ? 1.15 : 1} />
                   <Tag x={tx} y={p[1] + off.dy} name={g.name} place={g.city.name} accent={g.color} />
@@ -322,11 +326,14 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           const p = proj(ll(L.city));
           if (!p) return null;
           const popIn = Math.min(1, age / 0.28);
+          // The same name and place already stands as a pin tag: pulse the pin, never print the tag twice.
+          const same = (a: string, b: string) => a.trim().toUpperCase() === b.trim().toUpperCase();
+          const dup = labels > 0.3 && groups.some((g) => (g.company || investorLabels > 0.3) && same(g.city.name, L.place) && same(g.name, L.text));
           const fade = age > 1.9 ? Math.max(0, (2.4 - age) / 0.5) : 1;
           return (
             <g key={`land${i}`} opacity={fade} transform={`translate(${p[0]},${p[1]}) scale(${0.7 + 0.3 * popIn})`}>
               <Pin x={0} y={0} color={C.money} s={1.35} />
-              <Tag x={18} y={-78} name={L.text} place={L.place} accent={C.money} />
+              {!dup && <Tag x={18} y={-78} name={L.text} place={L.place} accent={C.money} />}
             </g>
           );
         })}

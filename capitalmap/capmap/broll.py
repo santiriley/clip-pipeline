@@ -25,6 +25,8 @@ from urllib.parse import urljoin, urlparse
 
 from .notes import skipped
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 from . import sourceshot
@@ -42,6 +44,29 @@ NUMBER = re.compile(r"\b(\d|one|two|three|four|five|six|seven|eight|nine|ten|ele
 SKIP_IMG = re.compile(r"logo|icon|favicon|sprite|badge|avatar|placeholder|pixel|tracking|\.svg|\.gif", re.I)
 
 
+Icon = Literal["chip", "model", "agent", "shield", "document", "database", "tool", "user", "app", "server", "money",
+               "globe", "lock", "alert", "check", "chat", "code", "bolt", "rocket", "factory", "heart", "car", "plane",
+               "cart"]
+
+
+class DiagramItem(BaseModel):
+    icon: Icon
+    label: str = Field(description="1-3 words taken from the sentence, under 18 characters, e.g. 'AI agent', "
+                       "'Every action', 'GPU capacity'")
+    value: str = Field(default="", description="A figure only if the narrator says it in this sentence, written short "
+                       "('400x', '$11M', '7 months'); empty otherwise. Never invent or compute a number")
+
+
+class DiagramSpec(BaseModel):
+    kind: Literal["flow", "stack", "compare", "checklist", "meter", "none"] = Field(description=(
+        "flow: 2-4 steps left to right (who acts, what checks it, what happens); stack: 2-4 layers bottom up "
+        "(chips, models, apps); compare: 2-3 things side by side with spoken figures; checklist: 2-4 things it does or "
+        "checks; meter: one big spoken figure. none: a question, a customer name or a line a drawing can't explain"))
+    title: str = Field(default="", description="2-4 word caption in plain words, e.g. 'EVERY STEP CHECKED'")
+    items: list[DiagramItem] = Field(default_factory=list)
+    blocked: int = Field(default=-1, description="flow only: index of the step that gets stopped, or -1")
+
+
 class ShotPlan(BaseModel):
     sentence: int
     shows: str = Field(description="What the picture should show, concretely, in under 7 words; it is also the on-screen label over the picture, e.g. 'Lockheed U-2 spy plane', 'Lovable app builder'")
@@ -49,6 +74,8 @@ class ShotPlan(BaseModel):
                                "specific, nameable subject, e.g. 'Lockheed U-2', 'Airbus Zephyr', 'Emmanuel Macron', "
                                "'Nvidia H100'. Never money, banknotes, keyboards, screens, offices or other generic "
                                "props. Empty if only the company's own images could show it (its product UI, its team)")
+    diagram: DiagramSpec | None = Field(default=None, description="Only for sentences marked [explain]: an ink drawing "
+                                        "that shows what the sentence says the product does")
 
 
 class ShotPlans(BaseModel):
@@ -355,14 +382,23 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
 
 
 def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], first: int, cands: list[dict],
-               used_last: list[int]) -> list[dict]:
-    """Beats over one scene: seconds relative to the scene start."""
+               used_last: list[int], drawn: dict[int, dict] | None = None) -> list[dict]:
+    """Beats over one scene: seconds relative to the scene start.
+
+    The deal scene is the paper page: its receipt stays up on its own, so a sentence there is a diagram when one was
+    planned, a taped photo when a picture fits, and otherwise the receipt lines ("card").
+    """
     kind = scene["kind"]
+    drawn = drawn or {}
     beats = []
     stat_done = False
     for k, s in enumerate(sents):
         gi = first + k
         start, end = s["start"], (sents[k + 1]["start"] if k + 1 < len(sents) else scene["durationSec"])
+        if kind == "deal" and gi in drawn:
+            beats.append({"kind": "diagram", "from": start, "to": end, "diagram": drawn[gi], "text": s["text"],
+                          "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
+            continue
         if kind == "map" and end <= MAP_HOLD:
             beats.append({"kind": "globe", "from": start, "to": end})
             continue
@@ -398,14 +434,15 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
     # Merge neighbours of the same non-image kind; fold too-short beats into the previous one.
     merged = []
     for b in beats:
-        if merged and b["kind"] != "image" and merged[-1]["kind"] == b["kind"]:
+        if merged and b["kind"] in ("card", "globe") and merged[-1]["kind"] == b["kind"]:
             merged[-1]["to"] = b["to"]
         elif merged and b["to"] - b["from"] < MIN_BEAT * 0.6:
             merged[-1]["to"] = b["to"]
         else:
             merged.append(dict(b))
-    # A card needs ~3 seconds to be read: borrow time from the next shot.
-    for i, b in enumerate(merged[:-1]):
+    # A card needs ~3 seconds to be read: borrow time from the next shot. Not on the deal paper, where the receipt
+    # stays up the whole scene and a diagram must start on its own sentence.
+    for i, b in enumerate(merged[:-1] if kind != "deal" else []):
         nxt = merged[i + 1]
         if b["kind"] == "card" and b["to"] - b["from"] < 2.8:
             new_to = min(b["from"] + 2.8, nxt["to"] - MIN_BEAT)
@@ -428,9 +465,10 @@ def _plan(cfg, ep: dict, log) -> dict:
     scenes = [s for s in ep["scenes"] if s["kind"] in ("map", "deal", "take") and s.get("words")]
     if not scenes:
         return ep
-    per = [(s, sentences(s)) for s in scenes]
+    per = [(s, [{**x, "scene": s["kind"]} for x in sentences(s)]) for s in scenes]
     flat = [x for _, ss in per for x in ss]
-    listing = "\n".join(f"{i}. {x['text']}" for i, x in enumerate(flat))
+    explain = {i for i, x in enumerate(flat) if x.get("scene") == "deal"}
+    listing = "\n".join(f"{i}. {'[explain] ' if i in explain else ''}{x['text']}" for i, x in enumerate(flat))
     model = cfg.get("writer", {}).get("model", "claude-opus-5-5")
     who = f"{ep['company']['name']}: {ep['company']['what']}"
     msg = _client().messages.parse(
@@ -440,15 +478,25 @@ def _plan(cfg, ep: dict, log) -> dict:
             "viewer sees what is being said (the product, the machine, the place, the customer, the problem). Then a "
             "Wikimedia Commons search that would find real footage or a real photo of that subject. Search for specific named "
             "things (the aircraft model, the leader, the landmark, the chip), the kind of subject news footage exists "
-            "for; a sentence about money or valuation shows the investor or the product, never cash.\n\n" + listing)}],
+            "for; a sentence about money or valuation shows the investor or the product, never cash.\n\n"
+            "Sentences marked [explain] say what the company does. They are drawn, not photographed: on a paper page, "
+            "with simple ink icons, so give each one a diagram (flow, stack, compare, checklist or meter) built only from "
+            "what that sentence says, and leave its search empty. People, places and investors stay on the map, so a "
+            "diagram never names an investor or a city. Pick the kind that fits the sentence's shape: a process is a "
+            "flow, layers of technology a stack, a before and after with figures a compare, a list of what it does a "
+            "checklist, one striking spoken figure a meter. Use kind none for a question or a line a drawing can't "
+            "help.\n\n" + listing)}],
         output_format=ShotPlans,
     )
     shots = {s.sentence: s for s in (msg.parsed_output.shots if msg.parsed_output else [])}
     public = Path(cfg["render"]["video_dir"]) / "public"
     folder = public / "episodes" / ep["id"] / "broll"
     shutil.rmtree(folder, ignore_errors=True)
-    cands = candidates(cfg, ep, [s.commons_query for s in shots.values()], folder, log)
-    if not cands:
+    drawn = {i: s.diagram.model_dump() for i, s in shots.items() if i in explain and s.diagram and s.diagram.kind != "none"
+             and 1 <= len(s.diagram.items) <= 4}
+    queries = [s.commons_query for i, s in shots.items() if i not in drawn]
+    cands = candidates(cfg, ep, queries, folder, log) if any(q.strip() for q in queries) else []
+    if not cands and not drawn:
         skipped(f"b-roll for {ep.get('id', 'video')}: no usable pictures", log)
         return ep
     content = []
@@ -468,13 +516,15 @@ def _plan(cfg, ep: dict, log) -> dict:
         "chips, GPUs or compute) are never a match; a person only if the picture's own source makes clear "
         "who it is and the sentence is about them or their company. Leave a sentence empty rather than force a bad "
         "match. Use each good picture where it fits best; the same picture may serve two sentences.")})
-    msg = _client().messages.parse(model=model, max_tokens=3000, output_config={"effort": "medium"},
-                                   messages=[{"role": "user", "content": content}], output_format=Picks)
-    picks = {p.sentence: p.images for p in (msg.parsed_output.picks if msg.parsed_output else [])}
+    picks = {}
+    if cands:
+        msg = _client().messages.parse(model=model, max_tokens=3000, output_config={"effort": "medium"},
+                                       messages=[{"role": "user", "content": content}], output_format=Picks)
+        picks = {p.sentence: p.images for p in (msg.parsed_output.picks if msg.parsed_output else [])}
     used, keep = [], {}
     first = 0
     for scene, ss in per:
-        scene["shots"] = _beats_for(scene, ss, picks, first, cands, used)
+        scene["shots"] = _beats_for(scene, ss, picks, first, cands, used, drawn)
         first += len(ss)
     # Copy only the images in use, under stable names, and point the beats at them.
     for scene, _ in per:

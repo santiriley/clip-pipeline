@@ -16,7 +16,7 @@ import { edgeVolume } from "./seam";
 import { hookCardAt, layout, sceneWords } from "./timing";
 import { City, Episode, Landing, SceneKind, VisualBeat, Word } from "./types";
 
-const OVERLAY: Record<SceneKind, React.FC<{ ep: Episode; words: Word[] }> | null> = { hook: Hook, map: null, deal: DealPaper, chart: Chart, take: Take };
+const OVERLAY: Record<SceneKind, React.FC<{ ep: Episode; words: Word[] }> | null> = { hook: Hook, map: null, deal: null, chart: Chart, take: Take };
 
 const cityNamed = (ep: Episode, text: string): City => {
   const n = text.toLowerCase();
@@ -125,7 +125,8 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   for (const row of timed) {
     if (row.scene.kind !== "deal" && row.scene.kind !== "chart") continue;
     const shots = row.scene.shots;
-    if (shots && shots.length) {
+    // The deal scene is paper from its first frame to its last: the receipt on top, the explanation drawn below.
+    if (shots && shots.length && row.scene.kind !== "deal") {
       shots.forEach((b, k) => {
         if (b.kind !== "card") return;
         const b0 = row.from + Math.round(b.from * FPS);
@@ -150,18 +151,22 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   // travels to each group of investors, riding their arc home. Deal/chart: a dive into the pin. Take: pull back.
   // Holds only ever push in slowly; nothing wobbles.
   const hookR = region.R * 0.92;
-  const hookCy = 440;
+  // The hook frames the company's own pin between the top banner and the headline card (y 300 to 690), so no tag
+  // sits under the banner. Investor tags wait for the map scene, where the camera visits them one by one.
+  const hookCy = 490;
   let center = region.center;
   let R = region.R;
   let cy = 780;
   let dim = 0;
   let labels = 1;
+  let investorLabels = 1;
   let arcs: number[] = pins.map(() => (mapT && frame < mapT.from ? 0 : 1));
   if (kind === "hook" && nameLead) {
     // Location is not the story: hold the regional view so the famous name and the amount chip lead frame 0.
     R = hookR * (1 + 0.04 * local);
     cy = hookCy;
-    center = region.center;
+    center = home;
+    investorLabels = 0;
   } else if (kind === "hook") {
     const f = frame - cur.from;
     const cardAt = hookCardAt(cur.frames);
@@ -172,9 +177,10 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
     const R1 = closeR * punch * drift;
     const R2 = hookR * (1 + 0.06 * local);
     R = Math.exp(interpolate(back, [0, 1], [Math.log(R1), Math.log(R2)]));
-    center = lerpLonLat(home, region.center, back);
+    center = home;
     cy = interpolate(back, [0, 1], [960, hookCy]);
     labels = interpolate(f, [3 * FPS, 3 * FPS + 10], [0, 1], clamp);
+    investorLabels = 0;
   } else if (kind === "map") {
     const z = interpolate(frame - cur.from, [0, 0.5 * FPS], [0, 1], { ...clamp, easing: ease });
     const restR = Math.exp(interpolate(z, [0, 1], [Math.log(hookR * 1.06), Math.log(region.R)]));
@@ -182,9 +188,10 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
     // A slow push on the home shot between trips, so a held frame is never dead.
     const rest = { center: region.center, R: restR * (1 + 0.015 * local) };
     const cam = mapCamera((frame - cur.from) / FPS, ep.company.city, trips, rest, cy, pins.length);
-    center = cam.shot.center;
+    center = lerpLonLat(home, cam.shot.center, z);
     R = cam.shot.R;
     arcs = cam.arcs;
+    investorLabels = z;
   } else if (kind === "deal") {
     R = region.R * 1.015;
     // Dim fast: the deal card lands within half a second and must not sit on top of busy map labels.
@@ -211,7 +218,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   // While the b-roll unit (card + footage box) is up, the globe rises into the top of the frame and tightens, so the
   // map stays visible above the unit, as on motionmedialabs. It rises over half a second, not a third, and stays up
   // through a gap of under a second between boxes instead of bobbing down and up again.
-  if (cur.scene.shots?.length) {
+  if (cur.scene.shots?.length && kind !== "deal") {
     const t = (frame - cur.from) / FPS;
     let box = 0;
     let a: number | null = null;
@@ -262,26 +269,32 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   return (
     <Frame ep={ep}>
       <Music music={ep.music} />
-      <Globe center={center} R={R} cy={cy} company={ep.company} investors={pins} arcs={arcs} chain={!!route} labels={labels} layoutCam={{ center: region.center, R: hookR, cy: hookCy }} pulse={frame} dim={dim} landings={landings} beats={visualBeats(ep, timed)} grade={GRADE} dimColor="#04070C" raised />
+      <Globe center={center} R={R} cy={cy} company={ep.company} investors={pins} arcs={arcs} chain={!!route} labels={labels} investorLabels={investorLabels} layoutCam={{ center: region.center, R: hookR, cy: hookCy }} pulse={frame} dim={dim} landings={landings} beats={visualBeats(ep, timed)} grade={GRADE} dimColor="#04070C" raised />
       <Grade frame={frame} />
       {timed.map(({ scene, from, frames, index }) => {
         const O = OVERLAY[scene.kind];
         const last = index === timed.length - 1;
         return (
           <Sequence key={index} from={from} durationInFrames={last ? total - from : frames} layout="none">
-            {scene.shots && scene.shots.length ? (
+            {scene.kind === "deal" ? (
+              portal ? (
+                <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]} paper>
+                  <DealPaper ep={ep} words={sceneWords(scene)} shots={scene.shots} />
+                </Portal>
+              ) : null
+            ) : scene.shots && scene.shots.length ? (
               scene.shots.map((b, k) => {
                 const b0 = Math.round(b.from * FPS);
                 const isLast = k === scene.shots!.length - 1;
                 const b1 = isLast ? (last ? total - from : frames) : Math.round(b.to * FPS);
                 return (
                   <Sequence key={k} from={b0} durationInFrames={Math.max(1, b1 - b0)} layout="none">
-                    {b.kind === "image" && hasMedia(b) ? <Broll beat={b} index={k} prev={scene.shots![k - 1]} next={scene.shots![k + 1]} words={sceneWords(scene)} source={ep.source} headline={ep.headline} /> : b.kind === "card" && O ? (portal && (scene.kind === "deal" || scene.kind === "chart") ? <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]} paper={scene.kind === "deal"}><O ep={ep} words={sceneWords(scene)} /></Portal> : <O ep={ep} words={sceneWords(scene)} />) : null}
+                    {b.kind === "image" && hasMedia(b) ? <Broll beat={b} index={k} prev={scene.shots![k - 1]} next={scene.shots![k + 1]} words={sceneWords(scene)} source={ep.source} headline={ep.headline} /> : b.kind === "card" && O ? (portal && scene.kind === "chart" ? <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]}><O ep={ep} words={sceneWords(scene)} /></Portal> : <O ep={ep} words={sceneWords(scene)} />) : null}
                   </Sequence>
                 );
               })
             ) : (
-              O && (portal && (scene.kind === "deal" || scene.kind === "chart") ? <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]} paper={scene.kind === "deal"}><O ep={ep} words={sceneWords(scene)} /></Portal> : <O ep={ep} words={sceneWords(scene)} />)
+              O && (portal && scene.kind === "chart" ? <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]}><O ep={ep} words={sceneWords(scene)} /></Portal> : <O ep={ep} words={sceneWords(scene)} />)
             )}
             {scene.audio && !silent && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames, index > 0)} />}
             {!silent && <Captions words={sceneWords(scene)} keywords={keywords} paper={scene.kind === "deal" && !!portal && portal.p >= 0.95} />}

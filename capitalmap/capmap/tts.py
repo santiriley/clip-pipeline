@@ -67,7 +67,16 @@ def written_words(words: list[dict], text: str) -> list[dict]:
 
 
 BREATH_GAP = 0.12  # only real pauses. Shorter gaps are consonants; ducking them chops the line.
-BREATH_GAIN = 0.35  # quieter than speech. 0.04 muted the pause into a hole, so the next word gasped.
+# Measured on cached takes (Dec 11): an inhale is a 120-180ms hiss at 25-30 dB under the words, and it ends 20 to 70ms
+# before ElevenLabs' aligned start of the next word, which in turn sits at or a little before the real sound.
+# The old duck (0.35, restored over 40ms ending 15ms before that start) and tighten_pauses (which keeps the 0.19s
+# before the word, exactly where the inhale is) left the hiss right before each word: the gasp on every pause.
+# Now a pause sits 24 dB down and the voice comes back in 10ms at the word's measured onset.
+BREATH_GAIN = 0.06
+FADE_DOWN = 0.04  # out of a word: slow, so its tail decays naturally
+FADE_UP = 0.01  # into the next word: fast, so no inhale rides the ramp
+ONSET_LATE = 0.04  # the onset may sit up to this far after the aligned start (silence between them stays ducked)
+ONSET_EARLY = 0.06  # or this far before it, when loud speech is already there (alignment late)
 LEAD_KEEP = 0.02  # seconds of audio kept before the first word. 0.08 left the inhale in.
 PAUSE_CAP = 0.38  # a pause in the middle of a line is kept this long, not the full breath
 PAUSE_FADE = 0.04  # fade at each side of a cut so the join is not a click
@@ -80,25 +89,70 @@ def lead_in(words: list[dict]) -> float:
     return round(max(0.0, words[0]["start"] - LEAD_KEEP), 3)
 
 
-def breath_spans(words: list[dict]) -> list[tuple[float, float]]:
+def breath_spans(words: list[dict], onsets: dict[int, float] | None = None) -> list[tuple[float, float]]:
     """Regions to duck: the inhale before the first word, the gaps between words, and the tail after the last.
 
-    Each roundup scene is its own ElevenLabs call, so the inhale at the top of every clip is audible once
-    the scenes are stitched. Ducking it here is what the trim in lead_in() then cuts away.
+    Each span ends where the voice is back at full volume. That is the next word's measured onset (onsets, by word
+    index, from voiced_onsets) when there is one, else its aligned start. The restore ramp (FADE_UP) sits inside
+    the span, so nothing before the onset is played loud.
     """
+    onsets = onsets or {}
     spans = []
     if words and words[0]["start"] > 0.05:
-        spans.append((0.0, max(0.0, words[0]["start"] - 0.01)))
-    for a, b in zip(words, words[1:]):
+        spans.append((0.0, max(0.0, onsets.get(0, words[0]["start"]))))
+    for i, (a, b) in enumerate(zip(words, words[1:]), start=1):
         if b["start"] - a["end"] > BREATH_GAP:
-            spans.append((a["end"] + 0.02, b["start"] - 0.015))
+            spans.append((a["end"] + 0.02, onsets.get(i, b["start"])))
     if words:
         spans.append((words[-1]["end"] + 0.04, 9999))
     return [(x, y) for x, y in spans if y - x > 0.04]
 
 
-def breath_volume_expr(spans: list[tuple[float, float]], gain: float = BREATH_GAIN, fade: float = 0.04) -> str:
-    """ffmpeg volume expression. Each ducked region fades down and back up instead of a hard mute."""
+def voiced_onsets(pcm, rate: int, words: list[dict]) -> dict[int, float]:
+    """Where each word after a pause really starts, measured on the audio.
+
+    Forward from the aligned start: the first 5ms frame within 30 dB of the word's loudest frame, so an "s" or "ch"
+    counts while the near-silence after an inhale does not. Backward: only speech within 12 dB of that peak moves the
+    onset earlier, which an inhale (25 to 30 dB down) never reaches. Limited to ONSET_EARLY / ONSET_LATE.
+    """
+    import numpy as np
+
+    x = np.asarray(pcm, dtype=float)
+    hop = max(1, int(rate * 0.005))
+    out: dict[int, float] = {}
+
+    def level(t0: float, t1: float):
+        a, b = max(0, int(t0 * rate)), min(len(x), int(t1 * rate))
+        n = (b - a) // hop
+        if n <= 0:
+            return a, np.zeros(0)
+        seg = x[a: a + n * hop].reshape(n, hop)
+        return a, 20 * np.log10(np.sqrt((seg ** 2).mean(axis=1)) + 1e-9)
+
+    for i, w in enumerate(words):
+        if i == 0 or w["start"] - words[i - 1]["end"] <= BREATH_GAP:
+            continue
+        t0 = w["start"]
+        a, ahead = level(t0, t0 + 0.3)
+        if not len(ahead) or ahead.max() < -70:
+            continue
+        peak = ahead.max()
+        onset = t0
+        b0, behind = level(max(words[i - 1]["end"] + 0.02, t0 - ONSET_EARLY), t0)
+        loud = np.nonzero(behind >= peak - 12)[0]
+        if len(loud):
+            onset = (b0 + loud[0] * hop) / rate
+        else:
+            hits = np.nonzero(ahead >= peak - 30)[0]
+            if len(hits):
+                onset = min(t0 + ONSET_LATE, (a + hits[0] * hop) / rate)
+        out[i] = round(onset, 3)
+    return out
+
+
+def breath_volume_expr(spans: list[tuple[float, float]], gain: float = BREATH_GAIN, fade: float = FADE_DOWN,
+                       fade_up: float = FADE_UP) -> str:
+    """ffmpeg volume expression. Each ducked region fades down slowly and comes back fast, ending at its edge."""
     depth = 1 - gain
     parts = []
     for a, b in spans:
@@ -106,9 +160,13 @@ def breath_volume_expr(spans: list[tuple[float, float]], gain: float = BREATH_GA
         if b >= 100:
             parts.append(down)
         else:
-            up = f"min(1\\,max(0\\,({b:.3f}-t)/{fade:.3f}))"
+            up = f"min(1\\,max(0\\,({b:.3f}-t)/{fade_up:.3f}))"
             parts.append(f"{down}*{up}")
-    inner = parts[0] if len(parts) == 1 else "max(" + "\\,".join(parts) + ")"
+    # ffmpeg's max() takes exactly two arguments. The flat max(a,b,c,...) used until Dec 11 failed to parse on any
+    # clip with a pause in it, so quiet_breaths() returned 0 and no breath was ever ducked. Nest it instead.
+    inner = parts[-1]
+    for part in reversed(parts[:-1]):
+        inner = f"max({part}\\,{inner})"
     return f"1-{depth:.3f}*({inner})"
 
 
@@ -188,12 +246,23 @@ def tighten_pauses(path: Path, words: list[dict], cap: float = PAUSE_CAP) -> tup
     return shift_words_for_cuts(words, cuts), len(cuts)
 
 
+def measured_onsets(ff: str, path: Path, words: list[dict]) -> dict[int, float]:
+    """Decode the clip to 16 kHz mono and measure each post-pause onset. Empty when decoding fails."""
+    if not words:
+        return {}
+    try:
+        import numpy as np
+
+        raw = subprocess.run([ff, "-loglevel", "error", "-i", str(path), "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                             check=True, timeout=120, capture_output=True).stdout
+        return voiced_onsets(np.frombuffer(raw, dtype=np.int16) / 32768.0, 16000, words)
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 def quiet_breaths(path: Path, words: list[dict], gain: float = BREATH_GAIN) -> int:
     """Turn down the inhales (before the first word, between words, and after the last) to near silence.
     Returns how many pauses were treated; leaves the file alone if ffmpeg isn't there or fails."""
-    spans = breath_spans(words)
-    if not spans:
-        return 0
     try:
         import imageio_ffmpeg
         ff = imageio_ffmpeg.get_ffmpeg_exe()
@@ -201,14 +270,21 @@ def quiet_breaths(path: Path, words: list[dict], gain: float = BREATH_GAIN) -> i
         ff = shutil.which("ffmpeg")
     if not ff:
         return 0
-    chain = "volume=volume='" + breath_volume_expr(spans, gain) + "'"
+    spans = breath_spans(words, measured_onsets(ff, path, words))
+    if not spans:
+        return 0
+    # eval=frame: the gain follows t. Without it ffmpeg evaluates once at t=NaN and the filter fails. asetnsamples
+    # makes each audio frame 64 samples (~1.5ms), so a 10ms fade is a fade and not one 23ms step.
+    chain = "asetnsamples=n=64,volume=volume='" + breath_volume_expr(spans, gain) + "':eval=frame"
     tmp = path.with_suffix(".q.mp3")
     try:
         subprocess.run([ff, "-loglevel", "error", "-y", "-i", str(path), "-af", chain, "-c:a", "libmp3lame",
                         "-b:a", "192k", str(tmp)], check=True, timeout=120, capture_output=True)
         tmp.replace(path)
-    except Exception:  # noqa: BLE001
+    except Exception as e:  # noqa: BLE001
         tmp.unlink(missing_ok=True)
+        err = getattr(e, "stderr", b"") or b""
+        print(f"  breaths NOT quieted ({type(e).__name__}): {err.decode(errors='replace')[:160] if isinstance(err, bytes) else err}")
         return 0
     return len(spans)
 

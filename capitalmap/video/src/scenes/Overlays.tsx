@@ -134,8 +134,9 @@ const HookBanner: React.FC<{ text: string; cardAt: number; stake?: string }> = (
   return (
     <div style={{ position: "absolute", left: 60, right: 60, top: 140, display: "flex", flexDirection: "column", gap: 12, opacity: out,
       transform: `scale(${0.9 + 0.1 * enter})`, transformOrigin: "top center" }}>
-      {swap < 0.98 && lines.map((line, i) => <div key={i} style={{ ...box(i), opacity: 1 - swap }}>{line}</div>)}
-      {number && swap > 0.02 ? <div style={{ ...box(0), opacity: swap, background: C.money, fontSize: 64, letterSpacing: -2 }}>{number}</div> : null}
+      {/* The lines leave before the number arrives, in the same spot, so two stamps never stack. */}
+      {(!number || swap < 0.5) && lines.map((line, i) => <div key={i} style={{ ...box(i), opacity: number ? 1 - swap * 2 : 1 }}>{line}</div>)}
+      {number && swap >= 0.5 ? <div style={{ ...box(0), opacity: (swap - 0.5) * 2, background: C.money, fontSize: 64, letterSpacing: -2, transform: `scale(${0.92 + 0.08 * (swap - 0.5) * 2})`, transformOrigin: "left center" }}>{number}</div> : null}
     </div>
   );
 };

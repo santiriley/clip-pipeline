@@ -1,8 +1,9 @@
 import React from "react";
-import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { displayDate } from "../dates";
 import { C, FONT, MONO, SERIF } from "../theme";
-import { Episode } from "../types";
+import { Beat, Episode, Word } from "../types";
+import { STAGE, StageShot } from "./Diagram";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const INK = "#121212";
@@ -79,31 +80,35 @@ const Line: React.FC<{ label: string; value: string; s: number; strong?: boolean
 );
 
 /**
- * The deal on paper (the reels' white "receipt" scenes): logo and name, the amount as a giant ink figure counting
- * up, a tick ruler from the raise to the valuation, receipt lines with dotted leaders, and a red ink stamp naming
- * the lead that slams on while the page shakes. Every figure comes from the episode's sourced fields.
+ * The deal scene, all on paper (Santi, Dec 11: the beige is the stage for what the company does, and it stays up).
+ * Top: the receipt, kept to who and how much (logo and name, the amount counting up, the raise against the
+ * valuation, and the red stamp naming the lead). Below it, the stage: each explanation sentence gets a diagram drawn
+ * in ink (chips, models, agents, the product) or a taped photo, timed to the words. With no shots (a silent check or a
+ * failed b-roll step) the stage shows the receipt lines instead, so the page is never half empty.
+ * Every figure comes from the episode's sourced fields.
  */
-export const DealPaper: React.FC<{ ep: Episode }> = ({ ep }) => {
+export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[] }> = ({ ep, words = [], shots = [] }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const cur = /^[€£]/.test(ep.deal.amount) ? ep.deal.amount[0] : "$";
   const parsed = toMillions(ep.deal.amount);
   const v = ep.deal.amountValue || (Number.isFinite(parsed) ? parsed : 0);
   const noAmount = v < 0.95;
-  const count = interpolate(f, [4, 4 + 1.1 * fps], [0, v], { ...clamp, easing: Easing.out(Easing.cubic) });
+  // A short count (0.6s): long enough to read as counting, short enough that a paused frame shows the real figure.
+  const count = interpolate(f, [4, 4 + 0.6 * fps], [0, v], { ...clamp, easing: Easing.out(Easing.cubic) });
   const billions = v >= 1000;
   const digits = billions ? (count / 1000).toFixed(count >= v ? (v % 1000 ? 1 : 0) : 1) : `${count >= v ? v : Math.round(count)}`;
   const finalDigits = billions ? (v / 1000).toFixed(v % 1000 ? 1 : 0) : `${v}`;
-  const numSize = Math.min(300, 780 / Math.max(1, finalDigits.length * 0.62));
+  const numSize = Math.min(190, 470 / Math.max(1, finalDigits.length * 0.62));
   const valM = ep.deal.valuation ? toMillions(ep.deal.valuation) : NaN;
   const ladder = !noAmount && Number.isFinite(valM) && valM > v;
   const fill = ladder ? Math.max(0.03, Math.min(1, v / valM)) : 0;
-  const grow = interpolate(f, [0.9 * fps, 2 * fps], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const grow = interpolate(f, [0.5 * fps, 1.3 * fps], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
 
   const leads = ep.investors.filter((i) => i.lead).map((i) => i.name);
   const others = ep.investors.filter((i) => !i.lead).map((i) => i.name);
   const pop = (d: number) => spring({ frame: f - d, fps, config: { damping: 16, stiffness: 150 } });
-  const stampAt = Math.round(Math.min(Math.max(1.9 * fps, durationInFrames * 0.4), Math.max(8, durationInFrames - 1.4 * fps)));
+  const stampAt = Math.round(Math.min(1.5 * fps, Math.max(8, durationInFrames - 1.4 * fps)));
   const kick = stampKick(f, stampAt);
   const out = interpolate(f, [durationInFrames - 8, durationInFrames], [1, 0], clamp);
   const enter = pop(0);
@@ -117,10 +122,14 @@ export const DealPaper: React.FC<{ ep: Episode }> = ({ ep }) => {
   ];
   const short = (n: string) => (n.replace(/ \(.*\)$/, "").length > 14 ? n.split(" ")[0] : n.replace(/ \(.*\)$/, ""));
   const stampLines = leads.length ? [leads.length > 1 ? "CO-LED BY" : "LED BY", short(leads[0])] : [ep.deal.round];
+  const stage = shots.filter((b) => b.kind === "diagram" || (b.kind === "image" && (b.image || b.video)));
+  const firstStage = stage.length ? Math.round(stage[0].from * fps) : Infinity;
+  // Receipt lines fill the stage until the first diagram, and for the whole scene when there is none.
+  const linesOut = interpolate(f, [firstStage - 8, firstStage], [1, 0], clamp);
 
   return (
     <div style={{ position: "absolute", inset: 0, opacity: out, transform: `translate(${kick * 9}px, ${kick * -6}px)` }}>
-      <div style={{ position: "absolute", left: 70, right: 70, top: 300, opacity: enter, transform: `translateY(${(1 - enter) * 60}px)`, color: INK }}>
+      <div style={{ position: "absolute", left: 70, right: 70, top: 150, opacity: enter, transform: `translateY(${(1 - enter) * 60}px)`, color: INK }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 3, color: FADED }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <div style={{ width: 12, height: 12, borderRadius: 6, background: C.money }} />
@@ -128,61 +137,78 @@ export const DealPaper: React.FC<{ ep: Episode }> = ({ ep }) => {
           </div>
           <div>{displayDate(ep.source.published) || ep.date}</div>
         </div>
-        <div style={{ marginTop: 14, height: 4, background: INK }} />
+        <div style={{ marginTop: 12, height: 4, background: INK }} />
 
-        <div style={{ marginTop: 30, display: "flex", alignItems: "center", gap: 26 }}>
-          <div style={{ width: 120, height: 120, borderRadius: 26, background: "#FFFFFF", border: `3px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, overflow: "hidden", boxShadow: "8px 8px 0 rgba(18,18,18,0.9)" }}>
+        <div style={{ marginTop: 24, display: "flex", alignItems: "center", gap: 24 }}>
+          <div style={{ width: 104, height: 104, borderRadius: 22, background: "#FFFFFF", border: `3px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, overflow: "hidden", boxShadow: "7px 7px 0 rgba(18,18,18,0.9)" }}>
             {ep.company.logo ? (
-              <Img src={staticFile(ep.company.logo)} style={{ width: 92, height: 92, objectFit: "contain" }} />
+              <Img src={staticFile(ep.company.logo)} style={{ width: 80, height: 80, objectFit: "contain" }} />
             ) : (
-              <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 50 }}>{ep.company.name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase()}</div>
+              <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44 }}>{ep.company.name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase()}</div>
             )}
           </div>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: ep.company.name.length > 16 ? 56 : 68, lineHeight: 1, letterSpacing: -1.5 }}>{ep.company.name}</div>
-            <div style={{ marginTop: 8, fontFamily: SERIF, fontWeight: 500, fontStyle: "italic", fontSize: 30, lineHeight: 1.2, color: FADED, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{ep.company.what}</div>
+            <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: ep.company.name.length > 16 ? 52 : 62, lineHeight: 1, letterSpacing: -1.5 }}>{ep.company.name}</div>
+            <div style={{ marginTop: 6, fontFamily: SERIF, fontWeight: 500, fontStyle: "italic", fontSize: 28, lineHeight: 1.2, color: FADED, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{ep.company.what}</div>
           </div>
         </div>
 
         {noAmount ? (
-          <div style={{ marginTop: 40, fontFamily: FONT, fontWeight: 900, fontSize: 130, lineHeight: 1, letterSpacing: -4 }}>{ep.deal.round}</div>
+          <div style={{ marginTop: 26, fontFamily: FONT, fontWeight: 900, fontSize: 110, lineHeight: 1, letterSpacing: -4 }}>{ep.deal.round}</div>
         ) : (
-          <div style={{ marginTop: 26, display: "flex", alignItems: "flex-end", gap: 24 }}>
+          <div style={{ marginTop: 18, display: "flex", alignItems: "flex-end", gap: 20 }}>
             <div style={{ display: "flex", alignItems: "flex-start" }}>
               <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: numSize * 0.42, lineHeight: 1, marginTop: numSize * 0.1 }}>{cur}</div>
               <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: numSize, lineHeight: 0.9, letterSpacing: -numSize * 0.045, fontVariantNumeric: "tabular-nums" }}>{digits}</div>
             </div>
-            <div style={{ paddingBottom: numSize * 0.1 }}>
-              <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 36, letterSpacing: 4 }}>{billions ? "BILLION" : "MILLION"}</div>
-              <div style={{ marginTop: 10, display: "inline-block", fontFamily: MONO, fontWeight: 800, fontSize: 24, letterSpacing: 2, color: "#FFFFFF", background: INK, borderRadius: 6, padding: "5px 12px" }}>{ep.deal.round.toUpperCase()}</div>
+            <div style={{ paddingBottom: numSize * 0.08 }}>
+              <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 32, letterSpacing: 4 }}>{billions ? "BILLION" : "MILLION"}</div>
+              <div style={{ marginTop: 8, display: "inline-block", fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 2, color: "#FFFFFF", background: INK, borderRadius: 6, padding: "4px 12px" }}>{ep.deal.round.toUpperCase()}</div>
             </div>
           </div>
         )}
 
         {ladder && (
-          <div style={{ marginTop: 26, opacity: pop(14) }}>
-            <div style={{ position: "relative", height: 48 }}>
+          <div style={{ marginTop: 22, opacity: interpolate(f, [0.4 * fps, 0.4 * fps + 6], [0, 1], clamp) }}>
+            <div style={{ position: "relative", height: 40 }}>
               {Array.from({ length: 41 }, (_, k) => (
-                <div key={k} style={{ position: "absolute", left: `${(k / 40) * 100}%`, bottom: 0, width: 3, height: k % 10 === 0 ? 34 : k % 5 === 0 ? 22 : 13, background: k / 40 <= fill * grow ? "#0E9F63" : "rgba(18,18,18,0.45)" }} />
+                <div key={k} style={{ position: "absolute", left: `${(k / 40) * 100}%`, bottom: 0, width: 3, height: k % 10 === 0 ? 30 : k % 5 === 0 ? 20 : 12, background: k / 40 <= fill * grow ? "#0E9F63" : "rgba(18,18,18,0.5)" }} />
               ))}
               <div style={{ position: "absolute", left: 0, bottom: -8, height: 6, width: `${fill * grow * 100}%`, background: "#0E9F63" }} />
             </div>
-            <div style={{ marginTop: 18, display: "flex", justifyContent: "space-between", fontFamily: MONO, fontWeight: 800, fontSize: 21, letterSpacing: 1.5 }}>
+            <div style={{ marginTop: 16, display: "flex", justifyContent: "space-between", fontFamily: MONO, fontWeight: 800, fontSize: 25, letterSpacing: 1.5 }}>
               <div style={{ color: "#0E9F63" }}>{ep.deal.amount} RAISED</div>
-              <div>VALUED AT {ep.deal.valuation}</div>
+              <div style={{ color: INK }}>VALUED AT {ep.deal.valuation}</div>
             </div>
           </div>
         )}
 
-        <div style={{ marginTop: 26, height: 2, background: "rgba(18,18,18,0.25)" }} />
-        {lines.map((l, i) => (
-          <Line key={l.label} {...l} s={pop(20 + i * 6)} />
-        ))}
-        <div style={{ marginTop: 26, fontFamily: MONO, fontSize: 17, letterSpacing: 1.5, color: FADED, opacity: pop(40) }}>
-          SOURCE: {ep.source.name.replace(/ \(.*\)$/, "").toUpperCase()} · FIGURES AS REPORTED
-        </div>
+        <div style={{ marginTop: 22, height: 3, background: INK }} />
       </div>
-      <div style={{ position: "absolute", right: 96, top: noAmount ? 900 : 1290, pointerEvents: "none" }}>
+
+      {linesOut > 0 && (
+        <div style={{ position: "absolute", left: 70, right: 70, top: STAGE.top + 10, opacity: linesOut, color: INK }}>
+          {lines.map((l, i) => (
+            <Line key={l.label} {...l} s={pop(14 + i * 5)} />
+          ))}
+          <div style={{ marginTop: 26, fontFamily: MONO, fontSize: 18, letterSpacing: 1.5, color: FADED, opacity: pop(36) }}>
+            SOURCE: {ep.source.name.replace(/ \(.*\)$/, "").toUpperCase()} · FIGURES AS REPORTED
+          </div>
+        </div>
+      )}
+
+      {stage.map((b, k) => {
+        const a = Math.round(b.from * fps);
+        const isLast = k === stage.length - 1;
+        const z = isLast ? durationInFrames : Math.round(stage[k + 1].from * fps);
+        return (
+          <Sequence key={k} from={a} durationInFrames={Math.max(1, z - a)} layout="none">
+            <StageShot beat={b} words={words} prev={stage[k - 1]} next={stage[k + 1]} />
+          </Sequence>
+        );
+      })}
+
+      <div style={{ position: "absolute", right: 80, top: noAmount ? 330 : 360, pointerEvents: "none" }}>
         <Stamp lines={stampLines} at={stampAt} />
       </div>
     </div>
