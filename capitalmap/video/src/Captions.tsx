@@ -70,7 +70,8 @@ const Line: React.FC<{
   keys: Set<string>;
   opacity: number;
   slide: boolean;
-}> = ({ group, words, cur, keys, opacity, slide }) => {
+  paper?: boolean;
+}> = ({ group, words, cur, keys, opacity, slide, paper }) => {
   const { boxes, total } = layout(group, words);
   const n = Math.max(0, group.indexOf(cur));
   const t = useCurrentFrame() / FPS;
@@ -109,12 +110,13 @@ const Line: React.FC<{
               top: 6,
               textAlign: "center",
               // Karaoke: the spoken word sits in the pill, said key words stay green, words still to come wait dimmed.
-              color: i === cur ? "#08301F" : i < cur && isKey(words[i].text, keys) ? C.key : i > cur ? "rgba(255,255,255,0.5)" : "#FFFFFF",
+              // On the white paper scenes the same words go to dark ink so they stay readable.
+              color: i === cur ? "#08301F" : i < cur && isKey(words[i].text, keys) ? (paper ? "#0E9F63" : C.key) : i > cur ? (paper ? "rgba(18,18,18,0.38)" : "rgba(255,255,255,0.5)") : paper ? "#121212" : "#FFFFFF",
               fontFamily: FONT,
               fontWeight: 800,
               fontSize: FONT_SIZE,
               letterSpacing: -0.4,
-              textShadow: isKey(words[i].text, keys) ? "none" : "0 2px 8px rgba(0,0,0,0.85)",
+              textShadow: paper || isKey(words[i].text, keys) ? "none" : "0 2px 8px rgba(0,0,0,0.85)",
               whiteSpace: "nowrap",
             }}
           >
@@ -131,7 +133,7 @@ const Line: React.FC<{
  * The font size is fixed (60px). Words still to come are dimmed. A single green pill slides onto the spoken word over five frames, with a small scale
  * as it lands. The next chunk fades in over the same five frames.
  */
-export const Captions: React.FC<{ words: Word[]; keywords?: string[] }> = ({ words, keywords = [] }) => {
+export const Captions: React.FC<{ words: Word[]; keywords?: string[]; paper?: boolean }> = ({ words, keywords = [], paper }) => {
   const t = useCurrentFrame() / FPS;
   const keys = new Set(keywords.map(norm).filter((k) => k.length > 1));
   let cur = -1;
@@ -149,8 +151,8 @@ export const Captions: React.FC<{ words: Word[]; keywords?: string[] }> = ({ wor
   const fade = atStart && prev ? interpolate(since, [0, FADE_FRAMES], [0, 1], { ...clamp, easing: ease }) : 1;
   return (
     <div style={{ position: "absolute", left: 70, right: 220, top: 1500, height: FONT_SIZE * 1.5 }}>
-      {prev && fade < 1 ? <Line group={prev} words={words} cur={prev[prev.length - 1]} keys={keys} opacity={1 - fade} slide={false} /> : null}
-      <Line group={group} words={words} cur={cur} keys={keys} opacity={fade} slide />
+      {prev && fade < 1 ? <Line group={prev} words={words} cur={prev[prev.length - 1]} keys={keys} opacity={1 - fade} slide={false} paper={paper} /> : null}
+      <Line group={group} words={words} cur={cur} keys={keys} opacity={fade} slide paper={paper} />
     </div>
   );
 };

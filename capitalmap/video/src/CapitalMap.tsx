@@ -9,13 +9,14 @@ import { NEAR_R, WIDE, mapCamera, planTrips, screenOf } from "./camera";
 import { Portal } from "./Portal";
 import { hasMedia } from "./media";
 import { Broll } from "./scenes/Broll";
-import { Chart, Deal, Hook, Take } from "./scenes/Overlays";
+import { Chart, Hook, Take } from "./scenes/Overlays";
+import { DealPaper } from "./scenes/Paper";
 import { FPS } from "./theme";
 import { edgeVolume } from "./seam";
 import { hookCardAt, layout, sceneWords } from "./timing";
 import { City, Episode, Landing, SceneKind, VisualBeat, Word } from "./types";
 
-const OVERLAY: Record<SceneKind, React.FC<{ ep: Episode; words: Word[] }> | null> = { hook: Hook, map: null, deal: Deal, chart: Chart, take: Take };
+const OVERLAY: Record<SceneKind, React.FC<{ ep: Episode; words: Word[] }> | null> = { hook: Hook, map: null, deal: DealPaper, chart: Chart, take: Take };
 
 const cityNamed = (ep: Episode, text: string): City => {
   const n = text.toLowerCase();
@@ -275,15 +276,15 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
                 const b1 = isLast ? (last ? total - from : frames) : Math.round(b.to * FPS);
                 return (
                   <Sequence key={k} from={b0} durationInFrames={Math.max(1, b1 - b0)} layout="none">
-                    {b.kind === "image" && hasMedia(b) ? <Broll beat={b} index={k} prev={scene.shots![k - 1]} next={scene.shots![k + 1]} words={sceneWords(scene)} source={ep.source} headline={ep.headline} /> : b.kind === "card" && O ? (portal && (scene.kind === "deal" || scene.kind === "chart") ? <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]}><O ep={ep} words={sceneWords(scene)} /></Portal> : <O ep={ep} words={sceneWords(scene)} />) : null}
+                    {b.kind === "image" && hasMedia(b) ? <Broll beat={b} index={k} prev={scene.shots![k - 1]} next={scene.shots![k + 1]} words={sceneWords(scene)} source={ep.source} headline={ep.headline} /> : b.kind === "card" && O ? (portal && (scene.kind === "deal" || scene.kind === "chart") ? <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]} paper={scene.kind === "deal"}><O ep={ep} words={sceneWords(scene)} /></Portal> : <O ep={ep} words={sceneWords(scene)} />) : null}
                   </Sequence>
                 );
               })
             ) : (
-              O && (portal && (scene.kind === "deal" || scene.kind === "chart") ? <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]}><O ep={ep} words={sceneWords(scene)} /></Portal> : <O ep={ep} words={sceneWords(scene)} />)
+              O && (portal && (scene.kind === "deal" || scene.kind === "chart") ? <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]} paper={scene.kind === "deal"}><O ep={ep} words={sceneWords(scene)} /></Portal> : <O ep={ep} words={sceneWords(scene)} />)
             )}
             {scene.audio && !silent && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames, index > 0)} />}
-            {!silent && <Captions words={sceneWords(scene)} keywords={keywords} />}
+            {!silent && <Captions words={sceneWords(scene)} keywords={keywords} paper={scene.kind === "deal" && !!portal && portal.p >= 0.95} />}
           </Sequence>
         );
       })}

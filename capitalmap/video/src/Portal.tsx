@@ -1,5 +1,6 @@
 import React from "react";
 import { C } from "./theme";
+import { paperBackdrop } from "./scenes/Paper";
 
 /**
  * A full-screen visual that opens out of a point on the map and closes back into it (Scaled Thinking cuts from the
@@ -7,7 +8,7 @@ import { C } from "./theme";
  * `p` is 0 (closed, just the pin) to 1 (the visual fills the frame). The map behind is driven by the same `p`, so the
  * camera dives into the pin while the iris opens and surfaces while it closes.
  */
-export const Portal: React.FC<{ p: number; x: number; y: number; children: React.ReactNode }> = ({ p, x, y, children }) => {
+export const Portal: React.FC<{ p: number; x: number; y: number; paper?: boolean; children: React.ReactNode }> = ({ p, x, y, paper, children }) => {
   if (p <= 0) return null;
   const far = Math.max(Math.hypot(x, y), Math.hypot(1080 - x, y), Math.hypot(x, 1920 - y), Math.hypot(1080 - x, 1920 - y));
   const r = 6 + (far + 40) * p;
@@ -16,7 +17,7 @@ export const Portal: React.FC<{ p: number; x: number; y: number; children: React
     <>
       <div style={{ position: "absolute", inset: 0, clipPath: `circle(${r}px at ${x}px ${y}px)` }}>
         <div
-          style={{
+          style={paper ? { position: "absolute", inset: 0, ...paperBackdrop } : {
             position: "absolute",
             inset: 0,
             background: "#05070B",

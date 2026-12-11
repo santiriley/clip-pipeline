@@ -2,7 +2,7 @@ import React from "react";
 import { Easing, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { hasMedia } from "../media";
 import { HighlightLine } from "../HighlightLine";
-import { FONT, SERIF } from "../theme";
+import { C, FONT, MONO, SERIF } from "../theme";
 import { FootageBar, FootageChyron, OutletHeader, outletStyle } from "./SourceCard";
 import { Beat, Word } from "../types";
 
@@ -23,6 +23,35 @@ export const Media: React.FC<{ beat: Beat; index: number; t: number }> = ({ beat
   if (beat.video) return <OffthreadVideo src={staticFile(beat.video)} muted style={style} />;
   if (!beat.image) return null;
   return <Img src={staticFile(beat.image)} style={style} />;
+};
+
+/**
+ * Dot-and-line callout over the picture (the reels label the object itself, "CPU", "GPU"): a pulsing dot near the
+ * middle, where the subject usually sits, and a leader line that draws out to a black tag in the top-left corner.
+ */
+export const Callout: React.FC<{ label: string; f: number; w: number; h: number }> = ({ label, f, w, h }) => {
+  if (!label) return null;
+  const dot: [number, number] = [w * 0.58, h * 0.52];
+  const elbow: [number, number] = [w * 0.34, 62];
+  const end: [number, number] = [w * 0.06 + 10, 62];
+  const len = Math.hypot(dot[0] - elbow[0], dot[1] - elbow[1]) + (elbow[0] - end[0]);
+  const draw = interpolate(f, [3, 13], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const tag = interpolate(f, [10, 16], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const dotIn = spring({ frame: f, fps: 30, config: { damping: 12, stiffness: 200 } });
+  const pulse = (f % 30) / 30;
+  return (
+    <>
+      <svg width={w} height={h} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+        <circle cx={dot[0]} cy={dot[1]} r={14 + 34 * pulse} fill="none" stroke="#FFFFFF" strokeWidth={3} strokeOpacity={0.7 * (1 - pulse) * dotIn} />
+        <polyline points={`${dot[0]},${dot[1]} ${elbow[0]},${elbow[1]} ${end[0]},${end[1]}`} fill="none" stroke="#FFFFFF" strokeWidth={4} strokeDasharray={len} strokeDashoffset={len * (1 - draw)} style={{ filter: "drop-shadow(0 2px 4px rgba(0,0,0,0.8))" }} />
+        <circle cx={dot[0]} cy={dot[1]} r={13 * dotIn} fill={C.key} stroke="#FFFFFF" strokeWidth={4} />
+      </svg>
+      <div style={{ position: "absolute", left: 18, top: 62 - 26, opacity: tag, transform: `translateX(${(1 - tag) * -20}px)`, maxWidth: "62%", display: "flex", alignItems: "stretch", boxShadow: "0 6px 20px rgba(0,0,0,0.6)" }}>
+        <div style={{ width: 8, background: C.key }} />
+        <div style={{ background: "#0A0A0A", padding: "10px 16px", fontFamily: MONO, fontWeight: 800, fontSize: 22, color: "#FFFFFF", letterSpacing: 1.5, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{label}</div>
+      </div>
+    </>
+  );
 };
 
 /**
@@ -71,7 +100,8 @@ export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Be
           <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0)` }}>
             <Media beat={beat} index={index} t={t} />
           </div>
-          <FootageChyron label={label} progress={t} />
+          <FootageChyron label="" progress={t} />
+            <Callout label={label} f={f} w={UNIT.width - 16} h={UNIT.media} />
         </div>
       </div>
     </div>
