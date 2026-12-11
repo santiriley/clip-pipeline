@@ -1,0 +1,203 @@
+{
+  "episode": {
+    "id": "2026-12-11-roundup",
+    "format": "roundup",
+    "date": "Dec 11, 2026",
+    "kicker": "$818M ACROSS 8 ROUNDS",
+    "mode": "daily",
+    "title": "THE LAST 24 HOURS IN VC",
+    "deals": [
+      {
+        "company": "Rogo",
+        "what": "AI platform for finance work",
+        "amount": "$400M",
+        "amountValue": 400.0,
+        "round": "Series E",
+        "lead": "Bessemer Venture Partners and General Catalyst",
+        "source": "PR Newswire (venture capital)",
+        "url": "https://www.prnewswire.com/news-releases/rogo-raises-400-million-series-e-surpasses-100-million-in-arr-302963302.html",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "Runlayer",
+        "what": "Secures and governs enterprise AI agents",
+        "amount": "$90M",
+        "amountValue": 90.0,
+        "round": "Series B",
+        "lead": "ICONIQ",
+        "source": "PR Newswire (venture capital)",
+        "url": "https://www.prnewswire.com/news-releases/runlayer-the-control-layer-for-enterprise-ai-raises-90-million-series-b-302963272.html",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "SonoMotion",
+        "what": "Anesthesia-free kidney stone treatment",
+        "amount": "$76M",
+        "amountValue": 76.0,
+        "round": "Series D",
+        "lead": "MVM",
+        "source": "PR Newswire (venture capital)",
+        "url": "https://www.prnewswire.com/news-releases/sonomotion-closes-76-million-oversubscribed-series-d-financing-to-launch-and-expand-commercial-use-of-anesthesia-free-kidney-stone-treatment-platform-302962984.html",
+        "country": "US",
+        "city": {
+          "name": "San Mateo",
+          "lat": 37.496904,
+          "lon": -122.3330573
+        }
+      },
+      {
+        "company": "Alloy Health",
+        "what": "Telehealth menopause care for midlife women",
+        "amount": "$13M",
+        "amountValue": 13.0,
+        "round": "Series B",
+        "lead": "Kairos HQ",
+        "source": "AlleyWatch (NYC daily funding report)",
+        "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-10-2026/",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "ZaiNar",
+        "what": "Turns wireless networks into spatial sensors",
+        "amount": "$190M",
+        "amountValue": 190.0,
+        "round": "Series A2",
+        "lead": "Steve Jurvetson and IfMagic Ventures",
+        "source": "PR Newswire (venture capital)",
+        "url": "https://www.prnewswire.com/news-releases/zainar-raises-190-million-at-3-5-billion-valuation-to-build-the-missing-infrastructure-for-physical-ai-302962655.html",
+        "country": "US",
+        "city": {
+          "name": "Belmont, CA",
+          "lat": 37.5164926,
+          "lon": -122.2941914
+        }
+      },
+      {
+        "company": "Ascertain",
+        "what": "AI for prior authorizations and referrals",
+        "amount": "$24M",
+        "amountValue": 24.0,
+        "round": "Venture",
+        "lead": "Deerfield Management and Alive VC",
+        "source": "AlleyWatch (NYC daily funding report)",
+        "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-10-2026/",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "Beebop",
+        "what": "Orchestrates batteries, EVs and solar for grids",
+        "amount": "$20M",
+        "amountValue": 20.0,
+        "round": "Series A",
+        "lead": "Left Lane Capital",
+        "source": "PR Newswire (venture capital)",
+        "url": "https://www.prnewswire.com/news-releases/beebop-raises-20m-led-by-left-lane-capital-to-speed-up-grid-connections-and-lower-energy-bills-302962501.html",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "DealerCopilot",
+        "what": "AI tools for dealership service departments",
+        "amount": "$5M",
+        "amountValue": 5.0,
+        "round": "Seed",
+        "lead": "Autotech Ventures",
+        "source": "PR Newswire (venture capital)",
+        "url": "https://www.prnewswire.com/news-releases/dealercopilot-closes-oversubscribed-5-million-seed-round-led-by-autotech-ventures-to-bring-ai-to-the-dealership-service-lane-302962495.html",
+        "country": "US",
+        "city": {
+          "name": "Charleston, SC",
+          "lat": 32.8210095,
+          "lon": -79.9561147
+        }
+      }
+    ],
+    "scenes": [
+      {
+        "kind": "intro",
+        "narration": "The last 24 hours in VC. Eight hundred eighteen million dollars across eight rounds, topped by an AI bet on Wall Street."
+      },
+      {
+        "kind": "deal",
+        "deal": 0,
+        "narration": "Rogo, AI for Wall Street. Four hundred million Series E, Bessemer and General Catalyst co-led. Valued at three point seven five billion."
+      },
+      {
+        "kind": "deal",
+        "deal": 1,
+        "narration": "Runlayer secures and governs companies' AI agents. Ninety million Series B led by ICONIQ, with Satya Nadella and Mustafa Suleyman writing checks."
+      },
+      {
+        "kind": "deal",
+        "deal": 2,
+        "narration": "SonoMotion, San Mateo. Breaks up kidney stones with no anesthesia and no incision. Seventy six million Series D, led by MVM."
+      },
+      {
+        "kind": "deal",
+        "deal": 3,
+        "narration": "Alloy Health, telehealth menopause care for women in midlife. Thirteen million Series B, led by Kairos HQ."
+      },
+      {
+        "kind": "deal",
+        "deal": 4,
+        "narration": "ZaiNar turns Wi-Fi and 5G into sensors tracking workers and machines. A hundred ninety million Series A2, at three point five billion."
+      },
+      {
+        "kind": "deal",
+        "deal": 5,
+        "narration": "Ascertain, AI that handles prior authorizations and referrals. Twenty four million, led by Deerfield Management and Alive VC."
+      },
+      {
+        "kind": "deal",
+        "deal": 6,
+        "narration": "Beebop pools idle batteries, EVs and solar into grid capacity. Twenty million Series A, led by Left Lane Capital. Engie uses it."
+      },
+      {
+        "kind": "deal",
+        "deal": 7,
+        "narration": "DealerCopilot, Charleston. AI for car dealership service desks. Five million seed, led by Autotech Ventures. Already past one million in recurring revenue."
+      },
+      {
+        "kind": "outro",
+        "narration": "Five of today's eight rounds sell AI to businesses, from banks to car dealers. The money follows workflows, not chatbots. Is boring AI the real winner?"
+      }
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "amount_evidence": {
+      "Rogo": "today announced a $400 million Series E at a $3.75 billion valuation",
+      "Runlayer": "today announced a $90 million Series B led by ICONIQ",
+      "SonoMotion": "the closing of its $76 million Series D financing",
+      "Alloy Health": "has raised $13M in Series B funding led by Kairos HQ",
+      "ZaiNar": "has raised $190 million in a Series A2 financing at a $3.5 billion post-money valuation",
+      "Ascertain": "has raised $24M in Venture funding led by Deerfield Management and Alive VC",
+      "Beebop": "has raised $20 million in Series A funding led by Left Lane Capital",
+      "DealerCopilot": "the closing of an oversubscribed $5 million seed financing round led by Autotech Ventures"
+    }
+  }
+}

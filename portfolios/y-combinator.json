@@ -2,7 +2,7 @@
  "fund": "Y Combinator",
  "url": "https://yc-oss.github.io/api/companies/all.json",
  "region": "US",
- "updated": "2026-12-10T11:35:56.715058+00:00",
+ "updated": "2026-12-11T11:36:01.722890+00:00",
  "companies": {
   "circuithub": {
    "name": "CircuitHub",
@@ -37851,6 +37851,30 @@
    "url": "https://sisyphuslabs.ai",
    "batch": "Winter 2027",
    "first_seen": "2026-12-09T11:35:56.486279+00:00"
+  },
+  "rupin": {
+   "name": "Rupin",
+   "url": "https://rupin.pk/",
+   "batch": "Winter 2021",
+   "first_seen": "2026-12-11T11:36:01.722890+00:00"
+  },
+  "aldro": {
+   "name": "Aldro",
+   "url": "https://aldro.ai/",
+   "batch": "Winter 2022",
+   "first_seen": "2026-12-11T11:36:01.722890+00:00"
+  },
+  "valkai": {
+   "name": "Valkai",
+   "url": "https://www.valkai.com/",
+   "batch": "Winter 2025",
+   "first_seen": "2026-12-11T11:36:01.722890+00:00"
+  },
+  "sotto": {
+   "name": "sotto",
+   "url": "https://sottoring.com",
+   "batch": "Summer 2025",
+   "first_seen": "2026-12-11T11:36:01.722890+00:00"
   }
  }
 }

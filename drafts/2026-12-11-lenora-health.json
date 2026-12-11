@@ -1,0 +1,241 @@
+{
+  "episode": {
+    "id": "2026-12-11-lenora-health",
+    "date": "Dec 11, 2026",
+    "kicker": "GROWTH ROUND \u00b7 HEALTH BENEFITS",
+    "headline": "A health startup paid on savings",
+    "hookText": "NO SAVINGS, NO PROFIT.",
+    "company": {
+      "name": "Lenora Health",
+      "what": "Runs health benefits for midsize employers, paid on savings",
+      "city": {
+        "name": "New York",
+        "lat": 40.7128,
+        "lon": -74.006
+      },
+      "country": "United States",
+      "site": "lenorahealth.com"
+    },
+    "deal": {
+      "amount": "$7.5M",
+      "amountValue": 7.5,
+      "round": "Growth round"
+    },
+    "investors": [
+      {
+        "name": "Edison Partners",
+        "lead": true,
+        "city": {
+          "name": "Princeton, NJ",
+          "lat": 40.3496953,
+          "lon": -74.6597376
+        }
+      }
+    ],
+    "take": "Some big employers already took health spending in-house. The mid-market is next.",
+    "question": "Seven point five million, on a company that only profits when clients save.",
+    "source": {
+      "name": "Crunchbase News",
+      "url": "https://news.crunchbase.com/health-wellness-biotech/operative-lorne-brown-lenora-health-employer-plan-funding/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Lenora Health just raised seven point five million. But it only profits if clients save."
+      },
+      {
+        "kind": "map",
+        "narration": "Lenora is based in New York. Edison Partners led the round, the company's first institutional money. Edison also backed founder Lorne Brown's last company, Operative."
+      },
+      {
+        "kind": "deal",
+        "narration": "That's where the idea started. Operative sold advertising software to media firms like Comcast, and paid its own employees' health claims. Costs kept rising. Employees kept complaining. Brown spent days in the data with his CFO."
+      },
+      {
+        "kind": "deal",
+        "narration": "Lenora acts as the benefits department for employers with two hundred fifty to three thousand workers. It designs plans, picks claims and pharmacy partners, and pulls claims data daily. Its clinicians build care plans with employees. Part of the new money builds AI to flag who needs help."
+      },
+      {
+        "kind": "take",
+        "narration": "So why would a fund back a model with no savings, no profit? Employers sign five year contracts, and Lenora takes a share only after hitting the savings it promised. Brown says many mid-market clients see costs climb fifteen percent a year. The Fortune 500 stays in single digits. Some big employers already took this in-house. The mid-market is next. Seven point five million, on a company that only profits when clients save."
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.0,
+        "kind": "fill",
+        "text": "United States",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 2.0,
+        "kind": "count",
+        "text": "$7.5M",
+        "place": ""
+      },
+      {
+        "at_seconds": 5.0,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 8.0,
+        "kind": "tag",
+        "text": "$2.5B",
+        "place": ""
+      },
+      {
+        "at_seconds": 11.0,
+        "kind": "tag",
+        "text": "2023",
+        "place": ""
+      },
+      {
+        "at_seconds": 14.0,
+        "kind": "count",
+        "text": "1,000",
+        "place": ""
+      },
+      {
+        "at_seconds": 17.0,
+        "kind": "tag",
+        "text": "2017",
+        "place": ""
+      },
+      {
+        "at_seconds": 20.0,
+        "kind": "count",
+        "text": "$200M",
+        "place": ""
+      },
+      {
+        "at_seconds": 23.0,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 26.0,
+        "kind": "count",
+        "text": "60%",
+        "place": ""
+      },
+      {
+        "at_seconds": 28.0,
+        "kind": "count",
+        "text": "250",
+        "place": ""
+      },
+      {
+        "at_seconds": 31.0,
+        "kind": "count",
+        "text": "3,000",
+        "place": ""
+      },
+      {
+        "at_seconds": 34.0,
+        "kind": "callout",
+        "text": "Florida",
+        "place": "Florida"
+      },
+      {
+        "at_seconds": 37.0,
+        "kind": "callout",
+        "text": "Massachusetts",
+        "place": "Massachusetts"
+      },
+      {
+        "at_seconds": 40.0,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 43.0,
+        "kind": "count",
+        "text": "10%",
+        "place": ""
+      },
+      {
+        "at_seconds": 46.0,
+        "kind": "tag",
+        "text": "5 YEARS",
+        "place": ""
+      },
+      {
+        "at_seconds": 49.0,
+        "kind": "count",
+        "text": "15%",
+        "place": ""
+      },
+      {
+        "at_seconds": 52.0,
+        "kind": "tag",
+        "text": "$28,303",
+        "place": ""
+      },
+      {
+        "at_seconds": 55.0,
+        "kind": "count",
+        "text": "9%",
+        "place": ""
+      },
+      {
+        "at_seconds": 58.0,
+        "kind": "count",
+        "text": "$7,471",
+        "place": ""
+      },
+      {
+        "at_seconds": 61.0,
+        "kind": "fill",
+        "text": "United States",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 64.0,
+        "kind": "count",
+        "text": "$7.5M",
+        "place": ""
+      },
+      {
+        "at_seconds": 67.0,
+        "kind": "tag",
+        "text": "10%",
+        "place": ""
+      },
+      {
+        "at_seconds": 70.0,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      }
+    ],
+    "scriptVariant": "story-shape",
+    "testFormat": "deal",
+    "leadFrame": "place",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "8906e7f1f6cb",
+    "pick_reason": "A tier 1 exclusive with a hook people feel: it only makes money if it saves employers on health costs. The round is small, which is why it sits lower.",
+    "appeal": 4,
+    "amount_evidence": "The company has raised $7.5 million in a growth round led by Edison Partners , which also backed Operative.",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "Edison Partners HQ city (Princeton / Lawrenceville, NJ) is from general knowledge, not the source",
+      "Crunchbase says qualified employers could save 'up to 10%' in year one; press release says 'about 10%'. Visual uses 10%",
+      "The fifteen percent mid-market cost growth and Fortune 500 'low to mid single-digit' figures are Brown's claims, not independent data",
+      "Operative's 2017 sale to SintecMedia valued it at 'nearly $200 million' per Edison's announcement; the visual shows $200M",
+      "Revenue grew 'more than 60%' in 2026 per Brown; no revenue figures disclosed",
+      "Lenora takes a share of savings only after delivering agreed savings, on five-year contracts, per Brown",
+      "Comcast named as an Operative customer, not a Lenora customer",
+      "No valuation disclosed; none stated",
+      "Round is Lenora's first from an institutional investor; Frontstage Ventures funded it before",
+      "Edison Partners HQ (Princeton, NJ) is from the model's knowledge, not the article"
+    ],
+    "first_comment": "Send this to a CFO or HR lead watching their benefits bill climb every year."
+  }
+}

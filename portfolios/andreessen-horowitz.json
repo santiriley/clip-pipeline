@@ -2,7 +2,7 @@
  "fund": "Andreessen Horowitz",
  "url": "https://a16z.com/portfolio/",
  "region": "US",
- "updated": "2026-12-10T11:35:56.715058+00:00",
+ "updated": "2026-12-11T11:36:01.722890+00:00",
  "companies": {
   "pangram": {
    "name": "Pangram",
@@ -4503,6 +4503,11 @@
    "name": "Formal",
    "url": "",
    "first_seen": "2026-12-10T11:35:56.715058+00:00"
+  },
+  "tacit-labs-inc": {
+   "name": "Tacit Labs Inc",
+   "url": "",
+   "first_seen": "2026-12-11T11:36:01.722890+00:00"
   }
  }
 }

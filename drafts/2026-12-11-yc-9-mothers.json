@@ -1,0 +1,195 @@
+{
+  "episode": {
+    "id": "2026-12-11-yc-9-mothers",
+    "date": "Dec 11, 2026",
+    "kicker": "YC X26 \u00b7 COUNTER-DRONE",
+    "headline": "A tiny robot that stops suicide drones",
+    "hookText": "$1.6M SOLD TO THE DOW. BEFORE DEMO DAY.",
+    "company": {
+      "name": "9 Mothers",
+      "what": "Small, low-cost robots that stop suicide drones",
+      "city": {
+        "name": "Austin, TX",
+        "lat": 30.2672,
+        "lon": -97.7431
+      },
+      "country": "USA",
+      "site": "9mothers.com"
+    },
+    "deal": {
+      "amount": "",
+      "amountValue": 0,
+      "round": "YC X26"
+    },
+    "investors": [
+      {
+        "name": "Y Combinator",
+        "lead": true,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      }
+    ],
+    "take": "Drone defense is becoming a volume game. Cheap beats perfect when it fits on everything.",
+    "question": "Should a robot that stops drones ride on every vehicle?",
+    "source": {
+      "name": "Y Combinator",
+      "url": "https://www.ycombinator.com/companies/9-mothers-corporation"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Y Combinator backed a robot that stops drones. The DoW already bought one point six million dollars' worth."
+      },
+      {
+        "kind": "map",
+        "narration": "Nine Mothers is based in Austin, Texas, part of Y Combinator's Spring twenty twenty six batch. Multiple systems are already delivered."
+      },
+      {
+        "kind": "deal",
+        "narration": "The product is EDDA, a tiny, low-cost robot that stops Group 1 suicide drones. It mounts on vehicles and bases, or gets carried, and it can run fully autonomous. Operators testing it told the founders it's the only system that's stopped fast Group 1 drones."
+      },
+      {
+        "kind": "take",
+        "narration": "So how does a startup this young beat systems already in the field? The founders studied the Russia-Ukraine war and found defenses built on radio, electronic warfare and big systems, demoed on slow drones. My bet: drone defense is turning into a volume game. Cheap beats perfect when it fits on everything. Should a robot that stops drones ride on every vehicle?"
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.0,
+        "kind": "fill",
+        "text": "UNITED STATES",
+        "place": "Austin"
+      },
+      {
+        "at_seconds": 2.0,
+        "kind": "count",
+        "text": "$1.6M",
+        "place": ""
+      },
+      {
+        "at_seconds": 4.5,
+        "kind": "callout",
+        "text": "AUSTIN, TX",
+        "place": "Austin"
+      },
+      {
+        "at_seconds": 7.0,
+        "kind": "callout",
+        "text": "SAN FRANCISCO",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 9.5,
+        "kind": "callout",
+        "text": "AUSTIN, TX",
+        "place": "Austin"
+      },
+      {
+        "at_seconds": 12.0,
+        "kind": "tag",
+        "text": "SPRING 2026",
+        "place": ""
+      },
+      {
+        "at_seconds": 15.0,
+        "kind": "tag",
+        "text": "GROUP 1",
+        "place": ""
+      },
+      {
+        "at_seconds": 18.0,
+        "kind": "tag",
+        "text": "$500K",
+        "place": ""
+      },
+      {
+        "at_seconds": 21.0,
+        "kind": "count",
+        "text": "$1.6M",
+        "place": ""
+      },
+      {
+        "at_seconds": 24.0,
+        "kind": "tag",
+        "text": "GROUP 1",
+        "place": ""
+      },
+      {
+        "at_seconds": 27.0,
+        "kind": "count",
+        "text": "3 MORE PRODUCTS",
+        "place": ""
+      },
+      {
+        "at_seconds": 30.0,
+        "kind": "callout",
+        "text": "UKRAINE",
+        "place": ""
+      },
+      {
+        "at_seconds": 33.0,
+        "kind": "callout",
+        "text": "RUSSIA",
+        "place": ""
+      },
+      {
+        "at_seconds": 36.0,
+        "kind": "fill",
+        "text": "UNITED STATES",
+        "place": "Austin"
+      },
+      {
+        "at_seconds": 39.0,
+        "kind": "count",
+        "text": "$1.6M",
+        "place": ""
+      },
+      {
+        "at_seconds": 42.0,
+        "kind": "callout",
+        "text": "AUSTIN, TX",
+        "place": "Austin"
+      },
+      {
+        "at_seconds": 45.0,
+        "kind": "tag",
+        "text": "GROUP 1",
+        "place": ""
+      },
+      {
+        "at_seconds": 48.0,
+        "kind": "count",
+        "text": "$1.6M",
+        "place": ""
+      }
+    ],
+    "format": "yc",
+    "series": "EXPLAINING THIS YC STARTUP",
+    "scriptVariant": "control",
+    "testFormat": "yc",
+    "leadFrame": "place",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "yc-9-mothers-corporation",
+    "pick_reason": "Counter-drone systems already sold to the US military, 1.6 million dollars in sales. Drones and defense are headline topics anyone can picture, and the military name is a strong hook.",
+    "appeal": 9,
+    "amount_evidence": "We invest $500,000, and our investment gives YC 7% of your company plus an incremental equity amount that will be fixed when you raise money from other investors.",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "'DoW' is the company's own abbreviation; confirm it means the Department of War and how the narrator should pronounce it (letters D-O-W, not 'dow').",
+      "$1.6M in sales to the DoW and 'multiple systems delivered' are company-stated claims on its YC page, not independently verified.",
+      "The operator claim that EDDA is 'the only system that's stopped fast Group 1' is the company's own report of feedback; attribute it to the founders.",
+      "Amount shown ($500K) is Y Combinator's standard deal from the YC deal page, not a disclosed round for 9 Mothers; confirm no later round has been announced.",
+      "Y Combinator's San Francisco location is from general knowledge, not the source text.",
+      "Confirm batch is Spring 2026 (YC X26) and HQ is Austin, Texas, as given in the brief.",
+      "Confirm the spoken name 'Nine Mothers' matches how the company says its name.",
+      "Y Combinator HQ (San Francisco) is from the model's knowledge, not the article"
+    ],
+    "first_comment": "Send this to someone building hardware for defense."
+  }
+}

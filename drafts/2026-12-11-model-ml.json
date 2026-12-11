@@ -1,0 +1,266 @@
+{
+  "episode": {
+    "id": "2026-12-11-model-ml",
+    "date": "Dec 11, 2026",
+    "kicker": "SERIES B \u00b7 FINANCE AI",
+    "headline": "NYC's biggest round of November",
+    "hookText": "Y COMBINATOR BACKED. NYC'S LARGEST NOVEMBER ROUND.",
+    "company": {
+      "name": "Model ML",
+      "what": "AI that automates financial services workflows",
+      "city": {
+        "name": "New York",
+        "lat": 40.7128,
+        "lon": -74.006
+      },
+      "country": "United States"
+    },
+    "deal": {
+      "amount": "$250M",
+      "amountValue": 250.0,
+      "round": "Series B"
+    },
+    "investors": [
+      {
+        "name": "General Atlantic",
+        "lead": false,
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "name": "QED Investors",
+        "lead": false,
+        "city": {
+          "name": "Alexandria, VA",
+          "lat": 38.8051095,
+          "lon": -77.0470229
+        }
+      },
+      {
+        "name": "Financial Technology Partners",
+        "lead": false,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "name": "Y Combinator",
+        "lead": false,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "name": "Evolution Equity Partners",
+        "lead": false,
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      }
+    ],
+    "chart": {
+      "title": "NYC's largest rounds, November 2026",
+      "footnote": "Source: AlleyWatch, largest NYC tech funding rounds of November 2026",
+      "points": [
+        {
+          "label": "MODEL ML",
+          "value": 250.0,
+          "display": "$250M",
+          "highlight": true
+        },
+        {
+          "label": "IMPRINT",
+          "value": 130.0,
+          "display": "$130M",
+          "highlight": false
+        },
+        {
+          "label": "TRAVERSAL",
+          "value": 120.0,
+          "display": "$120M",
+          "highlight": false
+        },
+        {
+          "label": "DAYLIGHT",
+          "value": 80.0,
+          "display": "$80M",
+          "highlight": false
+        },
+        {
+          "label": "KALEPA",
+          "value": 75.0,
+          "display": "$75M",
+          "highlight": false
+        }
+      ]
+    },
+    "take": "Finance is where AI agents get paid first.",
+    "question": "What will a Y Combinator startup from 2023 automate next in finance?",
+    "source": {
+      "name": "AlleyWatch (NYC daily funding report)",
+      "url": "https://www.alleywatch.com/2026/12/nyc-startup-funding-top-largest-november-2026-vc/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Y Combinator backed Model ML. Its Series B: two hundred fifty million dollars. Yet it only started in 2023."
+      },
+      {
+        "kind": "map",
+        "narration": "Model ML, founded by Arnie and Chaz Englander, is based in New York. It was the city's largest round in November. General Atlantic and QED Investors joined."
+      },
+      {
+        "kind": "deal",
+        "narration": "It builds AI that automates workflows for financial services professionals. Total raised: three hundred thirty seven and a half million."
+      },
+      {
+        "kind": "chart",
+        "narration": "Next biggest: Imprint, co-branded credit cards, at one hundred thirty million. Then Traversal, AI for software incidents, at one hundred twenty."
+      },
+      {
+        "kind": "take",
+        "narration": "So how does a startup from 2023 out-raise all of them? Three of the city's top five rounds were fintech: Model ML, Imprint, and insurance AI Kalepa. Finance is where AI agents get paid first. What will a Y Combinator startup from 2023 automate next in finance?"
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.0,
+        "kind": "count",
+        "text": "$250M",
+        "place": ""
+      },
+      {
+        "at_seconds": 2.5,
+        "kind": "fill",
+        "text": "United States",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 5.0,
+        "kind": "tag",
+        "text": "FOUNDED 2023",
+        "place": ""
+      },
+      {
+        "at_seconds": 8.0,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 11.0,
+        "kind": "tag",
+        "text": "#1 NYC ROUND, NOVEMBER",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 14.0,
+        "kind": "tag",
+        "text": "SERIES B",
+        "place": ""
+      },
+      {
+        "at_seconds": 17.0,
+        "kind": "tag",
+        "text": "FINANCIAL SERVICES AI",
+        "place": ""
+      },
+      {
+        "at_seconds": 20.0,
+        "kind": "count",
+        "text": "$337.5M TOTAL",
+        "place": ""
+      },
+      {
+        "at_seconds": 24.0,
+        "kind": "count",
+        "text": "$130M",
+        "place": ""
+      },
+      {
+        "at_seconds": 27.0,
+        "kind": "count",
+        "text": "$120M",
+        "place": ""
+      },
+      {
+        "at_seconds": 31.0,
+        "kind": "tag",
+        "text": "FOUNDED 2023",
+        "place": ""
+      },
+      {
+        "at_seconds": 34.0,
+        "kind": "count",
+        "text": "3 OF TOP 5",
+        "place": ""
+      },
+      {
+        "at_seconds": 37.0,
+        "kind": "tag",
+        "text": "KALEPA $75M",
+        "place": ""
+      },
+      {
+        "at_seconds": 40.0,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 43.0,
+        "kind": "count",
+        "text": "$250M",
+        "place": ""
+      },
+      {
+        "at_seconds": 46.0,
+        "kind": "tag",
+        "text": "Y COMBINATOR",
+        "place": ""
+      }
+    ],
+    "scriptVariant": "control",
+    "testFormat": "deal",
+    "leadFrame": "place",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "07aa12dd7e0c",
+    "pick_reason": "This is a roundup rather than a single deal. It mentions a defense manufacturing startup founded this year that could be sourced, but it is a tier 2 outlet. Backup only.",
+    "appeal": 4,
+    "amount_evidence": "1. Model ML $250.0M Round: Series B",
+    "chart_evidence": [
+      "1. Model ML $250.0M Round: Series B",
+      "2. Imprint $130.0M Round: Venture",
+      "3. Traversal $120.0M Round: Series B",
+      "4. Daylight Security $80.0M Round: Series B",
+      "5. Kalepa $75.0M Round: Series B"
+    ],
+    "facts_to_check": [
+      "AlleyWatch does not name a lead investor; confirm leads before marking any investor as lead",
+      "All investor HQ cities are from general knowledge, not the source (General Atlantic, QED Investors, Financial Technology Partners, Y Combinator, Evolution Equity Partners)",
+      "Confirm Model ML's headquarters is New York; AlleyWatch lists it as an NYC startup",
+      "Confirm the round was announced in November 2026",
+      "No valuation is given; do not add one",
+      "'Three of the top five were fintech' relies on AlleyWatch industry tags for Model ML, Imprint and Kalepa",
+      "Confirm Y Combinator is a Model ML backer as listed by AlleyWatch",
+      "General Atlantic HQ (New York) is from the model's knowledge, not the article",
+      "QED Investors HQ (Alexandria, VA) is from the model's knowledge, not the article",
+      "Financial Technology Partners HQ (San Francisco) is from the model's knowledge, not the article",
+      "Y Combinator HQ (San Francisco) is from the model's knowledge, not the article",
+      "Evolution Equity Partners HQ (New York) is from the model's knowledge, not the article"
+    ],
+    "first_comment": "Send this to someone building AI for finance teams."
+  }
+}

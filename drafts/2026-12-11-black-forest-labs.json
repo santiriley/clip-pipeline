@@ -1,0 +1,237 @@
+{
+  "episode": {
+    "id": "2026-12-11-black-forest-labs",
+    "date": "Dec 11, 2026",
+    "kicker": "ACQUISITION \u00b7 PHYSICAL AI",
+    "headline": "From image models to robots",
+    "hookText": "NVIDIA, A16Z INVESTORS. NOW IT ACQUIRED MIMIC ROBOTICS.",
+    "company": {
+      "name": "Black Forest Labs",
+      "what": "AI models that generate and edit images",
+      "city": {
+        "name": "Freiburg",
+        "lat": 47.9960901,
+        "lon": 7.8494005
+      },
+      "country": "Germany"
+    },
+    "deal": {
+      "amount": "$300M",
+      "amountValue": 300.0,
+      "round": "Series B",
+      "valuation": "$3.25B"
+    },
+    "investors": [
+      {
+        "name": "Salesforce Ventures",
+        "lead": true,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "name": "AMP (Anjney Midha)",
+        "lead": true,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "name": "Andreessen Horowitz (a16z)",
+        "lead": false,
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        }
+      },
+      {
+        "name": "NVIDIA",
+        "lead": false,
+        "city": {
+          "name": "Santa Clara",
+          "lat": 37.2333253,
+          "lon": -121.6846349
+        }
+      },
+      {
+        "name": "Temasek",
+        "lead": false,
+        "city": {
+          "name": "Singapore",
+          "lat": 1.3521,
+          "lon": 103.8198
+        }
+      }
+    ],
+    "take": "Image labs are becoming the eyes of physical AI.",
+    "question": "What are NVIDIA and a16z backing: an image lab, or a robot's eyes?",
+    "source": {
+      "name": "Sifted",
+      "url": "https://sifted.eu/articles/black-forest-labs-acquires-eth-spinout-mimic-robotics-to-bolster-its-physical-ai-bet/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "NVIDIA and a16z back Black Forest Labs. It raised three hundred million for images. Yet it acquired Zurich's Mimic Robotics."
+      },
+      {
+        "kind": "map",
+        "narration": "Black Forest Labs works out of Freiburg and San Francisco. Its Series B valued it at three and a quarter billion dollars, co-led by Salesforce Ventures and Anjney Midha's AMP. Now it owns Mimic Robotics, an ETH spinout from Zurich."
+      },
+      {
+        "kind": "deal",
+        "narration": "Its FLUX models generate and edit images, with tens of millions of downloads on Hugging Face. Adobe, Canva and Meta use them. Elon Musk's Grok used them. The founders helped create Stable Diffusion."
+      },
+      {
+        "kind": "take",
+        "narration": "Why would a lab that makes pictures buy a robotics team? CEO Robin Rombach says visual AI is shifting from generating images to understanding them. A robot needs exactly that. My bet: image labs are becoming the eyes of physical AI. What are NVIDIA and a16z backing: an image lab, or a robot's eyes?"
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.0,
+        "kind": "fill",
+        "text": "Germany",
+        "place": "Freiburg"
+      },
+      {
+        "at_seconds": 2.5,
+        "kind": "count",
+        "text": "$300M",
+        "place": ""
+      },
+      {
+        "at_seconds": 5.0,
+        "kind": "callout",
+        "text": "Zurich",
+        "place": "Zurich"
+      },
+      {
+        "at_seconds": 8.0,
+        "kind": "callout",
+        "text": "Freiburg",
+        "place": "Freiburg"
+      },
+      {
+        "at_seconds": 11.0,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 14.0,
+        "kind": "tag",
+        "text": "$3.25B",
+        "place": ""
+      },
+      {
+        "at_seconds": 17.0,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 20.0,
+        "kind": "callout",
+        "text": "Zurich",
+        "place": "Zurich"
+      },
+      {
+        "at_seconds": 23.0,
+        "kind": "count",
+        "text": "Tens of millions of downloads",
+        "place": ""
+      },
+      {
+        "at_seconds": 26.0,
+        "kind": "callout",
+        "text": "Freiburg",
+        "place": "Freiburg"
+      },
+      {
+        "at_seconds": 29.0,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 32.0,
+        "kind": "count",
+        "text": "$300M",
+        "place": ""
+      },
+      {
+        "at_seconds": 35.0,
+        "kind": "callout",
+        "text": "Zurich",
+        "place": "Zurich"
+      },
+      {
+        "at_seconds": 38.0,
+        "kind": "fill",
+        "text": "Germany",
+        "place": "Freiburg"
+      },
+      {
+        "at_seconds": 41.0,
+        "kind": "tag",
+        "text": "$3.25B",
+        "place": ""
+      },
+      {
+        "at_seconds": 44.0,
+        "kind": "callout",
+        "text": "Freiburg",
+        "place": "Freiburg"
+      },
+      {
+        "at_seconds": 47.0,
+        "kind": "callout",
+        "text": "Zurich",
+        "place": "Zurich"
+      },
+      {
+        "at_seconds": 50.0,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      }
+    ],
+    "scriptVariant": "control",
+    "testFormat": "deal",
+    "leadFrame": "name",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "e8b70131fd5b",
+    "pick_reason": "A well-known AI image lab buys an ETH robotics spinout. This is a named acquisition and a physical AI move that maps cleanly from Freiburg to Zurich.",
+    "appeal": 7,
+    "amount_evidence": "German AI lab Black Forest Labs said on Monday that it has raised $300 million in a Series B funding round that values the company at $3.25 billion.",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "Sifted article is paywalled and cut off: acquisition price, terms, closing date and Mimic Robotics team size are not given. The video states no deal value.",
+      "The $300M chip and $3.25B valuation refer to the earlier Series B (Yahoo, pulse2), not the Mimic acquisition. Confirm the Series B date and that it preceded the acquisition.",
+      "Lead order differs: Yahoo says co-led by Salesforce Ventures and Anjney Midha (AMP); pulse2 says led by AMP and Salesforce Ventures. Both shown as co-leads.",
+      "a16z: Yahoo lists it as a Series B participant; pulse2 says it led a previously unannounced Series A. NVIDIA is listed as an investor in both. Confirm 'back' wording.",
+      "Grok usage is past tense in the source ('was using').",
+      "'Adobe, Canva and Meta use them' comes from pulse2 press-release wording ('embedded within platforms used by'). Verify.",
+      "Rombach quote paraphrased: 'Visual AI is shifting from impressive image generation to genuine understanding.'",
+      "Company city set to Freiburg (source: operates in Freiburg and San Francisco, 'hometown in southern Germany'). Confirm HQ.",
+      "Mimic Robotics described only as a Zurich-based ETH spinout; confirm ETH Zurich affiliation.",
+      "All investor HQ cities come from general knowledge, especially AMP (Anjney Midha).",
+      "Company website not given in source; left empty.",
+      "Salesforce Ventures HQ (San Francisco) is from the model's knowledge, not the article",
+      "AMP (Anjney Midha) HQ (San Francisco) is from the model's knowledge, not the article",
+      "Andreessen Horowitz (a16z) HQ (Menlo Park) is from the model's knowledge, not the article",
+      "NVIDIA HQ (Santa Clara) is from the model's knowledge, not the article",
+      "Temasek HQ (Singapore) is from the model's knowledge, not the article"
+    ],
+    "first_comment": "Send this to someone building in robotics or computer vision."
+  }
+}

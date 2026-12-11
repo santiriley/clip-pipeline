@@ -2,7 +2,7 @@
  "fund": "Kaszek",
  "url": "https://www.kaszek.com/wp-json/wp/v2/company?per_page=100&page={page}&_fields=title",
  "region": "LatAm",
- "updated": "2026-12-10T11:35:56.715058+00:00",
+ "updated": "2026-12-11T11:36:01.722890+00:00",
  "companies": {
   "travelx": {
    "name": "TravelX",
