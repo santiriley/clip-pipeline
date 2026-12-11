@@ -5,6 +5,7 @@ The headline card is rebuilt in Remotion from these, not screenshotted, so it is
 """
 import calendar
 import mimetypes
+import io
 import re
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -94,7 +95,20 @@ def download(cfg, url: str, out_stem: Path, min_bytes: int = 400) -> Path | None
     ext = EXT.get(ctype) or mimetypes.guess_extension(ctype or "") or Path(urlparse(url).path).suffix
     if not ctype.startswith("image/") or len(r.content) < min_bytes:
         return None
-    out = out_stem.with_suffix(ext or ".img")
+    if (ext or "").lower() not in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg"):
+        # A favicon.ico (9 Mothers, Dec 11) stopped the render: the page could not load it. Keep only formats the
+        # renderer reads, converting anything else Pillow can open (an icon's largest size) to PNG.
+        try:
+            from PIL import Image
+            im = Image.open(io.BytesIO(r.content))
+            if getattr(im, "ico", None):
+                im = im.ico.getimage(max(im.ico.sizes()))
+            out = out_stem.with_suffix(".png")
+            im.convert("RGBA").save(out, "PNG")
+            return out
+        except Exception:
+            return None
+    out = out_stem.with_suffix(ext)
     out.write_bytes(r.content)
     return out
 
