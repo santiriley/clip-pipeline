@@ -31,3 +31,9 @@ def test_rewrite_keeps_facts(monkeypatch):
     assert lines[1].startswith("Rogo. Four hundred million")
     assert lines[2] == olds[2] and lines[3] == olds[3]
     assert out["lineOrder"] == roundup.LINE_ORDER
+
+
+def test_explainer_must_be_a_full_sentence():
+    # Santi, Dec 11: "AI for Wall Street." was too short for Rogo's page.
+    assert not roundup.explainer_ok("Rogo. Four hundred million Series E. AI for Wall Street.")
+    assert roundup.explainer_ok("Rogo. Four hundred million Series E. Its AI does the finance work of bank analysts.")

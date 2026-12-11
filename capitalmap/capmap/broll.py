@@ -814,6 +814,8 @@ class DealPick(BaseModel):
 PAGE_LAND = 1.5  # the camera reaches the company's city before its page opens
 PAGE_MIN = 3.0  # a page is up long enough to read its drawing
 PAGE_MAP = 1.6  # and closes in time for the money to be said over the map
+PAGE_CARD = 2.8  # the map card with the money reads this long before the page may open
+PAGE_BREAK = 1.5  # and waits up to this long for a sentence or clause break to open on
 MONEY = re.compile(r"\d|\$|€|£|million|billion|thousand|series|seed|led|valued|round", re.I)
 
 
@@ -843,6 +845,16 @@ def page_beat(scene: dict, explains: str, diagram: dict | None) -> dict | None:
     j = min(len(words), i + n) - 1
     dur = float(scene.get("durationSec") or words[-1]["end"] + 0.35)
     a = max(PAGE_LAND, words[i]["start"] - 0.2)
+    # Santi, Dec 11: pages were up only for the last 3 to 4 s of a company, so open the page at the first sentence or
+    # clause break once the card has been read and the amount said, not only when the explanation starts.
+    amt = next((k for k, w in enumerate(words[:i]) if MONEY.search(w["text"])), None)
+    floor = max(PAGE_LAND + PAGE_CARD, words[amt]["end"] + 1.0 if amt is not None else 0.0)
+    after = [(k, w) for k, w in enumerate(words[:i]) if k and w["start"] >= floor]
+    brk = next((w["start"] - 0.1 for k, w in after if re.search(r"[.,;:!?]$", words[k - 1]["text"])), None)
+    if brk is not None and brk <= floor + PAGE_BREAK:
+        a = min(a, brk)
+    elif after:
+        a = min(a, after[0][1]["start"] - 0.1)
     # Money said after the explanation (an older line order) gets the map back; otherwise the page runs on until
     # the camera leaves for the next company.
     money_after = any(MONEY.search(w["text"]) for w in words[j + 1:])

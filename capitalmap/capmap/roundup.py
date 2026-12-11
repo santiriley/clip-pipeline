@@ -60,8 +60,9 @@ Aim for 8 to 10 deals: the bundle is the point, every viewer should find one dea
   biggest US deal unless a European one is clearly the bigger story.
 - Each deal line, staccato, in this order (Santi, Dec 11: the map shows the company and the money, then a paper page
   explains what it does, then back to the map for the next company): who, how much, which round, who led, then what
-  the company does in plain words as the line's last sentence, 6 to 12 concrete words a drawing can show ("Its AI
-  reads loan files and drafts the credit memo."). A sharp detail goes before that last sentence if there's room. No
+  the company does in plain words as the line's last sentence: a full sentence with its own subject ("It ...",
+  "Its AI ..."), 6 to 12 concrete words a drawing can show ("Its AI reads loan files and drafts the credit memo."),
+  never a 3-word tag like "AI for Wall Street." A sharp detail goes before that last sentence if there's room. No
   filler between deals ("next up", "meanwhile").
 - The narrator opens with the series name ("The last 24 hours in VC." / "The last 7 days in VC."); it is added
   for you, so the intro is the line right after it and never repeats it. The intro hooks with the day's total or its
@@ -256,6 +257,12 @@ NUMS = re.compile(r"\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|e
                   r"hundred|thousand|million|billion|point|half|\d[\d.,]*)\b", re.I)
 
 
+def explainer_ok(line: str) -> bool:
+    """The deal line's last sentence says what the company does: 6 to 14 words, so its paper page has time to read."""
+    last = [x for x in re.split(r"(?<=[.!?])\s+", line.strip()) if x][-1:] or [""]
+    return 6 <= len(last[0].split()) <= 14
+
+
 def rewrite_lines(cfg, ep: dict, log=print) -> dict:
     """Re-word the deal lines of a draft written before LINE_ORDER into that order, same facts, no new ones.
     One writer call. A line that loses the company, adds a name, changes
@@ -271,7 +278,7 @@ def rewrite_lines(cfg, ep: dict, log=print) -> dict:
             system=VOICE + "\n" + ROUNDUP_RULES,
             messages=[{"role": "user", "content": "These deal lines were written in an older order. Rewrite each one into "
                        "the deal-line order above (who, how much, which round, who led, then what the company does as the "
-                       "last sentence). Keep every fact and figure exactly as written and add none: no new names, numbers or "
+                       "last sentence, a full sentence of 6 to 12 words starting with It or Its). Keep every fact and figure exactly as written and add none: no new names, numbers or "
                        "claims. Same length, 14 to 22 words.\n\n" + listing}],
             output_format=_Lines,
         )
@@ -286,7 +293,7 @@ def rewrite_lines(cfg, ep: dict, log=print) -> dict:
                               re.findall(r"[\w'’-]+", str(ep["deals"][s["deal"]].get(f, "")))}
         added = _caps(line) - known
         if (not line or company.lower() not in line.lower() or not 10 <= len(line.split()) <= 26
-                or META.search(line) or added
+                or META.search(line) or added or not explainer_ok(line)
                 or sorted(n.lower() for n in NUMS.findall(line)) != sorted(n.lower() for n in NUMS.findall(old))):
             log(f"  roundup: kept the old line for {company}" + (f" (new names: {', '.join(sorted(added))})" if added else ""))
             continue
