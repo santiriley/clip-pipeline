@@ -141,7 +141,18 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
   const offsets = useMemo(() => {
     const cam = layoutCam ?? { center, R, cy };
     const lp = geoOrthographic().scale(cam.R).translate([cx, cam.cy]).rotate([-cam.center[0], -cam.center[1]]).clipAngle(90);
-    const pts = groups.map((g) => lp(ll(g.city)) ?? [cx, cam.cy]);
+    // A city out of sight from the layout camera (the camera travels to it later) is laid out as seen from its own
+    // neighbourhood, and each such neighbourhood is shifted far off to the side so it never collides with another.
+    const anchors: [number, number][] = [];
+    const pts = groups.map((g) => {
+      const p = geoDistance(cam.center, ll(g.city)) < Math.PI / 2 - 0.02 ? lp(ll(g.city)) : null;
+      if (p) return p;
+      let k = anchors.findIndex((a) => geoDistance(a, ll(g.city)) < 0.15);
+      if (k < 0) k = anchors.push(ll(g.city)) - 1;
+      const ap = geoOrthographic().scale(cam.R).translate([cx, cam.cy]).rotate([-anchors[k][0], -anchors[k][1]]).clipAngle(90);
+      const q = ap(ll(g.city)) ?? [cx, cam.cy];
+      return [q[0] + 10000 * (k + 1), q[1]] as [number, number];
+    });
     type Box = { x: number; y: number; w: number; h: number };
     const hit = (a: Box, b: Box) => a.x < b.x + b.w + 10 && b.x < a.x + a.w + 10 && a.y < b.y + b.h + 8 && b.y < a.y + a.h + 8;
     // Pins (and their flags) are obstacles too.
@@ -162,7 +173,8 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
         // Last resort: stack under the pin, one tag-height further down each time.
         ...[1, 2, 3, 4].map((k) => ({ side: `below${k + 1}`, dx: -g.w / 2, dy: 14 + k * (g.h + 16) })),
       ];
-      const clampX = (bx: number) => Math.max(16, Math.min(xMax - 16 - g.w, bx));
+      const base = Math.floor(x / 10000) * 10000;
+      const clampX = (bx: number) => base + Math.max(16, Math.min(xMax - 16 - g.w, bx - base));
       const own = (b: Box, j: number) => j === i && b === taken[j];
       let pick = cands[0];
       for (const c of cands) {

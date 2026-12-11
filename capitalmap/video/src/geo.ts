@@ -30,7 +30,7 @@ export const fitCamera = (cities: City[]) => {
   const center = geoCentroid({ type: "MultiPoint", coordinates: pts }) as [number, number];
   const theta = Math.max(0.012, ...pts.map((p) => geoDistance(center, p)));
   const R = Math.min(4200, Math.max(coverR(960), 380 / Math.sin(Math.min(theta, Math.PI / 2))));
-  return { center, R };
+  return { center, R, spread: theta };
 };
 
 /** Interpolate longitude the short way round. */
