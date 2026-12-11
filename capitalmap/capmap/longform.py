@@ -30,7 +30,9 @@ from .tts import narrate
 FPS = 30
 PAD = 0.35  # must match timing.ts
 WPS = 2.8
-UA = {"User-Agent": "CapitalMapBot/1.0 (faceless YouTube documentary; portraits from Wikimedia Commons)"}
+# Wikimedia asks bots for a way to reach the operator; without one it rate-limits media downloads hard (Dec 10).
+UA = {"User-Agent": "CapitalMapBot/1.0 (faceless YouTube documentary; portraits from Wikimedia Commons"
+      + (f"; {os.environ['CONTACT_EMAIL']}" if os.getenv("CONTACT_EMAIL") else "") + ")"}
 AUDIO_KEYS = ("audio", "durationSec", "audioOffsetSec", "words")
 GEORGE = "JBFqnCBsd6RMkjVDRZzb"  # British storyteller: Santi's long-form voice (Dec 8, 2026). Shorts use Charlie.
 

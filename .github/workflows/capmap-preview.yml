@@ -77,6 +77,9 @@ jobs:
           POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
           POSTIZ_API_URL: https://api.postiz.com/public/v1
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}  # optional stock footage
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}  # optional stock footage
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}  # optional: cookies.txt of a throwaway Google account
           WHICH: ${{ inputs.which }}
           DEAL_ID: ${{ inputs.deal_id }}
           YC_COMPANY: ${{ inputs.yc_company }}
@@ -102,7 +105,7 @@ jobs:
           mkdir sheets
           for v in "$GITHUB_WORKSPACE"/capitalmap/data/videos/*.mp4; do
             [ -f "$v" ] || continue
-            ffmpeg -loglevel error -y -i "$v" -vf "fps=0.4,scale=270:-1,tile=8x3" -frames:v 1 "sheets/$(basename "$v" .mp4).png"
+            ffmpeg -loglevel error -y -i "$v" -vf "select='not(mod(n\,75))',scale=270:-1,tile=8x3" -frames:v 1 "sheets/$(basename "$v" .mp4).png"
           done
           cd "$GITHUB_WORKSPACE"
           git fetch --depth=1 origin capmap-previews:capmap-previews 2>/dev/null && git worktree add "$RUNNER_TEMP/pv" capmap-previews || git worktree add --orphan -b capmap-previews "$RUNNER_TEMP/pv"

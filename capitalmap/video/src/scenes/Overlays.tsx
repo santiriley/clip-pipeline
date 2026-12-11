@@ -328,7 +328,7 @@ export const Take: React.FC<{ ep: Episode }> = ({ ep }) => {
           <div style={{ display: "inline-block", background: C.money, color: "#05080D", fontWeight: 900, fontSize: 52, lineHeight: 1.1, padding: "14px 26px 18px", borderRadius: 14 }}>
             {ep.question}
           </div>
-          <div style={{ marginTop: 18, fontFamily: MONO, fontWeight: 800, fontSize: 34, letterSpacing: 4, color: C.text }}>YES OR NO? COMMENT BELOW</div>
+          <div style={{ marginTop: 18, fontFamily: MONO, fontWeight: 800, fontSize: 34, letterSpacing: 4, color: C.text }}>ANSWER IN THE COMMENTS</div>
         </div>
       ) : (
         <div style={{ marginTop: 60, fontWeight: 700, fontSize: 36, color: C.muted }}>Follow for one deal a day, mapped.</div>

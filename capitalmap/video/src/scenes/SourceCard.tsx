@@ -102,8 +102,8 @@ export const HeadlineCard: React.FC<{ ep: Episode; words: Word[]; top: number; d
  * Footage box chrome, shared by the hook inset and the b-roll unit: a black bar with a live dot, the source in bold
  * caps and the kind of shot in mono on the right.
  */
-export const FootageBar: React.FC<{ source: string; kind: string; live?: boolean }> = ({ source, kind, live }) => (
-  <div style={{ padding: "11px 18px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+export const FootageBar: React.FC<{ source: string; kind: string; live?: boolean; inset?: boolean }> = ({ source, kind, live, inset }) => (
+  <div style={{ padding: inset ? "11px 18px 11px 96px" : "11px 18px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
     <div style={{ display: "flex", alignItems: "center", gap: 10, fontFamily: FONT, fontWeight: 900, fontSize: 22, color: "#FFFFFF", letterSpacing: 0.5 }}>
       <div style={{ width: 11, height: 11, borderRadius: 6, background: live ? "#FF3B30" : C.key, boxShadow: `0 0 10px ${live ? "#FF3B30" : C.key}` }} />
       <span style={{ maxWidth: 620, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{source.replace(/ \(.*\)$/, "").toUpperCase()}</span>

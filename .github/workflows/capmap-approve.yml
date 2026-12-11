@@ -56,6 +56,9 @@ jobs:
           POSTIZ_FACEBOOK_ID: ${{ vars.POSTIZ_FACEBOOK_ID }}
           POSTING_MODE: ${{ vars.POSTING_MODE || 'draft' }}
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}  # optional stock footage
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}  # optional stock footage
+          YT_COOKIES: ${{ secrets.YT_COOKIES }}  # optional: cookies.txt of a throwaway Google account
           ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
           set -o pipefail

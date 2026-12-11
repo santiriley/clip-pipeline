@@ -133,7 +133,7 @@ const Line: React.FC<{
  * The font size is fixed (60px). Words still to come are dimmed. A single green pill slides onto the spoken word over five frames, with a small scale
  * as it lands. The next chunk fades in over the same five frames.
  */
-export const Captions: React.FC<{ words: Word[]; keywords?: string[]; paper?: boolean; hide?: [number, number][] }> = ({ words, keywords = [], paper, hide = [] }) => {
+export const Captions: React.FC<{ words: Word[]; keywords?: string[]; paper?: boolean; hide?: [number, number][]; top?: number }> = ({ words, keywords = [], paper, hide = [], top = 1500 }) => {
   const t = useCurrentFrame() / FPS;
   // While the page sets the line itself in big ink, the caption would only repeat it.
   if (hide.some(([a, b]) => t >= a && t < b)) return null;
@@ -152,7 +152,7 @@ export const Captions: React.FC<{ words: Word[]; keywords?: string[]; paper?: bo
   const since = Math.max(0, (t - words[cur].start) * FPS);
   const fade = atStart && prev ? interpolate(since, [0, FADE_FRAMES], [0, 1], { ...clamp, easing: ease }) : 1;
   return (
-    <div style={{ position: "absolute", left: 70, right: 220, top: 1500, height: FONT_SIZE * 1.5 }}>
+    <div style={{ position: "absolute", left: 70, right: 220, top, height: FONT_SIZE * 1.5 }}>
       {prev && fade < 1 ? <Line group={prev} words={words} cur={prev[prev.length - 1]} keys={keys} opacity={1 - fade} slide={false} paper={paper} /> : null}
       <Line group={group} words={words} cur={cur} keys={keys} opacity={fade} slide paper={paper} />
     </div>

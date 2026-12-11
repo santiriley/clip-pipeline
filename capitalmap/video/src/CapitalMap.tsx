@@ -9,6 +9,7 @@ import { NEAR_R, WIDE, mapCamera, planTrips, screenOf } from "./camera";
 import { Portal } from "./Portal";
 import { hasMedia } from "./media";
 import { Broll } from "./scenes/Broll";
+import { Punch } from "./scenes/Punch";
 import { Chart, Hook, Take } from "./scenes/Overlays";
 import { DealPaper } from "./scenes/Paper";
 import { FPS } from "./theme";
@@ -326,6 +327,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
           </Sequence>
         );
       })}
+      <Punch ep={ep} />
     </Frame>
   );
 };

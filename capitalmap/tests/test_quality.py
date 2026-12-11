@@ -26,7 +26,7 @@ def test_a_missing_or_broken_beat_list_does_not_drop_the_draft():
         company_city=CityRef(name="Paris", country="FR"), company_site="", round="Seed",
         amount_usd_millions=60, amount_display="$60M", amount_evidence="raised 60", valuation_display="",
         investors=[InvestorOut(name="OpenAI", lead=True, city=CityRef(name="San Francisco", country="US"), city_from_knowledge=False)],
-        kicker="SEED", headline="OpenAI angels", hook_text="OPENAI ANGELS",
+        kicker="SEED", headline="OpenAI angels", hook_text="OPENAI ANGELS", cover_word="BACKED.",
         chart_title="", chart_points=[], chart_footnote="", take="The checks moved.", question="People backed it.",
         first_comment="Send this to a founder who is raising.",
         scenes=[SceneOut(kind="hook", narration="People from OpenAI backed White Circle.")],

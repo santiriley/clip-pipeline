@@ -198,6 +198,21 @@ def channels(api, state: Path, t: datetime, log=print) -> None:
     log(f"channel analytics: {', '.join(out['channels'])}")
 
 
+def sends_per_1k(g: list[dict]) -> float | None:
+    """Shares (IG sends, TikTok shares) per 1,000 reached: the virality signal, since Instagram widens a Reel's test
+    pool on sends. Reach where the platform gives it, else views; only platforms that report shares count."""
+    shares = reached = 0
+    for p in g:
+        m = p.get("metrics") or {}
+        sh = m.get("Shares")
+        base = m.get("Reach") or p.get("views") or m.get("Views")
+        if sh is None or not base:
+            continue
+        shares += sh
+        reached += base
+    return round(1000 * shares / reached, 1) if reached else None
+
+
 def _fmt(n) -> str:
     if n is None:
         return "–"
@@ -227,11 +242,12 @@ def report(state: Path, out: Path, tz: str = "America/Costa_Rica") -> None:
     cols = [c for c in ORDER if any(c in r[2] for r in rows)]
     stamp = now().astimezone(zone).strftime("%b %d, %I:%M %p")
     lines = [f"Views per post, from Postiz analytics. Updated {stamp} Costa Rica time. Newest first; – = not read yet "
-             "or the platform gave no view count.", "",
+             "or the platform gave no view count. Sends/1k = shares per 1,000 reached (IG + TikTok), the number that "
+             "makes a Reel spread: above ~20 is strong.", "",
              f"**All posts:** {_fmt(sum(by_platform.values()))} views · " +
              " · ".join(f"{c} {_fmt(by_platform[c])}" for c in cols), "",
-             "| Date | Post | " + " | ".join(cols) + " | Total |",
-             "|---|---|" + "---|" * len(cols) + "---|"]
+             "| Date | Post | " + " | ".join(cols) + " | Total | Sends/1k |",
+             "|---|---|" + "---|" * len(cols) + "---|---|"]
     for when, title, cells, total, g in rows:
         d = _dt(when).astimezone(zone).strftime("%b %d")
         url = next((p["url"] for p in g if p["platform"] == "YT" and p.get("url")), "") or \
@@ -239,7 +255,7 @@ def report(state: Path, out: Path, tz: str = "America/Costa_Rica") -> None:
         name = title.replace("|", "/")[:48] + ("" if {"YT", "TT"} & set(cells) else " (slides)")
         name = f"[{name}]({url})" if url else name
         lines.append(f"| {d} | {name} | " + " | ".join(_fmt(cells.get(c)) if c in cells else " " for c in cols)
-                     + f" | **{_fmt(total)}** |")
+                     + f" | **{_fmt(total)}** | {sends_per_1k(g) if sends_per_1k(g) is not None else '–'} |")
     errs = [p for p in posts if p.get("error")]
     if errs:
         lines += ["", f"<details><summary>{len(errs)} posts Postiz couldn't read</summary>", ""]

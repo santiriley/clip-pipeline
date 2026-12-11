@@ -75,8 +75,9 @@ def _load_json(path: Path) -> dict | None:
         return None
 
 
-def newest_unposted(cfg, kind: str) -> dict | None:
-    """Newest deal or YC draft that has not been posted or rejected. Customer videos are left out."""
+def newest_unposted(cfg, kind: str, posted_ok: bool = False) -> dict | None:
+    """Newest deal or YC draft that has not been posted or rejected (posted_ok: posted counts too, for previews).
+    Customer videos are left out."""
     folder = cfg["work_dir"] / "drafts"
     if not folder.exists():
         return None
@@ -88,7 +89,7 @@ def newest_unposted(cfg, kind: str) -> dict | None:
         ep = d.get("episode") or {}
         if not ep.get("id") or ep.get("customer"):
             continue
-        if d.get("review", {}).get("status") in ("posted", "rejected"):
+        if d.get("review", {}).get("status") in (("rejected",) if posted_ok else ("posted", "rejected")):
             continue
         got = ep.get("format") or kind_of(ep["id"])
         if got != kind:
@@ -100,15 +101,15 @@ def newest_unposted(cfg, kind: str) -> dict | None:
     return rows[-1][2]
 
 
-def newest_unposted_roundup(cfg) -> str:
-    """Id of the newest roundup draft that has not been posted or rejected, or ''."""
+def newest_unposted_roundup(cfg, posted_ok: bool = False) -> str:
+    """Id of the newest roundup draft that has not been posted or rejected (posted_ok: posted counts too), or ''."""
     folder = cfg["work_dir"] / "roundups"
     if not folder.exists():
         return ""
     rows = []
     for path in folder.glob("*.json"):
         d = _load_json(path)
-        if not d or d.get("review", {}).get("status") in ("posted", "rejected"):
+        if not d or d.get("review", {}).get("status") in (("rejected",) if posted_ok else ("posted", "rejected")):
             continue
         rid = (d.get("episode") or {}).get("id") or path.stem
         rows.append((path.stat().st_mtime, rid))
@@ -532,11 +533,11 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> 
         ep = yc.draft(cfg, log, company=yc_company)
     else:
         if not ep_id:
-            picked = newest_unposted(cfg, "deal")
+            picked = newest_unposted(cfg, "deal") or newest_unposted(cfg, "deal", posted_ok=True)
             if not picked:
-                raise SystemExit("preview: no unposted deal draft. Pass a draft id.")
+                raise SystemExit("preview: no deal draft at all. Pass a draft id.")
             ep_id = picked["episode"]["id"]
-            log(f"preview deal: {ep_id} (newest unposted)")
+            log(f"preview deal: {ep_id} (newest draft)")
         d = write.load_draft(cfg, ep_id)
         item = next((i for i in fetch.load_inbox(cfg) if i["id"] == d["review"]["inbox_id"]), None)
         if not item:
@@ -549,6 +550,7 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> 
     rv = write.load_draft(cfg, ep["id"])["review"]
     log(f"script {ep['company']['name']}:")
     log(f"  on screen: {ep.get('hookText', '')}")
+    log(f"  cover: {(ep.get('punch') or {}).get('word', '(none)')} / {(ep.get('punch') or {}).get('label', '')} / face {(ep.get('punch') or {}).get('face', '-')}")
     for s in ep["scenes"]:
         log(f"  {s['kind'].upper()}: {s['narration']}")
     log(f"  question: {ep.get('question', '')}")
@@ -573,10 +575,10 @@ def preview_roundup(cfg, rid: str = "") -> None:
     from .render import render
     from .tts import narrate
     if not rid:
-        rid = newest_unposted_roundup(cfg)
+        rid = newest_unposted_roundup(cfg) or newest_unposted_roundup(cfg, posted_ok=True)
         if not rid:
-            raise SystemExit("preview-roundup: no unposted roundup draft")
-        log(f"preview roundup: {rid} (newest unposted)")
+            raise SystemExit("preview-roundup: no roundup draft at all")
+        log(f"preview roundup: {rid} (newest draft)")
     ep = roundup.refresh(roundup.load(cfg, rid)["episode"])
     ep["id"] = "preview-" + ep["id"]
     log(f"script roundup {rid}:")
@@ -658,6 +660,7 @@ def customer(cfg, action: str, path: str, silent: bool = False, rewrite: bool = 
             raise SystemExit(f"{p.name}: no usable script (see the log above)")
         log(f"script {ep['company']['name']}:")
         log(f"  on screen: {ep.get('hookText', '')}")
+        log(f"  cover: {(ep.get('punch') or {}).get('word', '(none)')} / {(ep.get('punch') or {}).get('label', '')} / face {(ep.get('punch') or {}).get('face', '-')}")
         for s in ep["scenes"]:
             log(f"  {s['kind'].upper()}: {s['narration']}")
         log(f"  question: {ep.get('question', '')}")

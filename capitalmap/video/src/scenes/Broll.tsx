@@ -25,6 +25,20 @@ export const Media: React.FC<{ beat: Beat; index: number; t: number }> = ({ beat
   return <Img src={staticFile(beat.image)} style={style} />;
 };
 
+/** A round badge with an icon of what's being said (plane, chip, factory), hanging off the box's top-left corner.
+ * It pops whenever the icon changes; the same icon across shots just stays. */
+export const IconBadge: React.FC<{ svg?: string; prev?: string; size?: number }> = ({ svg, prev, size = 118 }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  if (!svg) return null;
+  const s = svg === prev ? 1 : spring({ frame: f - 4, fps, config: { damping: 11, stiffness: 190 } });
+  return (
+    <div style={{ position: "absolute", left: -size * 0.32, top: -size * 0.42, width: size, height: size, borderRadius: size, background: "#FFFFFF", boxShadow: "0 10px 30px rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${s}) rotate(${(1 - s) * -25}deg)`, zIndex: 5 }}>
+      <svg viewBox="0 0 256 256" width={size * 0.6} height={size * 0.6} style={{ color: "#0A0A0A" }} dangerouslySetInnerHTML={{ __html: svg }} />
+    </div>
+  );
+};
+
 /**
  * Dot-and-line callout over the picture (the reels label the object itself, "CPU", "GPU"): a pulsing dot near the
  * middle, where the subject usually sits, and a leader line that draws out to a black tag in the top-left corner.
@@ -93,8 +107,10 @@ export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Be
           <HighlightLine text={title} words={words} t={now} frac={frac} from={beat.s0} to={beat.s1} bridge="12px 0 0" color={st.hi} />
         </div>
       </div>
-      <div style={{ marginTop: 14, borderRadius: 12, overflow: "hidden", background: "#0A0A0A", boxShadow: "0 30px 80px rgba(0,0,0,0.7)", opacity: Math.min(1, boxIn * leave * 1.3), transform: `scale(${0.92 + 0.08 * Math.min(1, boxIn)})`, transformOrigin: "50% 0%" }}>
-        <FootageBar source={credit || source.name} kind={beat.video ? "FOOTAGE" : "PHOTO"} live={!!beat.video} />
+      <div style={{ position: "relative", marginTop: 14 }}>
+      <IconBadge svg={beat.icon} prev={first ? undefined : prev?.icon} />
+      <div style={{ borderRadius: 12, overflow: "hidden", background: "#0A0A0A", boxShadow: "0 30px 80px rgba(0,0,0,0.7)", opacity: Math.min(1, boxIn * leave * 1.3), transform: `scale(${0.92 + 0.08 * Math.min(1, boxIn)})`, transformOrigin: "50% 0%" }}>
+        <FootageBar source={credit || source.name} kind={beat.video ? "FOOTAGE" : "PHOTO"} live={!!beat.video} inset={!!beat.icon} />
         <div style={{ position: "relative", height: UNIT.media, margin: "0 8px 8px", borderRadius: 6, overflow: "hidden", background: "#000" }}>
           {!first && prev?.image && <Media beat={{ ...prev, video: undefined }} index={index - 1} t={1} />}
           <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${(1 - wipe) * 100}% 0 0)` }}>
@@ -103,6 +119,7 @@ export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Be
           <FootageChyron label="" progress={t} />
             <Callout label={label} f={f} w={UNIT.width - 16} h={UNIT.media} />
         </div>
+      </div>
       </div>
     </div>
   );
