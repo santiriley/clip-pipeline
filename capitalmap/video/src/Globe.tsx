@@ -236,6 +236,11 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
         {raised && fills.map(({ f, color }, i) => {
           const d = path(f);
           if (!d) return null;
+          // Only the company's country is the hero: investors' countries get a quiet outline, so a huge investor
+          // country (the US, most days) never outshouts a company from somewhere else.
+          if (i > 0 || color !== C.money) {
+            return <path key={`r${i}`} d={d} fill={color} fillOpacity={0.1} stroke="#FFFFFF" strokeOpacity={0.55} strokeWidth={Math.max(1.5, stroke * 1.2)} />;
+          }
           const id = String(f.id);
           const [[x0, y0], [x1, y1]] = path.bounds(f);
           const bw = x1 - x0;
@@ -250,7 +255,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
                   <path d={d} />
                 </clipPath>
                 {hasFlag(id) ? (
-                  <g clipPath={`url(#${clip})`} opacity={0.62}>
+                  <g clipPath={`url(#${clip})`} opacity={0.55}>
                     <Flag id={id} x={x0 + (bw - fw) / 2} y={y0 + (bh - (fw * 2) / 3) / 2} w={fw} />
                   </g>
                 ) : (
