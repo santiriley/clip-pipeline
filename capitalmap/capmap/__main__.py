@@ -580,6 +580,8 @@ def preview_roundup(cfg, rid: str = "") -> None:
             raise SystemExit("preview-roundup: no roundup draft at all")
         log(f"preview roundup: {rid} (newest draft)")
     ep = roundup.refresh(roundup.load(cfg, rid)["episode"])
+    if ep.get("lineOrder") != roundup.LINE_ORDER:  # drafted before the map, page, map order: re-word its deal lines
+        ep = roundup.rewrite_lines(cfg, ep, log)
     ep["id"] = "preview-" + ep["id"]
     log(f"script roundup {rid}:")
     for s in ep["scenes"]:
