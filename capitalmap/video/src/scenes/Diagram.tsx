@@ -409,7 +409,9 @@ const Compare: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> = 
 const Checklist: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> = ({ d, at, f, fps }) => {
   const items = d.items.slice(0, 4);
   const n = items.length;
-  const rowH = Math.min(128, (STAGE.height - 70) / n);
+  // Bigger rows, centred on the stage: two or three short rows at the top left most of the page bare.
+  const rowH = Math.min(165, (STAGE.height - 70) / n);
+  const top0 = 70 + Math.max(0, (STAGE.height - 70 - n * rowH) / 2 - 40);
   return (
     <>
       {items.map((it, i) => {
@@ -417,13 +419,13 @@ const Checklist: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> 
         const tick = drawP(f, at[i] + 8, 9);
         const label = it.label.toUpperCase();
         return (
-          <div key={i} style={{ position: "absolute", left: 20, right: 20, top: 70 + i * rowH, height: rowH - 20, display: "flex", alignItems: "center", gap: 30, opacity: Math.min(1, s * 1.4), transform: `translateX(${(1 - s) * -50}px)`, borderBottom: i < n - 1 ? `3px dashed rgba(18,18,18,0.3)` : "none" }}>
-            <svg width={78} height={78} viewBox="0 0 78 78" style={{ flexShrink: 0 }}>
+          <div key={i} style={{ position: "absolute", left: 20, right: 20, top: top0 + i * rowH, height: rowH - 20, display: "flex", alignItems: "center", gap: 30, opacity: Math.min(1, s * 1.4), transform: `translateX(${(1 - s) * -50}px)`, borderBottom: i < n - 1 ? `3px dashed rgba(18,18,18,0.3)` : "none" }}>
+            <svg width={92} height={92} viewBox="0 0 78 78" style={{ flexShrink: 0 }}>
               <rect x={5} y={5} width={68} height={68} rx={12} fill={CARD} stroke={INK} strokeWidth={5} />
               <path d="M19 40L33 53L60 24" fill="none" stroke={GREEN} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - tick} />
             </svg>
-            <Icon name={it.icon} size={70} p={drawP(f, at[i] + 2, 14)} />
-            <div style={{ flex: 1, minWidth: 0, fontFamily: FONT, fontWeight: 900, fontSize: label.length > 20 ? 38 : 46, lineHeight: 1.02, letterSpacing: -0.8, color: INK }}>{label}</div>
+            <Icon name={it.icon} size={84} p={drawP(f, at[i] + 2, 14)} />
+            <div style={{ flex: 1, minWidth: 0, fontFamily: FONT, fontWeight: 900, fontSize: label.length > 20 ? 44 : 54, lineHeight: 1.02, letterSpacing: -0.8, color: INK }}>{label}</div>
             {it.value ? <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 32, color: GREEN }}>{it.value.toUpperCase()}</div> : null}
           </div>
         );

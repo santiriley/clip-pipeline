@@ -213,7 +213,8 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
         );
       })}
 
-      <div style={{ position: "absolute", right: 80, top: noAmount ? 330 : 360, pointerEvents: "none" }}>
+      {/* With no amount the round ("YC X26") is set huge on that line, so the stamp sits below it, not over it. */}
+      <div style={{ position: "absolute", right: 80, top: noAmount ? 490 : 360, pointerEvents: "none" }}>
         <Stamp lines={stampLines} at={stampAt} />
       </div>
     </div>

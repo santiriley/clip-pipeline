@@ -131,8 +131,8 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
             )}
             {s.kind === "outro" && <Outro ep={ep} />}
             {s.audio && !silent && <Audio src={staticFile(s.audio)} trimBefore={Math.round((s.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames, index > 0)} />}
-            {/* Below the deal card (it ends near 1640), not over its "Led by" line. */}
-            {!silent && <Captions words={sceneWords(sc)} keywords={keywords} paper={index === idx && !!portal && portal.p >= 0.95} top={index === idx && portal ? 1530 : s.kind === "deal" ? 1690 : 1500} />}
+            {/* Below the deal card (it ends near 1640) and the outro's board, not over their last lines. */}
+            {!silent && <Captions words={sceneWords(sc)} keywords={keywords} paper={index === idx && !!portal && portal.p >= 0.95} top={index === idx && portal ? 1530 : s.kind === "intro" ? 1500 : 1690} />}
           </Sequence>
         );
       })}
@@ -156,10 +156,10 @@ const Page: React.FC<{ ep: RoundupEp; n: number; beat: Beat; words: { text: stri
   const d = ep.deals[n];
   const a = Math.round(beat.from * fps);
   const s = spring({ frame: f - a, fps, config: { damping: 16, stiffness: 150 } });
-  const name = d.company.length > 16 ? 76 : 96;
+  const name = d.company.length > 14 ? 96 : 128;
   return (
     <div style={{ position: "absolute", inset: 0 }}>
-      <div style={{ position: "absolute", left: 70, right: 70, top: 170, color: INK, opacity: s, transform: `translateY(${(1 - s) * 50}px)` }}>
+      <div style={{ position: "absolute", left: 70, right: 70, top: 230, color: INK, opacity: s, transform: `translateY(${(1 - s) * 50}px)` }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: MONO, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: FADED }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <div style={{ width: 12, height: 12, borderRadius: 6, background: C.money }} />
@@ -169,7 +169,7 @@ const Page: React.FC<{ ep: RoundupEp; n: number; beat: Beat; words: { text: stri
         </div>
         <div style={{ marginTop: 12, height: 4, background: INK }} />
         <div style={{ marginTop: 26, fontFamily: FONT, fontWeight: 900, fontSize: name, lineHeight: 1, letterSpacing: -2 }}>{d.company}</div>
-        <div style={{ marginTop: 14, fontFamily: FONT, fontWeight: 700, fontSize: 38, lineHeight: 1.2, color: FADED, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{d.what}</div>
+        <div style={{ marginTop: 14, fontFamily: FONT, fontWeight: 700, fontSize: 46, lineHeight: 1.18, color: FADED, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{d.what}</div>
         <div style={{ marginTop: 24, height: 3, background: INK }} />
       </div>
       <Sequence from={a} durationInFrames={Math.max(1, Math.round((beat.to - beat.from) * fps))} layout="none">
