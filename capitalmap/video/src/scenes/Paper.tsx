@@ -123,7 +123,7 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[] }
   const short = (n: string) => (n.replace(/ \(.*\)$/, "").length > 14 ? n.split(" ")[0] : n.replace(/ \(.*\)$/, ""));
   const stampLines = leads.length ? [leads.length > 1 ? "CO-LED BY" : "LED BY", short(leads[0])] : [ep.deal.round];
   const stage = shots.filter((b) => b.kind === "diagram" || (b.kind === "image" && (b.image || b.video)));
-  const firstStage = stage.length ? Math.round(stage[0].from * fps) : Infinity;
+  const firstStage = stage.length ? Math.round(stage[0].from * fps) : 1e6; // interpolate refuses Infinity
   // Receipt lines fill the stage until the first diagram, and for the whole scene when there is none.
   const linesOut = interpolate(f, [firstStage - 8, firstStage], [1, 0], clamp);
 

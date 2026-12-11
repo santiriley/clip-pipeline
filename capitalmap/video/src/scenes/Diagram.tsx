@@ -287,7 +287,7 @@ const Flow: React.FC<{ d: Diagram; at: number[]; f: number; fps: number; dur: nu
   const pos = (i: number) => (vertical ? { x: left0, y: top0 + i * (h + gap) } : { x: i * (w + gap), y: top0 });
   const blocked = d.blocked ?? -1;
   // The stop lands a beat after the blocked step appears.
-  const stopAt = blocked >= 0 && blocked < n ? at[blocked] + Math.round(0.45 * fps) : Infinity;
+  const stopAt = blocked >= 0 && blocked < n ? at[blocked] + Math.round(0.45 * fps) : 1e6; // interpolate refuses Infinity
   const stop = interpolate(f, [stopAt, stopAt + 8], [0, 1], clamp);
   const loop = Math.round(1.1 * fps);
   return (
