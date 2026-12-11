@@ -235,7 +235,7 @@
     "hookLogo": false
   },
   "review": {
-    "status": "draft",
+    "status": "rejected",
     "inbox_id": "07aa12dd7e0c",
     "pick_reason": "This is a roundup rather than a single deal. It mentions a defense manufacturing startup founded this year that could be sourced, but it is a tier 2 outlet. Backup only.",
     "appeal": 4,

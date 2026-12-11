@@ -14,7 +14,8 @@
         "lon": -97.7431
       },
       "country": "USA",
-      "site": "9mothers.com"
+      "site": "9mothers.com",
+      "logo": "episodes/2026-12-11-yc-9-mothers/company.ico"
     },
     "deal": {
       "amount": "",
@@ -36,24 +37,922 @@
     "question": "Should a robot that stops drones ride on every vehicle?",
     "source": {
       "name": "Y Combinator",
-      "url": "https://www.ycombinator.com/companies/9-mothers-corporation"
+      "url": "https://www.ycombinator.com/companies/9-mothers-corporation",
+      "title": "9 Mothers: Counter Drone Systems. $1.6m sales. We delivered for the DoW.",
+      "logo": "episodes/2026-12-11-yc-9-mothers/outlet.ico",
+      "image": "episodes/2026-12-11-yc-9-mothers/image.png"
     },
     "scenes": [
       {
         "kind": "hook",
-        "narration": "Y Combinator backed a robot that stops drones. The DoW already bought one point six million dollars' worth."
+        "narration": "Y Combinator backed a robot that stops drones. The DoW already bought one point six million dollars' worth.",
+        "audio": "episodes/2026-12-11-yc-9-mothers/0.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Y",
+            "start": 0.0,
+            "end": 0.232
+          },
+          {
+            "text": "Combinator",
+            "start": 0.302,
+            "end": 0.766
+          },
+          {
+            "text": "backed",
+            "start": 0.824,
+            "end": 1.068
+          },
+          {
+            "text": "a",
+            "start": 1.103,
+            "end": 1.126
+          },
+          {
+            "text": "robot",
+            "start": 1.184,
+            "end": 1.521
+          },
+          {
+            "text": "that",
+            "start": 1.556,
+            "end": 1.683
+          },
+          {
+            "text": "stops",
+            "start": 1.73,
+            "end": 1.985
+          },
+          {
+            "text": "drones.",
+            "start": 2.032,
+            "end": 2.519
+          },
+          {
+            "text": "The",
+            "start": 2.914,
+            "end": 3.042
+          },
+          {
+            "text": "DoW",
+            "start": 3.1,
+            "end": 3.622
+          },
+          {
+            "text": "already",
+            "start": 3.692,
+            "end": 4.005
+          },
+          {
+            "text": "bought",
+            "start": 4.052,
+            "end": 4.307
+          },
+          {
+            "text": "one",
+            "start": 4.377,
+            "end": 4.563
+          },
+          {
+            "text": "point",
+            "start": 4.621,
+            "end": 4.841
+          },
+          {
+            "text": "six",
+            "start": 4.899,
+            "end": 5.074
+          },
+          {
+            "text": "million",
+            "start": 5.132,
+            "end": 5.387
+          },
+          {
+            "text": "dollars'",
+            "start": 5.433,
+            "end": 5.689
+          },
+          {
+            "text": "worth.",
+            "start": 5.712,
+            "end": 6.78
+          }
+        ],
+        "durationSec": 6.93
       },
       {
         "kind": "map",
-        "narration": "Nine Mothers is based in Austin, Texas, part of Y Combinator's Spring twenty twenty six batch. Multiple systems are already delivered."
+        "narration": "Nine Mothers is based in Austin, Texas, part of Y Combinator's Spring twenty twenty six batch. Multiple systems are already delivered.",
+        "audio": "episodes/2026-12-11-yc-9-mothers/1.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Nine",
+            "start": 0.0,
+            "end": 0.302
+          },
+          {
+            "text": "Mothers",
+            "start": 0.337,
+            "end": 0.627
+          },
+          {
+            "text": "is",
+            "start": 0.673,
+            "end": 0.755
+          },
+          {
+            "text": "based",
+            "start": 0.813,
+            "end": 1.033
+          },
+          {
+            "text": "in",
+            "start": 1.068,
+            "end": 1.138
+          },
+          {
+            "text": "Austin,",
+            "start": 1.184,
+            "end": 1.463
+          },
+          {
+            "text": "Texas,",
+            "start": 1.498,
+            "end": 2.043
+          },
+          {
+            "text": "part",
+            "start": 2.194,
+            "end": 2.392
+          },
+          {
+            "text": "of",
+            "start": 2.426,
+            "end": 2.473
+          },
+          {
+            "text": "Y",
+            "start": 2.531,
+            "end": 2.682
+          },
+          {
+            "text": "Combinator's",
+            "start": 2.74,
+            "end": 3.239
+          },
+          {
+            "text": "Spring",
+            "start": 3.274,
+            "end": 3.576
+          },
+          {
+            "text": "twenty",
+            "start": 3.692,
+            "end": 3.994
+          },
+          {
+            "text": "twenty",
+            "start": 4.04,
+            "end": 4.319
+          },
+          {
+            "text": "six",
+            "start": 4.365,
+            "end": 4.551
+          },
+          {
+            "text": "batch.",
+            "start": 4.609,
+            "end": 5.027
+          },
+          {
+            "text": "Multiple",
+            "start": 5.407,
+            "end": 5.813
+          },
+          {
+            "text": "systems",
+            "start": 5.848,
+            "end": 6.185
+          },
+          {
+            "text": "are",
+            "start": 6.231,
+            "end": 6.394
+          },
+          {
+            "text": "already",
+            "start": 6.44,
+            "end": 6.882
+          },
+          {
+            "text": "delivered.",
+            "start": 6.928,
+            "end": 8.066
+          }
+        ],
+        "durationSec": 8.216,
+        "shots": [
+          {
+            "kind": "globe",
+            "from": 0.0,
+            "to": 6.0
+          },
+          {
+            "kind": "image",
+            "from": 6.0,
+            "to": 8.216,
+            "text": "Multiple systems are already delivered.",
+            "s0": 5.407,
+            "s1": 8.066,
+            "label": "EDDA counter-drone systems delivered",
+            "image": "episodes/2026-12-11-yc-9-mothers/broll/c0.jpg",
+            "w": 1085,
+            "h": 1450,
+            "credit": "Image: 9mothers.com"
+          }
+        ]
       },
       {
         "kind": "deal",
-        "narration": "The product is EDDA, a tiny, low-cost robot that stops Group 1 suicide drones. It mounts on vehicles and bases, or gets carried, and it can run fully autonomous. Operators testing it told the founders it's the only system that's stopped fast Group 1 drones."
+        "narration": "The product is EDDA, a tiny, low-cost robot that stops Group 1 suicide drones. It mounts on vehicles and bases, or gets carried, and it can run fully autonomous. Operators testing it told the founders it's the only system that's stopped fast Group 1 drones.",
+        "audio": "episodes/2026-12-11-yc-9-mothers/2.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "The",
+            "start": 0.0,
+            "end": 0.139
+          },
+          {
+            "text": "product",
+            "start": 0.197,
+            "end": 0.534
+          },
+          {
+            "text": "is",
+            "start": 0.604,
+            "end": 0.755
+          },
+          {
+            "text": "EDDA,",
+            "start": 0.859,
+            "end": 1.335
+          },
+          {
+            "text": "a",
+            "start": 1.521,
+            "end": 1.591
+          },
+          {
+            "text": "tiny,",
+            "start": 1.695,
+            "end": 2.171
+          },
+          {
+            "text": "low-cost",
+            "start": 2.229,
+            "end": 2.717
+          },
+          {
+            "text": "robot",
+            "start": 2.775,
+            "end": 3.158
+          },
+          {
+            "text": "that",
+            "start": 3.309,
+            "end": 3.495
+          },
+          {
+            "text": "stops",
+            "start": 3.541,
+            "end": 3.831
+          },
+          {
+            "text": "Group",
+            "start": 3.878,
+            "end": 4.11
+          },
+          {
+            "text": "1",
+            "start": 4.18,
+            "end": 4.284
+          },
+          {
+            "text": "suicide",
+            "start": 4.389,
+            "end": 4.853
+          },
+          {
+            "text": "drones.",
+            "start": 4.876,
+            "end": 5.375
+          },
+          {
+            "text": "It",
+            "start": 5.77,
+            "end": 5.909
+          },
+          {
+            "text": "mounts",
+            "start": 5.968,
+            "end": 6.235
+          },
+          {
+            "text": "on",
+            "start": 6.281,
+            "end": 6.374
+          },
+          {
+            "text": "vehicles",
+            "start": 6.432,
+            "end": 6.815
+          },
+          {
+            "text": "and",
+            "start": 6.85,
+            "end": 6.943
+          },
+          {
+            "text": "bases,",
+            "start": 6.989,
+            "end": 7.535
+          },
+          {
+            "text": "or",
+            "start": 7.651,
+            "end": 7.79
+          },
+          {
+            "text": "gets",
+            "start": 7.848,
+            "end": 8.011
+          },
+          {
+            "text": "carried,",
+            "start": 8.057,
+            "end": 8.51
+          },
+          {
+            "text": "and",
+            "start": 8.649,
+            "end": 8.789
+          },
+          {
+            "text": "it",
+            "start": 8.847,
+            "end": 8.893
+          },
+          {
+            "text": "can",
+            "start": 8.928,
+            "end": 9.044
+          },
+          {
+            "text": "run",
+            "start": 9.091,
+            "end": 9.242
+          },
+          {
+            "text": "fully",
+            "start": 9.323,
+            "end": 9.578
+          },
+          {
+            "text": "autonomous.",
+            "start": 9.625,
+            "end": 10.31
+          },
+          {
+            "text": "Operators",
+            "start": 10.69,
+            "end": 11.177
+          },
+          {
+            "text": "testing",
+            "start": 11.224,
+            "end": 11.549
+          },
+          {
+            "text": "it",
+            "start": 11.595,
+            "end": 11.676
+          },
+          {
+            "text": "told",
+            "start": 11.723,
+            "end": 11.931
+          },
+          {
+            "text": "the",
+            "start": 11.966,
+            "end": 12.036
+          },
+          {
+            "text": "founders",
+            "start": 12.082,
+            "end": 12.5
+          },
+          {
+            "text": "it's",
+            "start": 12.791,
+            "end": 12.976
+          },
+          {
+            "text": "the",
+            "start": 13.023,
+            "end": 13.127
+          },
+          {
+            "text": "only",
+            "start": 13.232,
+            "end": 13.534
+          },
+          {
+            "text": "system",
+            "start": 13.592,
+            "end": 13.87
+          },
+          {
+            "text": "that's",
+            "start": 13.905,
+            "end": 14.068
+          },
+          {
+            "text": "stopped",
+            "start": 14.091,
+            "end": 14.37
+          },
+          {
+            "text": "fast",
+            "start": 14.416,
+            "end": 14.625
+          },
+          {
+            "text": "Group",
+            "start": 14.671,
+            "end": 14.857
+          },
+          {
+            "text": "1",
+            "start": 14.915,
+            "end": 14.996
+          },
+          {
+            "text": "drones.",
+            "start": 15.043,
+            "end": 15.867
+          }
+        ],
+        "durationSec": 16.017,
+        "shots": [
+          {
+            "kind": "image",
+            "from": 0.0,
+            "to": 2.885,
+            "text": "The product is EDDA, a tiny, low-cost robot that stops Group 1 suicide drones.",
+            "s0": 0.0,
+            "s1": 5.375,
+            "label": "FPV kamikaze drone in Ukraine",
+            "image": "episodes/2026-12-11-yc-9-mothers/broll/c1.jpg",
+            "w": 1536,
+            "h": 1024,
+            "credit": "Image: 9mothers.com"
+          },
+          {
+            "kind": "card",
+            "from": 2.885,
+            "to": 5.77
+          },
+          {
+            "kind": "image",
+            "from": 5.77,
+            "to": 8.23,
+            "text": "It mounts on vehicles and bases, or gets carried, and it can run fully autonomous.",
+            "s0": 5.77,
+            "s1": 10.31,
+            "label": "EDDA robot mounted on vehicle",
+            "image": "episodes/2026-12-11-yc-9-mothers/broll/c0.jpg",
+            "w": 1085,
+            "h": 1450,
+            "credit": "Image: 9mothers.com"
+          },
+          {
+            "kind": "globe",
+            "from": 8.23,
+            "to": 10.69
+          },
+          {
+            "kind": "image",
+            "from": 10.69,
+            "to": 13.354,
+            "text": "Operators testing it told the founders it's the only system that's stopped fast Group 1 drones.",
+            "s0": 10.69,
+            "s1": 15.867,
+            "label": "Fast FPV racing drone in flight",
+            "image": "episodes/2026-12-11-yc-9-mothers/broll/c1.jpg",
+            "w": 1536,
+            "h": 1024,
+            "credit": "Image: 9mothers.com"
+          },
+          {
+            "kind": "image",
+            "from": 13.354,
+            "to": 16.017,
+            "text": "Operators testing it told the founders it's the only system that's stopped fast Group 1 drones.",
+            "s0": 10.69,
+            "s1": 15.867,
+            "label": "Fast FPV racing drone in flight",
+            "image": "episodes/2026-12-11-yc-9-mothers/broll/c7.jpg",
+            "w": 1280,
+            "h": 853,
+            "credit": "Photo: U.S. Army photo by Sgt. Tyler Wassmer, Public domain, Wikimedia Commons"
+          }
+        ]
       },
       {
         "kind": "take",
-        "narration": "So how does a startup this young beat systems already in the field? The founders studied the Russia-Ukraine war and found defenses built on radio, electronic warfare and big systems, demoed on slow drones. My bet: drone defense is turning into a volume game. Cheap beats perfect when it fits on everything. Should a robot that stops drones ride on every vehicle?"
+        "narration": "So how does a startup this young beat systems already in the field? The founders studied the Russia-Ukraine war and found defenses built on radio, electronic warfare and big systems, demoed on slow drones. My bet: drone defense is turning into a volume game. Cheap beats perfect when it fits on everything. Should a robot that stops drones ride on every vehicle?",
+        "audio": "episodes/2026-12-11-yc-9-mothers/3.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "So",
+            "start": 0.0,
+            "end": 0.163
+          },
+          {
+            "text": "how",
+            "start": 0.221,
+            "end": 0.337
+          },
+          {
+            "text": "does",
+            "start": 0.383,
+            "end": 0.522
+          },
+          {
+            "text": "a",
+            "start": 0.557,
+            "end": 0.592
+          },
+          {
+            "text": "startup",
+            "start": 0.639,
+            "end": 0.998
+          },
+          {
+            "text": "this",
+            "start": 1.045,
+            "end": 1.184
+          },
+          {
+            "text": "young",
+            "start": 1.254,
+            "end": 1.44
+          },
+          {
+            "text": "beat",
+            "start": 1.509,
+            "end": 1.672
+          },
+          {
+            "text": "systems",
+            "start": 1.718,
+            "end": 2.09
+          },
+          {
+            "text": "already",
+            "start": 2.148,
+            "end": 2.612
+          },
+          {
+            "text": "in",
+            "start": 2.659,
+            "end": 2.717
+          },
+          {
+            "text": "the",
+            "start": 2.752,
+            "end": 2.821
+          },
+          {
+            "text": "field?",
+            "start": 2.856,
+            "end": 3.274
+          },
+          {
+            "text": "The",
+            "start": 3.654,
+            "end": 3.77
+          },
+          {
+            "text": "founders",
+            "start": 3.84,
+            "end": 4.211
+          },
+          {
+            "text": "studied",
+            "start": 4.246,
+            "end": 4.56
+          },
+          {
+            "text": "the",
+            "start": 4.594,
+            "end": 4.664
+          },
+          {
+            "text": "Russia-Ukraine",
+            "start": 4.711,
+            "end": 5.396
+          },
+          {
+            "text": "war",
+            "start": 5.43,
+            "end": 5.686
+          },
+          {
+            "text": "and",
+            "start": 5.93,
+            "end": 6.081
+          },
+          {
+            "text": "found",
+            "start": 6.15,
+            "end": 6.359
+          },
+          {
+            "text": "defenses",
+            "start": 6.406,
+            "end": 6.87
+          },
+          {
+            "text": "built",
+            "start": 6.928,
+            "end": 7.149
+          },
+          {
+            "text": "on",
+            "start": 7.195,
+            "end": 7.276
+          },
+          {
+            "text": "radio,",
+            "start": 7.334,
+            "end": 7.892
+          },
+          {
+            "text": "electronic",
+            "start": 8.043,
+            "end": 8.542
+          },
+          {
+            "text": "warfare",
+            "start": 8.588,
+            "end": 8.995
+          },
+          {
+            "text": "and",
+            "start": 9.146,
+            "end": 9.343
+          },
+          {
+            "text": "big",
+            "start": 9.447,
+            "end": 9.622
+          },
+          {
+            "text": "systems,",
+            "start": 9.68,
+            "end": 10.225
+          },
+          {
+            "text": "demoed",
+            "start": 10.446,
+            "end": 10.875
+          },
+          {
+            "text": "on",
+            "start": 10.922,
+            "end": 11.073
+          },
+          {
+            "text": "slow",
+            "start": 11.131,
+            "end": 11.456
+          },
+          {
+            "text": "drones.",
+            "start": 11.514,
+            "end": 12.048
+          },
+          {
+            "text": "My",
+            "start": 12.428,
+            "end": 12.567
+          },
+          {
+            "text": "bet:",
+            "start": 12.637,
+            "end": 13.032
+          },
+          {
+            "text": "drone",
+            "start": 13.217,
+            "end": 13.496
+          },
+          {
+            "text": "defense",
+            "start": 13.519,
+            "end": 13.833
+          },
+          {
+            "text": "is",
+            "start": 13.868,
+            "end": 13.937
+          },
+          {
+            "text": "turning",
+            "start": 13.984,
+            "end": 14.262
+          },
+          {
+            "text": "into",
+            "start": 14.309,
+            "end": 14.46
+          },
+          {
+            "text": "a",
+            "start": 14.541,
+            "end": 14.564
+          },
+          {
+            "text": "volume",
+            "start": 14.669,
+            "end": 15.005
+          },
+          {
+            "text": "game.",
+            "start": 15.04,
+            "end": 15.342
+          },
+          {
+            "text": "Cheap",
+            "start": 15.722,
+            "end": 15.989
+          },
+          {
+            "text": "beats",
+            "start": 16.047,
+            "end": 16.256
+          },
+          {
+            "text": "perfect",
+            "start": 16.302,
+            "end": 16.628
+          },
+          {
+            "text": "when",
+            "start": 16.662,
+            "end": 16.778
+          },
+          {
+            "text": "it",
+            "start": 16.825,
+            "end": 16.883
+          },
+          {
+            "text": "fits",
+            "start": 16.929,
+            "end": 17.115
+          },
+          {
+            "text": "on",
+            "start": 17.162,
+            "end": 17.22
+          },
+          {
+            "text": "everything.",
+            "start": 17.266,
+            "end": 17.73
+          },
+          {
+            "text": "Should",
+            "start": 18.11,
+            "end": 18.319
+          },
+          {
+            "text": "a",
+            "start": 18.353,
+            "end": 18.377
+          },
+          {
+            "text": "robot",
+            "start": 18.435,
+            "end": 18.748
+          },
+          {
+            "text": "that",
+            "start": 18.783,
+            "end": 18.899
+          },
+          {
+            "text": "stops",
+            "start": 18.945,
+            "end": 19.212
+          },
+          {
+            "text": "drones",
+            "start": 19.259,
+            "end": 19.549
+          },
+          {
+            "text": "ride",
+            "start": 19.607,
+            "end": 19.839
+          },
+          {
+            "text": "on",
+            "start": 19.874,
+            "end": 19.932
+          },
+          {
+            "text": "every",
+            "start": 19.979,
+            "end": 20.165
+          },
+          {
+            "text": "vehicle?",
+            "start": 20.211,
+            "end": 20.791
+          }
+        ],
+        "durationSec": 20.941,
+        "shots": [
+          {
+            "kind": "image",
+            "from": 0.0,
+            "to": 1.827,
+            "text": "So how does a startup this young beat systems already in the field?",
+            "s0": 0.0,
+            "s1": 3.274,
+            "label": "Fielded counter-drone system",
+            "image": "episodes/2026-12-11-yc-9-mothers/broll/c10.jpg",
+            "w": 1280,
+            "h": 853,
+            "credit": "Photo: Krzysztof Pop\u0142awski, CC BY 4.0, Wikimedia Commons"
+          },
+          {
+            "kind": "globe",
+            "from": 1.827,
+            "to": 3.654
+          },
+          {
+            "kind": "image",
+            "from": 3.654,
+            "to": 6.579,
+            "text": "The founders studied the Russia-Ukraine war and found defenses built on radio, electronic warfare and big systems, demoed on slow drones.",
+            "s0": 3.654,
+            "s1": 12.048,
+            "label": "Electronic warfare anti-drone gun",
+            "image": "episodes/2026-12-11-yc-9-mothers/broll/c12.jpg",
+            "w": 1280,
+            "h": 640,
+            "credit": "Photo: Reise Reise, CC BY-SA 4.0, Wikimedia Commons"
+          },
+          {
+            "kind": "globe",
+            "from": 6.578666666666667,
+            "to": 9.503333333333334
+          },
+          {
+            "kind": "image",
+            "from": 9.503,
+            "to": 12.428,
+            "text": "The founders studied the Russia-Ukraine war and found defenses built on radio, electronic warfare and big systems, demoed on slow drones.",
+            "s0": 3.654,
+            "s1": 12.048,
+            "label": "Electronic warfare anti-drone gun",
+            "image": "episodes/2026-12-11-yc-9-mothers/broll/c12.jpg",
+            "w": 1280,
+            "h": 640,
+            "credit": "Photo: Reise Reise, CC BY-SA 4.0, Wikimedia Commons"
+          },
+          {
+            "kind": "globe",
+            "from": 12.428,
+            "to": 18.11
+          },
+          {
+            "kind": "card",
+            "from": 18.11,
+            "to": 20.941
+          }
+        ]
       }
     ],
     "visuals": [
@@ -174,7 +1073,7 @@
     "hookLogo": false
   },
   "review": {
-    "status": "draft",
+    "status": "posted",
     "inbox_id": "yc-9-mothers-corporation",
     "pick_reason": "Counter-drone systems already sold to the US military, 1.6 million dollars in sales. Drones and defense are headline topics anyone can picture, and the military name is a strong hook.",
     "appeal": 9,

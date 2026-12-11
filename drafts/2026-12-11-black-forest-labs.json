@@ -208,7 +208,7 @@
     "hookLogo": false
   },
   "review": {
-    "status": "draft",
+    "status": "rejected",
     "inbox_id": "e8b70131fd5b",
     "pick_reason": "A well-known AI image lab buys an ETH robotics spinout. This is a named acquisition and a physical AI move that maps cleanly from Freiburg to Zurich.",
     "appeal": 7,

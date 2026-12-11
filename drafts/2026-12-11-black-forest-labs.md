@@ -1,6 +1,6 @@
 # Black Forest Labs: $300M Series B
 
-Status: **draft** · 147 words (~52s) · variant control · format deal · [source](https://sifted.eu/articles/black-forest-labs-acquires-eth-spinout-mimic-robotics-to-bolster-its-physical-ai-bet/) (Sifted)
+Status: **rejected** · 147 words (~52s) · variant control · format deal · [source](https://sifted.eu/articles/black-forest-labs-acquires-eth-spinout-mimic-robotics-to-bolster-its-physical-ai-bet/) (Sifted)
 
 Why this one: A well-known AI image lab buys an ETH robotics spinout. This is a named acquisition and a physical AI move that maps cleanly from Freiburg to Zurich.
 

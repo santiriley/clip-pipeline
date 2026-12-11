@@ -1,6 +1,6 @@
 # Lenora Health: $7.5M Growth round
 
-Status: **draft** · 197 words (~70s) · variant story-shape · format deal · [source](https://news.crunchbase.com/health-wellness-biotech/operative-lorne-brown-lenora-health-employer-plan-funding/) (Crunchbase News)
+Status: **rejected** · 197 words (~70s) · variant story-shape · format deal · [source](https://news.crunchbase.com/health-wellness-biotech/operative-lorne-brown-lenora-health-employer-plan-funding/) (Crunchbase News)
 
 Why this one: A tier 1 exclusive with a hook people feel: it only makes money if it saves employers on health costs. The round is small, which is why it sits lower.
 
