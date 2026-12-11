@@ -4,8 +4,8 @@ import { C, FONT, FPS } from "./theme";
 import { Word } from "./types";
 
 const MAX_WORDS = 4;
-const MAX_CHARS = 22;
-const FONT_SIZE = 52;
+const MAX_CHARS = 18;
+const FONT_SIZE = 60;
 const FADE_FRAMES = 5; // 4-6 frames at 30fps, about a sixth of a second
 const CHAR = FONT_SIZE * 0.72;
 const GAP = 18;
@@ -108,7 +108,8 @@ const Line: React.FC<{
               width: boxes[k].w,
               top: 6,
               textAlign: "center",
-              color: i === cur ? "#08301F" : i < cur && isKey(words[i].text, keys) ? C.key : "#FFFFFF",
+              // Karaoke: the spoken word sits in the pill, said key words stay green, words still to come wait dimmed.
+              color: i === cur ? "#08301F" : i < cur && isKey(words[i].text, keys) ? C.key : i > cur ? "rgba(255,255,255,0.5)" : "#FFFFFF",
               fontFamily: FONT,
               fontWeight: 800,
               fontSize: FONT_SIZE,
@@ -127,7 +128,7 @@ const Line: React.FC<{
 
 /**
  * One caption line in the lower middle, under the b-roll card and above the platform buttons.
- * The font size is fixed. A single green pill slides onto the spoken word over five frames, with a small scale
+ * The font size is fixed (60px). Words still to come are dimmed. A single green pill slides onto the spoken word over five frames, with a small scale
  * as it lands. The next chunk fades in over the same five frames.
  */
 export const Captions: React.FC<{ words: Word[]; keywords?: string[] }> = ({ words, keywords = [] }) => {

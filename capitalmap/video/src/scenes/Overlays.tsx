@@ -93,24 +93,49 @@ const SeriesTag: React.FC<{ text: string; cardAt: number }> = ({ text, cardAt })
   );
 };
 
-/** Up to two short boxes at the top from the first frame. After about 4.5s they become the key number. */
+/**
+ * The text hook's lines: split on a line break or a sentence period (never the period inside "$1.6M"), stripped of
+ * punctuation the hook rules don't allow (quotes, parentheses, $ % & + and the decimal point stay), two lines at most.
+ */
+export const hookLines = (text: string): string[] =>
+  text
+    .split(/\n|(?<!\d)\.|\.(?!\d)/)
+    .map((s) => s.replace(/[,;:!?\u2014\u2013]/g, " ").replace(/\s+/g, " ").trim())
+    .filter(Boolean)
+    .slice(0, 2);
+
+/**
+ * The text hook. For the first ~3.2s it is a stamp: up to two huge lines at the top, white then green, readable with
+ * the sound off. When the proof comes in it shrinks into the small top banner, and at about 4.5s it becomes the key
+ * number.
+ */
 const HookBanner: React.FC<{ text: string; cardAt: number; stake?: string }> = ({ text, cardAt, stake }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const clampX = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   const out = interpolate(f, [durationInFrames - 8, durationInFrames], [1, 0], clampX);
-  const lines = text.split(/[.\n]/).map((s) => s.replace(/[.]+$/, "").trim()).filter(Boolean).slice(0, 2);
-  const swap = interpolate(f, [4.3 * fps, 4.7 * fps], [0, 1], clampX);
+  const lines = hookLines(text);
+  const swap = interpolate(f, [Math.max(4.3 * fps, cardAt + 10), Math.max(4.7 * fps, cardAt + 22)], [0, 1], clampX);
+  // Stamp size: as big as the longest line allows inside the 900px text width (~0.66em per capital in Inter 900),
+  // capped at 120px. A typical 15 to 22 character line lands at 62 to 90px, two to three times the old banner.
+  const longest = Math.max(1, ...lines.map((l) => l.length));
+  const big = Math.max(52, Math.min(120, 900 / (longest * 0.66)));
+  const shrink = interpolate(f, [cardAt - 8, cardAt + 4], [0, 1], { ...clampX, easing: Easing.inOut(Easing.cubic) });
+  const size = interpolate(shrink, [0, 1], [big, 40]);
+  const enter = spring({ frame: f, fps, config: { damping: 16, stiffness: 180 } });
   const number = stake || "";
-  const box: React.CSSProperties = {
-    background: "#FFFFFF", color: "#05080D", fontFamily: FONT, fontWeight: 900, fontSize: 40, lineHeight: 1.05,
-    letterSpacing: -1, padding: "10px 18px", borderRadius: 12, boxShadow: "0 10px 28px rgba(0,0,0,0.45)",
-    alignSelf: "flex-start", maxWidth: 860,
-  };
+  const box = (i: number): React.CSSProperties => ({
+    background: i === 1 && shrink < 0.5 ? C.money : "#FFFFFF", color: "#05080D", fontFamily: FONT, fontWeight: 900,
+    fontSize: size, lineHeight: 1.02, letterSpacing: interpolate(shrink, [0, 1], [-3, -1]),
+    padding: `${interpolate(shrink, [0, 1], [14, 10])}px ${interpolate(shrink, [0, 1], [26, 18])}px`, borderRadius: 12,
+    boxShadow: "0 10px 28px rgba(0,0,0,0.45)", alignSelf: shrink < 0.5 ? "center" : "flex-start", maxWidth: 960,
+    textAlign: "center",
+  });
   return (
-    <div style={{ position: "absolute", left: 64, right: 80, top: 140, display: "flex", flexDirection: "column", gap: 12, opacity: out }}>
-      {swap < 0.98 && lines.map((line, i) => <div key={i} style={{ ...box, opacity: 1 - swap }}>{line}</div>)}
-      {number && swap > 0.02 ? <div style={{ ...box, opacity: swap, background: C.money, fontSize: 64, letterSpacing: -2 }}>{number}</div> : null}
+    <div style={{ position: "absolute", left: 60, right: 60, top: 140, display: "flex", flexDirection: "column", gap: 12, opacity: out,
+      transform: `scale(${0.9 + 0.1 * enter})`, transformOrigin: "top center" }}>
+      {swap < 0.98 && lines.map((line, i) => <div key={i} style={{ ...box(i), opacity: 1 - swap }}>{line}</div>)}
+      {number && swap > 0.02 ? <div style={{ ...box(0), opacity: swap, background: C.money, fontSize: 64, letterSpacing: -2 }}>{number}</div> : null}
     </div>
   );
 };
@@ -224,6 +249,8 @@ export const Take: React.FC<{ ep: Episode }> = ({ ep }) => {
         <div style={{ marginTop: 60, fontWeight: 700, fontSize: 36, color: C.muted }}>Follow for one deal a day, mapped.</div>
       )}
       <div style={{ marginTop: 18, fontFamily: MONO, fontWeight: 800, fontSize: 28, letterSpacing: 6, color: C.money }}>CAPITAL MAP</div>
+      {/* The reason to follow, under the question (the references end on the handle and a promise). */}
+      <div style={{ marginTop: 10, fontFamily: MONO, fontWeight: 700, fontSize: 26, letterSpacing: 3, color: C.muted, opacity: q }}>@CAPITALMAPDAILY · ONE DEAL A DAY, MAPPED</div>
     </div>
   );
 };

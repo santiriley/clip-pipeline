@@ -34,8 +34,8 @@ export const HeadlineCard: React.FC<{ ep: Episode; words: Word[]; top: number; d
     <div
       style={{
         position: "absolute",
-        left: 140,
-        right: 140,
+        left: 60,
+        right: 60,
         top,
         opacity: s * out,
         transform: `translateY(${(1 - s) * 70}px)`,
@@ -59,7 +59,7 @@ export const HeadlineCard: React.FC<{ ep: Episode; words: Word[]; top: number; d
         <div style={{ fontFamily: MONO, fontWeight: 700, fontSize: 20, color: "#D8D8D8", letterSpacing: 1 }}>{displayDate(src.published)}</div>
       </div>
       <div style={{ padding: "24px 30px 18px" }}>
-        <div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 46, lineHeight: 1.18, color: "#111111" }}>
+        <div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 54, lineHeight: 1.16, color: "#111111" }}>
           <HighlightLine text={title} words={words} t={t} frac={frac} bridge="14px 0 0" litEnd={0.85} />
         </div>
         <div style={{ marginTop: 16, fontFamily: MONO, fontSize: 18, color: "#8A8A8A" }}>Headline as published</div>
@@ -80,8 +80,8 @@ export const MediaInset: React.FC<{ ep: Episode; top: number; delay?: number }> 
     <div
       style={{
         position: "absolute",
-        left: 150,
-        right: 150,
+        left: 70,
+        right: 70,
         top,
         opacity: s * out,
         transform: `translateY(${(1 - s) * 70}px)`,
