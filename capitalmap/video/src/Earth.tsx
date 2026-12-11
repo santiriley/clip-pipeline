@@ -32,7 +32,7 @@ const D2R = Math.PI / 180;
  * A satellite-imagery globe: orthographic projection of the Blue Marble texture, kept bright and saturated.
  * Pixels past the disc repeat the limb, so the frame never shows the globe edge or the space around it.
  */
-export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; height: number; darken?: number; width?: number; cx?: number }> = ({
+export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; height: number; darken?: number; width?: number; cx?: number; sat?: number; gain?: number }> = ({
   center,
   R,
   cy,
@@ -40,6 +40,8 @@ export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; 
   darken = 0.18,
   width = W,
   cx: cxProp,
+  sat = 1.35,
+  gain = 1,
 }) => {
   const ref = useRef<HTMLCanvasElement>(null);
   const [tex, setTex] = useState<Tex | null>(null);
@@ -97,19 +99,19 @@ export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; 
         const c = ((y0 + 1) * w + xa) * 4;
         const d = ((y0 + 1) * w + xb) * 4;
         // Darker toward the limb, like light falling off over the horizon.
-        const limb = 1 - darken * (1 - Math.pow(z, 0.45));
+        const limb = (1 - darken * (1 - Math.pow(z, 0.45))) * gain;
         const rgb = [0, 1, 2].map((q) => {
           const top = data[a + q] + (data[b + q] - data[a + q]) * fx;
           const bot = data[c + q] + (data[d + q] - data[c + q]) * fx;
           return (top + (bot - top) * fy) * limb;
         });
         const avg = (rgb[0] + rgb[1] + rgb[2]) / 3;
-        for (let q = 0; q < 3; q++) o[k + q] = Math.max(0, Math.min(255, avg + (rgb[q] - avg) * 1.35));
+        for (let q = 0; q < 3; q++) o[k + q] = Math.max(0, Math.min(255, avg + (rgb[q] - avg) * sat));
         o[k + 3] = 255;
       }
     }
     ctx.putImageData(out, 0, 0);
-  }, [tex, center[0], center[1], R, cy, cxProp, width, height, darken]);
+  }, [tex, center[0], center[1], R, cy, cxProp, width, height, darken, sat, gain]);
 
   return (
     <canvas

@@ -18,6 +18,8 @@ type Props = {
   arcs?: number[];
   /** 0..1: how visible the pins, flags and tags are. */
   labels?: number;
+  /** 0..1, multiplies labels for investor tags only (the hook shows the company's tag alone). */
+  investorLabels?: number;
   /** Camera used to solve tag placement once (the most crowded view). Defaults to the current camera. */
   layoutCam?: { center: [number, number]; R: number; cy: number };
   /** 0..1: the company callout card. */
@@ -45,12 +47,27 @@ type Props = {
   landings?: Landing[];
   /** Timed annotations from the script: a new one every 2 to 4 seconds. */
   beats?: VisualBeat[];
+  /** Satellite grade. Shorts run it dark and muted so the cards and the raised countries carry the colour. */
+  grade?: { sat: number; gain: number };
+  /** Colour of the dim wash (default the brand navy). */
+  dimColor?: string;
+  /** Story countries drawn raised: filled with their flag, a white outline and a drop shadow under them. */
+  raised?: boolean;
 };
 
 const H = 1920;
 
 const FS1 = 26;
 const FS2 = 21;
+/** A shared tag lists two names at most ("DST GLOBAL PARTNERS + QUANTUMLIGHT +1"), so it never runs off the frame. */
+export const shortName = (name: string): string => {
+  const parts = name.split(/\s+[+•·]\s+/).filter(Boolean);
+  if (parts.length < 2 || (parts.length === 2 && name.length <= 40)) return name;
+  const two = parts.slice(0, 2).join(" + ");
+  if (parts.length === 2 || two.length > 40) return `${parts[0]} +${parts.length - 1}`;
+  return `${two} +${parts.length - 2}`;
+};
+
 const tagSize = (name: string, place: string) => {
   const w1 = name.length * FS1 * 0.62 + 28;
   const w2 = place.length * FS2 * 0.62 + 22;
@@ -65,13 +82,12 @@ const Tag: React.FC<{ x: number; y: number; name: string; place: string; accent:
   const left = (_w: number) => x;
   return (
     <g fontFamily={MONO} fontWeight={800}>
-      <rect x={left(w1)} y={y} width={w1} height={fs1 + 16} fill="#0A0A0A" />
-      <rect x={left(w1)} y={y} width={6} height={fs1 + 16} fill={accent} />
-      <text x={left(w1) + w1 / 2 + 3} y={y + fs1 + 3} textAnchor="middle" fontSize={fs1} fill="#FFFFFF" letterSpacing={1}>
+      <rect x={left(w1)} y={y} width={Math.max(w1, w2)} height={fs1 + 16 + fs2 + 12} rx={6} fill="#07090D" fillOpacity={0.92} stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={1.5} />
+      <rect x={left(w1)} y={y} width={6} height={fs1 + 16 + fs2 + 12} rx={2} fill={accent} />
+      <text x={left(w1) + 18} y={y + fs1 + 3} fontSize={fs1} fill="#FFFFFF" letterSpacing={1}>
         {name.toUpperCase()}
       </text>
-      <rect x={left(w2)} y={y + fs1 + 16} width={w2} height={fs2 + 12} fill="#F4F4F0" />
-      <text x={left(w2) + w2 / 2} y={y + fs1 + 16 + fs2 + 3} textAnchor="middle" fontSize={fs2} fill="#111111">
+      <text x={left(w1) + 18} y={y + fs1 + 16 + fs2 + 1} fontSize={fs2} fill={accent} fillOpacity={0.9} letterSpacing={1.5}>
         {place.toUpperCase()}
       </text>
     </g>
@@ -94,7 +110,7 @@ const flagColor = (place: string) => {
   return "#E23B2F";
 };
 
-export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, chain = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0, tint = 0.16, landings = [], beats = [] }) => {
+export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, investorLabels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, chain = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0, tint = 0.16, landings = [], beats = [], grade, dimColor = C.bg0, raised = false }) => {
   const cx = cxProp ?? width / 2;
   const xMax = tagMax ?? width;
   const proj = useMemo(
@@ -130,14 +146,25 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
       else out.push({ city: inv.city, name: inv.name, color: inv.lead ? C.lead : C.other, company: false, w: 0, h: 0 });
     });
     if (company) out.push({ city: company.city, name: company.name, color: C.money, company: true, w: 0, h: 0 });
-    out.forEach((g) => Object.assign(g, tagSize(g.name, g.city.name)));
+    out.forEach((g) => Object.assign(g, tagSize(shortName(g.name), g.city.name)));
     return out;
   }, [company, investors, groupRad]);
 
   const offsets = useMemo(() => {
     const cam = layoutCam ?? { center, R, cy };
     const lp = geoOrthographic().scale(cam.R).translate([cx, cam.cy]).rotate([-cam.center[0], -cam.center[1]]).clipAngle(90);
-    const pts = groups.map((g) => lp(ll(g.city)) ?? [cx, cam.cy]);
+    // A city out of sight from the layout camera (the camera travels to it later) is laid out as seen from its own
+    // neighbourhood, and each such neighbourhood is shifted far off to the side so it never collides with another.
+    const anchors: [number, number][] = [];
+    const pts = groups.map((g) => {
+      const p = geoDistance(cam.center, ll(g.city)) < Math.PI / 2 - 0.02 ? lp(ll(g.city)) : null;
+      if (p) return p;
+      let k = anchors.findIndex((a) => geoDistance(a, ll(g.city)) < 0.15);
+      if (k < 0) k = anchors.push(ll(g.city)) - 1;
+      const ap = geoOrthographic().scale(cam.R).translate([cx, cam.cy]).rotate([-anchors[k][0], -anchors[k][1]]).clipAngle(90);
+      const q = ap(ll(g.city)) ?? [cx, cam.cy];
+      return [q[0] + 10000 * (k + 1), q[1]] as [number, number];
+    });
     type Box = { x: number; y: number; w: number; h: number };
     const hit = (a: Box, b: Box) => a.x < b.x + b.w + 10 && b.x < a.x + a.w + 10 && a.y < b.y + b.h + 8 && b.y < a.y + a.h + 8;
     // Pins (and their flags) are obstacles too.
@@ -158,7 +185,8 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
         // Last resort: stack under the pin, one tag-height further down each time.
         ...[1, 2, 3, 4].map((k) => ({ side: `below${k + 1}`, dx: -g.w / 2, dy: 14 + k * (g.h + 16) })),
       ];
-      const clampX = (bx: number) => Math.max(16, Math.min(xMax - 16 - g.w, bx));
+      const base = Math.floor(x / 10000) * 10000;
+      const clampX = (bx: number) => base + Math.max(16, Math.min(xMax - 16 - g.w, bx - base));
       const own = (b: Box, j: number) => j === i && b === taken[j];
       let pick = cands[0];
       for (const c of cands) {
@@ -196,7 +224,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
 
   return (
     <>
-      <Earth center={center} R={R} cy={cy} height={H} width={width} cx={cx} />
+      <Earth center={center} R={R} cy={cy} height={H} width={width} cx={cx} sat={grade?.sat} gain={grade?.gain} />
       <svg width={width} height={H} style={{ position: "absolute", inset: 0 }}>
         <defs>
           <radialGradient id="atmo" cx="50%" cy="50%" r="50%">
@@ -210,6 +238,9 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+          <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+            <feGaussianBlur stdDeviation="9" />
+          </filter>
           <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#000" floodOpacity="0.6" />
           </filter>
@@ -221,7 +252,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
             <path d={path(LAND) ?? ""} fill="#2A3D52" />
           </g>
         )}
-        {fills.map(({ f, color }, i) => {
+        {!raised && fills.map(({ f, color }, i) => {
           // motionmedialabs fills the countries in the story with their flags: the company's strongly, investors' lighter.
           const code = (ISO2 as Record<string, string>)[String(f.id)];
           const d = path(f) ?? "";
@@ -245,6 +276,39 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
         })}
         <path d={path(BORDERS) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={stroke} />
         {showStates && <path d={path(US_STATES) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={stroke * 0.7} />}
+        {raised && fills.map(({ f, color }, i) => {
+          const d = path(f);
+          if (!d) return null;
+          // Only the company's country is the hero: investors' countries get a quiet outline, so a huge investor
+          // country (the US, most days) never outshouts a company from somewhere else.
+          if (i > 0 || color !== C.money) {
+            return <path key={`r${i}`} d={d} fill={color} fillOpacity={0.1} stroke="#FFFFFF" strokeOpacity={0.55} strokeWidth={Math.max(1.5, stroke * 1.2)} />;
+          }
+          const id = String(f.id);
+          const [[x0, y0], [x1, y1]] = path.bounds(f);
+          const bw = x1 - x0;
+          const bh = y1 - y0;
+          const fw = Math.max(bw, bh * 1.5);
+          const clip = `raise-${i}-${id}`;
+          return (
+            <g key={`r${i}`}>
+              <path d={d} fill="#000000" fillOpacity={0.6} transform="translate(0,12)" filter="url(#lift)" />
+              <g transform="translate(0,-4)">
+                <clipPath id={clip}>
+                  <path d={d} />
+                </clipPath>
+                {hasFlag(id) ? (
+                  <g clipPath={`url(#${clip})`} opacity={0.55}>
+                    <Flag id={id} x={x0 + (bw - fw) / 2} y={y0 + (bh - (fw * 2) / 3) / 2} w={fw} />
+                  </g>
+                ) : (
+                  <path d={d} fill={color} fillOpacity={0.4} />
+                )}
+                <path d={d} fill="none" stroke="#FFFFFF" strokeWidth={Math.max(2.5, stroke * 2)} strokeLinejoin="round" />
+              </g>
+            </g>
+          );
+        })}
 
         {arcPaths.map((d, i) =>
           d ? (
@@ -266,6 +330,8 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           <g opacity={labels}>
             {groups.map((g, gi) => {
               if (!visible(g.city)) return null;
+              const gOp = g.company ? 1 : investorLabels;
+              if (gOp <= 0.01) return null;
               const p = proj(ll(g.city))!;
               const off = offsets[gi];
               const fl = flagFor(g.city);
@@ -273,10 +339,10 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
               // Flags sit above the pin; skip them where the caption line runs, or where the tag itself sits.
               const showFlag = flags && fl && off.side !== "above" && p[1] - 112 > 340 && !g.hideFlag;
               return (
-                <g key={`g${gi}`} filter="url(#shadow)">
+                <g key={`g${gi}`} filter="url(#shadow)" opacity={gOp}>
                   {showFlag && <Flag id={fl!} x={p[0] - 30} y={p[1] - 112} />}
                   <Pin x={p[0]} y={p[1]} color={g.color} s={g.company ? 1.15 : 1} />
-                  <Tag x={tx} y={p[1] + off.dy} name={g.name} place={g.city.name} accent={g.color} />
+                  <Tag x={tx} y={p[1] + off.dy} name={shortName(g.name)} place={g.city.name} accent={g.color} />
                 </g>
               );
             })}
@@ -289,11 +355,26 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           const p = proj(ll(L.city));
           if (!p) return null;
           const popIn = Math.min(1, age / 0.28);
+          // The same name and place already stands as a pin tag: pulse the pin, never print the tag twice.
+          const same = (a: string, b: string) => a.trim().toUpperCase() === b.trim().toUpperCase();
+          // A shared tag ("DST GLOBAL PARTNERS + QUANTUMLIGHT") already names an investor landing in its city.
+          const inGroup = (g: string, t: string) => same(g, t) || g.split(/\s+[+•·]\s+/).some((n) => same(n, t));
+          const dup = labels > 0.3 && groups.some((g) => (g.company || investorLabels > 0.3) && same(g.city.name, L.place) && inGroup(g.name, L.text));
           const fade = age > 1.9 ? Math.max(0, (2.4 - age) / 0.5) : 1;
+          // The tag is kept inside the frame (a three-investor landing near the edge ran off it).
+          const lname = shortName(L.text);
+          const lw = tagSize(lname, L.place).w;
+          const lx = Math.max(16, Math.min(xMax - 16 - lw, p[0] + 18));
           return (
-            <g key={`land${i}`} opacity={fade} transform={`translate(${p[0]},${p[1]}) scale(${0.7 + 0.3 * popIn})`}>
-              <Pin x={0} y={0} color={C.money} s={1.35} />
-              <Tag x={18} y={-78} name={L.text} place={L.place} accent={C.money} />
+            <g key={`land${i}`} opacity={fade}>
+              <g transform={`translate(${p[0]},${p[1]}) scale(${0.7 + 0.3 * popIn})`}>
+                <Pin x={0} y={0} color={C.money} s={1.35} />
+              </g>
+              {!dup && (
+                <g transform={`translate(${lx},${p[1] - 78}) scale(${0.85 + 0.15 * popIn})`}>
+                  <Tag x={0} y={0} name={lname} place={L.place} accent={C.money} />
+                </g>
+              )}
             </g>
           );
         })}
@@ -327,7 +408,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           );
         })()}
 
-        {dim > 0 && <rect x={0} y={0} width={width} height={H} fill={C.bg0} opacity={dim} />}
+        {dim > 0 && <rect x={0} y={0} width={width} height={H} fill={dimColor} opacity={dim} />}
 
         {/* Callout card: the company's logo, framed like a newsroom portrait, top right during the deal scene. */}
         {callout > 0 && company?.logo && (() => {
