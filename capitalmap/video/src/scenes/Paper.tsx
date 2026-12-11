@@ -94,10 +94,11 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[] }
   const parsed = toMillions(ep.deal.amount);
   const v = ep.deal.amountValue || (Number.isFinite(parsed) ? parsed : 0);
   const noAmount = v < 0.95;
-  // A short count (0.6s): long enough to read as counting, short enough that a paused frame shows the real figure.
-  const count = interpolate(f, [4, 4 + 0.6 * fps], [0, v], { ...clamp, easing: Easing.out(Easing.cubic) });
+  // No count-up: the page opens over the map, so a count runs while half covered and a paused frame read "$42
+  // MILLION" (Santi, Dec 11). The real figure lands with a small pop instead.
   const billions = v >= 1000;
-  const digits = billions ? (count / 1000).toFixed(count >= v ? (v % 1000 ? 1 : 0) : 1) : `${count >= v ? v : Math.round(count)}`;
+  const digits = billions ? (v / 1000).toFixed(v % 1000 ? 1 : 0) : `${v}`;
+  const numPop = spring({ frame: f - 6, fps, config: { damping: 13, stiffness: 190 } });
   const finalDigits = billions ? (v / 1000).toFixed(v % 1000 ? 1 : 0) : `${v}`;
   const numSize = Math.min(190, 470 / Math.max(1, finalDigits.length * 0.62));
   const valM = ep.deal.valuation ? toMillions(ep.deal.valuation) : NaN;
@@ -157,7 +158,7 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[] }
           <div style={{ marginTop: 26, fontFamily: FONT, fontWeight: 900, fontSize: 110, lineHeight: 1, letterSpacing: -4 }}>{ep.deal.round}</div>
         ) : (
           <div style={{ marginTop: 18, display: "flex", alignItems: "flex-end", gap: 20 }}>
-            <div style={{ display: "flex", alignItems: "flex-start" }}>
+            <div style={{ display: "flex", alignItems: "flex-start", transform: `scale(${1.12 - 0.12 * numPop})`, transformOrigin: "left bottom" }}>
               <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: numSize * 0.42, lineHeight: 1, marginTop: numSize * 0.1 }}>{cur}</div>
               <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: numSize, lineHeight: 0.9, letterSpacing: -numSize * 0.045, fontVariantNumeric: "tabular-nums" }}>{digits}</div>
             </div>

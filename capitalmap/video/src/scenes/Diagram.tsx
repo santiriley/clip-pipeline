@@ -12,7 +12,7 @@ const RED = "#C8102E";
 const CARD = "#FFFFFF";
 
 /** The stage on the deal paper, under the receipt and above the captions. */
-export const STAGE = { left: 70, top: 790, width: 940, height: 620 };
+export const STAGE = { left: 50, top: 720, width: 980, height: 760 };
 
 /**
  * Line icons in ink on a 48 unit grid. Every shape carries pathLength=1 so it can draw itself on: `p` 0..1.
@@ -197,19 +197,30 @@ export const Icon: React.FC<{ name: DiagramIcon; size: number; p: number; accent
   );
 };
 
-/** Where each item appears (frames from the beat start): when the narrator says it, else evenly through the line. */
+/**
+ * Where each item appears (frames from the beat start). The first one is up at once, so the stage is never bare;
+ * the rest land when the narrator says them, or evenly, and every item is up by 60% of the line, so a word said
+ * late (or out of order) never leaves a half-built drawing on screen.
+ */
 export const itemTimes = (items: DiagramItem[], words: Word[], from: number, to: number, fps: number): number[] => {
   const dur = Math.max(0.6, to - from);
+  const n = items.length;
+  const step = 0.38;
+  const cap = Math.max(0.15 + step * (n - 1), Math.min(dur * 0.6, dur - 0.6));
   const inBeat = words.filter((w) => w.start >= from - 0.05 && w.start < to);
   const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9$%]/g, "");
   const out: number[] = [];
   items.forEach((it, i) => {
+    if (i === 0) {
+      out.push(Math.round(0.15 * fps));
+      return;
+    }
+    const prev = out[i - 1] / fps;
+    const even = 0.15 + ((cap - 0.15) * i) / Math.max(1, n - 1);
     const tokens = `${it.label} ${it.value || ""}`.split(/\s+/).map(norm).filter((t) => t.length >= 3);
-    const hit = inBeat.find((w) => tokens.some((t) => norm(w.text).startsWith(t.slice(0, Math.min(6, t.length)))));
-    const fallback = 0.15 + (i * Math.min(0.7, (dur * 0.7) / Math.max(1, items.length)));
-    let at = hit ? Math.max(0.1, hit.start - from - 0.12) : fallback;
-    if (i > 0) at = Math.max(at, out[i - 1] / fps + 0.28);
-    out.push(Math.round(Math.min(at, dur - 0.4) * fps));
+    const hit = inBeat.find((w) => w.start - from > prev && tokens.some((t) => norm(w.text).startsWith(t.slice(0, Math.min(6, t.length)))));
+    const want = hit ? hit.start - from - 0.12 : even;
+    out.push(Math.round(Math.min(Math.max(want, prev + step), cap + 0.0001, dur - 0.3) * fps));
   });
   return out;
 };
@@ -219,9 +230,9 @@ const drawP = (f: number, at: number, len = 14) => interpolate(f, [at, at + len]
 
 /** A white card with an ink border and a hard offset shadow: one item of a diagram. */
 const ItemCard: React.FC<{ item: DiagramItem; w: number; h: number; s: number; draw: number; dead?: number; horizontal?: boolean; highlight?: boolean }> = ({ item, w, h, s, draw, dead = 0, horizontal, highlight }) => {
-  const iconSize = horizontal ? Math.min(h - 34, 84) : Math.min(w * 0.5, h * 0.46, 120);
+  const iconSize = horizontal ? Math.min(h - 34, 84) : Math.min(w * 0.5, h * 0.46, 150);
   const label = item.label.toUpperCase();
-  const labelSize = horizontal ? (label.length > 18 ? 32 : 38) : label.length > 14 ? 26 : label.length > 9 ? 30 : 34;
+  const labelSize = horizontal ? (label.length > 18 ? 32 : 38) : label.length > 14 ? 30 : label.length > 9 ? 35 : 40;
   return (
     <div style={{ position: "relative", width: w, height: h, opacity: Math.min(1, s * 1.4), transform: `translateY(${(1 - s) * 40}px) scale(${0.9 + 0.1 * s})` }}>
       <div
@@ -240,7 +251,7 @@ const ItemCard: React.FC<{ item: DiagramItem; w: number; h: number; s: number; d
       </div>
       {dead > 0 && (
         <svg width={w} height={h} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-          <path d={`M${w * 0.18} ${h * 0.18}L${w * 0.82} ${h * 0.82}M${w * 0.82} ${h * 0.18}L${w * 0.18} ${h * 0.82}`} stroke={RED} strokeWidth={12} strokeLinecap="round" fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - dead} opacity={0.92} />
+          <path d={`M${w * 0.26} ${h * 0.1}L${w * 0.74} ${h * 0.58}M${w * 0.74} ${h * 0.1}L${w * 0.26} ${h * 0.58}`} stroke={RED} strokeWidth={12} strokeLinecap="round" fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - dead} opacity={0.92} />
         </svg>
       )}
     </div>
@@ -279,9 +290,9 @@ const Flow: React.FC<{ d: Diagram; at: number[]; f: number; fps: number; dur: nu
   const items = d.items.slice(0, 4);
   const n = items.length;
   const vertical = n > 3;
-  const gap = vertical ? 46 : 84;
+  const gap = vertical ? 46 : 64;
   const w = vertical ? 720 : (STAGE.width - gap * (n - 1)) / n;
-  const h = vertical ? (STAGE.height - 70 - gap * (n - 1)) / n : 300;
+  const h = vertical ? (STAGE.height - 70 - gap * (n - 1)) / n : Math.min(360, w * 1.2);
   const top0 = vertical ? 70 : 70 + (STAGE.height - 70 - h) / 2 - 20;
   const left0 = vertical ? (STAGE.width - w) / 2 : 0;
   const pos = (i: number) => (vertical ? { x: left0, y: top0 + i * (h + gap) } : { x: i * (w + gap), y: top0 });
