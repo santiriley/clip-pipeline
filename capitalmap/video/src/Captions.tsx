@@ -133,8 +133,10 @@ const Line: React.FC<{
  * The font size is fixed (60px). Words still to come are dimmed. A single green pill slides onto the spoken word over five frames, with a small scale
  * as it lands. The next chunk fades in over the same five frames.
  */
-export const Captions: React.FC<{ words: Word[]; keywords?: string[]; paper?: boolean }> = ({ words, keywords = [], paper }) => {
+export const Captions: React.FC<{ words: Word[]; keywords?: string[]; paper?: boolean; hide?: [number, number][] }> = ({ words, keywords = [], paper, hide = [] }) => {
   const t = useCurrentFrame() / FPS;
+  // While the page sets the line itself in big ink, the caption would only repeat it.
+  if (hide.some(([a, b]) => t >= a && t < b)) return null;
   const keys = new Set(keywords.map(norm).filter((k) => k.length > 1));
   let cur = -1;
   for (let i = 0; i < words.length; i++) {

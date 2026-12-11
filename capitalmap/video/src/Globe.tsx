@@ -337,7 +337,9 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           const popIn = Math.min(1, age / 0.28);
           // The same name and place already stands as a pin tag: pulse the pin, never print the tag twice.
           const same = (a: string, b: string) => a.trim().toUpperCase() === b.trim().toUpperCase();
-          const dup = labels > 0.3 && groups.some((g) => (g.company || investorLabels > 0.3) && same(g.city.name, L.place) && same(g.name, L.text));
+          // A shared tag ("DST GLOBAL PARTNERS + QUANTUMLIGHT") already names an investor landing in its city.
+          const inGroup = (g: string, t: string) => same(g, t) || g.split(/\s+[+•·]\s+/).some((n) => same(n, t));
+          const dup = labels > 0.3 && groups.some((g) => (g.company || investorLabels > 0.3) && same(g.city.name, L.place) && inGroup(g.name, L.text));
           const fade = age > 1.9 ? Math.max(0, (2.4 - age) / 0.5) : 1;
           // The tag is kept inside the frame (a three-investor landing near the edge ran off it).
           const lname = shortName(L.text);

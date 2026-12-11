@@ -322,7 +322,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
               O && (portal && scene.kind === "chart" ? <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]}><O ep={ep} words={sceneWords(scene)} /></Portal> : <O ep={ep} words={sceneWords(scene)} />)
             )}
             {scene.audio && !silent && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames, index > 0)} />}
-            {!silent && <Captions words={sceneWords(scene)} keywords={keywords} paper={(scene.kind === "deal" || scene.kind === "take") && !!portal && portal.p >= 0.95} />}
+            {!silent && <Captions words={sceneWords(scene)} keywords={keywords} paper={(scene.kind === "deal" || scene.kind === "take") && !!portal && portal.p >= 0.95} hide={scene.kind === "take" ? paperBeats(scene).filter((b) => b.kind === "quote").map((b) => [b.from - 0.05, b.to] as [number, number]) : []} />}
           </Sequence>
         );
       })}

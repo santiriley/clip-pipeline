@@ -439,10 +439,9 @@ const Meter: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> = ({
   const value = (it.value || it.label).toUpperCase();
   const target = numberIn(it.value);
   const grow = interpolate(f, [at[0], at[0] + 0.9 * fps], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
-  // Count only the last number of the value ("100 TO 400X" counts the 400), so the words around it stay put.
-  const shown = Number.isFinite(target) && target >= 2 && target < 100000
-    ? value.replace(/(\d+(?:\.\d+)?)(?!.*\d)/, `${Math.round(target * grow)}`)
-    : value;
+  // No count: a paused frame mid count read "UNDER 89 MS" (same fault Santi saw on the amount). The bar fills instead.
+  void target;
+  const shown = value;
   const size = shown.length > 10 ? 104 : shown.length > 6 ? 136 : 180;
   return (
     <>
