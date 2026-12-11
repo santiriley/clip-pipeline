@@ -146,7 +146,7 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
         <div style={{ marginTop: 24, display: "flex", alignItems: "center", gap: 24 }}>
           <div style={{ width: 104, height: 104, borderRadius: 22, background: "#FFFFFF", border: `3px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, overflow: "hidden", boxShadow: "7px 7px 0 rgba(18,18,18,0.9)" }}>
             {ep.company.logo ? (
-              <Img src={staticFile(ep.company.logo)} style={{ width: 80, height: 80, objectFit: "contain" }} />
+              <Img src={staticFile(ep.company.logo)} style={{ width: 80, height: 80, objectFit: "contain" }} onError={(e) => { (e.currentTarget as HTMLImageElement).style.visibility = "hidden"; }} />
             ) : (
               <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 44 }}>{ep.company.name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase()}</div>
             )}
@@ -213,7 +213,8 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
         );
       })}
 
-      <div style={{ position: "absolute", right: 80, top: noAmount ? 330 : 360, pointerEvents: "none" }}>
+      {/* With no amount the round ("YC X26") is set huge on that line, so the stamp sits below it, not over it. */}
+      <div style={{ position: "absolute", right: 80, top: noAmount ? 490 : 360, pointerEvents: "none" }}>
         <Stamp lines={stampLines} at={stampAt} />
       </div>
     </div>

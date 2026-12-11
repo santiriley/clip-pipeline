@@ -11,6 +11,9 @@ import { layout, sceneWords } from "./timing";
 import { Beat, City, Episode, Investor, MusicBed, Scene } from "./types";
 import { hasMedia } from "./media";
 import { IconBadge, Media } from "./scenes/Broll";
+import { Portal } from "./Portal";
+import { screenOf } from "./camera";
+import { StageShot } from "./scenes/Diagram";
 
 export type RoundupDeal = {
   company: string;
@@ -54,7 +57,7 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
   // With footage up, the pin rides higher so the box (above the deal card) doesn't cover it.
   const target = (i: number) => {
     const s = timed[i].scene as unknown as RoundupEp["scenes"][number];
-    if (s.kind === "deal" && s.deal !== undefined) return { center: ll(ep.deals[s.deal].city), R: 1500, cy: s.shots?.length ? 400 : CY };
+    if (s.kind === "deal" && s.deal !== undefined) return { center: ll(ep.deals[s.deal].city), R: 1500, cy: footage(s).length ? 400 : CY };
     return { ...wide, cy: CY };
   };
 
@@ -63,13 +66,32 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
   const local = (frame - cur.from) / cur.frames;
   const to = target(idx);
   const from = idx > 0 ? target(idx - 1) : to;
-  const z = interpolate(local, [0, 0.35], [0, 1], { ...clamp, easing: ease });
-  const center = lerpLonLat(from.center, to.center, z);
-  const R = Math.exp(interpolate(z, [0, 1], [Math.log(from.R), Math.log(to.R)]));
+  // The camera reaches each company before its page can open (broll.PAGE_LAND, 1.5 s).
+  const z = interpolate(frame - cur.from, [0, Math.min(cur.frames * 0.35, 1.4 * FPS)], [0, 1], { ...clamp, easing: ease });
+  let center = lerpLonLat(from.center, to.center, z);
+  let R = Math.exp(interpolate(z, [0, 1], [Math.log(from.R), Math.log(to.R)]));
   const cy = interpolate(z, [0, 1], [from.cy, to.cy]);
 
   const scene = cur.scene as unknown as RoundupEp["scenes"][number];
   const focus = scene.kind === "deal" && scene.deal !== undefined ? ep.deals[scene.deal] : undefined;
+
+  // Map, then the company's paper page, then the map again for the next company (Santi, Dec 11). The page opens out
+  // of the company's pin while the camera dives into it, and closes back into the pin, as on the single-deal videos.
+  const pg = focus ? page(scene) : undefined;
+  let portal: { p: number } | null = null;
+  if (pg && focus) {
+    const a = cur.from + Math.round(pg.from * FPS);
+    const b = cur.from + Math.round(pg.to * FPS);
+    if (frame >= a && frame < b) {
+      const open = interpolate(frame, [a, a + 14], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+      const close = interpolate(frame, [b - 12, b], [1, 0], { ...clamp, easing: Easing.in(Easing.cubic) });
+      portal = { p: Math.min(open, close) };
+      const dive = Math.pow(portal.p, 1.4);
+      center = lerpLonLat(center, ll(focus.city), dive);
+      R = R * Math.exp(Math.log(2.4) * dive);
+    }
+  }
+  const pinXY = focus ? screenOf(focus.city, center, R, cy) : [540, cy];
   // Every deal is a pin; the one being read is the green "company" pin, the rest are gold.
   const pins: Investor[] = ep.deals.filter((d) => d !== focus).map((d) => ({ name: d.company, city: d.city, lead: true }));
   const keywords = ep.deals.flatMap((d) => d.company.split(/\s+/)).filter((k) => k.length > 2);
@@ -97,19 +119,63 @@ const Body: React.FC<{ ep: RoundupEp; silent?: boolean }> = ({ ep, silent }) => 
             {s.kind === "intro" && <Title title={ep.title || "THE LAST 24 HOURS IN VC"} />}
             {s.kind === "intro" && <Intro ep={ep} />}
             {s.kind === "deal" && s.deal !== undefined && <DealCard ep={ep} n={s.deal} />}
-            {s.kind === "deal" && (s.shots ?? []).map((b, i, all) => (
+            {s.kind === "deal" && footage(s).map((b, i, all) => (
               <Sequence key={`b${i}`} from={Math.round(b.from * FPS)} durationInFrames={Math.max(1, Math.round((b.to - b.from) * FPS))} layout="none">
                 <Footage beat={b} index={i} prev={all[i - 1]} last={i === all.length - 1} />
               </Sequence>
             ))}
+            {s.kind === "deal" && s.deal !== undefined && index === idx && portal && (
+              <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]} paper>
+                <Page ep={ep} n={s.deal} beat={page(s)!} words={sceneWords(sc)} />
+              </Portal>
+            )}
             {s.kind === "outro" && <Outro ep={ep} />}
             {s.audio && !silent && <Audio src={staticFile(s.audio)} trimBefore={Math.round((s.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames, index > 0)} />}
-            {/* Below the deal card (it ends near 1640), not over its "Led by" line. */}
-            {!silent && <Captions words={sceneWords(sc)} keywords={keywords} top={s.kind === "deal" ? 1690 : 1500} />}
+            {/* Below the deal card (it ends near 1640) and the outro's board, not over their last lines. */}
+            {!silent && <Captions words={sceneWords(sc)} keywords={keywords} paper={index === idx && !!portal && portal.p >= 0.95} top={index === idx && portal ? 1530 : s.kind === "intro" ? 1500 : 1690} />}
           </Sequence>
         );
       })}
     </AbsoluteFill>
+  );
+};
+
+type RScene = RoundupEp["scenes"][number];
+/** The deal's paper page (broll.page_beat), if it has one. */
+const page = (s: RScene): Beat | undefined => (s.shots ?? []).find((b) => b.kind === "diagram" && b.diagram?.items?.length);
+/** Footage plays only for a deal with no page. */
+const footage = (s: RScene): Beat[] => (page(s) ? [] : (s.shots ?? []).filter((b) => b.kind === "image"));
+
+const INK = "#121212";
+const FADED = "#6E6A62";
+
+/** What the company does, drawn in ink on paper. No money, no investors, no city: those stay on the map. */
+const Page: React.FC<{ ep: RoundupEp; n: number; beat: Beat; words: { text: string; start: number; end: number }[] }> = ({ ep, n, beat, words }) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const d = ep.deals[n];
+  const a = Math.round(beat.from * fps);
+  const s = spring({ frame: f - a, fps, config: { damping: 16, stiffness: 150 } });
+  const name = d.company.length > 14 ? 96 : 128;
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <div style={{ position: "absolute", left: 70, right: 70, top: 230, color: INK, opacity: s, transform: `translateY(${(1 - s) * 50}px)` }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: MONO, fontWeight: 800, fontSize: 24, letterSpacing: 3, color: FADED }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <div style={{ width: 12, height: 12, borderRadius: 6, background: C.money }} />
+            WHAT IT DOES
+          </div>
+          <div>{n + 1} / {ep.deals.length}</div>
+        </div>
+        <div style={{ marginTop: 12, height: 4, background: INK }} />
+        <div style={{ marginTop: 26, fontFamily: FONT, fontWeight: 900, fontSize: name, lineHeight: 1, letterSpacing: -2 }}>{d.company}</div>
+        <div style={{ marginTop: 14, fontFamily: FONT, fontWeight: 700, fontSize: 46, lineHeight: 1.18, color: FADED, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{d.what}</div>
+        <div style={{ marginTop: 24, height: 3, background: INK }} />
+      </div>
+      <Sequence from={a} durationInFrames={Math.max(1, Math.round((beat.to - beat.from) * fps))} layout="none">
+        <StageShot beat={beat} words={words} />
+      </Sequence>
+    </div>
   );
 };
 

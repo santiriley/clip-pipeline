@@ -33,7 +33,8 @@ class RoundupDeal(BaseModel):
     round: str = Field(description="e.g. 'Series B', 'Seed'")
     lead: str = Field(description="Lead investor, or empty if not stated")
     amount_evidence: str = Field(description="Exact quote from that deal's text stating the amount")
-    narration: str = Field(description="What the narrator says over this deal: 14 to 22 words")
+    narration: str = Field(description="What the narrator says over this deal: 14 to 22 words, ending on what the "
+                           "company does")
 
 
 class RoundupDraft(BaseModel):
@@ -57,8 +58,12 @@ Aim for 8 to 10 deals: the bundle is the point, every viewer should find one dea
   big jumps first; B2B infrastructure later.
 - Geographic mix, leaning US: about 6 in 10 deals US-based when the list allows, never all European. Open on the
   biggest US deal unless a European one is clearly the bigger story.
-- Each deal line, staccato: who, what they do in plain words, how much, which round, who led, plus one sharp detail
-  if there's room. No filler between deals ("next up", "meanwhile").
+- Each deal line, staccato, in this order (Santi, Dec 11: the map shows the company and the money, then a paper page
+  explains what it does, then back to the map for the next company): who, how much, which round, who led, then what
+  the company does in plain words as the line's last sentence: a full sentence with its own subject ("It ...",
+  "Its AI ..."), 6 to 12 concrete words a drawing can show ("Its AI reads loan files and drafts the credit memo."),
+  never a 3-word tag like "AI for Wall Street." A sharp detail goes before that last sentence if there's room. No
+  filler between deals ("next up", "meanwhile").
 - The narrator opens with the series name ("The last 24 hours in VC." / "The last 7 days in VC."); it is added
   for you, so the intro is the line right after it and never repeats it. The intro hooks with the day's total or its
   standout deal, not "here are today's deals". Name a single theme
@@ -214,6 +219,7 @@ def _draft(cfg, log, mode: str) -> dict | None:
         "kicker": d.title_note.upper()[:32],
         "mode": mode,
         "title": title or d.theme_title.strip().upper()[:32],
+        "lineOrder": LINE_ORDER,
         "deals": [{k: v for k, v in x.items() if k != "narration"} for x in deals],
         "scenes": [{"kind": "intro", "narration": OPENER.get(mode, "") + d.intro}]
         + [{"kind": "deal", "deal": n, "narration": x["narration"]} for n, x in enumerate(deals)]
@@ -221,6 +227,78 @@ def _draft(cfg, log, mode: str) -> dict | None:
     }
     save(cfg, ep, {"status": "draft", "amount_evidence": {x.company: x.amount_evidence for x in d.deals}})
     log(f"  roundup ({mode}) drafted: {len(deals)} deals")
+    return ep
+
+
+LINE_ORDER = "money-first"  # deal lines: who, how much, round, lead, then what the company does (Dec 11)
+
+
+class _Line(BaseModel):
+    deal: int
+    narration: str
+
+
+class _Lines(BaseModel):
+    lines: list[_Line]
+
+
+def _caps(text: str) -> set[str]:
+    """Capitalised words that don't open a sentence: names, the facts a rewrite must not invent."""
+    out = set()
+    for sent in re.split(r"(?<=[.!?])\s+", text):
+        for w in re.findall(r"[A-Za-z][\w'’-]*", sent)[1:]:
+            if w[0].isupper():
+                out.add(w.strip("'’").lower())
+    return out
+
+
+NUMS = re.compile(r"\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|"
+                  r"sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|"
+                  r"hundred|thousand|million|billion|point|half|\d[\d.,]*)\b", re.I)
+
+
+def explainer_ok(line: str) -> bool:
+    """The deal line's last sentence says what the company does: 6 to 14 words, so its paper page has time to read."""
+    last = [x for x in re.split(r"(?<=[.!?])\s+", line.strip()) if x][-1:] or [""]
+    return 6 <= len(last[0].split()) <= 14
+
+
+def rewrite_lines(cfg, ep: dict, log=print) -> dict:
+    """Re-word the deal lines of a draft written before LINE_ORDER into that order, same facts, no new ones.
+    One writer call. A line that loses the company, adds a name, changes
+    a number or falls outside 10 to 26 words keeps its old wording."""
+    scenes = [s for s in ep["scenes"] if s["kind"] == "deal"]
+    if not scenes:
+        return ep
+    listing = "\n".join(f"{s['deal']}: {s['narration']}" for s in scenes)
+    try:
+        msg = _client().messages.parse(
+            model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
+            max_tokens=3000,
+            system=VOICE + "\n" + ROUNDUP_RULES,
+            messages=[{"role": "user", "content": "These deal lines were written in an older order. Rewrite each one into "
+                       "the deal-line order above (who, how much, which round, who led, then what the company does as the "
+                       "last sentence, a full sentence of 6 to 12 words starting with It or Its). Keep every fact and figure exactly as written and add none: no new names, numbers or "
+                       "claims. Same length, 14 to 22 words.\n\n" + listing}],
+            output_format=_Lines,
+        )
+    except Exception as e:  # the old wording still renders; only the page timing is weaker
+        log(f"  roundup: kept the old deal lines ({type(e).__name__}: {str(e)[:120]})")
+        return ep
+    new = {x.deal: x.narration.strip() for x in (msg.parsed_output.lines if msg.parsed_output else [])}
+    for s in scenes:
+        old, line = s["narration"], new.get(s["deal"], "")
+        company = ep["deals"][s["deal"]]["company"]
+        known = _caps(old) | {w.lower() for f in ("company", "round", "lead", "what") for w in
+                              re.findall(r"[\w'’-]+", str(ep["deals"][s["deal"]].get(f, "")))}
+        added = _caps(line) - known
+        if (not line or company.lower() not in line.lower() or not 10 <= len(line.split()) <= 26
+                or META.search(line) or added or not explainer_ok(line)
+                or sorted(n.lower() for n in NUMS.findall(line)) != sorted(n.lower() for n in NUMS.findall(old))):
+            log(f"  roundup: kept the old line for {company}" + (f" (new names: {', '.join(sorted(added))})" if added else ""))
+            continue
+        s["narration"] = line
+    ep["lineOrder"] = LINE_ORDER
     return ep
 
 

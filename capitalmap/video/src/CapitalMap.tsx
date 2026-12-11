@@ -142,6 +142,12 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
       continue;
     }
     if (row.scene.kind !== "deal" && row.scene.kind !== "chart") continue;
+    // A second deal scene (the backstory, then what it does) carries on the same page instead of closing the iris
+    // and opening it again.
+    if (row.scene.kind === "deal" && row.index > 0 && timed[row.index - 1].scene.kind === "deal" && portals.length && portals[portals.length - 1][1] === row.from) {
+      portals[portals.length - 1][1] = row.from + row.frames;
+      continue;
+    }
     const shots = row.scene.shots;
     // The deal scene is paper from its first frame to its last: the receipt on top, the explanation drawn below.
     if (shots && shots.length && row.scene.kind !== "deal") {
@@ -297,7 +303,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
             {scene.kind === "deal" ? (
               portal ? (
                 <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]} paper>
-                  <DealPaper ep={ep} words={sceneWords(scene)} shots={scene.shots} continues={!!timed[index + 1] && takePaperSec(timed[index + 1].scene) > 0} />
+                  <DealPaper ep={ep} words={sceneWords(scene)} shots={scene.shots} settled={index > 0 && timed[index - 1].scene.kind === "deal"} continues={!!timed[index + 1] && (timed[index + 1].scene.kind === "deal" || takePaperSec(timed[index + 1].scene) > 0)} />
                 </Portal>
               ) : null
             ) : null}
@@ -323,7 +329,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
               O && (portal && scene.kind === "chart" ? <Portal p={portal.p} x={pinXY[0]} y={pinXY[1]}><O ep={ep} words={sceneWords(scene)} /></Portal> : <O ep={ep} words={sceneWords(scene)} />)
             )}
             {scene.audio && !silent && <Audio src={staticFile(scene.audio)} trimBefore={Math.round((scene.audioOffsetSec ?? 0) * FPS)} volume={(f) => edgeVolume(f, frames, index > 0)} />}
-            {!silent && <Captions words={sceneWords(scene)} keywords={keywords} paper={(scene.kind === "deal" || scene.kind === "take") && !!portal && portal.p >= 0.95} hide={scene.kind === "take" ? paperBeats(scene).filter((b) => b.kind === "quote").map((b) => [b.from - 0.05, b.to] as [number, number]) : []} />}
+            {!silent && <Captions words={sceneWords(scene)} keywords={keywords} paper={(scene.kind === "deal" || scene.kind === "take") && !!portal && portal.p >= 0.95} hide={scene.kind === "take" || scene.kind === "deal" ? paperBeats(scene).filter((b) => b.kind === "quote").map((b) => [b.from - 0.05, b.to] as [number, number]) : []} />}
           </Sequence>
         );
       })}

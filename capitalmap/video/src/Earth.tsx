@@ -76,10 +76,15 @@ export const Earth: React.FC<{ center: [number, number]; R: number; cy: number; 
         let r2 = px * px + py * py;
         const k = (j * cw + i) * 4;
         if (r2 >= 1) {
-          const s = 0.992 / Math.sqrt(r2);
-          px *= s;
-          py *= s;
-          r2 = px * px + py * py;
+          // Off the globe: space, with a thin glow at the limb. (Clamping to the limb here smeared the edge pixels
+          // into vertical streaks wherever the globe doesn't fill the frame: the roundup's wide shots, Dec 11.)
+          const gap = (Math.sqrt(r2) - 1) * R;
+          const glow = Math.max(0, 1 - gap / 70) ** 2;
+          o[k] = 5 + 40 * glow;
+          o[k + 1] = 7 + 80 * glow;
+          o[k + 2] = 11 + 130 * glow;
+          o[k + 3] = 255;
+          continue;
         }
         const z = Math.sqrt(Math.max(0, 1 - r2));
         const lat = Math.asin(z * s0 + py * c0);
