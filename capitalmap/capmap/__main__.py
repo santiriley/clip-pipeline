@@ -583,6 +583,8 @@ def preview_roundup(cfg, rid: str = "") -> None:
     if ep.get("lineOrder") != roundup.LINE_ORDER:  # drafted before the map, page, map order: re-word its deal lines
         ep = roundup.rewrite_lines(cfg, ep, log)
     ep["id"] = "preview-" + ep["id"]
+    for k in ("music", "sfx"):  # a roundup that was already made points at its own score; build the preview's own
+        ep.pop(k, None)
     log(f"script roundup {rid}:")
     for s in ep["scenes"]:
         log(f"  {s['kind'].upper()}: {s['narration']}")

@@ -264,16 +264,20 @@ def rewrite_lines(cfg, ep: dict, log=print) -> dict:
     if not scenes:
         return ep
     listing = "\n".join(f"{s['deal']}: {s['narration']}" for s in scenes)
-    msg = _client().messages.parse(
-        model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
-        max_tokens=3000,
-        system=VOICE + "\n" + ROUNDUP_RULES,
-        messages=[{"role": "user", "content": "These deal lines were written in an older order. Rewrite each one into "
-                   "the deal-line order above (who, how much, which round, who led, then what the company does as the "
-                   "last sentence). Keep every fact and figure exactly as written and add none: no new names, numbers or "
-                   "claims. Same length, 14 to 22 words.\n\n" + listing}],
-        output_format=_Lines,
-    )
+    try:
+        msg = _client().messages.parse(
+            model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
+            max_tokens=3000,
+            system=VOICE + "\n" + ROUNDUP_RULES,
+            messages=[{"role": "user", "content": "These deal lines were written in an older order. Rewrite each one into "
+                       "the deal-line order above (who, how much, which round, who led, then what the company does as the "
+                       "last sentence). Keep every fact and figure exactly as written and add none: no new names, numbers or "
+                       "claims. Same length, 14 to 22 words.\n\n" + listing}],
+            output_format=_Lines,
+        )
+    except Exception as e:  # the old wording still renders; only the page timing is weaker
+        log(f"  roundup: kept the old deal lines ({type(e).__name__}: {str(e)[:120]})")
+        return ep
     new = {x.deal: x.narration.strip() for x in (msg.parsed_output.lines if msg.parsed_output else [])}
     for s in scenes:
         old, line = s["narration"], new.get(s["deal"], "")
