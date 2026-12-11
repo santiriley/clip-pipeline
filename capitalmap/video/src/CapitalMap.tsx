@@ -56,6 +56,25 @@ const visualBeats = (ep: Episode, timed: { scene: { words?: Word[] }; from: numb
 };
 
 const ease = Easing.inOut(Easing.cubic);
+
+// The satellite runs dark and muted (as on the reference reels), so the raised countries, cards and footage carry the
+// colour instead of a bright blue-and-green globe competing with them.
+const GRADE = { sat: 0.72, gain: 0.6 };
+
+/** Over the map, under every card: a black fade at the top and bottom, a vignette, and a fine moving grain. */
+const Grade: React.FC<{ frame: number }> = ({ frame }) => (
+  <>
+    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 11%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 64%, rgba(0,0,0,0.72) 100%)" }} />
+    <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 58% at 50% 42%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.6) 100%)" }} />
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: 0.07, mixBlendMode: "overlay" }}>
+      <filter id="grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={frame % 8} stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#grain)" />
+    </svg>
+  </>
+);
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 // The first frames are the grid cover on Instagram/TikTok: show the hook once the headline card is in (frozen,
@@ -103,7 +122,6 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   let cy = 780;
   let dim = 0;
   let labels = 1;
-  let callout = 0;
   if (kind === "hook" && nameLead) {
     // Location is not the story: hold the regional view so the famous name and the amount chip lead frame 0.
     R = hookR * (1 + 0.04 * local);
@@ -137,7 +155,6 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
       dim = 0.3;
       labels = 1;
     }
-    callout = interpolate(local, [0.1, 0.2, 0.92, 1], [0, 1, 1, 0], clamp);
   } else if (kind === "chart") {
     dim = 0.9;
     labels = 0;
@@ -209,7 +226,8 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   return (
     <Frame ep={ep}>
       <Music music={ep.music} />
-      <Globe center={center} R={R} cy={cy} company={ep.company} investors={pins} arcs={arcs} chain={!!route} labels={labels} callout={callout} layoutCam={{ center: fit.center, R: hookR, cy: hookCy }} pulse={frame} dim={dim} landings={landings} beats={visualBeats(ep, timed)} />
+      <Globe center={center} R={R} cy={cy} company={ep.company} investors={pins} arcs={arcs} chain={!!route} labels={labels} layoutCam={{ center: fit.center, R: hookR, cy: hookCy }} pulse={frame} dim={dim} landings={landings} beats={visualBeats(ep, timed)} grade={GRADE} dimColor="#04070C" raised />
+      <Grade frame={frame} />
       {timed.map(({ scene, from, frames, index }) => {
         const O = OVERLAY[scene.kind];
         const last = index === timed.length - 1;

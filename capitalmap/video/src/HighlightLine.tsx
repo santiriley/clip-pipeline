@@ -17,7 +17,9 @@ export const HighlightLine: React.FC<{
   to?: number;
   bridge?: string;
   litEnd?: number;
-}> = ({ text, words, t, frac, from, to, bridge = "12px 0 0", litEnd = 0.9 }) => {
+  /** Highlighter colour: the light brand green on white cards, a see-through green on dark ones. */
+  color?: string;
+}> = ({ text, words, t, frac, from, to, bridge = "12px 0 0", litEnd = 0.9, color = C.hi }) => {
   const tokens = text.split(/\s+/).filter(Boolean);
   const slice = words.filter((w) => (from === undefined || w.end > from) && (to === undefined || w.start < to));
   const lit = slice.length ? (spokenUnits(slice, t) / slice.length) * tokens.length : timeLit(tokens.length, frac, 0.05, litEnd);
@@ -28,8 +30,8 @@ export const HighlightLine: React.FC<{
         <span
           key={i}
           style={{
-            background: fillBackground(paints[i].fill, C.hi),
-            boxShadow: paints[i].bridge ? `${bridge} ${C.hi}` : "none",
+            background: fillBackground(paints[i].fill, color),
+            boxShadow: paints[i].bridge ? `${bridge} ${color}` : "none",
             padding: "0 2px",
           }}
         >

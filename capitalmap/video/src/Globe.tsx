@@ -44,6 +44,12 @@ type Props = {
   landings?: Landing[];
   /** Timed annotations from the script: a new one every 2 to 4 seconds. */
   beats?: VisualBeat[];
+  /** Satellite grade. Shorts run it dark and muted so the cards and the raised countries carry the colour. */
+  grade?: { sat: number; gain: number };
+  /** Colour of the dim wash (default the brand navy). */
+  dimColor?: string;
+  /** Story countries drawn raised: filled with their flag, a white outline and a drop shadow under them. */
+  raised?: boolean;
 };
 
 const H = 1920;
@@ -64,13 +70,12 @@ const Tag: React.FC<{ x: number; y: number; name: string; place: string; accent:
   const left = (_w: number) => x;
   return (
     <g fontFamily={MONO} fontWeight={800}>
-      <rect x={left(w1)} y={y} width={w1} height={fs1 + 16} fill="#0A0A0A" />
-      <rect x={left(w1)} y={y} width={6} height={fs1 + 16} fill={accent} />
-      <text x={left(w1) + w1 / 2 + 3} y={y + fs1 + 3} textAnchor="middle" fontSize={fs1} fill="#FFFFFF" letterSpacing={1}>
+      <rect x={left(w1)} y={y} width={Math.max(w1, w2)} height={fs1 + 16 + fs2 + 12} rx={6} fill="#07090D" fillOpacity={0.92} stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={1.5} />
+      <rect x={left(w1)} y={y} width={6} height={fs1 + 16 + fs2 + 12} rx={2} fill={accent} />
+      <text x={left(w1) + 18} y={y + fs1 + 3} fontSize={fs1} fill="#FFFFFF" letterSpacing={1}>
         {name.toUpperCase()}
       </text>
-      <rect x={left(w2)} y={y + fs1 + 16} width={w2} height={fs2 + 12} fill="#F4F4F0" />
-      <text x={left(w2) + w2 / 2} y={y + fs1 + 16 + fs2 + 3} textAnchor="middle" fontSize={fs2} fill="#111111">
+      <text x={left(w1) + 18} y={y + fs1 + 16 + fs2 + 1} fontSize={fs2} fill={accent} fillOpacity={0.9} letterSpacing={1.5}>
         {place.toUpperCase()}
       </text>
     </g>
@@ -93,7 +98,7 @@ const flagColor = (place: string) => {
   return "#E23B2F";
 };
 
-export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, chain = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0, tint = 0.16, landings = [], beats = [] }) => {
+export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, chain = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0, tint = 0.16, landings = [], beats = [], grade, dimColor = C.bg0, raised = false }) => {
   const cx = cxProp ?? width / 2;
   const xMax = tagMax ?? width;
   const proj = useMemo(
@@ -195,7 +200,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
 
   return (
     <>
-      <Earth center={center} R={R} cy={cy} height={H} width={width} cx={cx} />
+      <Earth center={center} R={R} cy={cy} height={H} width={width} cx={cx} sat={grade?.sat} gain={grade?.gain} />
       <svg width={width} height={H} style={{ position: "absolute", inset: 0 }}>
         <defs>
           <radialGradient id="atmo" cx="50%" cy="50%" r="50%">
@@ -209,6 +214,9 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+          <filter id="lift" x="-10%" y="-10%" width="120%" height="130%">
+            <feGaussianBlur stdDeviation="9" />
+          </filter>
           <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
             <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#000" floodOpacity="0.6" />
           </filter>
@@ -220,11 +228,39 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
             <path d={path(LAND) ?? ""} fill="#2A3D52" />
           </g>
         )}
-        {fills.map(({ f, color }, i) => (
+        {!raised && fills.map(({ f, color }, i) => (
           <path key={i} d={path(f) ?? ""} fill={color} fillOpacity={tint} stroke={color} strokeOpacity={0.9} strokeWidth={stroke * 1.6} />
         ))}
         <path d={path(BORDERS) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={stroke} />
         {showStates && <path d={path(US_STATES) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={stroke * 0.7} />}
+        {raised && fills.map(({ f, color }, i) => {
+          const d = path(f);
+          if (!d) return null;
+          const id = String(f.id);
+          const [[x0, y0], [x1, y1]] = path.bounds(f);
+          const bw = x1 - x0;
+          const bh = y1 - y0;
+          const fw = Math.max(bw, bh * 1.5);
+          const clip = `raise-${i}-${id}`;
+          return (
+            <g key={`r${i}`}>
+              <path d={d} fill="#000000" fillOpacity={0.6} transform="translate(0,12)" filter="url(#lift)" />
+              <g transform="translate(0,-4)">
+                <clipPath id={clip}>
+                  <path d={d} />
+                </clipPath>
+                {hasFlag(id) ? (
+                  <g clipPath={`url(#${clip})`} opacity={0.62}>
+                    <Flag id={id} x={x0 + (bw - fw) / 2} y={y0 + (bh - (fw * 2) / 3) / 2} w={fw} />
+                  </g>
+                ) : (
+                  <path d={d} fill={color} fillOpacity={0.4} />
+                )}
+                <path d={d} fill="none" stroke="#FFFFFF" strokeWidth={Math.max(2.5, stroke * 2)} strokeLinejoin="round" />
+              </g>
+            </g>
+          );
+        })}
 
         {arcPaths.map((d, i) =>
           d ? (
@@ -307,7 +343,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           );
         })()}
 
-        {dim > 0 && <rect x={0} y={0} width={width} height={H} fill={C.bg0} opacity={dim} />}
+        {dim > 0 && <rect x={0} y={0} width={width} height={H} fill={dimColor} opacity={dim} />}
 
         {/* Callout card: the company's logo, framed like a newsroom portrait, top right during the deal scene. */}
         {callout > 0 && company?.logo && (() => {
