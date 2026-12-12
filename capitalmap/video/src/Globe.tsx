@@ -391,6 +391,9 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           const age = t - beat.at;
           const city = beat.city;
           const p = city && visible(city) ? proj(ll(city)) : null;
+          // A number or stamp still lands when the camera has the pin out of frame (Blue Origin's $140B+ stamp fell
+          // while the camera swung east of Kent): it goes up high in the middle of the frame instead.
+          const spot = p ?? [width / 2 - 100, 640];
           const feature = city ? countryOf(city) : undefined;
           const count = beat.kind === "count" && beat.value
             ? Math.round(Math.min(1, age / 0.8) * beat.value)
@@ -401,18 +404,18 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
               {p && beat.kind === "callout" ? (
                 <circle cx={p[0]} cy={p[1]} r={36 + (age % 0.8) * 28} fill="none" stroke={flagColor(beat.place || "")} strokeWidth={4} strokeDasharray="10 7" />
               ) : null}
-              {p && beat.kind === "count" ? (
+              {beat.kind === "count" ? (
                 // A number pops in on its word: in large, overshoots, settles (no count-up, which reads wrong when paused).
-                <g transform={`translate(${p[0] + 16},${p[1] - 64}) scale(${popScale(age)})`} opacity={Math.min(1, age / 0.06)}>
+                <g transform={`translate(${spot[0] + 16},${spot[1] - 64}) scale(${popScale(age)})`} opacity={Math.min(1, age / 0.06)}>
                   <rect x={0} y={0} width={Math.max(120, beat.text.length * 16 + 24)} height={48} rx={8} fill="#FFFFFF" />
                   <text x={12} y={32} fontFamily={MONO} fontWeight={800} fontSize={26} fill="#111111">
                     {count !== null ? `${count}` : beat.text}
                   </text>
                 </g>
               ) : null}
-              {p && beat.kind === "tag" ? (
+              {beat.kind === "tag" ? (
                 // A red rubber stamp that slams down on its word.
-                <g transform={`translate(${p[0] + 16},${p[1] - 70}) rotate(-8) scale(${stampScale(age)})`} opacity={Math.min(1, age / 0.05)}>
+                <g transform={`translate(${spot[0] + 16},${spot[1] - 70}) rotate(-8) scale(${stampScale(age)})`} opacity={Math.min(1, age / 0.05)}>
                   <rect x={0} y={0} width={Math.max(130, beat.text.length * 19 + 34)} height={58} rx={6} fill="rgba(255,255,255,0.08)" stroke="#E23B2F" strokeWidth={5} />
                   <rect x={-7} y={-7} width={Math.max(130, beat.text.length * 19 + 34) + 14} height={72} rx={9} fill="none" stroke="#E23B2F" strokeWidth={2} />
                   <text x={17} y={41} fontFamily={MONO} fontWeight={900} fontSize={31} letterSpacing={1.5} fill="#E23B2F">

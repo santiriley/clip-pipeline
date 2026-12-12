@@ -39,4 +39,18 @@ assert.equal(by("New York").at, 21 * 0.5 - 0.08);
 assert.equal(by("United States").onWord, false);
 assert.ok(out.every((b) => !("at_seconds" in b)));
 for (let i = 1; i < out.length; i++) assert.ok(out[i].at >= out[i - 1].at);
+// A guess that lands right after a word-timed stamp waits its turn instead of hiding it.
+const crowd = cueVisuals(
+  [
+    { at_seconds: 3.5, kind: "tag", text: "$140B+", place: "" },
+    { at_seconds: 15.1, kind: "callout", text: "Miami", place: "Miami" },
+    { at_seconds: 7.6, kind: "callout", text: "Seattle", place: "Seattle" },
+  ],
+  words,
+  end,
+);
+const stamp = crowd.find((b) => b.text === "$140B+")!;
+assert.equal(stamp.onWord, true);
+assert.ok(crowd.find((b) => b.text === "Seattle")!.at >= stamp.at + 1.6);
+for (let i = 1; i < crowd.length; i++) assert.ok(crowd[i].at - crowd[i - 1].at >= 1.6 || crowd[i].onWord);
 console.log("cues ok");

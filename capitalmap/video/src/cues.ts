@@ -17,6 +17,8 @@ export type WriterBeat = Omit<VisualBeat, "at"> & { at?: number; at_seconds?: nu
 const WRITER_WPS = 2.8;
 /** A pop lands this far before its word so it is fully in as the word is heard. */
 const LEAD = 0.08;
+/** The map shows one event at a time, so a guessed event waits this long after the one before it. */
+const HOLD = 1.6;
 
 const SMALL: Record<string, number> = {
   zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
@@ -130,5 +132,17 @@ export const cueVisuals = (beats: WriterBeat[], words: TimedWord[], spokenEnd: n
     floor = words[pick].at;
     return { ...rest, at: Math.max(0, words[pick].at - LEAD), onWord: true } as VisualBeat;
   });
-  return out.sort((a, b) => a.at - b.at);
+  out.sort((a, b) => a.at - b.at);
+  // A guess never cuts short the event before it (Blue Origin: a New York callout guessed 0.08 s after the $140B+
+  // stamp hid the stamp). It waits its turn, and is dropped if waiting would run it into a word-timed event.
+  const kept: VisualBeat[] = [];
+  for (const [k, b] of out.entries()) {
+    if (!b.onWord && kept.length) {
+      const at = Math.max(b.at, kept[kept.length - 1].at + HOLD);
+      const next = out.slice(k + 1).find((x) => x.onWord);
+      if (next && at >= next.at) continue;
+      kept.push({ ...b, at });
+    } else kept.push(b);
+  }
+  return kept;
 };
