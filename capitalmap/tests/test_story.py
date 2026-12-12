@@ -201,7 +201,7 @@ def test_config_freezes_the_morning_slot_and_keeps_origin_off():
     assert cfg["writer"]["formats"]["origin"]["enabled"] is False
     assert cfg["writer"]["script"]["mode"] == "ab"
     assert cfg["writer"]["script"]["story_shape"]["min_words"] == 170
-    assert cfg["writer"]["script"]["story_shape"]["voice_speed"] == 1.05
+    assert cfg["writer"]["script"]["story_shape"]["voice_speed"] == 0.96
     feeds = {f["name"]: f["url"] for f in yaml.safe_load((Path(__file__).resolve().parent.parent / "sources.yaml").read_text())["feeds"]}
     assert feeds["NYT DealBook"] == "https://rss.nytimes.com/services/xml/rss/nyt/Dealbook.xml"
     assert feeds["TechCrunch M&A"].endswith("/mergers-and-acquisitions/feed/")
