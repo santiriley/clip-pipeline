@@ -1236,21 +1236,22 @@
   "views": 35
  },
  "cmxhj38dy07n1mx07zjcq5p9q": {
-  "checked": "2026-12-10T22:46:56.616908+00:00",
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-10-roundup",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-10": 9
+   "2026-12-10": 9,
+   "2026-12-12": 452
   },
   "kind": "roundup",
   "metrics": {
    "Comments": 0,
-   "Likes": 0,
+   "Likes": 1,
    "Shares": 0,
-   "Views": 9
+   "Views": 452
   },
   "platform": "TT",
   "publishDate": "2026-12-10T22:30:00.000Z",
@@ -1259,24 +1260,25 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in venture in 70 seconds \ud83c\udf0d",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7717806344425753862",
-  "views": 9
+  "views": 452
  },
  "cmxhj38e807n2mx079byi2v5m": {
-  "checked": "2026-12-10T22:46:56.616908+00:00",
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-10-roundup",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-10": 0
+   "2026-12-10": 0,
+   "2026-12-12": 16
   },
   "kind": "roundup",
   "metrics": {
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 0
+   "Views": 16
   },
   "platform": "YT",
   "publishDate": "2026-12-10T22:30:00.000Z",
@@ -1285,26 +1287,27 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in venture in 70 seconds \ud83c\udf0d",
   "url": "https://www.youtube.com/watch?v=vctiUN8PU1U",
-  "views": 0
+  "views": 16
  },
  "cmxhj38ee07n3mx07ucx9yr7m": {
-  "checked": "2026-12-10T22:46:56.616908+00:00",
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-10-roundup",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-10": 0
+   "2026-12-10": 0,
+   "2026-12-12": 114
   },
   "kind": "roundup",
   "metrics": {
    "Comments": 0,
-   "Likes": 0,
-   "Reach": 0,
+   "Likes": 4,
+   "Reach": 110,
    "Saves": 0,
    "Shares": 0,
-   "Views": 0
+   "Views": 114
   },
   "platform": "IG",
   "publishDate": "2026-12-10T22:30:00.000Z",
@@ -1313,22 +1316,23 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in venture in 70 seconds \ud83c\udf0d",
   "url": "https://www.instagram.com/reel/DgyO1JbOnYX/",
-  "views": 0
+  "views": 114
  },
  "cmxhj38ez07n5mx07tnq2wlc1": {
-  "checked": "2026-12-10T22:46:56.616908+00:00",
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-10-roundup",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-10": 7
+   "2026-12-10": 7,
+   "2026-12-12": 22
   },
   "kind": "roundup",
   "metrics": {
    "Bookmarks": 0,
-   "Impressions": 7,
+   "Impressions": 22,
    "Likes": 0,
    "Quotes": 0,
    "Replies": 0,
@@ -1341,23 +1345,24 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in venture in 70 seconds \ud83c\udf0d",
   "url": "https://twitter.com/capitalmapdaily/status/2131154877455700452",
-  "views": 7
+  "views": 22
  },
  "cmxhj38f707n6mx0747gqi5v2": {
-  "checked": "2026-12-10T22:46:56.616908+00:00",
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-10-roundup",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-10": 3
+   "2026-12-10": 3,
+   "2026-12-12": 147
   },
   "kind": "roundup",
   "metrics": {
    "Engagement": 0,
-   "Plays": 3,
-   "Reactions": 0
+   "Plays": 147,
+   "Reactions": 1
   },
   "platform": "FB",
   "publishDate": "2026-12-10T22:30:00.000Z",
@@ -1366,7 +1371,7 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in venture in 70 seconds \ud83c\udf0d",
   "url": "https://www.facebook.com/reel/1532690575390085",
-  "views": 3
+  "views": 147
  },
  "cmxhlkysx015lno06u2td1355": {
   "checked": "2026-12-10T17:25:08.606944+00:00",
@@ -1502,21 +1507,22 @@
   "views": 0
  },
  "cmxizrv0a08j6qr06q6cda3qm": {
-  "checked": "2026-12-11T16:35:09.721646+00:00",
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-11": 15
+   "2026-12-11": 15,
+   "2026-12-12": 411
   },
   "kind": "yc",
   "metrics": {
    "Comments": 0,
    "Likes": 1,
    "Shares": 0,
-   "Views": 15
+   "Views": 411
   },
   "platform": "TT",
   "publishDate": "2026-12-11T15:30:00.000Z",
@@ -1525,24 +1531,25 @@
   "test_format": "yc",
   "title": "A tiny robot that stops suicide drones.",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7718069187456830727",
-  "views": 15
+  "views": 411
  },
  "cmxizrv0t08j7qr06ahr1xags": {
-  "checked": "2026-12-11T16:35:09.721646+00:00",
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-11": 7
+   "2026-12-11": 7,
+   "2026-12-12": 18
   },
   "kind": "yc",
   "metrics": {
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 7
+   "Views": 18
   },
   "platform": "YT",
   "publishDate": "2026-12-11T15:30:00.000Z",
@@ -1551,10 +1558,10 @@
   "test_format": "yc",
   "title": "Y Combinator backed a robot that stops drones. The DoW already bought one point six millio",
   "url": "https://www.youtube.com/watch?v=2gU_RISChXs",
-  "views": 7
+  "views": 18
  },
  "cmxizrv1808j8qr06u58bkb31": {
-  "checked": "2026-12-11T16:35:09.721646+00:00",
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
@@ -1564,14 +1571,7 @@
    "2026-12-11": 78
   },
   "kind": "yc",
-  "metrics": {
-   "Comments": 0,
-   "Likes": 1,
-   "Reach": 37,
-   "Saves": 0,
-   "Shares": 0,
-   "Views": 78
-  },
+  "metrics": {},
   "platform": "IG",
   "publishDate": "2026-12-11T15:30:00.000Z",
   "script_variant": "control",
@@ -1579,22 +1579,23 @@
   "test_format": "yc",
   "title": "A tiny robot that stops suicide drones.",
   "url": "https://www.instagram.com/reel/Dg0DeTWBZEw/",
-  "views": 78
+  "views": null
  },
  "cmxizrv1z08j9qr062f4ewy5t": {
-  "checked": "2026-12-11T16:35:09.721646+00:00",
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-11": 2
+   "2026-12-11": 2,
+   "2026-12-12": 7
   },
   "kind": "yc",
   "metrics": {
    "Bookmarks": 0,
-   "Impressions": 2,
+   "Impressions": 7,
    "Likes": 0,
    "Quotes": 0,
    "Replies": 0,
@@ -1607,22 +1608,23 @@
   "test_format": "yc",
   "title": "A tiny robot that stops suicide drones.",
   "url": "https://twitter.com/capitalmapdaily/status/2131411582735261827",
-  "views": 2
+  "views": 7
  },
  "cmxizrv2g08jaqr06quhkzzuk": {
-  "checked": "2026-12-11T16:35:09.721646+00:00",
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-11": 4
+   "2026-12-11": 4,
+   "2026-12-12": 41
   },
   "kind": "yc",
   "metrics": {
    "Engagement": 0,
-   "Plays": 4,
+   "Plays": 41,
    "Reactions": 0
   },
   "platform": "FB",
@@ -1632,7 +1634,7 @@
   "test_format": "yc",
   "title": "A tiny robot that stops suicide drones.",
   "url": "https://www.facebook.com/reel/1464965188566520",
-  "views": 4
+  "views": 41
  },
  "cmxj0di1809rmmx07ttmsw1x7": {
   "checked": "2026-12-12T15:08:02.321122+00:00",
@@ -1657,7 +1659,7 @@
   "state": "PUBLISHED",
   "test_format": "",
   "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
-  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "url": "https://www.tiktok.com/@capitalmapdaily/video/7718177369449696533",
   "views": 106
  },
  "cmxj0di1n09rnmx07nsgw6wo0": {
@@ -1838,73 +1840,136 @@
   "url": ""
  },
  "cmxki2lxs195jmx07dgnc42vq": {
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
+  "error": "",
   "format": "",
+  "history": {
+   "2026-12-12": 6
+  },
   "kind": "yc",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 0,
+   "Shares": 0,
+   "Views": 6
+  },
   "platform": "TT",
   "publishDate": "2026-12-12T15:30:00.000Z",
   "script_variant": "control",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "test_format": "yc",
   "title": "Long-range drone submarines.",
-  "url": ""
+  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "views": 6
  },
  "cmxki2ly1195kmx07yis6orqz": {
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
+  "error": "",
   "format": "",
+  "history": {
+   "2026-12-12": 0
+  },
   "kind": "yc",
+  "metrics": {
+   "Comments": 0,
+   "Favorites": 0,
+   "Likes": 0,
+   "Views": 0
+  },
   "platform": "YT",
   "publishDate": "2026-12-12T15:30:00.000Z",
   "script_variant": "control",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "test_format": "yc",
   "title": "Y Combinator backed drone submarines. Then a six and a half million dollar seed. Why?",
-  "url": ""
+  "url": "https://www.youtube.com/watch?v=UhJJzcbcFSs",
+  "views": 0
  },
  "cmxki2lya195lmx076uv1g8zd": {
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
+  "error": "",
   "format": "",
+  "history": {
+   "2026-12-12": 0
+  },
   "kind": "yc",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 0,
+   "Reach": 0,
+   "Saves": 0,
+   "Shares": 0,
+   "Views": 0
+  },
   "platform": "IG",
   "publishDate": "2026-12-12T15:30:00.000Z",
   "script_variant": "control",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "test_format": "yc",
   "title": "Long-range drone submarines.",
-  "url": ""
+  "url": "https://www.instagram.com/reel/Dg2oUhHqIbM/",
+  "views": 0
  },
  "cmxki2lyp195mmx07qltzo528": {
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
+  "error": "",
   "format": "",
+  "history": {
+   "2026-12-12": 0
+  },
   "kind": "yc",
+  "metrics": {
+   "Bookmarks": 0,
+   "Impressions": 0,
+   "Likes": 0,
+   "Quotes": 0,
+   "Replies": 0,
+   "Retweets": 0
+  },
   "platform": "X",
   "publishDate": "2026-12-12T15:30:00.000Z",
   "script_variant": "control",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "test_format": "yc",
   "title": "Long-range drone submarines.",
-  "url": ""
+  "url": "https://twitter.com/capitalmapdaily/status/2131774251489259523",
+  "views": 0
  },
  "cmxki2lz2195nmx077tdpc2j9": {
+  "checked": "2026-12-12T15:49:32.557855+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
+  "error": "",
   "format": "",
+  "history": {
+   "2026-12-12": 0
+  },
   "kind": "yc",
+  "metrics": {
+   "Engagement": 0,
+   "Plays": 0,
+   "Reactions": 0
+  },
   "platform": "FB",
   "publishDate": "2026-12-12T15:30:00.000Z",
   "script_variant": "control",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "test_format": "yc",
   "title": "Long-range drone submarines.",
-  "url": ""
+  "url": "https://www.facebook.com/reel/1680150996821784",
+  "views": 0
  }
 }
