@@ -21,7 +21,7 @@ jobs:
        startsWith(github.event.comment.body, 'skip') || startsWith(github.event.comment.body, 'Skip') ||
        startsWith(github.event.comment.body, 'remake') || startsWith(github.event.comment.body, 'Remake'))
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 120  # max-effort Opus calls take longer
     defaults:
       run:
         working-directory: capitalmap

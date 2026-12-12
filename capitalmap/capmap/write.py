@@ -1,5 +1,6 @@
 """Pick the day's best deals and turn each into a reviewed-before-posting episode draft."""
 import json
+import os
 from pathlib import Path
 import re
 from datetime import datetime, timedelta, timezone
@@ -240,8 +241,44 @@ PICK_RULES = (
 )
 
 
-def _client() -> anthropic.Anthropic:
-    return anthropic.Anthropic()  # ANTHROPIC_API_KEY, or the `ant auth login` profile
+# Every Claude call goes through _client(), which sets the model and effort (Santi, Dec 12): the drafts and the videos that
+# post run on Opus at its highest effort; test runs (previews, CAPMAP_RUN=test) run on Sonnet at each call's own effort.
+PROD_MODEL = "claude-opus-5-5"
+PROD_EFFORT = "max"
+PROD_MAX_TOKENS = 64000  # room for max-effort thinking plus the structured answer; only generated tokens are billed
+TEST_MODEL = "claude-sonnet-5-5"
+
+
+def test_run() -> bool:
+    return os.environ.get("CAPMAP_RUN", "").lower() == "test"
+
+
+def call_settings(model: str | None, effort: str, max_tokens: int) -> tuple[str, str, int]:
+    """(model, effort, max_tokens) for one call. A model other than Opus in config.yaml is kept for production."""
+    if test_run():
+        return TEST_MODEL, effort, max_tokens
+    return model or PROD_MODEL, PROD_EFFORT, max(max_tokens, PROD_MAX_TOKENS)
+
+
+class _Messages:
+    def __init__(self, client: anthropic.Anthropic):
+        self._client = client
+
+    def parse(self, *, model: str | None = None, max_tokens: int, output_config: dict | None = None, **kw):
+        oc = dict(output_config or {})
+        model, oc["effort"], max_tokens = call_settings(model, oc.get("effort", "high"), max_tokens)
+        # Streamed: a max-effort call can run past the SDK's 10-minute limit for a plain request.
+        with self._client.messages.stream(model=model, max_tokens=max_tokens, output_config=oc, **kw) as stream:
+            return stream.get_final_message()
+
+
+class _Claude:
+    def __init__(self):
+        self.messages = _Messages(anthropic.Anthropic())  # ANTHROPIC_API_KEY, or the `ant auth login` profile
+
+
+def _client() -> _Claude:
+    return _Claude()
 
 
 def covered(cfg) -> set[str]:
