@@ -64,3 +64,60 @@ def test_take_never_draws_its_question():
     scene, sents = take_scene()
     beats = _beats_for(scene, sents, {}, 10, [], [], {13: METER})
     assert beats[-1]["kind"] == "card"
+
+
+# Archive photos on the paper page (Santi, Dec 12: "Add both"): a drawn deal line about a real, photographed thing
+# opens on a freely licensed Commons photo, then its drawing; with no such photo, the drawing alone, as before.
+
+from capmap.broll import free_licence, paper_photo_picks  # noqa: E402
+
+COMMONS = {"origin": "commons", "credit": "Photo: NASA, Public domain, Wikimedia Commons"}
+
+
+def test_a_drawn_deal_line_with_a_photo_opens_on_it_then_draws():
+    scene, sents = deal_scene()
+    used = []
+    beats = _beats_for(scene, sents, {}, 0, [COMMONS], used, {1: FLOW, 2: FLOW}, paper_photos={2: 0})
+    assert [b["kind"] for b in beats[-2:]] == ["image", "diagram"]
+    photo, drawing = beats[-2], beats[-1]
+    assert photo["from"] == 4.2 and photo["paper"] and photo["sent"] == 2
+    assert 1.6 <= photo["to"] - photo["from"] <= 2.6 and drawing["from"] == photo["to"] and drawing["to"] == 8.0
+    assert used.count(0) == 1  # counted toward MAX_USES like any other picture
+
+
+def test_a_short_line_shows_the_photo_in_place_of_its_drawing():
+    scene, sents = deal_scene()
+    # sentence 1 lasts 3.0 s, under the 3.2 s a photo and a drawing need
+    beats = _beats_for(scene, sents, {}, 0, [COMMONS], [], {1: FLOW, 2: FLOW}, paper_photos={1: 0})
+    photo = [b for b in beats if b["kind"] == "image"]
+    assert len(photo) == 1 and photo[0]["from"] == 1.2 and photo[0]["to"] == 4.2
+    assert [b["kind"] for b in beats if b["from"] >= 1.2] == ["image", "diagram"]  # sentence 2 keeps its drawing
+
+
+def test_no_photo_keeps_the_page_as_it_was():
+    scene, sents = deal_scene()
+    assert _beats_for(scene, sents, {}, 0, [], [], {1: FLOW, 2: FLOW}) == _beats_for(
+        scene, sents, {}, 0, [], [], {1: FLOW, 2: FLOW}, paper_photos={})
+
+
+def test_the_take_never_gets_a_paper_photo():
+    scene, sents = take_scene()
+    beats = _beats_for(scene, sents, {}, 10, [COMMONS], [], {11: METER}, paper_photos={11: 0})
+    assert "image" not in [b["kind"] for b in beats]
+
+
+def test_paper_picks_take_only_free_still_commons_photos():
+    cands = [
+        {"origin": "company", "credit": "Image: blueorigin.com"},
+        {"origin": "commons", "video": "x.mp4", "credit": "Video: NASA, Public domain, Wikimedia Commons"},
+        {"origin": "commons", "credit": "Photo: Someone, CC BY-NC 2.0, Wikimedia Commons"},
+        {"origin": "commons", "credit": "Photo: Blue Origin, CC BY 2.0, Wikimedia Commons"},
+    ]
+    assert paper_photo_picks({5: "New Glenn rocket", 6: "Blue Moon lander"}, {5: [0, 1, 2, 3], 6: [3]}, cands) == {5: 3}
+
+
+def test_free_licence():
+    for ok in ("Public domain", "CC0", "CC BY 4.0", "CC BY-SA 3.0", "CC-BY-SA-2.0", "GFDL", "PD-USGov"):
+        assert free_licence(f"Photo: X, {ok}, Wikimedia Commons"), ok
+    for bad in ("CC BY-NC 2.0", "CC BY-ND 4.0", "", "Image: blueorigin.com"):
+        assert not free_licence(bad), bad

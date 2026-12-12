@@ -41,6 +41,12 @@ MIN_BEAT = 1.2
 MAP_HOLD = 3.5  # motionmedialabs has its box up within a few seconds
 MAX_USES = 2  # times one picture may appear in a video  # the map scene keeps the globe while the investor arcs draw
 COMMONS = "https://commons.wikimedia.org/w/api.php"
+# Licences that allow a photo in a monetised video with a credit line: public domain, CC0, CC BY, CC BY-SA, GFDL.
+# Anything else on Commons (and "NC"/"ND" variants that slip in) stays off the paper page.
+FREE_LICENCE = re.compile(r"public domain|\bPD\b|\bPD-|CC0|CC[- ]BY(?:[- ]SA)?(?:[- ]\d(?:\.\d)?)?\b|GFDL|GNU Free", re.I)
+PAPER_PHOTO_MIN = 3.2  # a drawn line must last this long (s) to open on a photo before its diagram
+PAPER_PHOTO_SOLO = 1.6  # a shorter line that lasts at least this long shows the photo in place of its diagram
+PAPER_PHOTOS_MAX = 2  # photos per paper page
 NUMBER = re.compile(r"\b(\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|"
                     r"forty|fifty|sixty|seventy|eighty|ninety|hundred)\b.*\b(million|billion|thousand)\b", re.I)
 SKIP_IMG = re.compile(r"logo|icon|favicon|sprite|badge|avatar|placeholder|pixel|tracking|\.svg|\.gif", re.I)
@@ -159,6 +165,11 @@ def _img_urls(cfg, page: str, limit: int = 8) -> list[str]:
             seen.add(u)
             out.append(u)
     return out[:limit]
+
+
+def free_licence(credit: str) -> bool:
+    """True when a Commons credit line names a licence the paper page may use (not NC, not ND)."""
+    return bool(FREE_LICENCE.search(credit or "")) and not re.search(r"\bNC\b|\bND\b|-NC|-ND|non-?commercial", credit or "", re.I)
 
 
 def _commons(cfg, query: str, n: int = 3) -> list[dict]:
@@ -528,7 +539,7 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
     # the event): video on the company's pages and the articles, the company's YouTube videos and news segments
     # about it, then stock footage of the subject (Pexels), then Commons.
     vids = []
-    queries = list(dict.fromkeys(q for q in queries if q))[:6]  # Wikimedia allows ~1 call per 3s: keep it to a minute
+    queries = list(dict.fromkeys(q for q in queries if q))[:8]  # Wikimedia allows ~1 call per 3s: keep it to a minute
     log(f"    commons searches: {queries}")
     for page, credit, origin in pages:
         vids += [(u, credit.replace("Image", "Video"), f"{origin} video", 0) for u in _site_videos(cfg, page)]
@@ -578,7 +589,8 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
 
 
 def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], first: int, cands: list[dict],
-               used_last: list[int], drawn: dict[int, dict] | None = None, settled: bool = False) -> list[dict]:
+               used_last: list[int], drawn: dict[int, dict] | None = None, settled: bool = False,
+               paper_photos: dict[int, int] | None = None) -> list[dict]:
     """Beats over one scene: seconds relative to the scene start.
 
     The deal scene is the paper page: its receipt stays up on its own, so a sentence there is a diagram when one was
@@ -586,15 +598,31 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
     until its last sentence (the question): a diagram where one was planned, otherwise the line as a quote.
     A second deal scene (settled) carries on that page with its receipt already down, so it works like the take:
     a diagram, otherwise the line as a quote.
+    A drawn deal line with an archive photo (paper_photos: sentence -> candidate, a freely licensed Commons photo of
+    the exact thing it names) opens on that photo, taped to the page, then the diagram takes over (Santi, Dec 12).
     """
     kind = scene["kind"]
     drawn = drawn or {}
+    paper_photos = paper_photos or {}
+    photos_here = 0
     beats = []
     stat_done = False
     for k, s in enumerate(sents):
         gi = first + k
         start, end = s["start"], (sents[k + 1]["start"] if k + 1 < len(sents) else scene["durationSec"])
         if kind in ("deal", "take") and gi in drawn and not (kind == "take" and k == len(sents) - 1):
+            img = paper_photos.get(gi)
+            if (kind == "deal" and img is not None and img < len(cands) and end - start >= PAPER_PHOTO_SOLO
+                    and photos_here < PAPER_PHOTOS_MAX and img not in used_last):
+                # Long enough for both: the photo, then the drawing. Shorter: the photo is the shot.
+                cut = start + min(2.6, max(1.6, 0.45 * (end - start))) if end - start >= PAPER_PHOTO_MIN else end
+                beats.append({"kind": "image", "from": start, "to": cut, "img": img, "sent": gi, "paper": True,
+                              "text": s["text"], "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
+                used_last.append(img)
+                photos_here += 1
+                if cut >= end:
+                    continue
+                start = cut
             beats.append({"kind": "diagram", "from": start, "to": end, "diagram": drawn[gi], "text": s["text"],
                           "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
             continue
@@ -659,6 +687,18 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
     return merged
 
 
+def paper_photo_picks(paper: dict[int, str], picks: dict[int, list[int]], cands: list[dict]) -> dict[int, int]:
+    """For each paper-page line with a search, the first pick that is a still Commons photo under a free licence."""
+    out = {}
+    for i in paper:
+        for c in picks.get(i, []):
+            if (c < len(cands) and cands[c].get("origin") == "commons" and not cands[c].get("video")
+                    and free_licence(cands[c].get("credit", "")) and c not in out.values()):
+                out[i] = c
+                break
+    return out
+
+
 def plan(cfg, ep: dict, log=print) -> dict:
     """Add scene beats (with b-roll images) to a narrated episode, plus the cover's cut-out. Never fails the render."""
     from .punch import attach
@@ -703,7 +743,10 @@ def _plan(cfg, ep: dict, log) -> dict:
             "Sentences marked [explain] say what the company does, or why the money matters. They are drawn, not "
             "photographed: on a paper page, "
             "with simple ink icons, so give each one a diagram (flow, stack, compare, checklist or meter) built only from "
-            "what that sentence says, and leave its search empty. People, places and investors stay on the map, so a "
+            "what that sentence says. Leave its search empty, except when the sentence names one specific real thing "
+            "that real archive photos exist of (a named rocket, lander, aircraft, chip or machine, e.g. 'New Glenn "
+            "rocket'): then give that search, and a photo of it may open the drawing. Never a person, a logo, a city "
+            "or a generic thing. People, places and investors stay on the map, so a "
             "diagram never names an investor or a city. Pick the kind that fits the sentence's shape: a process is a "
             "flow, layers of technology a stack, a before and after with figures a compare, a list of what it does a "
             "checklist, one striking spoken figure a meter. Use kind none for a question or a line a drawing can't "
@@ -717,6 +760,11 @@ def _plan(cfg, ep: dict, log) -> dict:
     drawn = {i: s.diagram.model_dump() for i, s in shots.items() if i in explain and s.diagram and s.diagram.kind != "none"
              and 1 <= len(s.diagram.items) <= 4}
     queries = [s.commons_query for i, s in shots.items() if i not in drawn and i not in take_paper]
+    # Archive photos for the paper page: only the first deal scene's drawn lines (the take and a second deal page
+    # stay ink), and only when the planner named a real, photographed thing.
+    paper = {i: shots[i].commons_query.strip() for i in drawn if i in explain and i not in take_paper
+             and shots[i].commons_query.strip()}
+    queries = [q for q in queries if q.strip()][:5] + list(paper.values())[:3] + [q for q in queries if q.strip()][5:]
     cands = candidates(cfg, ep, queries, folder, log) if any(q.strip() for q in queries) else []
     if not cands and not drawn and not take_paper:
         skipped(f"b-roll for {ep.get('id', 'video')}: no usable pictures", log)
@@ -728,7 +776,8 @@ def _plan(cfg, ep: dict, log) -> dict:
                     {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": _thumb(c["path"])}}]
     content.append({"type": "text", "text": (
         f"These are candidate pictures for a short video about {who}. Narration sentences, with what each should "
-        "show:\n" + "\n".join(f"{i}. {x['text']}  [show: {shots[i].shows if i in shots else '?'}]" for i, x in enumerate(flat))
+        "show:\n" + "\n".join(f"{i}. {'[paper] ' if i in paper else ''}{x['text']}  [show: "
+                               f"{paper.get(i) or (shots[i].shows if i in shots else '?')}]" for i, x in enumerate(flat))
         + "\n\nFor each sentence, list up to 3 candidates that literally show what it says, best first. Rules: a "
         "VIDEO CLIP of the right subject beats any photo (moving footage is the point: the actual aircraft flying, "
         "the leader speaking, the place). Best of all is footage of the story itself: the company's own video "
@@ -739,16 +788,22 @@ def _plan(cfg, ep: dict, log) -> dict:
         "office meetings, a city skyline unless the sentence is about that city, servers unless the sentence is about "
         "chips, GPUs or compute) are never a match; a person only if the picture's own source makes clear "
         "who it is and the sentence is about them or their company. Leave a sentence empty rather than force a bad "
-        "match. Use each good picture where it fits best; the same picture may serve two sentences.")})
+        "match. Use each good picture where it fits best; the same picture may serve two sentences. A sentence marked "
+        "[paper] takes only a 'commons' photo (never a video, a company or article picture) that plainly shows "
+        "exactly the named thing in its [show: ...]; anything less, leave it empty, and a drawing is used instead.")})
     picks = {}
     if cands:
         msg = _client().messages.parse(model=model, max_tokens=3000, output_config={"effort": "medium"},
                                        messages=[{"role": "user", "content": content}], output_format=Picks)
         picks = {p.sentence: p.images for p in (msg.parsed_output.picks if msg.parsed_output else [])}
+    paper_photos = paper_photo_picks(paper, picks, cands)
+    if paper:
+        log(f"  paper photos: {len(paper_photos)} of {len(paper)} drawn lines with a search ({paper})")
     used, keep = [], {}
     first = 0
     for scene, ss in per:
-        scene["shots"] = _beats_for(scene, ss, picks, first, cands, used, drawn, settled=id(scene) in settled)
+        scene["shots"] = _beats_for(scene, ss, picks, first, cands, used, drawn, settled=id(scene) in settled,
+                                    paper_photos=paper_photos)
         first += len(ss)
     # Copy only the images in use, under stable names, and point the beats at them.
     for scene, _ in per:

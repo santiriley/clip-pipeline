@@ -39,6 +39,8 @@ export type VisualBeat = {
   place?: string;
   city?: City;
   value?: number;
+  /** Set by cues.ts: true when the event sits on the word that says it, false when it kept the writer's guess. */
+  onWord?: boolean;
 };
 
 /** Quiet music under the voice. volume is a linear gain, about 0.08 for -22 dB. */
