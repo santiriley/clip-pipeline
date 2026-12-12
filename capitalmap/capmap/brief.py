@@ -277,6 +277,7 @@ def write_script(cfg, b: Brief, brief_path: Path, log=print) -> dict | None:
             model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
             max_tokens=16000,
             output_config={"effort": "high"},
+            script=True,  # the narration itself: max effort in production
             system=STYLE + "\n" + CUSTOMER_RULES,
             messages=messages,
             output_format=Draft,

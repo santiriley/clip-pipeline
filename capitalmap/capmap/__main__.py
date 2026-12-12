@@ -26,6 +26,7 @@
 import argparse
 import csv
 import json
+import os
 import re
 from datetime import datetime
 from pathlib import Path
@@ -518,6 +519,7 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> 
     """A full test of today's writer and template on real material: rewrite (or draft), narrate, render, then upload
     the MP4 to Postiz media for a tappable link. Nothing is scheduled; run without saving the data branch.
     With no id, the newest unposted draft of that kind is used (a fresh YC candidate if none is unposted)."""
+    os.environ.setdefault("CAPMAP_RUN", "test")  # test renders write on Sonnet, not Opus
     from .render import render
     from .sourceshot import attach
     from .tts import narrate
@@ -570,6 +572,7 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> 
 
 def preview_roundup(cfg, rid: str = "") -> None:
     """Re-render a saved roundup draft (the latest by default) with today's template, b-roll and opener; upload only."""
+    os.environ.setdefault("CAPMAP_RUN", "test")  # test renders write on Sonnet, not Opus
     from . import roundup
     from .broll import plan_roundup
     from .render import render

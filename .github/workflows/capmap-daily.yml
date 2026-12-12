@@ -51,7 +51,7 @@ jobs:
     needs: guard
     if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60  # max-effort Opus calls take longer
     defaults:
       run:
         working-directory: capitalmap
