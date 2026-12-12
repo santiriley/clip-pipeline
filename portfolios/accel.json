@@ -2,7 +2,7 @@
  "fund": "Accel",
  "url": "https://www.accel.com/sitemap.xml",
  "region": "US/EU",
- "updated": "2026-12-11T11:36:01.722890+00:00",
+ "updated": "2026-12-12T11:36:16.782357+00:00",
  "companies": {
   "100ms": {
    "name": "100Ms",
@@ -3948,6 +3948,16 @@
    "name": "Zyg",
    "url": "",
    "first_seen": "2026-12-08T12:58:14.564443+00:00"
+  },
+  "kgen": {
+   "name": "Kgen",
+   "url": "",
+   "first_seen": "2026-12-12T11:36:16.782357+00:00"
+  },
+  "travelplus": {
+   "name": "Travelplus",
+   "url": "",
+   "first_seen": "2026-12-12T11:36:16.782357+00:00"
   }
  }
 }

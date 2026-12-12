@@ -1,0 +1,293 @@
+{
+  "episode": {
+    "id": "2026-12-12-blue-origin",
+    "date": "Dec 12, 2026",
+    "kicker": "SERIES A \u00b7 SPACE TECH",
+    "headline": "Blue Origin's first outside round",
+    "hookText": "BEZOS' BLUE ORIGIN: FIRST OUTSIDE INVESTORS SINCE 2000.",
+    "punch": {
+      "word": "OPENED.",
+      "label": "$10B SERIES A",
+      "face": "Jeff Bezos"
+    },
+    "company": {
+      "name": "Blue Origin",
+      "what": "Builds rockets, lunar landers and satellite systems",
+      "city": {
+        "name": "Kent, WA",
+        "lat": 47.3826903,
+        "lon": -122.2270272
+      },
+      "country": "United States",
+      "site": "blueorigin.com"
+    },
+    "deal": {
+      "amount": "$10B",
+      "amountValue": 10000.0,
+      "round": "Series A",
+      "valuation": "$140B+"
+    },
+    "investors": [
+      {
+        "name": "Coatue",
+        "lead": true,
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "name": "Jeff Bezos",
+        "lead": true,
+        "city": {
+          "name": "Miami",
+          "lat": 25.7617,
+          "lon": -80.1918
+        }
+      },
+      {
+        "name": "Amazon",
+        "lead": false,
+        "city": {
+          "name": "Seattle",
+          "lat": 47.6062,
+          "lon": -122.3321
+        }
+      },
+      {
+        "name": "Nvidia",
+        "lead": false,
+        "city": {
+          "name": "Santa Clara",
+          "lat": 37.2333253,
+          "lon": -121.6846349
+        }
+      },
+      {
+        "name": "OpenAI",
+        "lead": false,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      }
+    ],
+    "chart": {
+      "title": "This week's biggest U.S. rounds",
+      "footnote": "Crunchbase, largest announced U.S. rounds, Dec. 5-11, 2026",
+      "points": [
+        {
+          "label": "BLUE ORIGIN",
+          "value": 10000.0,
+          "display": "$10B",
+          "highlight": true
+        },
+        {
+          "label": "AMCA",
+          "value": 660.0,
+          "display": "$660M",
+          "highlight": false
+        },
+        {
+          "label": "EXA",
+          "value": 500.0,
+          "display": "$500M",
+          "highlight": false
+        },
+        {
+          "label": "ROGO",
+          "value": 400.0,
+          "display": "$400M",
+          "highlight": false
+        },
+        {
+          "label": "ATOM",
+          "value": 355.0,
+          "display": "$355M",
+          "highlight": false
+        }
+      ]
+    },
+    "take": "Space is becoming infrastructure. Rockets were a billionaire's project. Now they're plumbing.",
+    "question": "When Bezos stops paying alone, who else owns orbit?",
+    "source": {
+      "name": "Crunchbase News",
+      "url": "https://news.crunchbase.com/venture/biggest-funding-rounds-ai-space-defense-blue-origin-amca/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Jeff Bezos mostly funded Blue Origin himself. But this week, outsiders put in ten billion dollars. First time since two thousand."
+      },
+      {
+        "kind": "map",
+        "narration": "It's this week's biggest round. An oversubscribed Series A, valuing Blue Origin above one hundred forty billion. Bezos and Coatue led. Amazon, Nvidia and OpenAI joined."
+      },
+      {
+        "kind": "deal",
+        "narration": "It builds rockets, lunar landers and satellite systems. The money buys more New Glenn launches, though Reuters reported the rocket is grounded after a May incident. TeraWave, for communications. And Project Sunrise: data centers in orbit."
+      },
+      {
+        "kind": "chart",
+        "narration": "The next nine biggest rounds this week, combined? Just over three billion."
+      },
+      {
+        "kind": "take",
+        "narration": "So why open the door after twenty six years? Because space is becoming infrastructure, and infrastructure runs on compute. That's why Nvidia and OpenAI are in, and why one bet is data centers in orbit. Rockets were a billionaire's project. Now they're plumbing. When Bezos stops paying alone, who else owns orbit?"
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.0,
+        "kind": "fill",
+        "text": "United States",
+        "place": ""
+      },
+      {
+        "at_seconds": 2.5,
+        "kind": "count",
+        "text": "$10B",
+        "place": ""
+      },
+      {
+        "at_seconds": 5.5,
+        "kind": "count",
+        "text": "2000",
+        "place": ""
+      },
+      {
+        "at_seconds": 9.0,
+        "kind": "tag",
+        "text": "$140B+",
+        "place": ""
+      },
+      {
+        "at_seconds": 12.0,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 14.5,
+        "kind": "callout",
+        "text": "Seattle",
+        "place": "Seattle"
+      },
+      {
+        "at_seconds": 16.5,
+        "kind": "callout",
+        "text": "Santa Clara",
+        "place": "Santa Clara"
+      },
+      {
+        "at_seconds": 18.5,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 22.0,
+        "kind": "callout",
+        "text": "Florida",
+        "place": "Florida"
+      },
+      {
+        "at_seconds": 25.0,
+        "kind": "tag",
+        "text": "$10B",
+        "place": ""
+      },
+      {
+        "at_seconds": 28.0,
+        "kind": "count",
+        "text": "$140B+",
+        "place": ""
+      },
+      {
+        "at_seconds": 31.0,
+        "kind": "count",
+        "text": "$10B",
+        "place": ""
+      },
+      {
+        "at_seconds": 33.5,
+        "kind": "count",
+        "text": "$660M",
+        "place": ""
+      },
+      {
+        "at_seconds": 36.5,
+        "kind": "count",
+        "text": "2000",
+        "place": ""
+      },
+      {
+        "at_seconds": 39.5,
+        "kind": "callout",
+        "text": "Santa Clara",
+        "place": "Santa Clara"
+      },
+      {
+        "at_seconds": 42.0,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 45.0,
+        "kind": "tag",
+        "text": "$140B+",
+        "place": ""
+      },
+      {
+        "at_seconds": 48.0,
+        "kind": "fill",
+        "text": "United States",
+        "place": ""
+      },
+      {
+        "at_seconds": 51.0,
+        "kind": "count",
+        "text": "$10B",
+        "place": ""
+      }
+    ],
+    "scriptVariant": "control",
+    "testFormat": "deal",
+    "leadFrame": "name",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "c91c7f5fb7c5",
+    "pick_reason": "Jeff Bezos and a ten billion dollar space financing lead a week heavy on AI, space and defense. A famous founder, a huge number and real hardware to show on screen. It is a roundup headline, so the company and terms need checking in the full text.",
+    "appeal": 9,
+    "amount_evidence": "raised $10 billion in what it described as an oversubscribed Series A financing at a more than $140 billion valuation",
+    "chart_evidence": [
+      "Blue Origin , $10B, space tech",
+      "Amca , $660M, engineering and defense tech",
+      "Exa , $500M, data tools",
+      "Rogo , $400M, fintech",
+      "Atom Computing , $355M, quantum computing"
+    ],
+    "facts_to_check": [
+      "Blue Origin's HQ city (Kent, WA) is not stated in either article; taken from general knowledge and not spoken.",
+      "Investor HQ cities, including Jeff Bezos as Miami, are from general knowledge.",
+      "Amazon, Nvidia and OpenAI participation comes only from the Yahoo Finance report, not Crunchbase.",
+      "Crunchbase says $10 billion; Yahoo says more than $10bn. Script uses $10B.",
+      "'Mostly funded himself' paraphrases Yahoo: 'previously financing its development largely through his personal wealth'.",
+      "'Twenty six years' is derived: founded 2000, round in December 2026.",
+      "'Just over three billion' is the sum of rounds 2 to 10 ($3.145B), which includes Kaon's $265M raised to date and Giga Energy's $155M equity portion only.",
+      "New Glenn grounding after a May incident is attributed to Reuters via Yahoo; confirm it is still grounded at posting.",
+      "'This week' framing: round announced in the Dec. 5-11, 2026 window.",
+      "Coatue HQ (New York) is from the model's knowledge, not the article",
+      "Jeff Bezos HQ (Miami) is from the model's knowledge, not the article",
+      "Amazon HQ (Seattle) is from the model's knowledge, not the article",
+      "Nvidia HQ (Santa Clara) is from the model's knowledge, not the article",
+      "OpenAI HQ (San Francisco) is from the model's knowledge, not the article"
+    ],
+    "first_comment": "Send this to someone who still thinks space is a billionaire's side project."
+  }
+}

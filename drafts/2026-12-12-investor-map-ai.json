@@ -1,0 +1,273 @@
+{
+  "episode": {
+    "id": "2026-12-12-investor-map-ai",
+    "format": "investor-map",
+    "date": "Dec 12, 2026",
+    "series": "WHO WRITES THE FIRST CHECKS",
+    "kicker": "AI \u00b7 FIRST CHECKS",
+    "headline": "Everyone pitches the same famous firms. These five wrote the first checks in AI this month.",
+    "hookText": "FIRST CHECKS IN AI",
+    "sector": {
+      "id": "ai",
+      "name": "AI",
+      "tag": "ai"
+    },
+    "company": {
+      "name": "AI",
+      "what": "Who writes the first checks",
+      "city": {
+        "name": "Menlo Park",
+        "lat": 37.453,
+        "lon": -122.1817
+      }
+    },
+    "deal": {
+      "amount": "5 firms",
+      "amountValue": 5,
+      "round": "Series A"
+    },
+    "investors": [
+      {
+        "name": "Decibel",
+        "lead": true,
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        }
+      },
+      {
+        "name": "Lightspeed Venture Partners",
+        "lead": true,
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        }
+      },
+      {
+        "name": "Motive Partners",
+        "lead": false,
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "name": "Andreessen Horowitz",
+        "lead": true,
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        }
+      },
+      {
+        "name": "Y Combinator",
+        "lead": false,
+        "city": {
+          "name": "Mountain View",
+          "lat": 37.3861,
+          "lon": -122.0839
+        }
+      }
+    ],
+    "firms": [
+      {
+        "name": "Decibel",
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        },
+        "hq_source": "https://www.sec.gov/Archives/edgar/data/2054591/000123191926000302/0001231919-26-000302.txt",
+        "hq_basis": "sec_address",
+        "deals": [
+          {
+            "company": "Zo Computer",
+            "round": "Series A",
+            "amount": "$20M",
+            "role": "led",
+            "source": "AlleyWatch (NYC daily funding report)",
+            "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/",
+            "quote": "Zo Computer , a cloud platform that lets autonomous AI agents collaborate on enterprise tasks, has raised $20M in Series A funding led by Decibel and Lightspeed Venture Partners .",
+            "published": "2026-12-08T18:27:21+00:00"
+          }
+        ]
+      },
+      {
+        "name": "Lightspeed Venture Partners",
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        },
+        "hq_source": "https://www.lsvp.com/",
+        "hq_basis": "headquarters",
+        "deals": [
+          {
+            "company": "Zo Computer",
+            "round": "Series A",
+            "amount": "$20M",
+            "role": "led",
+            "source": "AlleyWatch (NYC daily funding report)",
+            "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/",
+            "quote": "Zo Computer , a cloud platform that lets autonomous AI agents collaborate on enterprise tasks, has raised $20M in Series A funding led by Decibel and Lightspeed Venture Partners .",
+            "published": "2026-12-08T18:27:21+00:00"
+          }
+        ]
+      },
+      {
+        "name": "Motive Partners",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        },
+        "hq_source": "https://www.motivepartners.com/",
+        "hq_basis": "published_address",
+        "deals": [
+          {
+            "company": "Obin AI",
+            "round": "Series A",
+            "amount": "$28M",
+            "role": "joined",
+            "source": "AlleyWatch (NYC daily funding report)",
+            "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/",
+            "quote": "Obin AI , a platform that deploys AI agents to run complex workflows for financial institutions, has raised $28M in Series A funding led by Peak XV Partners with participation from New York Life and Motive Partners .",
+            "published": "2026-12-08T18:27:21+00:00"
+          }
+        ]
+      },
+      {
+        "name": "Andreessen Horowitz",
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        },
+        "hq_source": "https://a16z.com/offices/",
+        "hq_basis": "office",
+        "deals": [
+          {
+            "company": "Formal",
+            "round": "Series A",
+            "amount": "$35 million",
+            "role": "led",
+            "source": "PR Newswire (venture capital)",
+            "url": "https://www.prnewswire.com/news-releases/formal-raises-35-million-series-a-led-by-a16z-to-secure-ai-agents-access-to-enterprise-data-302960681.html",
+            "quote": "Formal today announced a $35 million Series A funding round led by Andreessen Horowitz (a16z), with participation from Thrive Capital, Y Combinator and Definition Capital.",
+            "published": "2026-12-08T15:00:00+00:00"
+          }
+        ]
+      },
+      {
+        "name": "Y Combinator",
+        "city": {
+          "name": "Mountain View",
+          "lat": 37.3861,
+          "lon": -122.0839
+        },
+        "hq_source": "https://www.ycombinator.com/legal",
+        "hq_basis": "legal_address",
+        "deals": [
+          {
+            "company": "Formal",
+            "round": "Series A",
+            "amount": "$35 million",
+            "role": "joined",
+            "source": "PR Newswire (venture capital)",
+            "url": "https://www.prnewswire.com/news-releases/formal-raises-35-million-series-a-led-by-a16z-to-secure-ai-agents-access-to-enterprise-data-302960681.html",
+            "quote": "Formal today announced a $35 million Series A funding round led by Andreessen Horowitz (a16z), with participation from Thrive Capital, Y Combinator and Definition Capital.",
+            "published": "2026-12-08T15:00:00+00:00"
+          }
+        ]
+      }
+    ],
+    "hashtags": [
+      "#ai",
+      "#decibel",
+      "#lightspeedventurepartners",
+      "#motivepartners",
+      "#andreessenhorowitz",
+      "#ycombinator",
+      "#venturecapital"
+    ],
+    "take": "That is five firms and three Series A rounds in AI. Save this before you raise.",
+    "question": "",
+    "youtube": {
+      "title": "Who writes the first checks in AI",
+      "description": "Who writes the first checks in AI. Decibel and Lightspeed Venture Partners in Menlo Park backed Zo Computer's $20M Series A. Motive Partners in New York backed Obin AI's $28M Series A. Andreessen Horowitz in Menlo Park, Y Combinator in Mountain View backed Formal's $35 million Series A. Save this before you raise."
+    },
+    "source": {
+      "name": "AlleyWatch (NYC daily funding report)",
+      "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/",
+      "title": "The New York Tech Daily Funding Report: 12/8/2026"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Everyone pitches the same famous firms. These five wrote the first checks in AI this month."
+      },
+      {
+        "kind": "map",
+        "narration": "Decibel, out of Menlo Park. It backed a twenty million dollar Series A for Zo Computer.",
+        "firm": "Decibel"
+      },
+      {
+        "kind": "map",
+        "narration": "Lightspeed Venture Partners, out of Menlo Park. It backed a twenty million dollar Series A for Zo Computer.",
+        "firm": "Lightspeed Venture Partners"
+      },
+      {
+        "kind": "map",
+        "narration": "Motive Partners, out of New York. It backed a twenty-eight million dollar Series A for Obin AI.",
+        "firm": "Motive Partners"
+      },
+      {
+        "kind": "map",
+        "narration": "Andreessen Horowitz, out of Menlo Park. It backed a thirty-five million dollar Series A for Formal.",
+        "firm": "Andreessen Horowitz"
+      },
+      {
+        "kind": "map",
+        "narration": "Y Combinator, out of Mountain View. It backed a thirty-five million dollar Series A for Formal.",
+        "firm": "Y Combinator"
+      },
+      {
+        "kind": "take",
+        "narration": "That is five firms and three Series A rounds in AI. Save this before you raise."
+      }
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "format": "investor-map",
+    "pick_reason": "AI: 5, fintech: 1, robotics: 0, defense: 0, climate: 0, biotech: 0, healthcare: 0, cybersecurity: 0",
+    "amount_evidence": "Zo Computer $20M; Obin AI $28M; Formal $35 million",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "Decibel city Menlo Park (sec_address): https://www.sec.gov/Archives/edgar/data/2054591/000123191926000302/0001231919-26-000302.txt",
+      "Decibel (parsed role led, not spoken) Zo Computer $20M Series A: \"Zo Computer , a cloud platform that lets autonomous AI agents collaborate on enterprise tasks, has raised $20M in Series A funding led by Decibel and Lightspeed Venture Partners .\" https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/",
+      "Lightspeed Venture Partners city Menlo Park (headquarters): https://www.lsvp.com/",
+      "Lightspeed Venture Partners (parsed role led, not spoken) Zo Computer $20M Series A: \"Zo Computer , a cloud platform that lets autonomous AI agents collaborate on enterprise tasks, has raised $20M in Series A funding led by Decibel and Lightspeed Venture Partners .\" https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/",
+      "Motive Partners city New York (published_address): https://www.motivepartners.com/",
+      "Motive Partners (parsed role joined, not spoken) Obin AI $28M Series A: \"Obin AI , a platform that deploys AI agents to run complex workflows for financial institutions, has raised $28M in Series A funding led by Peak XV Partners with participation from New York Life and Motive Partners .\" https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/",
+      "Andreessen Horowitz city Menlo Park (office): https://a16z.com/offices/",
+      "Andreessen Horowitz (parsed role led, not spoken) Formal $35 million Series A: \"Formal today announced a $35 million Series A funding round led by Andreessen Horowitz (a16z), with participation from Thrive Capital, Y Combinator and Definition Capital.\" https://www.prnewswire.com/news-releases/formal-raises-35-million-series-a-led-by-a16z-to-secure-ai-agents-access-to-enterprise-data-302960681.html",
+      "Y Combinator city Mountain View (legal_address): https://www.ycombinator.com/legal",
+      "Y Combinator (parsed role joined, not spoken) Formal $35 million Series A: \"Formal today announced a $35 million Series A funding round led by Andreessen Horowitz (a16z), with participation from Thrive Capital, Y Combinator and Definition Capital.\" https://www.prnewswire.com/news-releases/formal-raises-35-million-series-a-led-by-a16z-to-secure-ai-agents-access-to-enterprise-data-302960681.html"
+    ],
+    "first_comment": "Which sector should we map next?",
+    "hashtags": [
+      "#ai",
+      "#decibel",
+      "#lightspeedventurepartners",
+      "#motivepartners",
+      "#andreessenhorowitz",
+      "#ycombinator",
+      "#venturecapital"
+    ]
+  }
+}

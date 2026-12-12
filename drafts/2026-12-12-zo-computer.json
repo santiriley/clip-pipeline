@@ -1,0 +1,273 @@
+{
+  "episode": {
+    "id": "2026-12-12-zo-computer",
+    "date": "Dec 12, 2026",
+    "kicker": "SERIES A \u00b7 AI INFRASTRUCTURE",
+    "headline": "Zo Computer raises $20M Series A",
+    "hookText": "COLLISON-BACKED. A RESEARCH RUN, NOT A DECK.",
+    "punch": {
+      "word": "BACKED.",
+      "label": "$20M SERIES A"
+    },
+    "company": {
+      "name": "Zo Computer",
+      "what": "Shared cloud for people and AI agents",
+      "city": {
+        "name": "New York",
+        "lat": 40.7128,
+        "lon": -74.006
+      },
+      "country": "United States"
+    },
+    "deal": {
+      "amount": "$20M",
+      "amountValue": 20.0,
+      "round": "Series A"
+    },
+    "investors": [
+      {
+        "name": "Decibel",
+        "lead": true,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "name": "Lightspeed",
+        "lead": false,
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        }
+      },
+      {
+        "name": "South Park Commons",
+        "lead": false,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "name": "Patrick Collison",
+        "lead": false,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "name": "John Collison",
+        "lead": false,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      }
+    ],
+    "take": "Agents are leaving chat. The next cloud gets built around their permissions.",
+    "question": "Twenty million dollars, and the pitch that did more than any deck was a research run.",
+    "source": {
+      "name": "AlleyWatch (NYC daily funding report)",
+      "url": "https://www.alleywatch.com/2026/12/zo-computer-ai-agents-cloud-multi-agent-workspace-access-control-autonomous-software-infrastructure-rob-cheung/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Patrick and John Collison back Zo Computer. It just raised twenty million dollars. Yet one demo did more than any deck."
+      },
+      {
+        "kind": "map",
+        "narration": "Zo is based in New York. Decibel led the Series A, taking total funding to twenty eight and a half million. Lightspeed and South Park Commons are also backers. CEO Rob Cheung would rather build here. In San Francisco, he says, it's all AI people and a lot of groupthink."
+      },
+      {
+        "kind": "deal",
+        "narration": "The product is Zo Cloud. People and AI agents share compute, databases and storage under one permission system. Every agent gets an identity that sets what it can do. Early users run a software factory. One agent turns GitHub and Slack issues into code, a second reviews it, and a human steps in only to merge."
+      },
+      {
+        "kind": "take",
+        "narration": "Why did one demo do more than any deck? Say cloud for AI agents, and people picture a chatbot. A research run on Zo set a new state of the art on the Hutter Prize compression benchmark, the company says. Agents are leaving chat, and the next cloud gets built around their permissions. Twenty million dollars, and the pitch that did more than any deck was a research run."
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.0,
+        "kind": "fill",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 2.5,
+        "kind": "count",
+        "text": "$20M",
+        "place": ""
+      },
+      {
+        "at_seconds": 5.5,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 8.5,
+        "kind": "tag",
+        "text": "$20M",
+        "place": ""
+      },
+      {
+        "at_seconds": 11.5,
+        "kind": "count",
+        "text": "$28.5M",
+        "place": ""
+      },
+      {
+        "at_seconds": 14.5,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 17.5,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 20.5,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 23.5,
+        "kind": "count",
+        "text": "1 permission system",
+        "place": ""
+      },
+      {
+        "at_seconds": 26.5,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 29.5,
+        "kind": "count",
+        "text": "18 months",
+        "place": ""
+      },
+      {
+        "at_seconds": 32.5,
+        "kind": "count",
+        "text": "2 agents",
+        "place": ""
+      },
+      {
+        "at_seconds": 35.5,
+        "kind": "tag",
+        "text": "$30/mo",
+        "place": ""
+      },
+      {
+        "at_seconds": 38.5,
+        "kind": "tag",
+        "text": "$500/mo",
+        "place": ""
+      },
+      {
+        "at_seconds": 41.5,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 44.5,
+        "kind": "count",
+        "text": "$550B",
+        "place": ""
+      },
+      {
+        "at_seconds": 47.5,
+        "kind": "count",
+        "text": "55%",
+        "place": ""
+      },
+      {
+        "at_seconds": 50.5,
+        "kind": "count",
+        "text": "$8B",
+        "place": ""
+      },
+      {
+        "at_seconds": 53.5,
+        "kind": "count",
+        "text": "$50B",
+        "place": ""
+      },
+      {
+        "at_seconds": 56.5,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 59.5,
+        "kind": "count",
+        "text": "$28.5M",
+        "place": ""
+      },
+      {
+        "at_seconds": 62.5,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 65.5,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 68.5,
+        "kind": "count",
+        "text": "$20M",
+        "place": ""
+      }
+    ],
+    "scriptVariant": "story-shape",
+    "testFormat": "deal",
+    "leadFrame": "place",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "38cc3564f34f",
+    "pick_reason": "AI agents sharing a cloud with people, with a demo story to show. It is still developer infrastructure from an unknown company, so it is a backup only.",
+    "appeal": 1,
+    "amount_evidence": "We raised a $20M Series A led by Decibel, bringing our total raised to $28.5M.",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "Hutter Prize state-of-the-art result is a company claim; confirm against Hutter Prize records before posting",
+      "Investor HQ cities are from general knowledge: Decibel (San Francisco), Lightspeed (Menlo Park), South Park Commons (San Francisco), Patrick and John Collison (San Francisco)",
+      "Patrick and John Collison are listed as angel backers of Zo; confirm they are not described as participants or leads of this specific round",
+      "Cheung's San Francisco groupthink quote is attributed to him in the interview; confirm wording",
+      "Confirm Zo Computer is headquartered in New York (interview references expanding its New York team; outlet is NYC-focused)",
+      "Lightspeed portfolio listing confirms a relationship, not participation in this specific round",
+      "Company website and X handle not given in source; left empty",
+      "Decibel HQ (San Francisco) is from the model's knowledge, not the article",
+      "Lightspeed HQ (Menlo Park) is from the model's knowledge, not the article",
+      "South Park Commons HQ (San Francisco) is from the model's knowledge, not the article",
+      "Patrick Collison HQ (San Francisco) is from the model's knowledge, not the article",
+      "John Collison HQ (San Francisco) is from the model's knowledge, not the article",
+      "cover face Patrick Collison is not in the source: dropped"
+    ],
+    "first_comment": "Send this to a founder who still thinks the deck is the pitch."
+  }
+}

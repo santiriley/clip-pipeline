@@ -1,0 +1,205 @@
+{
+  "episode": {
+    "id": "2026-12-12-yc-albacore-inc",
+    "date": "Dec 12, 2026",
+    "kicker": "YC S25 \u00b7 DEFENSE TECH",
+    "headline": "Long-range drone submarines",
+    "hookText": "Y COMBINATOR BACKS UNDERWATER STRIKE DRONES.",
+    "punch": {
+      "word": "ARMED.",
+      "label": "$6.5M YC S25"
+    },
+    "company": {
+      "name": "Albacore Inc.",
+      "what": "Mass-producible long-range drone submarines for militaries",
+      "city": {
+        "name": "Philadelphia",
+        "lat": 39.9527237,
+        "lon": -75.1635262
+      },
+      "country": "United States",
+      "site": "albacore.inc"
+    },
+    "deal": {
+      "amount": "$6.5M",
+      "amountValue": 6.5,
+      "round": "YC S25"
+    },
+    "investors": [
+      {
+        "name": "Y Combinator",
+        "lead": true,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      }
+    ],
+    "take": "Drone warfare is moving underwater. Cost per mile decides it.",
+    "question": "So, should America's next submarines be drones?",
+    "source": {
+      "name": "Y Combinator",
+      "url": "https://www.ycombinator.com/companies/albacore-inc"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Y Combinator backed drone submarines. Then a six and a half million dollar seed. Why? America lacks long-range underwater strike weapons."
+      },
+      {
+        "kind": "map",
+        "narration": "Albacore is based in Philadelphia, from Y Combinator's Summer twenty twenty five batch. John Huddleston advised on over nine billion dollars of unmanned systems work at Boston Consulting Group. Dante Vaisbort is a second-time defense founder."
+      },
+      {
+        "kind": "deal",
+        "narration": "Their product, Ghostfin, is a six foot autonomous sub that patrols over a thousand nautical miles undetected. Ten times further than vehicles its size. It's built from off the shelf parts for mass production, with modules for survey, logistics or strike. Pitched to the Navy and allied militaries."
+      },
+      {
+        "kind": "take",
+        "narration": "Why chase range above all? The Pacific is huge, and today's underwater drones are short-range and expensive. Ukrainians and even the Houthis already field attack versions. Drone warfare is moving underwater, and cost per mile decides it. So, should America's next submarines be drones?"
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.0,
+        "kind": "fill",
+        "text": "UNITED STATES",
+        "place": ""
+      },
+      {
+        "at_seconds": 2.0,
+        "kind": "tag",
+        "text": "$6.5M SEED",
+        "place": ""
+      },
+      {
+        "at_seconds": 4.5,
+        "kind": "callout",
+        "text": "PACIFIC OCEAN",
+        "place": "Pacific Ocean"
+      },
+      {
+        "at_seconds": 7.5,
+        "kind": "callout",
+        "text": "PHILADELPHIA",
+        "place": "Philadelphia"
+      },
+      {
+        "at_seconds": 10.0,
+        "kind": "callout",
+        "text": "Y COMBINATOR",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 12.5,
+        "kind": "tag",
+        "text": "YC S25",
+        "place": ""
+      },
+      {
+        "at_seconds": 15.0,
+        "kind": "count",
+        "text": "$9B",
+        "place": ""
+      },
+      {
+        "at_seconds": 18.0,
+        "kind": "callout",
+        "text": "PHILADELPHIA",
+        "place": "Philadelphia"
+      },
+      {
+        "at_seconds": 21.0,
+        "kind": "tag",
+        "text": "6 FT",
+        "place": ""
+      },
+      {
+        "at_seconds": 24.0,
+        "kind": "count",
+        "text": "1,000 NAUTICAL MILES",
+        "place": ""
+      },
+      {
+        "at_seconds": 27.0,
+        "kind": "count",
+        "text": "10X",
+        "place": ""
+      },
+      {
+        "at_seconds": 30.0,
+        "kind": "callout",
+        "text": "1,000 NM RANGE",
+        "place": "Pacific Ocean"
+      },
+      {
+        "at_seconds": 33.0,
+        "kind": "count",
+        "text": "$6.5M",
+        "place": ""
+      },
+      {
+        "at_seconds": 36.0,
+        "kind": "fill",
+        "text": "UNITED STATES",
+        "place": ""
+      },
+      {
+        "at_seconds": 39.0,
+        "kind": "callout",
+        "text": "PACIFIC OCEAN",
+        "place": "Pacific Ocean"
+      },
+      {
+        "at_seconds": 42.0,
+        "kind": "callout",
+        "text": "UKRAINE",
+        "place": "Ukraine"
+      },
+      {
+        "at_seconds": 45.0,
+        "kind": "count",
+        "text": "10X",
+        "place": ""
+      },
+      {
+        "at_seconds": 48.0,
+        "kind": "count",
+        "text": "1,000 NM",
+        "place": ""
+      },
+      {
+        "at_seconds": 51.0,
+        "kind": "fill",
+        "text": "UNITED STATES",
+        "place": ""
+      }
+    ],
+    "format": "yc",
+    "series": "EXPLAINING THIS YC STARTUP",
+    "scriptVariant": "control",
+    "testFormat": "yc",
+    "leadFrame": "place",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "yc-albacore-inc",
+    "pick_reason": "Mass-producible drone submarines that cross oceans. Instantly picturable, bold, military angle that stops a scroll.",
+    "appeal": 9,
+    "amount_evidence": "YC-Backed Albacore Swims Into $6.5M Seed Round",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "The $6.5M seed round comes only from a headline on the company website; no date, lead investor or other investors are given. Confirm amount and that it closed after the YC batch.",
+      "Y Combinator's San Francisco HQ is from general knowledge, not the source.",
+      "Ghostfin specs (6 feet, over 1,000 nautical miles undetected, 10x range of comparable vehicles) are company claims.",
+      "Claim that Ukrainians and Houthis have attack underwater vehicles in service while America does not is the company's own framing.",
+      "Navy, Special Operations Forces and allied militaries are target buyers the company is seeking, not confirmed customers.",
+      "John Huddleston's '>$9b' refers to unmanned systems manufacturing and procurement efforts he worked on at BCG, not money he managed.",
+      "Website lists '30 under 30: Transportation & Aerospace' without detail; not used in script.",
+      "Y Combinator HQ (San Francisco) is from the model's knowledge, not the article"
+    ],
+    "first_comment": "Send this to someone building hardware for defense."
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "episode": {
+    "id": "2026-12-12-rademploy",
+    "date": "Dec 12, 2026",
+    "kicker": "PRE-SEED \u00b7 HEALTH TECH",
+    "headline": "a16z backs hospital imaging hiring",
+    "hookText": "A16Z SPEEDRUN BACKS A RADIOLOGIC TECHNOLOGIST.",
+    "punch": {
+      "word": "BACKED.",
+      "label": "$2M PRE-SEED"
+    },
+    "company": {
+      "name": "radEmploy",
+      "what": "AI hiring platform for medical imaging professionals",
+      "city": {
+        "name": "New York City",
+        "lat": 40.7128,
+        "lon": -74.006
+      },
+      "country": "United States",
+      "site": "rademploy.com"
+    },
+    "deal": {
+      "amount": "$2M",
+      "amountValue": 2.0,
+      "round": "Pre-seed"
+    },
+    "investors": [
+      {
+        "name": "a16z Speedrun",
+        "lead": false,
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        }
+      },
+      {
+        "name": "43North",
+        "lead": false,
+        "city": {
+          "name": "Buffalo",
+          "lat": 42.8864163,
+          "lon": -78.8781493
+        }
+      },
+      {
+        "name": "Lumina Foundation",
+        "lead": false,
+        "city": {
+          "name": "Indianapolis",
+          "lat": 39.7683331,
+          "lon": -86.1583502
+        }
+      },
+      {
+        "name": "New York Ventures",
+        "lead": false,
+        "city": {
+          "name": "New York City",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "name": "Esther Dyson",
+        "lead": false,
+        "city": {
+          "name": "New York City",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      }
+    ],
+    "take": "Hiring is splitting by profession. Insiders get there first.",
+    "question": "Which job is next to get its hiring rebuilt by someone who used to do it?",
+    "source": {
+      "name": "AlleyWatch (NYC daily funding report)",
+      "url": "https://www.alleywatch.com/2026/12/rademploy-medical-imaging-professionals-workforce-radiology-staffing-platform-joel-horsford/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "a16z Speedrun just backed hospital hiring. Two million dollars. But the founder didn't start in hiring. He started at the scanner."
+      },
+      {
+        "kind": "map",
+        "narration": "radEmploy is based in New York City. The pre-seed round brought in a16z Speedrun, 43North, Lumina Foundation and New York Ventures. Esther Dyson added a follow-on check."
+      },
+      {
+        "kind": "deal",
+        "narration": "Joel Horsford was a radiologic technologist before he ran imaging operations. His platform is built only for imaging: MRI, CT, X-ray, ultrasound. Over fifty thousand professionals are on it. Employers filter by credential and request candidates themselves, with four guaranteed in the first hour. Eight new employers joined in twelve days."
+      },
+      {
+        "kind": "take",
+        "narration": "So why would a16z care who sits at the MRI console? Every scan needs a credentialed technologist there, and generic job boards can't filter for one. Hiring is splitting by profession, and insiders get there first. Which job is next to get its hiring rebuilt by someone who used to do it?"
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.0,
+        "kind": "fill",
+        "text": "U.S.",
+        "place": "New York City"
+      },
+      {
+        "at_seconds": 2.5,
+        "kind": "count",
+        "text": "$2M",
+        "place": ""
+      },
+      {
+        "at_seconds": 5.0,
+        "kind": "tag",
+        "text": "PRE-SEED",
+        "place": ""
+      },
+      {
+        "at_seconds": 8.0,
+        "kind": "callout",
+        "text": "New York City",
+        "place": "New York City"
+      },
+      {
+        "at_seconds": 11.0,
+        "kind": "tag",
+        "text": "$2M",
+        "place": "New York City"
+      },
+      {
+        "at_seconds": 14.0,
+        "kind": "callout",
+        "text": "Buffalo",
+        "place": "Buffalo"
+      },
+      {
+        "at_seconds": 18.0,
+        "kind": "count",
+        "text": "15 YEARS",
+        "place": ""
+      },
+      {
+        "at_seconds": 21.0,
+        "kind": "count",
+        "text": "50,000",
+        "place": ""
+      },
+      {
+        "at_seconds": 25.0,
+        "kind": "count",
+        "text": "4 CANDIDATES",
+        "place": ""
+      },
+      {
+        "at_seconds": 28.0,
+        "kind": "tag",
+        "text": "1 HOUR",
+        "place": ""
+      },
+      {
+        "at_seconds": 31.0,
+        "kind": "count",
+        "text": "8 EMPLOYERS",
+        "place": ""
+      },
+      {
+        "at_seconds": 34.0,
+        "kind": "tag",
+        "text": "12 DAYS",
+        "place": ""
+      },
+      {
+        "at_seconds": 37.0,
+        "kind": "callout",
+        "text": "New York City",
+        "place": "New York City"
+      },
+      {
+        "at_seconds": 40.0,
+        "kind": "count",
+        "text": "$14B",
+        "place": ""
+      },
+      {
+        "at_seconds": 43.0,
+        "kind": "fill",
+        "text": "U.S.",
+        "place": "New York City"
+      },
+      {
+        "at_seconds": 46.0,
+        "kind": "count",
+        "text": "50,000",
+        "place": ""
+      },
+      {
+        "at_seconds": 49.0,
+        "kind": "tag",
+        "text": "$2M",
+        "place": ""
+      },
+      {
+        "at_seconds": 52.0,
+        "kind": "callout",
+        "text": "New York City",
+        "place": "New York City"
+      }
+    ],
+    "scriptVariant": "control",
+    "testFormat": "deal",
+    "leadFrame": "name",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "fe77bd32d5e3",
+    "pick_reason": "A two million dollar AI round for hospital imaging hiring, built on a founder's own story. It is small and niche, so it is a last resort.",
+    "appeal": 1,
+    "amount_evidence": "We raised $2M in pre-seed funding, with investments from 43North, a16z Speedrun , Lumina Foundation, New York Ventures , and follow-on investor Esther Dyson .",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "No lead investor is named in any source; all investors marked non-lead.",
+      "Round is called 'pre-seed' by AlleyWatch and 'early funding' by the press release; on-screen uses pre-seed.",
+      "All investor HQ cities are from general knowledge: a16z Speedrun (Menlo Park), 43North (Buffalo), Lumina Foundation (Indianapolis), New York Ventures (New York City), Esther Dyson (New York City).",
+      "Esther Dyson is described as a follow-on investor; confirm she backed an earlier round before saying she 'added' a check.",
+      "'Ran imaging operations' paraphrases 'leadership roles in medical imaging operations' and the summary's 'ran imaging operations as an executive'.",
+      "Four candidates in the first hour is a company guarantee, not an independent figure.",
+      "Eight new employers in 12 days is a company claim.",
+      "$14B U.S. radiology staffing market is the company's own estimate; shown only as a visual.",
+      "Andreessen Horowitz portfolio page lists radEmploy; confirms relationship, not this specific round.",
+      "Buffalo is radEmploy's engineering location per the founder, not its HQ.",
+      "a16z Speedrun HQ (Menlo Park) is from the model's knowledge, not the article",
+      "43North HQ (Buffalo) is from the model's knowledge, not the article",
+      "Lumina Foundation HQ (Indianapolis) is from the model's knowledge, not the article",
+      "New York Ventures HQ (New York City) is from the model's knowledge, not the article",
+      "Esther Dyson HQ (New York City) is from the model's knowledge, not the article",
+      "cover face Esther Dyson is not in the source: dropped"
+    ],
+    "first_comment": "Send this to someone who has waited months to fill an MRI shift."
+  }
+}

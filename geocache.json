@@ -30,5 +30,21 @@
  "Belmont, CA, United States": [
   37.5164926,
   -122.2941914
+ ],
+ "Kent, WA, United States": [
+  47.3826903,
+  -122.2270272
+ ],
+ "Buffalo, United States": [
+  42.8864163,
+  -78.8781493
+ ],
+ "Indianapolis, United States": [
+  39.7683331,
+  -86.1583502
+ ],
+ "Philadelphia, United States": [
+  39.9527237,
+  -75.1635262
  ]
 }
