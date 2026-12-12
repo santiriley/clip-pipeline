@@ -2,7 +2,7 @@
 work_dir: ./data
 
 writer:
-  model: claude-opus-5-5        # always at max effort; previews and CAPMAP_RUN=test use claude-sonnet-5-5 (capmap/write.py)
+  model: claude-opus-5-5        # script writing at max effort; previews and CAPMAP_RUN=test use claude-sonnet-5-5 (capmap/write.py)
   target_drafts: 3            # single-deal drafts in the morning issue, so there are 2-3 to pick from (was 1 until the Dec 2026
                               # growth push; each extra draft is one more Claude writer call, only approved ones cost narration)
   lookback_hours: 30          # first window; widens to the values below if fewer than target_drafts pass

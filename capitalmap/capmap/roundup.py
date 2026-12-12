@@ -176,6 +176,7 @@ def _draft(cfg, log, mode: str) -> dict | None:
         model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
         max_tokens=12000,
         output_config={"effort": "high"},
+        script=True,  # the narration itself: max effort in production
         system=VOICE + "\n" + ROUNDUP_RULES + extra,
         messages=[{"role": "user", "content": "Write today's episode from these stories.\n\n"
                    + (f"Leave out these companies, they get their own video today: {', '.join(sorted(skip))}.\n\n" if skip else "") + "\n\n---\n\n".join(blocks)}],
@@ -275,6 +276,7 @@ def rewrite_lines(cfg, ep: dict, log=print) -> dict:
         msg = _client().messages.parse(
             model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
             max_tokens=3000,
+            script=True,  # rewrites narration lines: max effort in production
             system=VOICE + "\n" + ROUNDUP_RULES,
             messages=[{"role": "user", "content": "These deal lines were written in an older order. Rewrite each one into "
                        "the deal-line order above (who, how much, which round, who led, then what the company does as the "
