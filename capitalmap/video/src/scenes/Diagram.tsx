@@ -479,6 +479,9 @@ const TapedPhoto: React.FC<{ beat: Beat; f: number; dur: number }> = ({ beat, f,
   const h = w / ratio;
   const media: React.CSSProperties = { width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.04 + 0.06 * t})` };
   const label = (beat.label || "").toUpperCase();
+  const credit = /wikimedia commons/i.test(beat.credit || "")
+    ? (beat.credit || "").replace(/^(photo|video):\s*/i, "").replace(/,?\s*Wikimedia Commons$/i, " · WIKIMEDIA COMMONS").toUpperCase()
+    : "";
   return (
     <div style={{ position: "absolute", left: (STAGE.width - w) / 2 - 14, top: 60, opacity: Math.min(1, s * 1.4), transform: `rotate(${-2 + (1 - s) * -6}deg) scale(${0.9 + 0.1 * s})` }}>
       <div style={{ background: CARD, padding: 14, paddingBottom: 18, boxShadow: "10px 12px 0 rgba(18,18,18,0.85)", border: `3px solid ${INK}` }}>
@@ -486,6 +489,8 @@ const TapedPhoto: React.FC<{ beat: Beat; f: number; dur: number }> = ({ beat, f,
           {beat.video ? <OffthreadVideo src={staticFile(beat.video)} muted style={media} /> : beat.image ? <Img src={staticFile(beat.image)} style={media} /> : null}
         </div>
         {label ? <div style={{ marginTop: 12, fontFamily: MONO, fontWeight: 800, fontSize: 24, letterSpacing: 1.5, color: INK }}>{label}</div> : null}
+        {/* An archive photo carries its author and licence (CC BY and CC BY-SA require it), set small under the label. */}
+        {credit ? <div style={{ marginTop: 6, width: w, fontFamily: MONO, fontWeight: 600, fontSize: 15, letterSpacing: 0.6, color: "rgba(18,18,18,0.6)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{credit}</div> : null}
       </div>
       <div style={{ position: "absolute", left: -26, top: -14, width: 130, height: 40, background: "rgba(230,214,160,0.85)", transform: "rotate(-24deg)" }} />
       <div style={{ position: "absolute", right: -26, top: -14, width: 130, height: 40, background: "rgba(230,214,160,0.85)", transform: "rotate(22deg)" }} />

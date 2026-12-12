@@ -15,6 +15,7 @@ import { DealPaper } from "./scenes/Paper";
 import { FPS } from "./theme";
 import { edgeVolume } from "./seam";
 import { hookCardAt, layout, sceneWords } from "./timing";
+import { cueVisuals, WriterBeat } from "./cues";
 import { Beat, City, Episode, Landing, Scene, SceneKind, VisualBeat, Word } from "./types";
 
 /** Drawings and quotes that go on the paper page (deal and take scenes). */
@@ -42,9 +43,15 @@ const cityNamed = (ep: Episode, text: string): City => {
 };
 
 /** One map event every few seconds, from the writer's list or from the word timings already on the episode. */
-const visualBeats = (ep: Episode, timed: { scene: { words?: Word[] }; from: number }[]): VisualBeat[] => {
+const visualBeats = (ep: Episode, timed: { scene: Scene; from: number }[]): VisualBeat[] => {
+  const spoken: { text: string; at: number }[] = [];
+  for (const row of timed) for (const w of sceneWords(row.scene)) spoken.push({ text: w.text, at: row.from / FPS + w.start });
   if (ep.visuals?.length) {
-    return ep.visuals.map((v) => ({ ...v, city: v.city || cityNamed(ep, v.place || v.text) }));
+    // Each writer event lands on the word that says it (cues.ts); the silent preview uses estimated word times.
+    const last = timed[timed.length - 1];
+    const lastWords = last ? sceneWords(last.scene) : [];
+    const end = last ? last.from / FPS + (lastWords.length ? lastWords[lastWords.length - 1].end : 0) : 0;
+    return cueVisuals(ep.visuals as WriterBeat[], spoken, end).map((v) => ({ ...v, city: v.city || cityNamed(ep, v.place || v.text) }));
   }
   const words: { text: string; at: number }[] = [];
   for (const row of timed) for (const w of row.scene.words || []) words.push({ text: w.text, at: row.from / FPS + w.start });
