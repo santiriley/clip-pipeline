@@ -1,0 +1,61 @@
+# Throwaway: free silent stills (no ElevenLabs, no Claude, nothing posted). Lives only on capmap-silent-check.
+name: Capital Map silent check
+on:
+  push:
+    branches: [capmap-silent-check]
+permissions:
+  contents: write
+jobs:
+  silent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: capitalmap
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: capitalmap/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: capitalmap/video/package-lock.json
+      - run: pip install -r requirements.txt
+      - run: npm ci --no-fund --no-audit && npx remotion browser ensure
+        working-directory: capitalmap/video
+      - run: ci/data.sh restore
+      - run: cp config.example.yaml config.yaml
+      - run: python ci/stills_check.py
+      - name: Render with the new code
+        run: npx remotion render CapitalMap "$RUNNER_TEMP/after.mp4" --props=../props.json --timeout=120000 --log=warn
+        working-directory: capitalmap/video
+      - name: Render with main's code, same episode
+        run: |
+          git checkout ac55b51 -- src
+          npx remotion render CapitalMap "$RUNNER_TEMP/before.mp4" --props=../props.json --timeout=120000 --log=warn
+        working-directory: capitalmap/video
+      - name: Stills onto a throwaway branch
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          F="$RUNNER_TEMP/frames"; mkdir -p "$F"
+          cp props.json "$F/"
+          for v in before after; do
+            for t in 4.0 4.3 4.5 4.8 5.3 11.4 11.7 11.9 12.2 12.8 21.0 22.0 22.5 23.3 24.4 25.5 30.5; do
+              ffmpeg -loglevel error -y -i "$RUNNER_TEMP/$v.mp4" -ss $t -vf "scale=540:-1" -frames:v 1 "$F/$v-t$t.png" || true
+            done
+          done
+          cd "$F"
+          git init -q && git checkout -q -b capmap-silent-frames && git add -A
+          git -c user.name=capmap-bot -c user.email=capmap-bot@users.noreply.github.com commit -qm "silent check stills"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" capmap-silent-frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: silent
+          path: ${{ runner.temp }}/*.mp4
+          retention-days: 1
