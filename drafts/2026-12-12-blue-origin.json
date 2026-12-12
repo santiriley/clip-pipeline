@@ -3,8 +3,8 @@
     "id": "2026-12-12-blue-origin",
     "date": "Dec 12, 2026",
     "kicker": "SERIES A \u00b7 SPACE TECH",
-    "headline": "Blue Origin's first outside round",
-    "hookText": "BEZOS' BLUE ORIGIN: FIRST OUTSIDE INVESTORS SINCE 2000.",
+    "headline": "Blue Origin's $10B Series A",
+    "hookText": "BEZOS' BLUE ORIGIN RAISES $10B AT $140B+.",
     "punch": {
       "word": "OPENED.",
       "label": "$10B SERIES A",
@@ -119,7 +119,7 @@
     "scenes": [
       {
         "kind": "hook",
-        "narration": "Jeff Bezos mostly funded Blue Origin himself. But this week, outsiders put in ten billion dollars. First time since two thousand."
+        "narration": "Jeff Bezos mostly funded Blue Origin himself. But this week, outsiders put in ten billion dollars."
       },
       {
         "kind": "map",
@@ -127,7 +127,7 @@
       },
       {
         "kind": "deal",
-        "narration": "It builds rockets, lunar landers and satellite systems. The money buys more New Glenn launches, though Reuters reported the rocket is grounded after a May incident. TeraWave, for communications. And Project Sunrise: data centers in orbit."
+        "narration": "It builds rockets, lunar landers and satellite systems. The money buys more New Glenn launches. TeraWave, for communications. And Project Sunrise: data centers in orbit."
       },
       {
         "kind": "chart",
@@ -135,7 +135,7 @@
       },
       {
         "kind": "take",
-        "narration": "So why open the door after twenty six years? Because space is becoming infrastructure, and infrastructure runs on compute. That's why Nvidia and OpenAI are in, and why one bet is data centers in orbit. Rockets were a billionaire's project. Now they're plumbing. When Bezos stops paying alone, who else owns orbit?"
+        "narration": "So why open the door now? Because space is becoming infrastructure, and infrastructure runs on compute. That's why Nvidia and OpenAI are in, and why one bet is data centers in orbit. Rockets were a billionaire's project. Now they're plumbing. When Bezos stops paying alone, who else owns orbit?"
       }
     ],
     "visuals": [
@@ -146,109 +146,97 @@
         "place": ""
       },
       {
-        "at_seconds": 2.5,
+        "at_seconds": 1.9,
         "kind": "count",
         "text": "$10B",
         "place": ""
       },
       {
-        "at_seconds": 5.5,
-        "kind": "count",
-        "text": "2000",
-        "place": ""
-      },
-      {
-        "at_seconds": 9.0,
+        "at_seconds": 7.2,
         "kind": "tag",
         "text": "$140B+",
         "place": ""
       },
       {
-        "at_seconds": 12.0,
+        "at_seconds": 10.2,
         "kind": "callout",
         "text": "New York",
         "place": "New York"
       },
       {
-        "at_seconds": 14.5,
+        "at_seconds": 12.7,
         "kind": "callout",
         "text": "Seattle",
         "place": "Seattle"
       },
       {
-        "at_seconds": 16.5,
+        "at_seconds": 14.7,
         "kind": "callout",
         "text": "Santa Clara",
         "place": "Santa Clara"
       },
       {
-        "at_seconds": 18.5,
+        "at_seconds": 16.2,
         "kind": "callout",
         "text": "San Francisco",
         "place": "San Francisco"
       },
       {
-        "at_seconds": 22.0,
+        "at_seconds": 18.6,
         "kind": "callout",
         "text": "Florida",
         "place": "Florida"
       },
       {
-        "at_seconds": 25.0,
+        "at_seconds": 20.7,
         "kind": "tag",
         "text": "$10B",
         "place": ""
       },
       {
-        "at_seconds": 28.0,
+        "at_seconds": 22.8,
         "kind": "count",
         "text": "$140B+",
         "place": ""
       },
       {
-        "at_seconds": 31.0,
+        "at_seconds": 25.3,
         "kind": "count",
         "text": "$10B",
         "place": ""
       },
       {
-        "at_seconds": 33.5,
+        "at_seconds": 27.8,
         "kind": "count",
         "text": "$660M",
         "place": ""
       },
       {
-        "at_seconds": 36.5,
-        "kind": "count",
-        "text": "2000",
-        "place": ""
-      },
-      {
-        "at_seconds": 39.5,
+        "at_seconds": 33.5,
         "kind": "callout",
         "text": "Santa Clara",
         "place": "Santa Clara"
       },
       {
-        "at_seconds": 42.0,
+        "at_seconds": 35.9,
         "kind": "callout",
         "text": "San Francisco",
         "place": "San Francisco"
       },
       {
-        "at_seconds": 45.0,
+        "at_seconds": 38.7,
         "kind": "tag",
         "text": "$140B+",
         "place": ""
       },
       {
-        "at_seconds": 48.0,
+        "at_seconds": 41.5,
         "kind": "fill",
         "text": "United States",
         "place": ""
       },
       {
-        "at_seconds": 51.0,
+        "at_seconds": 44.3,
         "kind": "count",
         "text": "$10B",
         "place": ""
@@ -278,9 +266,7 @@
       "Amazon, Nvidia and OpenAI participation comes only from the Yahoo Finance report, not Crunchbase.",
       "Crunchbase says $10 billion; Yahoo says more than $10bn. Script uses $10B.",
       "'Mostly funded himself' paraphrases Yahoo: 'previously financing its development largely through his personal wealth'.",
-      "'Twenty six years' is derived: founded 2000, round in December 2026.",
       "'Just over three billion' is the sum of rounds 2 to 10 ($3.145B), which includes Kaon's $265M raised to date and Giga Energy's $155M equity portion only.",
-      "New Glenn grounding after a May incident is attributed to Reuters via Yahoo; confirm it is still grounded at posting.",
       "'This week' framing: round announced in the Dec. 5-11, 2026 window.",
       "Coatue HQ (New York) is from the model's knowledge, not the article",
       "Jeff Bezos HQ (Miami) is from the model's knowledge, not the article",
@@ -288,6 +274,9 @@
       "Nvidia HQ (Santa Clara) is from the model's knowledge, not the article",
       "OpenAI HQ (San Francisco) is from the model's knowledge, not the article"
     ],
-    "first_comment": "Send this to someone who still thinks space is a billionaire's side project."
+    "first_comment": "Send this to someone who still thinks space is a billionaire's side project.",
+    "edits": [
+      "Dec 12: cut 'first outside investors since 2000' (on-screen, hook, take) and the New Glenn grounding line, at Santi's request."
+    ]
   }
 }
