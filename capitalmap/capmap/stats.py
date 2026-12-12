@@ -1,12 +1,15 @@
 """Views per post across platforms, read from Postiz analytics, kept in stats/posts.json.
 
-    python -m capmap.stats update STATE_DIR [--budget 20]   refresh the posts that are due
-    python -m capmap.stats report STATE_DIR OUT.md          markdown table for the stats issue
+    python -m capmap.stats update STATE_DIR [--budget 16] [--ledger ledger.csv]   refresh the posts that are due
+    python -m capmap.stats report STATE_DIR OUT.md                                 markdown table for the stats issue
 
-Postiz's public API allows 30 requests an hour (shared with uploads and scheduling), so each run spends a
-small budget and refreshes posts by age: new ones daily, older ones less often. Needs POSTIZ_API_KEY.
+Postiz's public API allows 30 requests an hour (shared with uploads and scheduling), so each run spends at most
+--budget calls and refreshes posts by age: hourly for the first 48 hours, daily to day 8, then less often.
+Every read is also appended to STATE_DIR/snapshots.csv (one row per post per read, with the post's age in hours),
+the time series for forecasting a post's 7-day views from its first hours. Needs POSTIZ_API_KEY.
 """
 import argparse
+import csv
 import html
 import json
 import os
@@ -109,12 +112,19 @@ def views_of(metrics: list) -> tuple[int | None, dict]:
     return None, flat
 
 
+HOURLY = timedelta(hours=48)  # read every hour while a post is this young
+SNAP_COLS = ["checked_at", "age_hours", "episode", "platform", "post_id", "published_at", "views", "likes",
+             "comments", "shares", "saves", "reach", "metrics"]
+
+
 def due(p: dict, t: datetime) -> bool:
     if not p.get("checked"):
         return True
     age = t - _dt(p["publishDate"])
     since = t - _dt(p["checked"])
-    if age < timedelta(days=3):
+    if age < HOURLY:
+        return since > timedelta(minutes=45)
+    if age < timedelta(days=8):
         return since > timedelta(hours=20)
     if age < timedelta(days=14):
         return since > timedelta(hours=68)
@@ -123,8 +133,67 @@ def due(p: dict, t: datetime) -> bool:
     return False
 
 
-def update(state: Path, budget: int, log=print) -> None:
+def episodes_from_ledger(path: Path | None) -> dict:
+    """Postiz post id -> episode (draft id) from the pipeline's ledger.csv, so a story's platform copies line up."""
+    if not path or not path.exists():
+        return {}
+    out = {}
+    with path.open(newline="") as f:
+        for row in csv.DictReader(f):
+            for pid in (row.get("postiz_post_ids") or "").split(","):
+                if pid.strip():
+                    out[pid.strip()] = row.get("episode", "")
+    return out
+
+
+def snapshot_row(pid: str, rec: dict, t: datetime) -> dict:
+    m = rec.get("metrics") or {}
+
+    def pick(*names):
+        return next((m[n] for n in names if m.get(n) is not None), "")
+    return {
+        "checked_at": t.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "age_hours": round((t - _dt(rec["publishDate"])).total_seconds() / 3600, 2),
+        "episode": rec.get("episode", ""),
+        "platform": rec.get("platform", ""),
+        "post_id": pid,
+        "published_at": rec.get("publishDate", ""),
+        "views": "" if rec.get("views") is None else rec["views"],
+        "likes": pick("Likes", "Reactions"),
+        "comments": pick("Comments", "Replies"),
+        "shares": pick("Shares", "Retweets"),
+        "saves": pick("Saves", "Bookmarks"),
+        "reach": pick("Reach"),
+        "metrics": json.dumps(m, sort_keys=True),
+    }
+
+
+def append_snapshots(state: Path, rows: list[dict]) -> None:
+    if not rows:
+        return
+    state.mkdir(parents=True, exist_ok=True)
+    f = state / "snapshots.csv"
+    new = not f.exists()
+    with f.open("a", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=SNAP_COLS)
+        if new:
+            w.writeheader()
+        w.writerows(rows)
+
+
+def order(todo: list, t: datetime) -> list:
+    """Posts still in their hourly window first (youngest first), then never-read, then longest since read."""
+    def key(x):
+        r = x[1]
+        young = t - _dt(r["publishDate"]) < HOURLY
+        return (not young, -_dt(r["publishDate"]).timestamp() if young else 0, bool(r.get("checked")),
+                r.get("checked", ""), r["publishDate"])
+    return sorted(todo, key=key)
+
+
+def update(state: Path, budget: int, log=print, ledger: Path | None = None) -> None:
     api, posts, t = Api(), load(state), now()
+    episodes = episodes_from_ledger(ledger)
     listed = api.get("/posts", startDate=f"{FIRST_DAY}T00:00:00.000Z",
                      endDate=(t + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
     for p in listed.get("posts", listed if isinstance(listed, list) else []):
@@ -143,16 +212,19 @@ def update(state: Path, budget: int, log=print) -> None:
             "test_format": test_format_of(p.get("content") or ""),
             "deleted": False,
         })
+        if episodes.get(p["id"]):
+            rec["episode"] = episodes[p["id"]]
     seen = {p["id"] for p in listed.get("posts", [])} if isinstance(listed, dict) else set()
     for pid, rec in posts.items():
         if seen and pid not in seen and rec.get("publishDate", "") >= FIRST_DAY:
             rec["deleted"] = True
     todo = [(pid, r) for pid, r in posts.items()
             if r.get("state") == "PUBLISHED" and not r.get("deleted") and _dt(r["publishDate"]) < t and due(r, t)]
-    todo.sort(key=lambda x: (bool(x[1].get("checked")), x[1].get("checked", ""), x[1]["publishDate"]))
-    log(f"{len(listed.get('posts', []))} posts in Postiz, {len(todo)} due, budget {budget}")
-    shown = set()
-    for pid, rec in todo[:budget]:
+    todo = order(todo, t)
+    reads = max(0, budget - api.calls)
+    log(f"{len(listed.get('posts', []))} posts in Postiz, {len(todo)} due, {reads} reads allowed (budget {budget} calls)")
+    shown, snaps = set(), []
+    for pid, rec in todo[:reads]:
         days = max(7, min(90, (t - _dt(rec["publishDate"])).days + 2))
         try:
             raw = api.get(f"/analytics/post/{pid}", date=str(days))
@@ -167,14 +239,19 @@ def update(state: Path, budget: int, log=print) -> None:
         rec.update({"views": v, "metrics": flat, "checked": t.isoformat(), "error": ""})
         if v is not None:
             rec.setdefault("history", {})[t.strftime("%Y-%m-%d")] = v
+        if flat:
+            snaps.append(snapshot_row(pid, rec, t))
         if os.getenv("STATS_DEBUG") and rec["platform"] not in shown:
             shown.add(rec["platform"])
             log(f"  raw {rec['platform']}: {json.dumps(raw)[:600]}")
         log(f"  {rec['platform']} {rec['title'][:40]}: views={v} {flat}")
         time.sleep(1)
     save(state, posts)
-    try:  # channel totals (YT watch time, followers): once a day, 1 + one call per channel
-        channels(api, state, t, log)
+    append_snapshots(state, snaps)
+    log(f"{len(snaps)} snapshots logged, {api.calls} Postiz calls")
+    try:  # channel totals (YT watch time, followers): once a day, 1 + one call per channel, only if the budget allows
+        if budget - api.calls >= 7:
+            channels(api, state, t, log)
     except RateLimited as e:
         log(f"channel analytics rate limited: {e}")
     except Exception as e:
@@ -273,13 +350,14 @@ def main() -> None:
     sub = ap.add_subparsers(dest="cmd", required=True)
     u = sub.add_parser("update")
     u.add_argument("state")
-    u.add_argument("--budget", type=int, default=20)
+    u.add_argument("--budget", type=int, default=16, help="max Postiz calls this run, the posts list included")
+    u.add_argument("--ledger", default="", help="ledger.csv from capmap-data, to tag rows with their episode")
     r = sub.add_parser("report")
     r.add_argument("state")
     r.add_argument("out")
     a = ap.parse_args()
     if a.cmd == "update":
-        update(Path(a.state), a.budget)
+        update(Path(a.state), a.budget, ledger=Path(a.ledger) if a.ledger else None)
     else:
         report(Path(a.state), Path(a.out))
 
