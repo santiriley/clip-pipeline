@@ -36,19 +36,21 @@ writer:
       max_words: 200
       min_seconds: 65
       max_seconds: 80
-      voice_speed: 1.05       # slightly slower than voice.speed so ~185 words land near 70s
+      voice_speed: 0.96       # slightly slower than voice.speed so ~185 words land near 70s (was 1.05 for Charlie)
   formats:
     origin:
       enabled: false          # "how [company] started", on the YC slot when on. Off so daily drafts stay the same.
 
 voice:
   provider: elevenlabs
-  # Charlie (Australian, deep and confident), Santi's pick for Shorts and reels (Dec 8, 2026).
+  # Simon (clear, professional, British), Santi's pick for Shorts and reels (Dec 12, 2026): Charlie's reads
+  # had audible gasps, and Simon ran the "Amazon, Nvidia and OpenAI" list without the stumble.
   # Long-form uses George (British storyteller) JBFqnCBsd6RMkjVDRZzb: see capmap/longform.py.
-  # Earlier voice: Brian nPczCjzI2devNBz1zQrb (American).
-  voice_id: IKne3meq5aSn9XLyUdCD
+  # Earlier voices: Charlie IKne3meq5aSn9XLyUdCD (Australian), Brian nPczCjzI2devNBz1zQrb (American).
+  voice_id: Dr0mp2pZe5cwXM1b9ZjN
   model_id: eleven_multilingual_v2
-  speed: 1.12                 # narration pace (ElevenLabs 0.7-1.2; 1.0 felt slow). Writer targets ~2.8 words/s to match.
+  speed: 1.02                 # narration pace (ElevenLabs 0.7-1.2). Simon at 1.0 already reads ~9% quicker than Charlie at
+                              # 1.12 did (same line, Dec 12), so 1.02 keeps the pace the videos had. Writer targets ~2.8 words/s.
                               # story-shape episodes use writer.script.story_shape.voice_speed instead.
   single_take: false          # off: one ElevenLabs call per scene (current). on: one call for the whole
                               # script, then scenes are cut from the alignment. Characters stay about the

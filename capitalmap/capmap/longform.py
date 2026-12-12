@@ -34,7 +34,7 @@ WPS = 2.8
 UA = {"User-Agent": "CapitalMapBot/1.0 (faceless YouTube documentary; portraits from Wikimedia Commons"
       + (f"; {os.environ['CONTACT_EMAIL']}" if os.getenv("CONTACT_EMAIL") else "") + ")"}
 AUDIO_KEYS = ("audio", "durationSec", "audioOffsetSec", "words")
-GEORGE = "JBFqnCBsd6RMkjVDRZzb"  # British storyteller: Santi's long-form voice (Dec 8, 2026). Shorts use Charlie.
+GEORGE = "JBFqnCBsd6RMkjVDRZzb"  # British storyteller: Santi's long-form voice (Dec 8, 2026). Shorts use Simon (config voice.voice_id).
 
 
 def log(msg: str) -> None:
