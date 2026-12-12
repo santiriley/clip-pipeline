@@ -1,6 +1,6 @@
 # AI: 5 firms Series A
 
-Status: **draft** · 115 words (~41s) · variant control · format deal · [source](https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/) (AlleyWatch (NYC daily funding report))
+Status: **rejected** · 115 words (~41s) · variant control · format deal · [source](https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-8-2026/) (AlleyWatch (NYC daily funding report))
 
 Why this one: AI: 5, fintech: 1, robotics: 0, defense: 0, climate: 0, biotech: 0, healthcare: 0, cybersecurity: 0
 

@@ -247,7 +247,7 @@
     "hookLogo": false
   },
   "review": {
-    "status": "draft",
+    "status": "rejected",
     "inbox_id": "38cc3564f34f",
     "pick_reason": "AI agents sharing a cloud with people, with a demo story to show. It is still developer infrastructure from an unknown company, so it is a backup only.",
     "appeal": 1,

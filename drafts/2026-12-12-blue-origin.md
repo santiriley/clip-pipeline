@@ -1,6 +1,6 @@
 # Blue Origin: $10B Series A
 
-Status: **draft** · 128 words (~46s) · variant control · format deal · [source](https://news.crunchbase.com/venture/biggest-funding-rounds-ai-space-defense-blue-origin-amca/) (Crunchbase News)
+Status: **posted** · 128 words (~52s) · variant control · format deal · [source](https://news.crunchbase.com/venture/biggest-funding-rounds-ai-space-defense-blue-origin-amca/) (Crunchbase News)
 
 Why this one: Jeff Bezos and a ten billion dollar space financing lead a week heavy on AI, space and defense. A famous founder, a huge number and real hardware to show on screen. It is a roundup headline, so the company and terms need checking in the full text.
 

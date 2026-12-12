@@ -1,6 +1,6 @@
 # Zo Computer: $20M Series A
 
-Status: **draft** · 196 words (~70s) · variant story-shape · format deal · [source](https://www.alleywatch.com/2026/12/zo-computer-ai-agents-cloud-multi-agent-workspace-access-control-autonomous-software-infrastructure-rob-cheung/) (AlleyWatch (NYC daily funding report))
+Status: **rejected** · 196 words (~70s) · variant story-shape · format deal · [source](https://www.alleywatch.com/2026/12/zo-computer-ai-agents-cloud-multi-agent-workspace-access-control-autonomous-software-infrastructure-rob-cheung/) (AlleyWatch (NYC daily funding report))
 
 Why this one: AI agents sharing a cloud with people, with a demo story to show. It is still developer infrastructure from an unknown company, so it is a backup only.
 

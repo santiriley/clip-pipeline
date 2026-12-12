@@ -1,6 +1,6 @@
 # radEmploy: $2M Pre-seed
 
-Status: **draft** · 151 words (~54s) · variant control · format deal · [source](https://www.alleywatch.com/2026/12/rademploy-medical-imaging-professionals-workforce-radiology-staffing-platform-joel-horsford/) (AlleyWatch (NYC daily funding report))
+Status: **rejected** · 151 words (~54s) · variant control · format deal · [source](https://www.alleywatch.com/2026/12/rademploy-medical-imaging-professionals-workforce-radiology-staffing-platform-joel-horsford/) (AlleyWatch (NYC daily funding report))
 
 Why this one: A two million dollar AI round for hospital imaging hiring, built on a founder's own story. It is small and niche, so it is a last resort.
 

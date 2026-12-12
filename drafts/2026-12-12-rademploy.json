@@ -212,7 +212,7 @@
     "hookLogo": false
   },
   "review": {
-    "status": "draft",
+    "status": "rejected",
     "inbox_id": "fe77bd32d5e3",
     "pick_reason": "A two million dollar AI round for hospital imaging hiring, built on a founder's own story. It is small and niche, so it is a last resort.",
     "appeal": 1,

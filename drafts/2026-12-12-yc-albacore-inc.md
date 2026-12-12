@@ -1,6 +1,6 @@
 # Albacore Inc.: $6.5M YC S25
 
-Status: **draft** · 149 words (~53s) · variant control · format yc · [source](https://www.ycombinator.com/companies/albacore-inc) (Y Combinator)
+Status: **posted** · 149 words (~60s) · **over 58s: trim it** · variant control · format yc · [source](https://www.ycombinator.com/companies/albacore-inc) (Y Combinator)
 
 Why this one: Mass-producible drone submarines that cross oceans. Instantly picturable, bold, military angle that stops a scroll.
 

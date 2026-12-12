@@ -242,7 +242,7 @@
     ]
   },
   "review": {
-    "status": "draft",
+    "status": "rejected",
     "format": "investor-map",
     "pick_reason": "AI: 5, fintech: 1, robotics: 0, defense: 0, climate: 0, biotech: 0, healthcare: 0, cybersecurity: 0",
     "amount_evidence": "Zo Computer $20M; Obin AI $28M; Formal $35 million",
