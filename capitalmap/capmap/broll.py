@@ -16,6 +16,7 @@ Any failure leaves the episode as it was: the video still renders with the globe
 """
 import base64
 import hashlib
+import html
 import io
 import os
 import re
@@ -186,10 +187,10 @@ def _commons(cfg, query: str, n: int = 3) -> list[dict]:
     for p in pages:
         info = (p.get("imageinfo") or [{}])[0]
         meta = info.get("extmetadata", {})
-        lic = re.sub(r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", ""))
+        lic = html.unescape(re.sub(r"<[^>]+>", "", meta.get("LicenseShortName", {}).get("value", "")))
         if not lic or re.search(r"fair use|non-free", lic, re.I) or (info.get("width") or 0) < 800:
             continue
-        artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "")).strip()[:40]
+        artist = html.unescape(re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", ""))).strip()[:40]
         out.append({"url": info.get("thumburl") or info.get("url"),
                     "credit": f"{artist}, {lic}, Wikimedia Commons" if artist else f"{lic}, Wikimedia Commons"})
         if len(out) >= n:
