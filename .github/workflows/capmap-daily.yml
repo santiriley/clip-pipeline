@@ -75,6 +75,10 @@ jobs:
           set -o pipefail
           python -m capmap daily 2>&1 | tee "$RUNNER_TEMP/daily.log"
           python -m capmap digest --out "$RUNNER_TEMP/digest.md" > /dev/null
+          # The same list at a fixed public address, for the 7:47 AM "morning picks" check, which can't use the GitHub API:
+          # https://raw.githubusercontent.com/santiriley/clip-pipeline/capmap-data/picks/latest.md
+          mkdir -p data/picks
+          { cat "$RUNNER_TEMP/digest.md"; grep -oE "skipped:.*" "$RUNNER_TEMP/daily.log" | sed 's/^/\n> /' || true; } > data/picks/latest.md
       - run: ci/data.sh save "drafts $(date -u +%F)"
       - name: Open the review issue
         env:
