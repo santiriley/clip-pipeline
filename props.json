@@ -1,0 +1,1133 @@
+{
+ "id": "silent-check-blue-origin",
+ "date": "Dec 12, 2026",
+ "kicker": "SERIES A \u00b7 SPACE TECH",
+ "headline": "Blue Origin's $10B Series A",
+ "hookText": "BEZOS' BLUE ORIGIN RAISES $10B AT $140B+.",
+ "company": {
+  "name": "Blue Origin",
+  "what": "Builds rockets, lunar landers and satellite systems",
+  "city": {
+   "name": "Kent, WA",
+   "lat": 47.3826903,
+   "lon": -122.2270272
+  },
+  "country": "United States",
+  "site": "blueorigin.com"
+ },
+ "deal": {
+  "amount": "$10B",
+  "amountValue": 10000.0,
+  "round": "Series A",
+  "valuation": "$140B+"
+ },
+ "investors": [
+  {
+   "name": "Coatue",
+   "lead": true,
+   "city": {
+    "name": "New York",
+    "lat": 40.7128,
+    "lon": -74.006
+   }
+  },
+  {
+   "name": "Jeff Bezos",
+   "lead": true,
+   "city": {
+    "name": "Miami",
+    "lat": 25.7617,
+    "lon": -80.1918
+   }
+  },
+  {
+   "name": "Amazon",
+   "lead": false,
+   "city": {
+    "name": "Seattle",
+    "lat": 47.6062,
+    "lon": -122.3321
+   }
+  },
+  {
+   "name": "Nvidia",
+   "lead": false,
+   "city": {
+    "name": "Santa Clara",
+    "lat": 37.2333253,
+    "lon": -121.6846349
+   }
+  },
+  {
+   "name": "OpenAI",
+   "lead": false,
+   "city": {
+    "name": "San Francisco",
+    "lat": 37.7749,
+    "lon": -122.4194
+   }
+  }
+ ],
+ "chart": {
+  "title": "This week's biggest U.S. rounds",
+  "footnote": "Crunchbase, largest announced U.S. rounds, Dec. 5-11, 2026",
+  "points": [
+   {
+    "label": "BLUE ORIGIN",
+    "value": 10000.0,
+    "display": "$10B",
+    "highlight": true
+   },
+   {
+    "label": "AMCA",
+    "value": 660.0,
+    "display": "$660M",
+    "highlight": false
+   },
+   {
+    "label": "EXA",
+    "value": 500.0,
+    "display": "$500M",
+    "highlight": false
+   },
+   {
+    "label": "ROGO",
+    "value": 400.0,
+    "display": "$400M",
+    "highlight": false
+   },
+   {
+    "label": "ATOM",
+    "value": 355.0,
+    "display": "$355M",
+    "highlight": false
+   }
+  ]
+ },
+ "take": "Space is becoming infrastructure. Rockets were a billionaire's project. Now they're plumbing.",
+ "question": "When Bezos stops paying alone, who else owns orbit?",
+ "source": {
+  "name": "Crunchbase News",
+  "url": "https://news.crunchbase.com/venture/biggest-funding-rounds-ai-space-defense-blue-origin-amca/",
+  "title": "The Week\u2019s 10 Biggest Funding Rounds: AI, Space And Defense Tech Lead The Lineup",
+  "published": "Dec 11, 2026"
+ },
+ "scenes": [
+  {
+   "kind": "hook",
+   "narration": "Jeff Bezos mostly funded Blue Origin himself. But this week, outsiders put in ten billion dollars.",
+   "audioOffsetSec": 0.0,
+   "words": [
+    {
+     "text": "Jeff",
+     "start": 0.0,
+     "end": 0.244
+    },
+    {
+     "text": "Bezos",
+     "start": 0.29,
+     "end": 0.662
+    },
+    {
+     "text": "mostly",
+     "start": 0.766,
+     "end": 1.091
+    },
+    {
+     "text": "funded",
+     "start": 1.138,
+     "end": 1.405
+    },
+    {
+     "text": "Blue",
+     "start": 1.428,
+     "end": 1.579
+    },
+    {
+     "text": "Origin",
+     "start": 1.614,
+     "end": 1.881
+    },
+    {
+     "text": "himself.",
+     "start": 1.916,
+     "end": 2.368
+    },
+    {
+     "text": "But",
+     "start": 2.763,
+     "end": 2.902
+    },
+    {
+     "text": "this",
+     "start": 2.937,
+     "end": 3.1
+    },
+    {
+     "text": "week,",
+     "start": 3.158,
+     "end": 3.46
+    },
+    {
+     "text": "outsiders",
+     "start": 3.599,
+     "end": 4.133
+    },
+    {
+     "text": "put",
+     "start": 4.18,
+     "end": 4.319
+    },
+    {
+     "text": "in",
+     "start": 4.365,
+     "end": 4.435
+    },
+    {
+     "text": "ten",
+     "start": 4.505,
+     "end": 4.737
+    },
+    {
+     "text": "billion",
+     "start": 4.818,
+     "end": 5.132
+    },
+    {
+     "text": "dollars.",
+     "start": 5.178,
+     "end": 5.991
+    }
+   ],
+   "durationSec": 6.141
+  },
+  {
+   "kind": "map",
+   "narration": "It's this week's biggest round. An oversubscribed Series A, valuing Blue Origin above one hundred forty billion. Bezos and Coatue led. Amazon, Nvidia and OpenAI joined.",
+   "audioOffsetSec": 0.0,
+   "words": [
+    {
+     "text": "It's",
+     "start": 0.0,
+     "end": 0.221
+    },
+    {
+     "text": "this",
+     "start": 0.267,
+     "end": 0.453
+    },
+    {
+     "text": "week's",
+     "start": 0.511,
+     "end": 0.743
+    },
+    {
+     "text": "biggest",
+     "start": 0.801,
+     "end": 1.091
+    },
+    {
+     "text": "round.",
+     "start": 1.149,
+     "end": 1.544
+    },
+    {
+     "text": "An",
+     "start": 1.939,
+     "end": 2.055
+    },
+    {
+     "text": "oversubscribed",
+     "start": 2.159,
+     "end": 2.961
+    },
+    {
+     "text": "Series",
+     "start": 3.007,
+     "end": 3.344
+    },
+    {
+     "text": "A,",
+     "start": 3.39,
+     "end": 3.68
+    },
+    {
+     "text": "valuing",
+     "start": 3.866,
+     "end": 4.238
+    },
+    {
+     "text": "Blue",
+     "start": 4.296,
+     "end": 4.505
+    },
+    {
+     "text": "Origin",
+     "start": 4.551,
+     "end": 4.865
+    },
+    {
+     "text": "above",
+     "start": 4.946,
+     "end": 5.236
+    },
+    {
+     "text": "one",
+     "start": 5.283,
+     "end": 5.457
+    },
+    {
+     "text": "hundred",
+     "start": 5.503,
+     "end": 5.747
+    },
+    {
+     "text": "forty",
+     "start": 5.793,
+     "end": 6.014
+    },
+    {
+     "text": "billion.",
+     "start": 6.06,
+     "end": 6.513
+    },
+    {
+     "text": "Bezos",
+     "start": 6.893,
+     "end": 7.323
+    },
+    {
+     "text": "and",
+     "start": 7.369,
+     "end": 7.45
+    },
+    {
+     "text": "Coatue",
+     "start": 7.497,
+     "end": 7.845
+    },
+    {
+     "text": "led.",
+     "start": 7.892,
+     "end": 8.252
+    },
+    {
+     "text": "Amazon,",
+     "start": 8.632,
+     "end": 9.166
+    },
+    {
+     "text": "Nvidia",
+     "start": 9.271,
+     "end": 9.7
+    },
+    {
+     "text": "and",
+     "start": 9.77,
+     "end": 9.956
+    },
+    {
+     "text": "OpenAI",
+     "start": 10.037,
+     "end": 10.536
+    },
+    {
+     "text": "joined.",
+     "start": 10.583,
+     "end": 11.477
+    }
+   ],
+   "durationSec": 11.627,
+   "shots": [
+    {
+     "kind": "globe",
+     "from": 0,
+     "to": 11.627
+    }
+   ]
+  },
+  {
+   "kind": "deal",
+   "narration": "It builds rockets, lunar landers and satellite systems. The money buys more New Glenn launches. TeraWave, for communications. And Project Sunrise: data centers in orbit.",
+   "audioOffsetSec": 0.0,
+   "words": [
+    {
+     "text": "It",
+     "start": 0.0,
+     "end": 0.139
+    },
+    {
+     "text": "builds",
+     "start": 0.186,
+     "end": 0.418
+    },
+    {
+     "text": "rockets,",
+     "start": 0.464,
+     "end": 0.94
+    },
+    {
+     "text": "lunar",
+     "start": 1.091,
+     "end": 1.335
+    },
+    {
+     "text": "landers",
+     "start": 1.37,
+     "end": 1.741
+    },
+    {
+     "text": "and",
+     "start": 1.846,
+     "end": 2.009
+    },
+    {
+     "text": "satellite",
+     "start": 2.067,
+     "end": 2.473
+    },
+    {
+     "text": "systems.",
+     "start": 2.496,
+     "end": 3.03
+    },
+    {
+     "text": "The",
+     "start": 3.41,
+     "end": 3.538
+    },
+    {
+     "text": "money",
+     "start": 3.607,
+     "end": 3.816
+    },
+    {
+     "text": "buys",
+     "start": 3.863,
+     "end": 4.095
+    },
+    {
+     "text": "more",
+     "start": 4.176,
+     "end": 4.443
+    },
+    {
+     "text": "New",
+     "start": 4.501,
+     "end": 4.641
+    },
+    {
+     "text": "Glenn",
+     "start": 4.687,
+     "end": 4.873
+    },
+    {
+     "text": "launches.",
+     "start": 4.919,
+     "end": 5.477
+    },
+    {
+     "text": "TeraWave,",
+     "start": 5.857,
+     "end": 6.437
+    },
+    {
+     "text": "for",
+     "start": 6.484,
+     "end": 6.6
+    },
+    {
+     "text": "communications.",
+     "start": 6.634,
+     "end": 7.47
+    },
+    {
+     "text": "And",
+     "start": 7.761,
+     "end": 7.9
+    },
+    {
+     "text": "Project",
+     "start": 7.97,
+     "end": 8.306
+    },
+    {
+     "text": "Sunrise:",
+     "start": 8.353,
+     "end": 8.91
+    },
+    {
+     "text": "data",
+     "start": 9.29,
+     "end": 9.557
+    },
+    {
+     "text": "centers",
+     "start": 9.603,
+     "end": 9.917
+    },
+    {
+     "text": "in",
+     "start": 9.963,
+     "end": 10.021
+    },
+    {
+     "text": "orbit.",
+     "start": 10.079,
+     "end": 10.985
+    }
+   ],
+   "durationSec": 11.135,
+   "shots": [
+    {
+     "kind": "diagram",
+     "from": 0.0,
+     "to": 3.41,
+     "diagram": {
+      "kind": "checklist",
+      "title": "WHAT IT BUILDS",
+      "items": [
+       {
+        "icon": "rocket",
+        "label": "Rockets",
+        "value": ""
+       },
+       {
+        "icon": "plane",
+        "label": "Lunar landers",
+        "value": ""
+       },
+       {
+        "icon": "globe",
+        "label": "Satellite systems",
+        "value": ""
+       }
+      ],
+      "blocked": -1
+     },
+     "text": "It builds rockets, lunar landers and satellite systems.",
+     "s0": 0.0,
+     "s1": 3.03
+    },
+    {
+     "kind": "image",
+     "from": 3.41,
+     "to": 5.857,
+     "paper": true,
+     "text": "The money buys more New Glenn launches.",
+     "s0": 3.41,
+     "s1": 5.477,
+     "label": "New Glenn rocket",
+     "image": "episodes/silent-check-blue-origin/broll/c1.jpg",
+     "w": 1280,
+     "h": 853,
+     "credit": "Photo: U.S. Space Force photo by Senior Airman , Public domain, Wikimedia Commons"
+    },
+    {
+     "kind": "diagram",
+     "from": 5.857,
+     "to": 7.761,
+     "diagram": {
+      "kind": "flow",
+      "title": "TERAWAVE LINKS",
+      "items": [
+       {
+        "icon": "globe",
+        "label": "TeraWave",
+        "value": ""
+       },
+       {
+        "icon": "chat",
+        "label": "Communications",
+        "value": ""
+       }
+      ],
+      "blocked": -1
+     },
+     "text": "TeraWave, for communications.",
+     "s0": 5.857,
+     "s1": 7.47
+    },
+    {
+     "kind": "diagram",
+     "from": 7.761,
+     "to": 11.135,
+     "diagram": {
+      "kind": "stack",
+      "title": "DATA CENTERS IN ORBIT",
+      "items": [
+       {
+        "icon": "rocket",
+        "label": "Orbit",
+        "value": ""
+       },
+       {
+        "icon": "server",
+        "label": "Data centers",
+        "value": ""
+       }
+      ],
+      "blocked": -1
+     },
+     "text": "And Project Sunrise: data centers in orbit.",
+     "s0": 7.761,
+     "s1": 10.985
+    }
+   ]
+  },
+  {
+   "kind": "chart",
+   "narration": "The next nine biggest rounds this week, combined? Just over three billion.",
+   "audioOffsetSec": 0.0,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.0,
+     "end": 0.151
+    },
+    {
+     "text": "next",
+     "start": 0.232,
+     "end": 0.464
+    },
+    {
+     "text": "nine",
+     "start": 0.615,
+     "end": 0.906
+    },
+    {
+     "text": "biggest",
+     "start": 0.952,
+     "end": 1.242
+    },
+    {
+     "text": "rounds",
+     "start": 1.289,
+     "end": 1.556
+    },
+    {
+     "text": "this",
+     "start": 1.591,
+     "end": 1.73
+    },
+    {
+     "text": "week,",
+     "start": 1.776,
+     "end": 2.09
+    },
+    {
+     "text": "combined?",
+     "start": 2.194,
+     "end": 2.74
+    },
+    {
+     "text": "Just",
+     "start": 3.077,
+     "end": 3.297
+    },
+    {
+     "text": "over",
+     "start": 3.344,
+     "end": 3.518
+    },
+    {
+     "text": "three",
+     "start": 3.564,
+     "end": 3.773
+    },
+    {
+     "text": "billion.",
+     "start": 3.82,
+     "end": 4.598
+    }
+   ],
+   "durationSec": 4.748
+  },
+  {
+   "kind": "take",
+   "narration": "So why open the door now? Because space is becoming infrastructure, and infrastructure runs on compute. That's why Nvidia and OpenAI are in, and why one bet is data centers in orbit. Rockets were a billionaire's project. Now they're plumbing. When Bezos stops paying alone, who else owns orbit?",
+   "audioOffsetSec": 0.0,
+   "words": [
+    {
+     "text": "So",
+     "start": 0.0,
+     "end": 0.29
+    },
+    {
+     "text": "why",
+     "start": 0.395,
+     "end": 0.65
+    },
+    {
+     "text": "open",
+     "start": 0.731,
+     "end": 0.917
+    },
+    {
+     "text": "the",
+     "start": 0.964,
+     "end": 1.033
+    },
+    {
+     "text": "door",
+     "start": 1.068,
+     "end": 1.231
+    },
+    {
+     "text": "now?",
+     "start": 1.289,
+     "end": 1.625
+    },
+    {
+     "text": "Because",
+     "start": 2.02,
+     "end": 2.357
+    },
+    {
+     "text": "space",
+     "start": 2.403,
+     "end": 2.786
+    },
+    {
+     "text": "is",
+     "start": 2.833,
+     "end": 2.914
+    },
+    {
+     "text": "becoming",
+     "start": 2.972,
+     "end": 3.274
+    },
+    {
+     "text": "infrastructure,",
+     "start": 3.32,
+     "end": 4.029
+    },
+    {
+     "text": "and",
+     "start": 4.075,
+     "end": 4.238
+    },
+    {
+     "text": "infrastructure",
+     "start": 4.319,
+     "end": 4.981
+    },
+    {
+     "text": "runs",
+     "start": 5.027,
+     "end": 5.283
+    },
+    {
+     "text": "on",
+     "start": 5.329,
+     "end": 5.422
+    },
+    {
+     "text": "compute.",
+     "start": 5.48,
+     "end": 6.037
+    },
+    {
+     "text": "That's",
+     "start": 6.432,
+     "end": 6.676
+    },
+    {
+     "text": "why",
+     "start": 6.711,
+     "end": 6.838
+    },
+    {
+     "text": "Nvidia",
+     "start": 6.908,
+     "end": 7.256
+    },
+    {
+     "text": "and",
+     "start": 7.303,
+     "end": 7.372
+    },
+    {
+     "text": "OpenAI",
+     "start": 7.419,
+     "end": 7.895
+    },
+    {
+     "text": "are",
+     "start": 7.93,
+     "end": 8.057
+    },
+    {
+     "text": "in,",
+     "start": 8.104,
+     "end": 8.348
+    },
+    {
+     "text": "and",
+     "start": 8.452,
+     "end": 8.591
+    },
+    {
+     "text": "why",
+     "start": 8.638,
+     "end": 8.835
+    },
+    {
+     "text": "one",
+     "start": 8.94,
+     "end": 9.16
+    },
+    {
+     "text": "bet",
+     "start": 9.207,
+     "end": 9.404
+    },
+    {
+     "text": "is",
+     "start": 9.462,
+     "end": 9.625
+    },
+    {
+     "text": "data",
+     "start": 9.81,
+     "end": 10.112
+    },
+    {
+     "text": "centers",
+     "start": 10.159,
+     "end": 10.449
+    },
+    {
+     "text": "in",
+     "start": 10.495,
+     "end": 10.565
+    },
+    {
+     "text": "orbit.",
+     "start": 10.623,
+     "end": 10.994
+    },
+    {
+     "text": "Rockets",
+     "start": 11.374,
+     "end": 11.733
+    },
+    {
+     "text": "were",
+     "start": 11.78,
+     "end": 11.942
+    },
+    {
+     "text": "a",
+     "start": 11.977,
+     "end": 12.0
+    },
+    {
+     "text": "billionaire's",
+     "start": 12.082,
+     "end": 12.616
+    },
+    {
+     "text": "project.",
+     "start": 12.662,
+     "end": 13.161
+    },
+    {
+     "text": "Now",
+     "start": 13.452,
+     "end": 13.591
+    },
+    {
+     "text": "they're",
+     "start": 13.626,
+     "end": 13.8
+    },
+    {
+     "text": "plumbing.",
+     "start": 13.823,
+     "end": 14.253
+    },
+    {
+     "text": "When",
+     "start": 14.633,
+     "end": 14.819
+    },
+    {
+     "text": "Bezos",
+     "start": 14.877,
+     "end": 15.283
+    },
+    {
+     "text": "stops",
+     "start": 15.329,
+     "end": 15.608
+    },
+    {
+     "text": "paying",
+     "start": 15.655,
+     "end": 15.887
+    },
+    {
+     "text": "alone,",
+     "start": 15.933,
+     "end": 16.374
+    },
+    {
+     "text": "who",
+     "start": 16.618,
+     "end": 16.758
+    },
+    {
+     "text": "else",
+     "start": 16.816,
+     "end": 16.99
+    },
+    {
+     "text": "owns",
+     "start": 17.025,
+     "end": 17.187
+    },
+    {
+     "text": "orbit?",
+     "start": 17.234,
+     "end": 17.71
+    }
+   ],
+   "durationSec": 17.86,
+   "shots": [
+    {
+     "kind": "quote",
+     "from": 0.0,
+     "to": 2.02,
+     "text": "So why open the door now?",
+     "s0": 0.0,
+     "s1": 1.625
+    },
+    {
+     "kind": "diagram",
+     "from": 2.02,
+     "to": 6.432,
+     "diagram": {
+      "kind": "stack",
+      "title": "SPACE RUNS ON COMPUTE",
+      "items": [
+       {
+        "icon": "chip",
+        "label": "Compute",
+        "value": ""
+       },
+       {
+        "icon": "server",
+        "label": "Infrastructure",
+        "value": ""
+       },
+       {
+        "icon": "rocket",
+        "label": "Space",
+        "value": ""
+       }
+      ],
+      "blocked": -1
+     },
+     "text": "Because space is becoming infrastructure, and infrastructure runs on compute.",
+     "s0": 2.02,
+     "s1": 6.037
+    },
+    {
+     "kind": "diagram",
+     "from": 6.432,
+     "to": 11.374,
+     "diagram": {
+      "kind": "flow",
+      "title": "WHY AI BACKERS JOIN",
+      "items": [
+       {
+        "icon": "chip",
+        "label": "AI compute",
+        "value": ""
+       },
+       {
+        "icon": "server",
+        "label": "Data centers",
+        "value": ""
+       },
+       {
+        "icon": "rocket",
+        "label": "In orbit",
+        "value": ""
+       }
+      ],
+      "blocked": -1
+     },
+     "text": "That's why Nvidia and OpenAI are in, and why one bet is data centers in orbit.",
+     "s0": 6.432,
+     "s1": 10.994
+    },
+    {
+     "kind": "diagram",
+     "from": 11.374,
+     "to": 13.452,
+     "diagram": {
+      "kind": "compare",
+      "title": "FROM PROJECT",
+      "items": [
+       {
+        "icon": "user",
+        "label": "Billionaire",
+        "value": ""
+       },
+       {
+        "icon": "rocket",
+        "label": "Rockets",
+        "value": ""
+       }
+      ],
+      "blocked": -1
+     },
+     "text": "Rockets were a billionaire's project.",
+     "s0": 11.374,
+     "s1": 13.161
+    },
+    {
+     "kind": "diagram",
+     "from": 13.452,
+     "to": 14.633,
+     "diagram": {
+      "kind": "compare",
+      "title": "TO PLUMBING",
+      "items": [
+       {
+        "icon": "rocket",
+        "label": "Rockets",
+        "value": ""
+       },
+       {
+        "icon": "tool",
+        "label": "Plumbing",
+        "value": ""
+       }
+      ],
+      "blocked": -1
+     },
+     "text": "Now they're plumbing.",
+     "s0": 13.452,
+     "s1": 14.253
+    },
+    {
+     "kind": "card",
+     "from": 14.633,
+     "to": 17.86
+    }
+   ]
+  }
+ ],
+ "visuals": [
+  {
+   "at_seconds": 0.0,
+   "kind": "fill",
+   "text": "United States",
+   "place": ""
+  },
+  {
+   "at_seconds": 1.9,
+   "kind": "count",
+   "text": "$10B",
+   "place": ""
+  },
+  {
+   "at_seconds": 7.2,
+   "kind": "tag",
+   "text": "$140B+",
+   "place": ""
+  },
+  {
+   "at_seconds": 10.2,
+   "kind": "callout",
+   "text": "New York",
+   "place": "New York"
+  },
+  {
+   "at_seconds": 12.7,
+   "kind": "callout",
+   "text": "Seattle",
+   "place": "Seattle"
+  },
+  {
+   "at_seconds": 14.7,
+   "kind": "callout",
+   "text": "Santa Clara",
+   "place": "Santa Clara"
+  },
+  {
+   "at_seconds": 16.2,
+   "kind": "callout",
+   "text": "San Francisco",
+   "place": "San Francisco"
+  },
+  {
+   "at_seconds": 18.6,
+   "kind": "callout",
+   "text": "Florida",
+   "place": "Florida"
+  },
+  {
+   "at_seconds": 20.7,
+   "kind": "tag",
+   "text": "$10B",
+   "place": ""
+  },
+  {
+   "at_seconds": 22.8,
+   "kind": "count",
+   "text": "$140B+",
+   "place": ""
+  },
+  {
+   "at_seconds": 25.3,
+   "kind": "count",
+   "text": "$10B",
+   "place": ""
+  },
+  {
+   "at_seconds": 27.8,
+   "kind": "count",
+   "text": "$660M",
+   "place": ""
+  },
+  {
+   "at_seconds": 33.5,
+   "kind": "callout",
+   "text": "Santa Clara",
+   "place": "Santa Clara"
+  },
+  {
+   "at_seconds": 35.9,
+   "kind": "callout",
+   "text": "San Francisco",
+   "place": "San Francisco"
+  },
+  {
+   "at_seconds": 38.7,
+   "kind": "tag",
+   "text": "$140B+",
+   "place": ""
+  },
+  {
+   "at_seconds": 41.5,
+   "kind": "fill",
+   "text": "United States",
+   "place": ""
+  },
+  {
+   "at_seconds": 44.3,
+   "kind": "count",
+   "text": "$10B",
+   "place": ""
+  }
+ ],
+ "scriptVariant": "control",
+ "testFormat": "deal",
+ "leadFrame": "name",
+ "hookLogo": false
+}
