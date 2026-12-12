@@ -391,9 +391,10 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           const age = t - beat.at;
           const city = beat.city;
           const p = city && visible(city) ? proj(ll(city)) : null;
-          // A number or stamp still lands when the camera has the pin out of frame (Blue Origin's $140B+ stamp fell
-          // while the camera swung east of Kent): it goes up high in the middle of the frame instead.
-          const spot = p ?? [width / 2 - 100, 640];
+          // Numbers and stamps belong to the deal, not a pin, and the camera can have the pin out of frame when the
+          // word lands (Blue Origin's $140B+ stamp fell while the camera swung east of Kent): they land in one fixed
+          // spot, high in the middle of the frame, so they never jump or fall off the edge.
+          const spot = [width / 2 - 100, 640];
           const feature = city ? countryOf(city) : undefined;
           const count = beat.kind === "count" && beat.value
             ? Math.round(Math.min(1, age / 0.8) * beat.value)
