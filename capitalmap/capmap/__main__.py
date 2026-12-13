@@ -301,6 +301,16 @@ def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = Fals
                 raise SystemExit(f"{ep_id}: post {pid} is not in Postiz's list; nothing changed")
             integ = (p.get("integration") or {}).get("id") or p.get("integrationId")
             media = _as_list(p.get("image")) or []
+            if not media:  # the list leaves media out; one post's own record has it
+                full = api.get_post(pid) if hasattr(api, "get_post") else None
+                if dry and full is not None:
+                    log(f"  post {pid} record: {json.dumps(full)[:1500]}")
+                rec = full or {}
+                if isinstance(rec, dict) and isinstance(rec.get("posts"), list):
+                    rec = next((x for x in rec["posts"] if str(x.get("id")) == pid), rec["posts"][0] if rec["posts"] else {})
+                media = _as_list((rec or {}).get("image")) or []
+                for v in (rec or {}).get("value") or []:
+                    media = media or _as_list(v.get("image")) or []
             settings = _as_list(p.get("settings")) or {}
             if not (integ and p.get("content") and media and all(m.get("path") for m in media)):
                 raise SystemExit(f"{ep_id}: post {pid} is missing its channel, caption or video; nothing changed")

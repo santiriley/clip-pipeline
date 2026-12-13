@@ -36,6 +36,10 @@ class Postiz:
     def create(self, body: dict):
         return self._check(self.s.post(f"{self.url}/posts", json=body, timeout=60))
 
+    def get_post(self, post_id: str):
+        r = self.s.get(f"{self.url}/posts/{post_id}", timeout=30)
+        return None if r.status_code >= 400 else r.json()
+
     def list_posts(self, start: datetime, end: datetime) -> list[dict]:
         fmt = "%Y-%m-%dT%H:%M:%S.000Z"
         res = self._check(self.s.get(f"{self.url}/posts", timeout=60, params={
