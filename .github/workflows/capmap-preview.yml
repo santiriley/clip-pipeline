@@ -27,6 +27,14 @@ on:
         description: "Which previews to run: deal, yc, roundup (comma-separated)"
         required: false
         default: "deal,yc,roundup"
+      notes:
+        description: "Editor notes for this story; the writer and the reviewer follow them"
+        required: false
+        default: ""
+      writer:
+        description: "test (Sonnet, cheap) or production (Opus at production effort, as the daily run writes)"
+        required: false
+        default: "test"
 
 permissions:
   contents: write
@@ -72,7 +80,7 @@ jobs:
       - run: cp config.example.yaml config.yaml
       - name: Render previews
         env:
-          CAPMAP_RUN: test  # Sonnet, not Opus
+          CAPMAP_RUN: ${{ inputs.writer == 'production' && 'production' || 'test' }}  # test: Sonnet, not Opus
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CAPMAP_SCRIPT_EFFORT: ${{ vars.CAPMAP_SCRIPT_EFFORT }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -85,16 +93,17 @@ jobs:
           WHICH: ${{ inputs.which }}
           DEAL_ID: ${{ inputs.deal_id }}
           YC_COMPANY: ${{ inputs.yc_company }}
+          NOTES: ${{ inputs.notes }}
         run: |
           want() { case ",$(printf '%s' "$WHICH" | tr -d ' ')," in *,"$1",*) return 0 ;; *) return 1 ;; esac; }
           if want roundup; then python -m capmap preview-roundup 2>&1 | tee "$RUNNER_TEMP/roundup.log" || true
           else : > "$RUNNER_TEMP/roundup.log"; fi
           if want deal; then
-            if [ -n "$DEAL_ID" ]; then python -m capmap preview "$DEAL_ID" 2>&1 | tee "$RUNNER_TEMP/deal.log" || true
+            if [ -n "$DEAL_ID" ]; then python -m capmap preview "$DEAL_ID" --notes "$NOTES" 2>&1 | tee "$RUNNER_TEMP/deal.log" || true
             else python -m capmap preview 2>&1 | tee "$RUNNER_TEMP/deal.log" || true; fi
           else : > "$RUNNER_TEMP/deal.log"; fi
           if want yc; then
-            if [ -n "$YC_COMPANY" ]; then python -m capmap preview --yc-company "$YC_COMPANY" 2>&1 | tee "$RUNNER_TEMP/yc.log" || true
+            if [ -n "$YC_COMPANY" ]; then python -m capmap preview --yc-company "$YC_COMPANY" --notes "$NOTES" 2>&1 | tee "$RUNNER_TEMP/yc.log" || true
             else python -m capmap preview --yc 2>&1 | tee "$RUNNER_TEMP/yc.log" || true; fi
           else : > "$RUNNER_TEMP/yc.log"; fi
       - name: Contact sheets (a frame every 2.5s) on the capmap-previews branch
@@ -137,7 +146,7 @@ jobs:
               echo
               echo '```'
               sed -n '/^script /,/first comment/p' "$RUNNER_TEMP/$f.log" | cut -c1-400 | head -14
-              grep -E "narration:|b-roll|Error|error|skipped" "$RUNNER_TEMP/$f.log" | tail -5 || true
+              grep -E "reviewer|check before posting|b-roll|Error|error|skipped" "$RUNNER_TEMP/$f.log" | tail -12 || true
               echo '```'
             done
           } > "$RUNNER_TEMP/comment.md"

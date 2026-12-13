@@ -113,6 +113,19 @@ def download(cfg, url: str, out_stem: Path, min_bytes: int = 400) -> Path | None
     return out
 
 
+def _logo_like(url: str, path) -> bool:
+    """True for a logo or wordmark: 'logo' in the address, a vector file, or a banner-wide picture."""
+    if "logo" in urlparse(url or "").path.lower() or str(path).lower().endswith(".svg"):
+        return True
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            w, h = im.size
+        return h > 0 and w / h >= 2.4
+    except Exception:
+        return False
+
+
 def attach(cfg, ep: dict, log=print) -> dict:
     """Fill ep.source (title, date, logo, image) and ep.company.logo, saving images under public/episodes/<id>/."""
     public = Path(cfg["render"]["video_dir"]) / "public"
@@ -136,9 +149,16 @@ def attach(cfg, ep: dict, log=print) -> dict:
     if STOCK.search(image):
         log(f"  skipped stock photo for the inset: {image}")
         image = ""
-    if cfg["render"].get("media_inset", True) and (p := download(cfg, image, folder / "image", 5000)):
+    p = download(cfg, image, folder / "image", 5000) if cfg["render"].get("media_inset", True) else None
+    if p and _logo_like(image, p):
+        # A logo or wordmark (Edgerun, Dec 13: YC's bookface logo) gets cropped to a cover photo and its text is cut
+        # off at both edges. The company logo already has its own slot, so the card goes without the inset.
+        log(f"  skipped a logo for the inset: {image.split('?')[0][:120]}")
+        p.unlink(missing_ok=True)
+        p = None
+    if p:
         src["image"] = rel(p)
-        log(f"  media inset: {meta['image']}")
+        log(f"  media inset: {meta['image'].split('?')[0]}")
     else:
         src.pop("image", None)
 
