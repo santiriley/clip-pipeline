@@ -1,0 +1,5 @@
+# built and rendered by .claude/skills/animate/tools (CI keeps the MP4s as an artifact)
+pieces/*/index.html
+pieces/*/frames*/
+pieces/*/renders/
+pieces/*/review/
