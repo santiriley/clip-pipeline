@@ -154,10 +154,11 @@ def frames(video: Path, dur: float, s: dict) -> tuple[list[str], list[str]]:
 # ---- sound ----
 
 def _load_mono(path: Path):
-    """The mix as mono float32 samples at Earshot's rate, decoded with our own ffmpeg: Earshot's loader calls an
-    ffmpeg on the PATH, which GitHub's runners lack."""
+    """The mix as (n, 2) float32 at Earshot's rate, decoded with our own ffmpeg: Earshot's loader calls an ffmpeg on
+    the PATH, which GitHub's runners lack. Stereo, as BS.1770 measures it: a mono downmix of a centred voice reads up
+    to 3 dB hotter. (The name is kept for the tests that patch it.)"""
     from earshot import audio
-    return _pcm(path, audio.SR)
+    return _pcm(path, audio.SR, channels=2).reshape(-1, 2)
 
 
 def measure(x) -> dict:
@@ -168,14 +169,14 @@ def measure(x) -> dict:
     sr = audio.SR
     x = np.asarray(x, dtype=np.float64)
     lufs = features.integrated_lufs(x)
-    hot = np.abs(x) >= 0.999
+    hot = (np.abs(x).max(axis=1) if x.ndim == 2 else np.abs(x)) >= 0.999
     starts = np.flatnonzero(hot[1:] & ~hot[:-1]) + 1 if len(x) > 1 else np.array([], dtype=int)
     if len(x) and hot[0]:
         starts = np.concatenate([[0], starts])
     runs = [i for i in starts if hot[i:i + 3].all()]  # 3 samples in a row at full scale
     t, mom = features.loudness_curve(x, 0.4, 0.1)
     quiet = mom < -50
-    silences, i, dur = [], 0, len(x) / sr
+    silences, i, dur = [], 0, x.shape[0] / sr
     while i < len(quiet):
         if quiet[i]:
             j = i
@@ -237,10 +238,10 @@ def compare(script: str, heard: str) -> tuple[float, list[str]]:
     return matched / len(a), diffs[:8]
 
 
-def _pcm(video: Path, rate: int):
-    """The mix as mono float32 at `rate`, decoded with our own ffmpeg."""
+def _pcm(video: Path, rate: int, channels: int = 1):
+    """The mix as interleaved float32 at `rate`, decoded with our own ffmpeg."""
     import numpy as np
-    out = subprocess.run([_tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-i", str(video), "-vn", "-ac", "1",
+    out = subprocess.run([_tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-i", str(video), "-vn", "-ac", str(channels),
                           "-ar", str(rate), "-f", "f32le", "-"], check=True, capture_output=True).stdout
     return np.frombuffer(out, dtype=np.float32).copy()
 

@@ -125,7 +125,9 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
     ...(others.length ? [{ label: "WITH", value: others.slice(0, 3).join(", ") + (others.length > 3 ? ` +${others.length - 3}` : "") }] : []),
   ];
   const short = (n: string) => (n.replace(/ \(.*\)$/, "").length > 14 ? n.split(" ")[0] : n.replace(/ \(.*\)$/, ""));
-  const stampLines = leads.length ? [leads.length > 1 ? "CO-LED BY" : "LED BY", short(leads[0])] : [ep.deal.round];
+  // No lead: the round is already printed beside the amount, so a stamp would only repeat it on top of that label
+  // (Edgerun, Dec 13: "PRE-SEED TOTAL" stamped over "MILLION / PRE-SEED TOTAL"). With no amount it stamps the round.
+  const stampLines = leads.length ? [leads.length > 1 ? "CO-LED BY" : "LED BY", short(leads[0])] : noAmount ? [ep.deal.round] : [];
   const stage = shots.filter((b) => b.kind === "diagram" || (b.kind === "quote" && b.text) || (b.kind === "image" && (b.image || b.video)));
   const firstStage = stage.length ? Math.round(stage[0].from * fps) : 1e6; // interpolate refuses Infinity
   // Receipt lines fill the stage until the first diagram, and for the whole scene when there is none.
@@ -214,9 +216,11 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
       })}
 
       {/* With no amount the round ("YC X26") is set huge on that line, so the stamp sits below it, not over it. */}
-      <div style={{ position: "absolute", right: 80, top: noAmount ? 490 : 360, pointerEvents: "none" }}>
-        <Stamp lines={stampLines} at={stampAt} />
-      </div>
+      {stampLines.length > 0 && (
+        <div style={{ position: "absolute", right: 80, top: noAmount ? 490 : 360, pointerEvents: "none" }}>
+          <Stamp lines={stampLines} at={stampAt} />
+        </div>
+      )}
     </div>
   );
 };
