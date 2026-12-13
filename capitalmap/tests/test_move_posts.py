@@ -74,3 +74,22 @@ def test_move_changes_nothing_when_a_post_is_missing(tmp_path, monkeypatch):
     except SystemExit as e:
         assert "nothing changed" in str(e)
     assert not FakePostiz.made and not FakePostiz.deleted
+
+
+def test_swap_keeps_the_time_and_uploads_the_new_files(tmp_path, monkeypatch):
+    import capmap.postiz as pz
+    monkeypatch.setattr(pz, "Postiz", FakePostiz)
+    FakePostiz.made, FakePostiz.deleted = [], []
+    when = (datetime.now(timezone.utc) + timedelta(hours=3)).replace(microsecond=0)
+    FakePostiz.posts = {"a1": {"id": "a1", "group": "g1", "content": "cap A", "integration": {"id": "ig"},
+                               "image": json.dumps([{"id": "m1", "path": "https://x/old.mp4"}]),
+                               "settings": json.dumps({"__type": "instagram"})}}
+    (tmp_path / "ep.mp4").write_bytes(b"new")
+    cfg = {"work_dir": tmp_path, "posting": {"api_url": "u", "api_key": "k", "mode": "schedule"}}
+    m._ledger(cfg, {"episode": "ep", "video": "v.mp4", "scheduled_for": when.astimezone().isoformat(),
+                    "postiz_post_ids": "a1", "status": "schedule", "slot_local": "Sun 17:58 America/Costa_Rica",
+                    "hook_variants": '{"a": {"post_ids": ["a1"]}}'})
+    m.move_posts(cfg, ["ep"], 15, 180, files_dir=str(tmp_path), keep_time=True)
+    assert FakePostiz.made[-1]["date"] == when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    assert FakePostiz.made[-1]["posts"][0]["value"][0]["image"][0]["path"] == "https://up/ep.mp4"
+    assert FakePostiz.deleted[-1] == "a1"

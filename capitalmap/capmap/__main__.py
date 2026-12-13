@@ -262,7 +262,8 @@ def _as_list(v):
     return v
 
 
-def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = False, files_dir: str = "data/videos") -> None:
+def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = False, files_dir: str = "data/videos",
+               keep_time: bool = False) -> None:
     """Move already scheduled stories to new times, unchanged: same video, caption and settings on every channel.
     Story k goes `start_in` + k*`gap` minutes from now. New posts are made and checked first; only then are the
     old ones deleted, so a failure leaves the old schedule in place and nothing posts twice."""
@@ -284,7 +285,7 @@ def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = Fals
         old_when = datetime.fromisoformat(row["scheduled_for"])
         if old_when <= now:
             raise SystemExit(f"{ep_id}: its time {old_when} has passed; nothing changed")
-        when = (now + timedelta(minutes=start_in + k * gap)).replace(second=0, microsecond=0)
+        when = old_when if keep_time else (now + timedelta(minutes=start_in + k * gap)).replace(second=0, microsecond=0)
         plans.append((ep_id, row, [i.strip() for i in row["postiz_post_ids"].split(",")], old_when, when))
     lo = min(p[3] for p in plans) - timedelta(days=1)
     hi = max(p[3] for p in plans) + timedelta(days=1)
@@ -300,7 +301,7 @@ def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = Fals
             if not p:
                 raise SystemExit(f"{ep_id}: post {pid} is not in Postiz's list; nothing changed")
             integ = (p.get("integration") or {}).get("id") or p.get("integrationId")
-            media = _as_list(p.get("image")) or []
+            media = [] if keep_time else _as_list(p.get("image")) or []  # a swap always takes the new files
             if not media:  # the public list leaves media out: re-upload the exact file this post was made from
                 hv = json.loads(row.get("hook_variants") or "{}")
                 v = next((k for k, e in hv.items() if pid in e.get("post_ids", [])), "a")
@@ -543,6 +544,8 @@ def main() -> None:
     mv.add_argument("--gap", type=int, default=180, help="minutes between stories")
     mv.add_argument("--dry", action="store_true")
     mv.add_argument("--dir", default="data/videos", help="the MP4s the posts were made from (an approve run's files)")
+    mv.add_argument("--keep-time", action="store_true", help="same times; with --dir set to a remake's files this "
+                    "swaps in the re-rendered videos")
     sub.add_parser("probe-shots", help="read-only: what diagrams the shot planner returns per model").add_argument("ids", nargs="+")
     rd = sub.add_parser("redraft", help="rewrite one existing draft through the writer and crew, keeping its id")
     rd.add_argument("id")
@@ -694,7 +697,7 @@ def main() -> None:
     elif args.cmd == "post-remade":
         post_remade(cfg, args.id, args.dir)
     elif args.cmd == "move-posts":
-        move_posts(cfg, args.ids, args.start_in, args.gap, args.dry, args.dir)
+        move_posts(cfg, args.ids, args.start_in, args.gap, args.dry, args.dir, args.keep_time)
     elif args.cmd == "probe-shots":
         from .probe_shots import run as probe
         probe(cfg, args.ids, log)
