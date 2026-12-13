@@ -85,8 +85,11 @@ class ShotPlan(BaseModel):
                                "specific, nameable subject, e.g. 'Lockheed U-2', 'Airbus Zephyr', 'Emmanuel Macron', "
                                "'Nvidia H100'. Never money, banknotes, keyboards, screens, offices or other generic "
                                "props. Empty if only the company's own images could show it (its product UI, its team)")
-    diagram: DiagramSpec | None = Field(default=None, description="Only for sentences marked [explain]: an ink drawing "
-                                        "that shows what the sentence says the product does")
+    # Required: left optional, the planner skipped it on every line in about half the runs, under every model, so the
+    # deal pages came out with no drawings (Santi, Dec 13)
+    diagram: DiagramSpec = Field(description="Required on every sentence. For sentences marked [explain]: an ink "
+                                 "drawing that shows what the sentence says the product does (flow, stack, compare, "
+                                 "checklist or meter, 1-4 items). For every other sentence: kind none with no items")
 
 
     sound: str = Field(default="", description="Leave empty for almost every sentence. Only where a sound effect "
@@ -100,6 +103,10 @@ class ShotPlan(BaseModel):
 
 class ShotPlans(BaseModel):
     shots: list[ShotPlan]
+
+
+def _drawable(d: "DiagramSpec | None") -> bool:
+    return bool(d) and d.kind != "none" and 1 <= len(d.items) <= 4
 
 
 ICONS = Path(__file__).resolve().parents[1] / "video" / "node_modules" / "@iconify-json" / "ph" / "icons.json"
@@ -660,12 +667,22 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
         # dropping back to an empty map whenever one sentence has no exact match).
         near = [i for g in (gi - 1, gi + 1, gi - 2, gi + 2) for i in picks.get(g, [])]
         pool = [i for i in list(dict.fromkeys(picks.get(gi, []) + near)) if i < len(cands) and used_last.count(i) < MAX_USES]
+        if kind == "deal" and stat_done and not [i for i in pool if not used_last or i != used_last[-1]]:
+            # Nothing drawn and no picture: the line in ink on the page, not the bare receipt. A deal page with
+            # neither held still for 7 seconds and the check before posting stopped it (Valkai, Dec 13).
+            beats.append({"kind": "quote", "from": start, "to": end, "text": s["text"],
+                          "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
+            continue
         n = max(1, round((end - start) / MAX_BEAT + 0.49))
         step = (end - start) / n
         for j in range(n):
             # Never the same picture twice in a row; nothing left that fits: back to the map (the box drops out).
             choice = [i for i in pool if (not used_last or i != used_last[-1]) and used_last.count(i) < MAX_USES]
             a, z = start + j * step, start + (j + 1) * step
+            if not choice and kind == "deal" and stat_done:
+                beats.append({"kind": "quote", "from": a, "to": z, "text": s["text"],
+                              "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
+                continue
             if not choice:
                 fallback = "card" if kind == "deal" and not stat_done else "globe"
                 stat_done = stat_done or fallback == "card"
@@ -683,6 +700,8 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
     merged = []
     for b in beats:
         if merged and b["kind"] in ("card", "globe") and merged[-1]["kind"] == b["kind"]:
+            merged[-1]["to"] = b["to"]
+        elif merged and b["kind"] == "quote" and merged[-1]["kind"] == "quote" and merged[-1]["text"] == b["text"]:
             merged[-1]["to"] = b["to"]
         elif merged and b["to"] - b["from"] < MIN_BEAT * 0.6:
             merged[-1]["to"] = b["to"]
@@ -747,11 +766,8 @@ def plan(cfg, ep: dict, log=print) -> dict:
         return ep
 
 
-def _plan(cfg, ep: dict, log) -> dict:
-    from .write import _client
-    scenes = [s for s in ep["scenes"] if s["kind"] in ("map", "deal", "take") and s.get("words")]
-    if not scenes:
-        return ep
+def shot_prompt(ep: dict, scenes: list[dict]) -> tuple[list[dict], set, set, str]:
+    """(sentences, the [explain] ones, the take's paper ones, the planner's prompt) for the shot planner."""
     per = [(s, [{**x, "scene": s["kind"], "_scene": s} for x in sentences(s)]) for s in scenes]
     flat = [x for _, ss in per for x in ss]
     # The take reasons on the same paper page until its question (Santi, Dec 11), so its sentences before the last
@@ -766,11 +782,8 @@ def _plan(cfg, ep: dict, log) -> dict:
     take_paper |= {i for i, x in enumerate(flat) if id(x.get("_scene")) in settled}
     explain = {i for i, x in enumerate(flat) if x.get("scene") == "deal"} | take_paper
     listing = "\n".join(f"{i}. {'[explain] ' if i in explain else ''}{x['text']}" for i, x in enumerate(flat))
-    model, effort = shot_model(cfg)
     who = f"{ep['company']['name']}: {ep['company']['what']}"
-    msg = _client().messages.parse(
-        model=model, max_tokens=3000, output_config={"effort": effort},
-        messages=[{"role": "user", "content": (
+    return flat, explain, take_paper, (
             f"A short video about {who}. For each narration sentence, say what a picture on screen should show so the "
             "viewer sees what is being said (the product, the machine, the place, the customer, the problem), and one "
             "Phosphor icon for it (shown as a badge on the footage). Then a "
@@ -788,10 +801,30 @@ def _plan(cfg, ep: dict, log) -> dict:
             "flow, layers of technology a stack, a before and after with figures a compare, a list of what it does a "
             "checklist, one striking spoken figure a meter. Use kind none for a question or a line a drawing can't "
             "help.\n\nYou are also the sound designer: give a sound only to the one to three sentences where a real "
-            "sound effect would make the moment land, and leave every other sound empty.\n\n" + listing)}],
-        output_format=ShotPlans,
-    )
-    shots = {s.sentence: s for s in (msg.parsed_output.shots if msg.parsed_output else [])}
+            "sound effect would make the moment land, and leave every other sound empty.\n\n" + listing)
+
+
+def _plan(cfg, ep: dict, log) -> dict:
+    from .write import _client
+    scenes = [s for s in ep["scenes"] if s["kind"] in ("map", "deal", "take") and s.get("words")]
+    if not scenes:
+        return ep
+    flat, explain, take_paper, prompt = shot_prompt(ep, scenes)
+    model, effort = shot_model(cfg)
+    shots, best = {}, -1
+    for attempt in range(2):  # every published video needs drawings (Santi, Dec 13): ask once more if none came back
+        msg = _client().messages.parse(
+            model=model, max_tokens=4000, output_config={"effort": effort},
+            messages=[{"role": "user", "content": prompt}],
+            output_format=ShotPlans,
+        )
+        got = {s.sentence: s for s in (msg.parsed_output.shots if msg.parsed_output else [])}
+        n = sum(1 for i in explain if i in got and _drawable(got[i].diagram))
+        if n > best:
+            shots, best = got, n
+        if best >= min(2, len(explain)):
+            break
+        log(f"  shot planner drew {n} of {len(explain)} [explain] lines; asking again")
     if (cfg.get("crew") or {}).get("sound_cues", True):
         n = plan_sounds(flat, shots)
         if n:
@@ -799,8 +832,7 @@ def _plan(cfg, ep: dict, log) -> dict:
     public = Path(cfg["render"]["video_dir"]) / "public"
     folder = public / "episodes" / ep["id"] / "broll"
     shutil.rmtree(folder, ignore_errors=True)
-    drawn = {i: s.diagram.model_dump() for i, s in shots.items() if i in explain and s.diagram and s.diagram.kind != "none"
-             and 1 <= len(s.diagram.items) <= 4}
+    drawn = {i: s.diagram.model_dump() for i, s in shots.items() if i in explain and _drawable(s.diagram)}
     queries = [s.commons_query for i, s in shots.items() if i not in drawn and i not in take_paper]
     # Archive photos for the paper page: only the first deal scene's drawn lines (the take and a second deal page
     # stay ink), and only when the planner named a real, photographed thing.
@@ -899,8 +931,8 @@ class DealShot(BaseModel):
     explains: str = Field(default="", description="The exact words of this deal's narration that say what the company "
                           "does, copied word for word, without its name, the money or the investors, e.g. 'breaks up "
                           "kidney stones with no anesthesia and no incision'. Empty if the narration never says it")
-    diagram: DiagramSpec | None = Field(default=None, description="An ink drawing on a paper page of what the company "
-                                        "does, built only from those words")
+    diagram: DiagramSpec = Field(description="Required. An ink drawing on a paper page of what the company does, built "
+                                 "only from those words; kind none only if the narration never says what it does")
 
 
 class DealShots(BaseModel):
