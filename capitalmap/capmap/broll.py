@@ -85,8 +85,11 @@ class ShotPlan(BaseModel):
                                "specific, nameable subject, e.g. 'Lockheed U-2', 'Airbus Zephyr', 'Emmanuel Macron', "
                                "'Nvidia H100'. Never money, banknotes, keyboards, screens, offices or other generic "
                                "props. Empty if only the company's own images could show it (its product UI, its team)")
-    diagram: DiagramSpec | None = Field(default=None, description="Only for sentences marked [explain]: an ink drawing "
-                                        "that shows what the sentence says the product does")
+    # Required: left optional, the planner skipped it on every line in about half the runs, under every model, so the
+    # deal pages came out with no drawings (Santi, Dec 13)
+    diagram: DiagramSpec = Field(description="Required on every sentence. For sentences marked [explain]: an ink "
+                                 "drawing that shows what the sentence says the product does (flow, stack, compare, "
+                                 "checklist or meter, 1-4 items). For every other sentence: kind none with no items")
 
 
     sound: str = Field(default="", description="Leave empty for almost every sentence. Only where a sound effect "
@@ -100,6 +103,10 @@ class ShotPlan(BaseModel):
 
 class ShotPlans(BaseModel):
     shots: list[ShotPlan]
+
+
+def _drawable(d: "DiagramSpec | None") -> bool:
+    return bool(d) and d.kind != "none" and 1 <= len(d.items) <= 4
 
 
 ICONS = Path(__file__).resolve().parents[1] / "video" / "node_modules" / "@iconify-json" / "ph" / "icons.json"
@@ -804,12 +811,20 @@ def _plan(cfg, ep: dict, log) -> dict:
         return ep
     flat, explain, take_paper, prompt = shot_prompt(ep, scenes)
     model, effort = shot_model(cfg)
-    msg = _client().messages.parse(
-        model=model, max_tokens=3000, output_config={"effort": effort},
-        messages=[{"role": "user", "content": prompt}],
-        output_format=ShotPlans,
-    )
-    shots = {s.sentence: s for s in (msg.parsed_output.shots if msg.parsed_output else [])}
+    shots, best = {}, -1
+    for attempt in range(2):  # every published video needs drawings (Santi, Dec 13): ask once more if none came back
+        msg = _client().messages.parse(
+            model=model, max_tokens=4000, output_config={"effort": effort},
+            messages=[{"role": "user", "content": prompt}],
+            output_format=ShotPlans,
+        )
+        got = {s.sentence: s for s in (msg.parsed_output.shots if msg.parsed_output else [])}
+        n = sum(1 for i in explain if i in got and _drawable(got[i].diagram))
+        if n > best:
+            shots, best = got, n
+        if best >= min(2, len(explain)):
+            break
+        log(f"  shot planner drew {n} of {len(explain)} [explain] lines; asking again")
     if (cfg.get("crew") or {}).get("sound_cues", True):
         n = plan_sounds(flat, shots)
         if n:
@@ -817,8 +832,7 @@ def _plan(cfg, ep: dict, log) -> dict:
     public = Path(cfg["render"]["video_dir"]) / "public"
     folder = public / "episodes" / ep["id"] / "broll"
     shutil.rmtree(folder, ignore_errors=True)
-    drawn = {i: s.diagram.model_dump() for i, s in shots.items() if i in explain and s.diagram and s.diagram.kind != "none"
-             and 1 <= len(s.diagram.items) <= 4}
+    drawn = {i: s.diagram.model_dump() for i, s in shots.items() if i in explain and _drawable(s.diagram)}
     queries = [s.commons_query for i, s in shots.items() if i not in drawn and i not in take_paper]
     # Archive photos for the paper page: only the first deal scene's drawn lines (the take and a second deal page
     # stay ink), and only when the planner named a real, photographed thing.
@@ -917,8 +931,8 @@ class DealShot(BaseModel):
     explains: str = Field(default="", description="The exact words of this deal's narration that say what the company "
                           "does, copied word for word, without its name, the money or the investors, e.g. 'breaks up "
                           "kidney stones with no anesthesia and no incision'. Empty if the narration never says it")
-    diagram: DiagramSpec | None = Field(default=None, description="An ink drawing on a paper page of what the company "
-                                        "does, built only from those words")
+    diagram: DiagramSpec = Field(description="Required. An ink drawing on a paper page of what the company does, built "
+                                 "only from those words; kind none only if the narration never says what it does")
 
 
 class DealShots(BaseModel):

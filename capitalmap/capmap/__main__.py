@@ -810,8 +810,8 @@ def remake_story(cfg, ep_id: str) -> None:
     from .sourceshot import attach
     from .tts import narrate
     d = write.load_draft(cfg, ep_id)
-    if d["review"]["status"] not in ("approved", "held"):
-        raise SystemExit(f"{ep_id} is '{d['review']['status']}'; remake takes an approved or held story")
+    if d["review"]["status"] not in ("approved", "held", "posted"):
+        raise SystemExit(f"{ep_id} is '{d['review']['status']}'; remake takes an approved, held or scheduled story")
     ep = attach(cfg, narrate(cfg, d["episode"], log), log)
     from .broll import plan as broll
     ep = broll(cfg, ep, log)

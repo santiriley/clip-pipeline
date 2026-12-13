@@ -46,13 +46,18 @@ def test_a_deal_line_whose_pictures_run_out_is_one_quote_not_several():
     assert beats[1]["from"] == 2.0 and beats[1]["to"] == 20.0
 
 
-def test_plan_schema_takes_a_diagram_and_defaults_to_none():
+def test_plan_schema_requires_a_diagram_on_every_shot():
     plans = ShotPlans.model_validate({"shots": [
         {"sentence": 2, "shows": "x", "commons_query": "", "diagram": METER},
-        {"sentence": 3, "shows": "Nvidia H100", "commons_query": "Nvidia H100"},
+        {"sentence": 3, "shows": "Nvidia H100", "commons_query": "Nvidia H100", "diagram": {"kind": "none"}},
     ]})
     assert plans.shots[0].diagram.items[0].value == "400x"
-    assert plans.shots[1].diagram is None
+    assert plans.shots[1].diagram.kind == "none" and plans.shots[1].diagram.items == []
+    assert "diagram" in ShotPlans.model_json_schema()["$defs"]["ShotPlan"]["required"]
+    import pytest
+    from pydantic import ValidationError
+    with pytest.raises(ValidationError):
+        ShotPlans.model_validate({"shots": [{"sentence": 3, "shows": "x", "commons_query": ""}]})
 
 
 def take_scene():
