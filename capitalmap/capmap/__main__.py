@@ -451,6 +451,8 @@ def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slot
     per_day, day_counts = slot_budget(posting, kind, _per_day(cfg, kind, tz), _videos_per_day(cfg, tz))
     when = next_slot(slots, tz, _taken(cfg), rotation, per_day=per_day, day_counts=day_counts,
                      min_gap_minutes=posting.get("min_gap_minutes", 0))
+    if os.getenv("CAPMAP_POST_AT"):  # a time Santi picked for this one post (ISO with offset); overrides the slot plan
+        when, lists = datetime.fromisoformat(os.environ["CAPMAP_POST_AT"]), {}
     names = [n for n, p in posting.get("platforms", {}).items() if p.get("integration_id")
              and (not only or p.get("settings", {}).get("__type", n) in only)]
     times = platform_times(when, names, lists, tz, rotation or 0, _taken_by_platform(cfg)) if lists else {n: when for n in names}

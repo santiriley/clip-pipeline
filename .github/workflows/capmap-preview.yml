@@ -39,6 +39,10 @@ on:
         description: "which=post-remade only: the run id of the remake run whose files to post"
         required: false
         default: ""
+      post_at:
+        description: "which=post-remade only: exact time to post, ISO with offset (e.g. 2026-12-13T21:00:00-06:00). Empty = next slot"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -120,6 +124,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}  # optional stock footage
           YT_COOKIES: ${{ secrets.YT_COOKIES }}  # optional: cookies.txt of a throwaway Google account
           WHICH: ${{ inputs.which }}
+          CAPMAP_POST_AT: ${{ inputs.post_at }}
           DEAL_ID: ${{ inputs.deal_id }}
           YC_COMPANY: ${{ inputs.yc_company }}
           NOTES: ${{ inputs.notes }}
