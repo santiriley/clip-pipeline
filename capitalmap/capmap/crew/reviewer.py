@@ -33,6 +33,9 @@ Check, line by line:
   words, e.g. "TOTAL RAISED", "PRE-SEED TOTAL". List in lead_investors only the investors a source says led this
   round, spelled as in INVESTORS; leave it empty when no source names a lead.
 
+- The on-screen take and the closing question are on screen too and follow the same rules. When you change the last
+  scene's narration, make the question match its fixed last line and the take match its fixed point.
+
 Then edit: keep the scene order, scene kinds and roughly the same number of words in each scene; keep the writer's
 voice and hook angle; change the fewest words that make each line true. Do not add new facts. Hook variants follow the
 same rules as the main hook. If nothing is wrong, return the script unchanged and an empty issue list."""
@@ -61,6 +64,8 @@ class Review(BaseModel):
     headline: str
     scenes: list[SceneFix]
     hook_variants: list[VariantFix]
+    take: str = ""
+    question: str = ""
     amount_is_this_round: bool = True
     amount_label: str = ""
     lead_investors: list[str] = []
@@ -71,6 +76,7 @@ def _script(d) -> str:
            f"AMOUNT CHIP: {d.amount_display} {d.round}",
            "INVESTORS: " + ", ".join(f"{i.name}{' (lead)' if i.lead else ''}" for i in d.investors)]
     out += [f"SCENE {i + 1} [{s.kind}]: {s.narration}" for i, s in enumerate(d.scenes)]
+    out += [f"TAKE (on screen): {d.take}", f"QUESTION (last spoken line, on screen): {d.question}"]
     out += [f"HOOK VARIANT [{v.angle}]: {v.narration} | ON SCREEN: {v.hook_text}" for v in d.hook_variants]
     return "\n".join(out)
 
@@ -108,6 +114,10 @@ def apply(d, r: Review):
     new.hook_text, new.headline = r.hook_text.strip(), r.headline.strip()
     for s, f in zip(new.scenes, r.scenes):
         s.narration = f.narration.strip()
+    if r.take.strip():
+        new.take = r.take.strip()
+    if r.question.strip():
+        new.question = r.question.strip()
     if not r.amount_is_this_round and r.amount_label.strip():
         new.round = r.amount_label.strip().upper()[:24]
     named = {_norm(n) for n in r.lead_investors}

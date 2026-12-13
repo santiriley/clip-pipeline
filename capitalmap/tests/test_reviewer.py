@@ -6,7 +6,7 @@ from capmap.write import Draft
 
 def _draft():
     return Draft.model_construct(
-        headline="Valkai hits $1.5B", hook_text="$250M ROUND", amount_display="", round="Series C",
+        headline="Valkai hits $1.5B", hook_text="$250M ROUND", take="A $250M bet", question="Who out-raised biotech?", amount_display="", round="Series C",
         scenes=[SimpleNamespace(kind="hook", narration="Valkai just raised $250M"),
                 SimpleNamespace(kind="deal", narration="Investors value it at one point five billion dollars now")],
         hook_variants=[SimpleNamespace(angle="cause", narration="old", hook_text="OLD")],
@@ -86,3 +86,13 @@ def test_apply_keeps_round_when_amount_is_this_rounds(monkeypatch):
     monkeypatch.setattr(type(d), "model_copy", lambda self, deep=False: _clone(self))
     new = reviewer.apply(d, _review(lead_investors=["Y Combinator", "Index Ventures"]))
     assert new.round == "Series C" and all(i.lead for i in new.investors)
+
+
+def test_apply_fixes_take_and_question_and_keeps_them_when_blank(monkeypatch):
+    d = _draft()
+    monkeypatch.setattr(type(d), "model_copy", lambda self, deep=False: _clone(self))
+    new = reviewer.apply(d, _review(take="A $1.5B valuation", question="One round topped that total."))
+    assert (new.take, new.question) == ("A $1.5B valuation", "One round topped that total.")
+    kept = reviewer.apply(d, _review())
+    assert (kept.take, kept.question) == ("A $250M bet", "Who out-raised biotech?")
+    assert "QUESTION (last spoken line, on screen): Who out-raised biotech?" in reviewer._script(d)
