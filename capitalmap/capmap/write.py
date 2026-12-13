@@ -62,6 +62,13 @@ Frame the opening as a How or Why puzzle the source itself can answer. Only sour
    or stake comes first, and the round's amount is spoken by the end of the second sentence, never later: the
    viewer who stays two seconds must already have the number. The amount is also shown on screen from the first
    frame on its own green chip, under hook_text.
+   Hook test: also write two more hooks in hook_variants, and say which angle the main hook takes in hook_angle.
+   The three hooks take three different angles. At least one is angle "cause": two sourced events in order, the
+   second following from the first. Our best video did this: "First the UK Ministry of Defence awarded an AI
+   contract. A week later, thirty million dollars followed." Use only an order the source states (a contract, then
+   the round; the last round, then this one; a launch, then the raise). Every hook obeys every hook rule above
+   (sourced names, one number, the amount spoken by sentence two, under 22 words) and has its own hook_text. Each
+   must flow straight into the same map scene, which stays unchanged.
 2. map: who raised, from where, how much, and who wrote the lead checks (the video shows arcs from each investor's city).
    Name one or two notable other investors if the text lists them.
 3. deal: the round terms that matter, what the company actually does in plain language, and one concrete customer
@@ -134,6 +141,15 @@ class SceneOut(BaseModel):
     narration: str
 
 
+class HookVariantOut(BaseModel):
+    angle: Literal["cause", "name", "stake", "contrast"] = Field(description="cause: two sourced events in order, the "
+                                                                 "second following from the first. name: a known name "
+                                                                 "leads. stake: what is at stake for people (war, jobs, "
+                                                                 "money, safety) leads. contrast: lean-in, turn, snapback.")
+    narration: str = Field(description="The spoken hook, same rules as the main hook scene, under 22 words")
+    hook_text: str = Field(description="Its own on-screen line in capitals, same rules as hook_text, 3 to 8 words")
+
+
 class VisualBeatOut(BaseModel):
     at_seconds: float = Field(description="Seconds from the start of the video. Space events 2 to 4 seconds apart.")
     kind: Literal["fill", "callout", "count", "tag"] = Field(description="fill: raise the home country in its flag colour. callout: a dashed circle on a place. count: a number that counts up. tag: a price-tag prop.")
@@ -182,7 +198,27 @@ class Draft(BaseModel):
                                  "route, in order, cities named in the source. Empty for a deal video. Do not repeat the "
                                  "company's current city.")
     scenes: list[SceneOut]
+    hook_angle: Literal["cause", "name", "stake", "contrast"] = Field(
+        default="name", description="Which angle the main hook scene takes (see hook_variants)")
+    hook_variants: list[HookVariantOut] = Field(
+        default_factory=list, description="Two more hooks for a hook test, each a different angle from the main hook "
+        "and from each other. At least one of the three hooks is angle 'cause'. Each must lead straight into the same "
+        "map scene. Same sourcing rules as the main hook.")
     visuals: list[VisualBeatOut] = Field(default_factory=list, description="A visual event every 2 to 4 seconds for the whole video: country fills, dashed callouts, counting numbers, price-tag props. Only places and numbers the source states. No end card.")
+
+    @field_validator("hook_variants", mode="before")
+    @classmethod
+    def _drop_bad_hooks(cls, value):
+        """A broken variant never sinks the episode: it is dropped, and the main hook still runs."""
+        if not isinstance(value, list):
+            return []
+        good = []
+        for item in value:
+            try:
+                good.append(item if isinstance(item, HookVariantOut) else HookVariantOut.model_validate(item))
+            except Exception:
+                continue
+        return good[:2]
 
     @field_validator("visuals", mode="before")
     @classmethod
@@ -404,6 +440,19 @@ def _hook_issues(hook_text: str, narration: str, sources: list[str], entities: l
     return issues
 
 
+def checked_variants(d: Draft, sources: list[str], entities: list[str], log=print) -> list[HookVariantOut]:
+    """The hook variants that pass the main hook's checks. A failing one is dropped, never rewritten (no extra call)."""
+    out, seen = [], {d.hook_angle}
+    for v in d.hook_variants:
+        issues = _hook_issues(v.hook_text, v.narration, sources, entities)
+        if issues or v.angle in seen or not v.narration.strip() or len(v.narration.split()) > 26:
+            log(f"  hook variant ({v.angle}) dropped: {issues or 'repeats an angle or runs long'}")
+            continue
+        seen.add(v.angle)
+        out.append(v)
+    return out
+
+
 def _finish_episode(cfg, item, d: Draft, log, text, extra, variant, episode_format) -> dict | None:
     blob = f"{item.get('title', '')} {item.get('summary', '')}"
     item["script_variant"] = variant
@@ -474,6 +523,7 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
         hook_narration = next((s.narration for s in d.scenes if s.kind == "hook"), "")
         bad = meta_lines(d)
         hook_issues = _hook_issues(d.hook_text, hook_narration, sources, entities)
+        d.hook_variants = checked_variants(d, sources, entities, log)
         if not bad and not hook_issues:
             return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format)
         log(f"  {item['title'][:60]}: rewrite needed: {bad or hook_issues}")
@@ -494,6 +544,8 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
     if d.usable and not meta_lines(d):
         narr, hook = story.safe_hook(d.company_name, d.amount_display, d.round)
         d.hook_text = hook
+        d.hook_angle = "name"
+        d.hook_variants = [v for v in d.hook_variants if v.angle != "name"]
         for scene in d.scenes:
             if scene.kind == "hook":
                 scene.narration = narr
@@ -575,6 +627,10 @@ def assemble(cfg, item: dict, d: Draft, log=print, extra: dict | None = None) ->
         "source": {"name": item["source"], "url": item["url"]},
         "scenes": scenes,
         "visuals": [v.model_dump() for v in d.visuals],
+        "hookAngle": d.hook_angle,
+        **({"hookVariants": [{"id": "bc"[i], "angle": v.angle, "narration": v.narration.strip(),
+                              "hookText": v.hook_text.strip().upper()[:64]}
+                             for i, v in enumerate(d.hook_variants[:2])]} if d.hook_variants else {}),
     }
     face = (ep.get("punch") or {}).get("face", "")
     if face and face.split()[-1].lower() not in (json.dumps(item) + " " + (text_of(item) or "")).lower():

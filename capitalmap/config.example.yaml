@@ -73,6 +73,20 @@ music:
   file: music/bed.mp3
   volume_db: -22
 
+# Hook test: the writer gives each deal three openings (at least one cause-and-effect: "First X happened. A week later,
+# Y followed."). Only the hook line is voiced again (~2 short lines a story) and each variant is rendered in full. Each
+# group below posts one variant, so no account posts the same video twice, and the variant moves to the next group with
+# each story so every angle gets time on every platform. Captions carry "Hook: b · cause" and the ledger keeps which
+# post got which hook, for the view log. Off: one video per story, as before.
+hooks:
+  enabled: true
+  groups: [[tiktok], [instagram], [youtube, facebook, x]]
+  # Instagram trial reels: every variant goes to Instagram as a trial reel (shown to non-followers first, promoted to
+  # followers by Instagram when it does well). Postiz supports it; Instagram needs a public professional account with
+  # 200+ followers, so leave it off until the account gets there.
+  instagram_trial: false
+  graduation_strategy: SS_PERFORMANCE
+
 posting:
   mode: draft                  # draft = lands in Postiz for you to release. Keep it that way.
   timezone: America/New_York

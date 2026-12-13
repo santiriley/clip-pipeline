@@ -128,12 +128,14 @@ IMAGE_PLATFORMS = {"instagram", "facebook", "x", "linkedin", "linkedin-page", "t
 
 def build_body(media: dict | list[dict], caption: str, title: str, when: datetime, posting: dict,
                only: set[str] | None = None, names: set[str] | None = None,
-               captions: dict[str, str] | None = None, comments: dict[str, str] | None = None) -> dict:
+               captions: dict[str, str] | None = None, comments: dict[str, str] | None = None,
+               settings_extra: dict[str, dict] | None = None) -> dict:
     """One request covers every platform for a clip (create-post is rate limited). media can be a list (a carousel);
     `only` limits it to platforms by settings __type (e.g. IMAGE_PLATFORMS for slides); `names` limits it to
     platforms by their config name (the posting-time test sends platforms with different times separately);
     `captions` gives a platform (by config name) its own text, still in the same request; `comments` adds the
-    account's own first comment under the post on those platforms (Postiz posts it right after the post)."""
+    account's own first comment under the post on those platforms (Postiz posts it right after the post);
+    `settings_extra` adds provider settings per platform name (an Instagram trial reel)."""
     media = media if isinstance(media, list) else [media]
     posts = []
     for name, p in posting.get("platforms", {}).items():
@@ -143,7 +145,7 @@ def build_body(media: dict | list[dict], caption: str, title: str, when: datetim
             continue
         if names is not None and name not in names:
             continue
-        settings = dict(p.get("settings", {}))
+        settings = {**p.get("settings", {}), **(settings_extra or {}).get(name, {})}
         if settings.get("__type") == "youtube":
             settings["title"] = title[:100]
         text = (captions or {}).get(name, caption)

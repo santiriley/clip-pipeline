@@ -85,6 +85,7 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
             "",
             *([f"> **On screen:** {ep['hookText']}"] if ep.get("hookText") else []),
             f"> **Hook:** {ep['scenes'][0]['narration']}",
+            *[f"> **Hook {v['id']} ({v['angle']}):** {v['narration']}" for v in ep.get("hookVariants") or []],
             f"> **Take:** {ep['take']}",
             *([f"> **Question:** {ep['question']}"] if ep.get("question") else []),
             *([f"> **Your first comment:** {rv['first_comment']}"] if rv.get("first_comment") else []),
