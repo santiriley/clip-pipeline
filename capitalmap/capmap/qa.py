@@ -147,6 +147,7 @@ def vision_review(cfg: dict, sheet: Path, log=print) -> list[str] | None:
         msg = _client().messages.parse(
             max_tokens=4000,
             output_config={"effort": s["vision_effort"]},
+            purpose="qa vision",
             system=VISION,
             messages=[{"role": "user", "content": [
                 {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": data}},

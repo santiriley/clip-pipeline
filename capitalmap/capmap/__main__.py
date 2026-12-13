@@ -420,6 +420,7 @@ def main() -> None:
     q.add_argument("video")
     q.add_argument("--sheet", default="", help="also write a 1-frame-per-second contact sheet PNG here")
     q.add_argument("--vision", action="store_true", help="also ask the vision model to read the sheet (paid call)")
+    sub.add_parser("costs", help="Claude spend from data/costs.csv: today by workflow, last 7 days by day").add_argument("--days", type=int, default=7)
     pv = sub.add_parser("preview", help="test render of the current writer + template; uploads the MP4, never posts")
     pv.add_argument("id", nargs="?", default="")
     pv.add_argument("--yc", action="store_true")
@@ -576,6 +577,9 @@ def main() -> None:
                 rep["issues"] += [f"vision: {x}" for x in found]
                 rep["ok"] = not rep["issues"]
         log(json.dumps(rep, indent=2))
+    elif args.cmd == "costs":
+        from .costs import report
+        print(report(cfg["work_dir"] / "costs.csv", args.days))
     elif args.cmd == "integrations":
         from .postiz import Postiz
         for i in Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).integrations():
