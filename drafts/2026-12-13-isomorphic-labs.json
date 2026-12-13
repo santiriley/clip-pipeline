@@ -3,15 +3,15 @@
     "id": "2026-12-13-isomorphic-labs",
     "date": "Dec 13, 2026",
     "kicker": "SERIES C \u00b7 AI DRUG DISCOVERY",
-    "headline": "DeepMind's drug lab raises $5B",
-    "hookText": "HASSABIS LEFT HEAD OF DEEPMIND. FIRST FUNDRAISE SINCE.",
+    "headline": "Hassabis's drug lab raised $5B",
+    "hookText": "HASSABIS'S LAB. NO DRUG IN HUMAN TRIALS YET.",
     "punch": {
-      "word": "BACKED.",
+      "word": "$5B",
       "label": "$5B SERIES C"
     },
     "company": {
       "name": "Isomorphic Labs",
-      "what": "AI engine that designs drug molecules",
+      "what": "AI engine that designs drug candidates",
       "city": {
         "name": "London",
         "lat": 51.5074,
@@ -63,18 +63,18 @@
         }
       },
       {
-        "name": "UK Sovereign AI Fund",
+        "name": "GV",
         "lead": false,
         "city": {
-          "name": "London",
-          "lat": 51.5074,
-          "lon": -0.1278
+          "name": "Mountain View",
+          "lat": 37.3861,
+          "lon": -122.0839
         }
       }
     ],
     "chart": {
-      "title": "Isomorphic Labs: three rounds since 2025",
-      "footnote": "Announced round sizes in USD. Valuation not disclosed. Source: TechCrunch, Unite.AI.",
+      "title": "Isomorphic Labs: disclosed rounds",
+      "footnote": "Disclosed rounds. $7.7B across three rounds since March 2025. Valuation not disclosed. Source: TechCrunch, Unite.AI, Yahoo Finance.",
       "points": [
         {
           "label": "MAR '25",
@@ -96,8 +96,8 @@
         }
       ]
     },
-    "take": "Biotech money isn't spreading out. It's piling into a few AI platforms.",
-    "question": "Hassabis left his position as head of DeepMind for drug discovery. Five billion dollars followed him.",
+    "take": "Biotech money is increasingly concentrated in a few giant deals.",
+    "question": "The Nobel is already won. The next test is a drug in a human trial.",
     "source": {
       "name": "TechCrunch Venture",
       "url": "https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/"
@@ -105,23 +105,23 @@
     "scenes": [
       {
         "kind": "hook",
-        "narration": "Demis Hassabis left his position as DeepMind head. Then his drug lab raised five billion dollars."
+        "narration": "Demis Hassabis's drug lab raised five billion dollars. Yet none of its drugs has reached a human trial."
       },
       {
         "kind": "map",
-        "narration": "The lab is Isomorphic Labs, a London spinout of Google's DeepMind. It announced this Series C on November seventeenth. Greenoaks, out of San Francisco, and Sequoia Capital, out of Menlo Park, co-led. Andreessen Horowitz joined as a new investor. Every existing backer, including Thrive Capital, came back."
+        "narration": "The lab is Isomorphic Labs, out of London. It announced this Series C on November seventeenth. Greenoaks and Sequoia Capital co-led. Andreessen Horowitz joined as a new backer, and every existing investor came back."
       },
       {
         "kind": "deal",
-        "narration": "So what does it make? An AI engine called IsoDDE that designs drug molecules. It builds on AlphaFold, the protein model that won Hassabis a share of the Nobel Prize in chemistry. Eli Lilly, Novartis and Johnson and Johnson are partners. Its cancer and immunology work shows positive preclinical results."
+        "narration": "Isomorphic spun out of Google DeepMind in twenty twenty one. It builds on AlphaFold, which predicts protein shapes. Its engine uses AI models to design molecules that could become medicines. Eli Lilly, Novartis and Johnson and Johnson are partners. It reports positive preclinical results in cancer and immunology."
       },
       {
         "kind": "chart",
-        "narration": "Six hundred million in March twenty twenty five. Two point one billion in May. Seven point seven billion across three rounds."
+        "narration": "The checks keep growing. Six hundred million in March twenty twenty five. Two point one billion in May twenty twenty six. Then five billion."
       },
       {
         "kind": "take",
-        "narration": "So why hand five billion dollars to a lab that has yet to put a drug into human trials? This one round is bigger than the two point eight billion pounds UK biotech raised in the first nine months. Biotech money isn't spreading out. It's piling into a few platforms. Hassabis left his position as head of DeepMind for drug discovery. Five billion dollars followed him."
+        "narration": "So why put more into one lab than the UK's entire biotech sector raised in the first nine months of the year? This is the first raise since Hassabis left his post as head of DeepMind to focus on drug discovery, moving into a chairman role there. He shares a Nobel Prize for AlphaFold. Biotech money is increasingly concentrated in a few giant deals. The Nobel is already won. The next test is a drug in a human trial."
       }
     ],
     "visuals": [
@@ -129,162 +129,148 @@
         "at_seconds": 0.0,
         "kind": "count",
         "text": "$5B",
-        "place": "London"
-      },
-      {
-        "at_seconds": 3.0,
-        "kind": "fill",
-        "text": "United Kingdom",
         "place": ""
       },
       {
-        "at_seconds": 6.0,
+        "at_seconds": 2.5,
+        "kind": "fill",
+        "text": "United Kingdom",
+        "place": "London"
+      },
+      {
+        "at_seconds": 5.0,
         "kind": "callout",
         "text": "London",
         "place": "London"
       },
       {
-        "at_seconds": 9.0,
+        "at_seconds": 8.0,
         "kind": "tag",
         "text": "NOV 17, 2026",
+        "place": ""
+      },
+      {
+        "at_seconds": 11.0,
+        "kind": "tag",
+        "text": "SERIES C",
+        "place": ""
+      },
+      {
+        "at_seconds": 14.0,
+        "kind": "callout",
+        "text": "London",
         "place": "London"
       },
       {
-        "at_seconds": 12.0,
-        "kind": "callout",
-        "text": "San Francisco",
-        "place": "San Francisco"
-      },
-      {
-        "at_seconds": 14.5,
-        "kind": "callout",
-        "text": "Menlo Park",
-        "place": "Menlo Park"
-      },
-      {
         "at_seconds": 17.0,
-        "kind": "fill",
-        "text": "United States",
+        "kind": "count",
+        "text": "$5B",
         "place": ""
       },
       {
         "at_seconds": 20.0,
-        "kind": "callout",
-        "text": "New York",
-        "place": "New York"
+        "kind": "tag",
+        "text": "2021",
+        "place": ""
       },
       {
         "at_seconds": 23.0,
-        "kind": "tag",
-        "text": "$5B",
+        "kind": "callout",
+        "text": "London",
         "place": "London"
       },
       {
         "at_seconds": 26.0,
-        "kind": "count",
-        "text": "2021",
-        "place": "London"
-      },
-      {
-        "at_seconds": 29.0,
-        "kind": "callout",
-        "text": "London",
-        "place": "London"
-      },
-      {
-        "at_seconds": 32.0,
-        "kind": "count",
+        "kind": "tag",
         "text": "3 PHARMA PARTNERS",
         "place": ""
       },
       {
-        "at_seconds": 35.0,
-        "kind": "fill",
-        "text": "United States",
+        "at_seconds": 29.0,
+        "kind": "tag",
+        "text": "2021",
         "place": ""
       },
       {
-        "at_seconds": 38.0,
-        "kind": "callout",
-        "text": "London",
+        "at_seconds": 32.0,
+        "kind": "fill",
+        "text": "United Kingdom",
         "place": "London"
       },
       {
-        "at_seconds": 41.0,
+        "at_seconds": 37.0,
         "kind": "count",
         "text": "$600M",
         "place": ""
       },
       {
-        "at_seconds": 44.0,
+        "at_seconds": 39.5,
         "kind": "count",
         "text": "$2.1B",
         "place": ""
       },
       {
-        "at_seconds": 47.0,
+        "at_seconds": 42.0,
         "kind": "count",
         "text": "$5B",
         "place": ""
       },
       {
-        "at_seconds": 49.5,
-        "kind": "tag",
-        "text": "$7.7B",
-        "place": ""
-      },
-      {
-        "at_seconds": 52.0,
-        "kind": "count",
-        "text": "$5B",
-        "place": "London"
-      },
-      {
-        "at_seconds": 55.0,
-        "kind": "tag",
-        "text": "\u00a32.8B",
-        "place": ""
-      },
-      {
-        "at_seconds": 58.0,
+        "at_seconds": 45.0,
         "kind": "count",
         "text": "\u00a33.8B",
         "place": ""
       },
       {
-        "at_seconds": 61.0,
-        "kind": "fill",
-        "text": "United Kingdom",
+        "at_seconds": 48.0,
+        "kind": "count",
+        "text": "\u00a32.8B",
         "place": ""
       },
       {
-        "at_seconds": 64.0,
+        "at_seconds": 51.0,
+        "kind": "fill",
+        "text": "United Kingdom",
+        "place": "London"
+      },
+      {
+        "at_seconds": 54.0,
         "kind": "callout",
         "text": "London",
         "place": "London"
       },
       {
-        "at_seconds": 67.0,
-        "kind": "count",
-        "text": "$5B",
-        "place": "London"
-      }
-    ],
-    "hookAngle": "cause",
-    "hookVariants": [
-      {
-        "id": "b",
-        "angle": "name",
-        "narration": "Google DeepMind's drug spinout raised five billion dollars. Sequoia and Greenoaks led it.",
-        "hookText": "GOOGLE DEEPMIND'S DRUG SPINOUT. SEQUOIA CO-LED."
+        "at_seconds": 57.0,
+        "kind": "tag",
+        "text": "2021",
+        "place": ""
       },
       {
-        "id": "c",
-        "angle": "stake",
-        "narration": "Isomorphic Labs raised five billion dollars. It has yet to put a drug into human trials.",
-        "hookText": "YET TO PUT A DRUG INTO HUMAN TRIALS."
+        "at_seconds": 60.0,
+        "kind": "count",
+        "text": "$7.7B",
+        "place": ""
+      },
+      {
+        "at_seconds": 63.0,
+        "kind": "tag",
+        "text": "3 ROUNDS",
+        "place": ""
+      },
+      {
+        "at_seconds": 66.0,
+        "kind": "callout",
+        "text": "London",
+        "place": "London"
+      },
+      {
+        "at_seconds": 69.0,
+        "kind": "count",
+        "text": "$5B",
+        "place": ""
       }
     ],
+    "hookAngle": "name",
     "scriptVariant": "story-shape",
     "testFormat": "deal",
     "leadFrame": "name",
@@ -293,34 +279,32 @@
   "review": {
     "status": "draft",
     "inbox_id": "3ddd561d3db5",
-    "pick_reason": "Google DeepMind spinout raising five billion dollars to take AI-designed drugs into clinical trials. Famous lab name, mega round, a health stake people feel. London-based, tier 1 source.",
+    "pick_reason": "",
     "appeal": 9,
-    "amount_evidence": "has raised $5 billion in a Series C funding round",
+    "amount_evidence": "has raised $5 billion in a Series C funding round as it seeks to take its drug candidates to clinical trials",
     "chart_evidence": [
       "Thrive also led the $600 million first external round announced on March 31, 2025",
       "The new financing follows a $2.1 billion Series B announced on May 12, 2026 , led by Thrive Capital.",
-      "Isomorphic Labs announced on November 17, 2026 that it had raised $5 billion in Series C funding"
+      "Isomorphic Labs announced on November 17, 2026 that it had raised $5 billion in Series C funding co-led by Greenoaks and Sequoia Capital"
     ],
     "facts_to_check": [
-      "Announcement date November 17, 2026 (Unite.AI, Crypto Briefing); TechCrunch published same day. Do not call it today's news.",
-      "London headquarters comes from the Yahoo Finance report, not TechCrunch.",
-      "Valuation not disclosed. Bloomberg reportedly said the company sought about $50B; left out of the script on purpose.",
-      "TechCrunch writes 'Capita G'; other outlets write CapitalG. Not named on screen.",
-      "Investor HQ cities are from general knowledge: Greenoaks (San Francisco), Sequoia Capital (Menlo Park), Andreessen Horowitz (Menlo Park), Thrive Capital (New York), UK Sovereign AI Fund (London).",
-      "'Yet to put a drug into human trials' rests on Crypto Briefing's wording and TechCrunch's 'seeks to take its drug candidates to clinical trials'.",
-      "Hook rests on TechCrunch: the Series C is the first fundraise since Hassabis 'left his position as head of DeepMind to focus on drug discovery'; he moved into a chairman role at DeepMind.",
-      "UK biotech comparison: BioIndustry Association figure of \u00a32.8B in the first nine months of 2026, and Yahoo's conversion of $5B to about \u00a33.8B.",
-      "Nobel Prize in chemistry was shared by Hassabis and John Jumper for AlphaFold; script says 'a share'.",
-      "$600M first round date (March 31, 2025) and $2.1B Series B date (May 12, 2026) from Unite.AI; $7.7B total from Yahoo and Crypto Briefing.",
-      "'Every existing backer came back' per TechCrunch and Unite.AI.",
-      "Company site isomorphiclabs.com is from knowledge, not the source.",
+      "Round announced November 17, 2026, nearly four weeks before posting; script never calls it new.",
+      "'None of its drugs has reached a human trial' rests on cryptobriefing: 'a company that has yet to put a drug into human trials'. Confirm no candidate has entered trials.",
+      "Hassabis wording: TechCrunch says he 'left his position as head of DeepMind to focus on drug discovery' and moved 'into a chairman role at DeepMind'. Editor notes say he stepped down as CEO of Google DeepMind (August 2026 reports). Keep the chairman role in.",
+      "Nobel Prize in chemistry shared with John Jumper for AlphaFold.",
+      "UK comparison: Yahoo says the $5B is about \u00a33.8B, above the \u00a32.8B UK biotech venture total for the first nine months of 2026 (BioIndustry Association).",
+      "Valuation not disclosed; Bloomberg reported a target of about $50B. Not used on screen.",
+      "Series B $2.1B announced May 12, 2026; first external round $600M announced March 31, 2025 (Unite.AI).",
+      "TechCrunch writes 'Capita G'; other outlets write CapitalG.",
+      "Investor HQ cities (Greenoaks San Francisco, Sequoia and a16z Menlo Park, Thrive New York, GV Mountain View) are from general knowledge.",
+      "Company site isomorphiclabs.com is from knowledge, not the articles.",
       "Greenoaks HQ (San Francisco) is from the model's knowledge, not the article",
       "Sequoia Capital HQ (Menlo Park) is from the model's knowledge, not the article",
       "Andreessen Horowitz HQ (Menlo Park) is from the model's knowledge, not the article",
       "Thrive Capital HQ (New York) is from the model's knowledge, not the article",
-      "UK Sovereign AI Fund HQ (London) is from the model's knowledge, not the article",
+      "GV HQ (Mountain View) is from the model's knowledge, not the article",
       "cover face Demis Hassabis is not in the source: dropped"
     ],
-    "first_comment": "Send this to someone who thinks AI money only goes to chatbots."
+    "first_comment": "Send this to someone who still thinks AI drug discovery is just a research project."
   }
 }
