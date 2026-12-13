@@ -51,13 +51,13 @@ def test_move_makes_new_posts_first_then_deletes_old(tmp_path, monkeypatch):
                     "status": "schedule", "slot_local": "Mon 07:30 America/Costa_Rica",
                     "platform_times": json.dumps({"instagram": when}), "hook_variants": '{"a": {"post_ids": ["a1"]}, "b": {"post_ids": ["b1", "b2"]}}'})
     m.move_posts(cfg, ["ep"], 15, 180, files_dir=str(tmp_path))
-    assert FakePostiz.made[1]["posts"][1]["value"][0]["image"] == [{"id": "up-ep-hook-b.mp4", "path": "https://up/ep-hook-b.mp4"}]
-    assert len(FakePostiz.made) == 2
+    assert FakePostiz.made[0]["posts"][2]["value"][0]["image"] == [{"id": "up-ep-hook-b.mp4", "path": "https://up/ep-hook-b.mp4"}]
+    assert len(FakePostiz.made) == 1
     assert FakePostiz.made[0]["posts"][0]["settings"]["is_trial_reel"] is True
-    assert FakePostiz.made[1]["posts"][1]["integration"] == {"id": "yt"}
+    assert FakePostiz.made[0]["posts"][2]["integration"] == {"id": "yt"}
     assert FakePostiz.deleted == ["a1", "b1", "b2"]
     rows = list(csv.DictReader((tmp_path / "ledger.csv").open()))
-    assert rows[-2]["status"] == "deleted" and rows[-1]["postiz_post_ids"] == "new10,new20,new21"
+    assert rows[-2]["status"] == "deleted" and rows[-1]["postiz_post_ids"] == "new10,new11,new12"
     assert "new10" in rows[-1]["hook_variants"]
     assert [r["episode"] for r in m._live(cfg)] == ["ep"]
 

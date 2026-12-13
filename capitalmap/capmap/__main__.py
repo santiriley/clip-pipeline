@@ -322,48 +322,49 @@ def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = Fals
                 "settings": settings}))
             log(f"  {ep_id} {pid}: {settings.get('__type', '?')} {len(p['content'])} chars, video {media[0]['path'].rsplit('/', 1)[-1]}"
                 f"{' (trial reel)' if settings.get('is_trial_reel') else ''}")
-        for g, items in groups.items():
-            bodies.append((ep_id, row, [i for i, _ in items], when, {
-                "type": posting.get("mode", "draft"),
-                "date": when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
-                "shortLink": False, "tags": [], "posts": [b for _, b in items]}))
+        items = [it for g in groups.values() for it in g]
+        bodies.append((ep_id, row, [i for i, _ in items], when, {
+            "type": posting.get("mode", "draft"),
+            "date": when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+            "shortLink": False, "tags": [], "posts": [b for _, b in items]}))
         log(f"  {ep_id}: {old_when.astimezone(tz):%a %b %d %H:%M} -> {when.astimezone(tz):%a %b %d %H:%M} CR "
             f"({len(ids)} posts in {len(groups)} group(s))")
     if dry:
         log("  dry run: nothing changed")
         return
-    made: dict[str, dict[str, str]] = {}
     for ep_id, row, old_ids, when, body in bodies:
         res = api.create(body)
         new_ids = [str(r.get("postId")) for r in res] if isinstance(res, list) else [str(res)]
-        if len(new_ids) != len(old_ids):
-            raise SystemExit(f"{ep_id}: Postiz made {len(new_ids)} posts for {len(old_ids)}; old posts kept, check Postiz")
-        made.setdefault(ep_id, {}).update(dict(zip(old_ids, new_ids)))
-    check = {str(p.get("id")): p for p in api.list_posts(now - timedelta(hours=1), hi)}
-    for ep_id, mapping in made.items():
-        missing = [n for n in mapping.values() if n not in check]
-        if missing:
-            raise SystemExit(f"{ep_id}: new posts {missing} are not listed yet; old posts kept, check Postiz before deleting")
-    for ep_id, row, ids, old_when, when in plans:
-        for pid in ids:
+        try:
+            if len(new_ids) != len(old_ids):
+                raise RuntimeError(f"Postiz made {len(new_ids)} posts for {len(old_ids)}")
+            listed_now = {str(p.get("id")) for p in api.list_posts(now - timedelta(hours=1), hi)}
+            missing = [n for n in new_ids if n not in listed_now]
+            if missing:
+                raise RuntimeError(f"new posts {missing} are not listed")
+        except Exception as e:  # take the new ones back out so the old schedule stands alone
+            for n in new_ids:
+                api.delete(n)
+            raise SystemExit(f"{ep_id}: {e}; new posts removed, old schedule kept")
+        mapping = dict(zip(old_ids, new_ids))
+        for pid in old_ids:
             api.delete(pid)
         _ledger(cfg, {"episode": ep_id, "video": row.get("video", ""), "scheduled_for": "",
                       "postiz_post_ids": row["postiz_post_ids"], "status": "deleted"})
-        mapping = made[ep_id]
         hv = row.get("hook_variants") or ""
         for o, n in mapping.items():
             hv = hv.replace(o, n)
         local = when.astimezone(tz)
         _ledger(cfg, {**{k: v for k, v in row.items() if k != "logged_at"},
-                      "scheduled_for": when.astimezone(tz).isoformat(),
-                      "postiz_post_ids": ",".join(mapping[i] for i in ids),
+                      "scheduled_for": local.isoformat(),
+                      "postiz_post_ids": ",".join(mapping[i] for i in old_ids),
                       "slot_local": f"{local:%a %H:%M} {tz.key}",
-                      "platform_times": json.dumps({n: when.astimezone(tz).isoformat() for n in json.loads(row.get("platform_times") or "{}")}),
+                      "platform_times": json.dumps({n: local.isoformat() for n in json.loads(row.get("platform_times") or "{}")}),
                       "hook_variants": hv})
-        after = {str(p.get("id")) for p in api.list_posts(lo, hi)}
-        left = [i for i in ids if i in after]
-        log(f"  moved {ep_id} to {local:%a %b %d %H:%M} CR: new {','.join(mapping[i] for i in ids)}; "
-            f"{'old posts deleted' if not left else 'OLD POSTS STILL LISTED: ' + ','.join(left)}")
+        log(f"  moved {ep_id} to {local:%a %b %d %H:%M} CR: new {','.join(new_ids)}; old posts deleted")
+    after = {str(p.get("id")) for p in api.list_posts(lo, hi)}
+    left = [i for _, _, ids, _, _ in plans for i in ids if i in after]
+    log("  check: no old post is still listed" if not left else f"  CHECK: OLD POSTS STILL LISTED: {','.join(left)}")
 
 
 def _report_length(ep: dict) -> None:
