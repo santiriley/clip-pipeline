@@ -1,0 +1,53 @@
+# Throwaway: free silent stills of a hook variant (no ElevenLabs, no Claude, nothing posted). Lives only on capmap-silent-check.
+name: Capital Map silent check
+on:
+  push:
+    branches: [capmap-silent-check]
+permissions:
+  contents: write
+jobs:
+  silent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: capitalmap
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: capitalmap/requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: capitalmap/video/package-lock.json
+      - run: pip install -r requirements.txt
+      - run: npm ci --no-fund --no-audit && npx remotion browser ensure
+        working-directory: capitalmap/video
+      - run: ci/data.sh restore
+      - run: cp config.example.yaml config.yaml
+      - run: python ci/hook_check.py
+      - name: Render the main hook and the variant
+        run: |
+          for v in a b; do
+            npx remotion render CapitalMap "$RUNNER_TEMP/$v.mp4" --props=../props-$v.json --timeout=120000 --log=warn --frames=0-420
+          done
+        working-directory: capitalmap/video
+      - name: Stills onto a throwaway branch
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          F="$RUNNER_TEMP/frames"; mkdir -p "$F"
+          cp props-a.json props-b.json "$F/"
+          for t in 0.3 1.0 2.0 3.0 4.2 5.8 6.6 9.0; do
+            ffmpeg -loglevel error -y -i "$RUNNER_TEMP/a.mp4" -ss $t -vf "scale=540:-1" -frames:v 1 "$F/a-t$t.png" || true
+          done
+          for t in $(cat times.txt); do
+            ffmpeg -loglevel error -y -i "$RUNNER_TEMP/b.mp4" -ss $t -vf "scale=540:-1" -frames:v 1 "$F/b-t$t.png" || true
+          done
+          cd "$F"
+          git init -q && git checkout -q -b capmap-silent-frames && git add -A
+          git -c user.name=capmap-bot -c user.email=capmap-bot@users.noreply.github.com commit -qm "hook check stills"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" capmap-silent-frames
