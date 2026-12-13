@@ -9,7 +9,8 @@ def _draft():
         headline="Valkai hits $1.5B", hook_text="$250M ROUND", amount_display="", round="Series C",
         scenes=[SimpleNamespace(kind="hook", narration="Valkai just raised $250M"),
                 SimpleNamespace(kind="deal", narration="Investors value it at one point five billion dollars now")],
-        hook_variants=[SimpleNamespace(angle="cause", narration="old", hook_text="OLD")])
+        hook_variants=[SimpleNamespace(angle="cause", narration="old", hook_text="OLD")],
+        investors=[SimpleNamespace(name="Y Combinator", lead=True), SimpleNamespace(name="Index Ventures", lead=True)])
 
 
 def _review(**kw):
@@ -69,3 +70,19 @@ def test_review_passes_notes():
 def _clone(d):
     import copy
     return copy.deepcopy(d)
+
+
+def test_apply_relabels_a_total_and_clears_unsourced_leads(monkeypatch):
+    d = _draft()
+    monkeypatch.setattr(type(d), "model_copy", lambda self, deep=False: _clone(self))
+    new = reviewer.apply(d, _review(amount_is_this_round=False, amount_label="pre-seed total",
+                                    lead_investors=["Index ventures"]))
+    assert new.round == "PRE-SEED TOTAL"
+    assert [i.lead for i in new.investors] == [False, True]  # YC led nothing the sources say; Index did
+
+
+def test_apply_keeps_round_when_amount_is_this_rounds(monkeypatch):
+    d = _draft()
+    monkeypatch.setattr(type(d), "model_copy", lambda self, deep=False: _clone(self))
+    new = reviewer.apply(d, _review(lead_investors=["Y Combinator", "Index Ventures"]))
+    assert new.round == "Series C" and all(i.lead for i in new.investors)

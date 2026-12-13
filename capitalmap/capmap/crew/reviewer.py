@@ -28,6 +28,10 @@ Check, line by line:
   matters.
 - Cause and effect: "because" or "so" only when a source links the two events.
 - Nothing is a judgment the sources do not make (best, biggest, first) unless a source says it.
+- The amount chip and the investor list are on screen too. Say whether the chip's amount is this round's money. If it
+  is not (a total raised, several rounds added up, a valuation), give amount_label: what the amount is in 1 to 3
+  words, e.g. "TOTAL RAISED", "PRE-SEED TOTAL". List in lead_investors only the investors a source says led this
+  round, spelled as in INVESTORS; leave it empty when no source names a lead.
 
 Then edit: keep the scene order, scene kinds and roughly the same number of words in each scene; keep the writer's
 voice and hook angle; change the fewest words that make each line true. Do not add new facts. Hook variants follow the
@@ -57,11 +61,15 @@ class Review(BaseModel):
     headline: str
     scenes: list[SceneFix]
     hook_variants: list[VariantFix]
+    amount_is_this_round: bool = True
+    amount_label: str = ""
+    lead_investors: list[str] = []
 
 
 def _script(d) -> str:
     out = [f"HEADLINE (on screen): {d.headline}", f"HOOK TEXT (on screen): {d.hook_text}",
-           f"AMOUNT CHIP: {d.amount_display} {d.round}"]
+           f"AMOUNT CHIP: {d.amount_display} {d.round}",
+           "INVESTORS: " + ", ".join(f"{i.name}{' (lead)' if i.lead else ''}" for i in d.investors)]
     out += [f"SCENE {i + 1} [{s.kind}]: {s.narration}" for i, s in enumerate(d.scenes)]
     out += [f"HOOK VARIANT [{v.angle}]: {v.narration} | ON SCREEN: {v.hook_text}" for v in d.hook_variants]
     return "\n".join(out)
@@ -76,6 +84,10 @@ def sources_text(texts: list[tuple[str, str]], pack: str = "") -> str:
     if pack:
         out += [pack]
     return "\n".join(out)
+
+
+def _norm(s: str) -> str:
+    return "".join(ch for ch in (s or "").lower() if ch.isalnum())
 
 
 def _words(s: str) -> int:
@@ -96,6 +108,12 @@ def apply(d, r: Review):
     new.hook_text, new.headline = r.hook_text.strip(), r.headline.strip()
     for s, f in zip(new.scenes, r.scenes):
         s.narration = f.narration.strip()
+    if not r.amount_is_this_round and r.amount_label.strip():
+        new.round = r.amount_label.strip().upper()[:24]
+    named = {_norm(n) for n in r.lead_investors}
+    for i in new.investors:  # only clears a lead the sources don't support; never makes a new one
+        if i.lead and _norm(i.name) not in named:
+            i.lead = False
     by_angle = {v.angle: v for v in r.hook_variants}
     for v in new.hook_variants:
         f = by_angle.get(v.angle)

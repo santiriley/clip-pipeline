@@ -623,7 +623,7 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", not
     if (cfg.get("gate") or {}).get("preview", True):  # the check before posting, as a report: a preview never posts
         from .crew import gate
         res = gate.run({**cfg, "gate": {**(cfg.get("gate") or {}), "mode": "report"}}, ep, video, log)
-        log(f"  check before posting: {'PASS' if res['ok'] else 'WOULD HOLD: ' + '; '.join(res['fails'][:3])}")
+        log(f"  check before posting: {'PASS' if not res['fails'] else 'WOULD HOLD: ' + '; '.join(res['fails'][:3])}")
     if cfg["posting"].get("api_key"):
         from .postiz import Postiz
         m = Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).upload(video)
