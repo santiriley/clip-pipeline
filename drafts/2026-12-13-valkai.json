@@ -442,7 +442,40 @@
           {
             "kind": "globe",
             "from": 0.0,
-            "to": 17.937
+            "to": 11.761
+          },
+          {
+            "kind": "image",
+            "from": 11.761,
+            "to": 14.153,
+            "text": "Valkai didn't say how big this round was.",
+            "s0": 11.761,
+            "s1": 13.932,
+            "label": "What Valkai does",
+            "image": "episodes/2026-12-13-valkai/broll/v1.jpg",
+            "w": 1080,
+            "h": 608,
+            "credit": "Video: valkai.com",
+            "video": "episodes/2026-12-13-valkai/broll/v1.mp4"
+          },
+          {
+            "kind": "globe",
+            "from": 14.153,
+            "to": 16.045
+          },
+          {
+            "kind": "image",
+            "from": 16.045,
+            "to": 17.937,
+            "text": "Across all its rounds, it has raised more than two hundred fifty million.",
+            "s0": 14.153,
+            "s1": 17.787,
+            "label": "What Valkai does",
+            "image": "episodes/2026-12-13-valkai/broll/v1.jpg",
+            "w": 1080,
+            "h": 608,
+            "credit": "Video: valkai.com",
+            "video": "episodes/2026-12-13-valkai/broll/v1.mp4"
           }
         ]
       },
@@ -786,29 +819,51 @@
             "to": 1.231
           },
           {
-            "kind": "globe",
+            "kind": "quote",
             "from": 1.231,
-            "to": 18.82
+            "to": 5.166,
+            "text": "Drug companies keep their data locked in dozens of separate systems.",
+            "s0": 1.231,
+            "s1": 4.83
           },
           {
-            "kind": "image",
+            "kind": "quote",
+            "from": 5.166,
+            "to": 14.071,
+            "text": "Valkai connects to more than a hundred data sources, then runs AI agents on the paperwork: trial design, evidence, regulatory filings.",
+            "s0": 5.166,
+            "s1": 13.676
+          },
+          {
+            "kind": "quote",
+            "from": 14.071,
+            "to": 16.045,
+            "text": "Every step is logged for review.",
+            "s0": 14.071,
+            "s1": 15.755
+          },
+          {
+            "kind": "quote",
+            "from": 16.045,
+            "to": 18.82,
+            "text": "AbbVie and Bausch plus Lomb are customers.",
+            "s0": 16.045,
+            "s1": 18.483
+          },
+          {
+            "kind": "quote",
             "from": 18.82,
-            "to": 21.559,
+            "to": 24.299,
             "text": "At one pharma customer, a handoff analysis that took weeks now takes two to three days.",
             "s0": 18.82,
-            "s1": 24.149,
-            "label": "Process over science",
-            "icon": "<path fill=\"currentColor\" d=\"M200 75.64V40a16 16 0 0 0-16-16H72a16 16 0 0 0-16 16v36a16.08 16.08 0 0 0 6.41 12.8l52.26 39.2l-52.27 39.2A16.07 16.07 0 0 0 56 180v36a16 16 0 0 0 16 16h112a16 16 0 0 0 16-16v-35.64a16 16 0 0 0-6.36-12.77L141.26 128l52.38-39.59A16.05 16.05 0 0 0 200 75.64\"/>",
-            "image": "episodes/2026-12-13-valkai/broll/v1.jpg",
-            "w": 1080,
-            "h": 608,
-            "credit": "Video: valkai.com",
-            "video": "episodes/2026-12-13-valkai/broll/v1.mp4"
-          },
+            "s1": 24.149
+          }
+        ],
+        "cues": [
           {
-            "kind": "globe",
-            "from": 21.5595,
-            "to": 24.299
+            "at": 0.0,
+            "src": "episodes/2026-12-13-valkai/cues/cue0.wav",
+            "volume": 0.8
           }
         ]
       },
@@ -1269,10 +1324,19 @@
     "scriptVariant": "story-shape",
     "testFormat": "famous-stake",
     "leadFrame": "name",
-    "hookLogo": false
+    "hookLogo": false,
+    "music": {
+      "src": "episodes/2026-12-13-valkai/music.wav",
+      "volume": 0.3981071705534972
+    },
+    "sfx": {
+      "whoosh": "episodes/2026-12-13-valkai/whoosh.wav",
+      "hit": "episodes/2026-12-13-valkai/hit.wav",
+      "tick": "episodes/2026-12-13-valkai/tick.wav"
+    }
   },
   "review": {
-    "status": "held",
+    "status": "posted",
     "inbox_id": "0a521836f987",
     "pick_reason": "",
     "appeal": 10,

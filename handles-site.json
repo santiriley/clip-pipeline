@@ -31,5 +31,12 @@
    "x": "@IsomorphicLabs"
   },
   "source": "https://isomorphiclabs.com"
+ },
+ "valkai.com": {
+  "checked": "2026-12-13T21:03:12+00:00",
+  "handles": {
+   "x": "@valkai"
+  },
+  "source": "https://valkai.com"
  }
 }
