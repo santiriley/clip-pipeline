@@ -1,6 +1,6 @@
 # Isomorphic Labs: $5B Series C
 
-Status: **draft** · 203 words (~72s) · variant story-shape · format deal · [source](https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/) (TechCrunch Venture)
+Status: **posted** · 203 words (~77s) · variant story-shape · format deal · [source](https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/) (TechCrunch Venture)
 
 Why this one: 
 

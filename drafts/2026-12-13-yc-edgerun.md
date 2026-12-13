@@ -1,6 +1,6 @@
 # Edgerun: $5M PRE-SEED TOTAL
 
-Status: **draft** · 152 words (~54s) · variant control · format yc · [source](https://www.ycombinator.com/companies/edgerun) (Y Combinator)
+Status: **posted** · 151 words (~56s) · variant control · format yc · [source](https://www.ycombinator.com/companies/edgerun) (Y Combinator)
 
 Why this one: picked by hand
 
@@ -8,19 +8,19 @@ Why this one: picked by hand
 
 **HOOK:** Y Combinator backed powered legs for soldiers. About five million dollars raised in pre-seed funding. But the proving ground isn't California. It's Ukraine.
 
-**MAP:** Edgerun is in Y Combinator's summer twenty twenty six batch, based in San Francisco, with engineers in Kyiv.
+**MAP:** Edgerun is in Y Combinator's summer twenty twenty six batch, based in California, with engineers in Kyiv.
 
 **CHART:** The problem: weight. Soldiers carried twenty seven kilos in World War One. Forty in World War Two. Fifty in Afghanistan. Up to sixty today.
 
-**DEAL:** The fix: a hip system worn at the waist. It reads your gait and pushes you forward, like an e-bike. Edgerun says that cuts effort under a combat load by thirty to forty five percent. The first batch, hundreds of units, is being sold to Ukrainian brigades.
+**DEAL:** The fix: a hip system worn at the waist. It reads your gait and pushes you forward, like an e-bike. Edgerun says that cuts effort under a combat load by thirty to forty five percent. The first batch is being sold to Ukrainian brigades.
 
-**TAKE:** Sixty years of military exoskeletons failed, too heavy for what they gave back. Why now? The humanoid robot boom made motors light enough to wear. Edgerun's first customer wears a uniform. Would you trust powered legs under a combat load?
+**TAKE:** Sixty years of military exoskeletons failed, too heavy for what they gave back. Why now? Its founder says the humanoid robot boom made motors light enough to wear. Edgerun's first customer wears a uniform. Would you trust powered legs under a combat load?
 
 ## On screen
 
 - Kicker: YC S26 · DEFENSE EXOSKELETONS
 - Headline: Powered legs for soldiers
-- Take: Humanoid robot motors made exoskeletons wearable. Edgerun's first customer wears a uniform.
+- Take: Founder: humanoid robot motors made exoskeletons wearable. First customer wears a uniform.
 - Question: Would you trust powered legs under a combat load?
 - First comment (post it yourself once the video is live): Send this to someone who has carried a full combat load and knows what every kilo costs.
 - Map: Edgerun in San Francisco; Y Combinator (San Francisco)

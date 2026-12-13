@@ -251,7 +251,7 @@
     "hookLogo": false
   },
   "review": {
-    "status": "draft",
+    "status": "rejected",
     "inbox_id": "4adb8959f367",
     "pick_reason": "This is the only single-company deal in the list. The other two items are trend roundups, not funding rounds. Rogo is a New York AI startup that builds tools for Wall Street and finance work, so the hook can lean on AI and jobs or money. Even so, it is niche enterprise software with little to film. The source is a tier 2 daily report with thin details, so appeal stays low. Use it only if the full report gives the round size and lead investor.",
     "appeal": 4,

@@ -18,7 +18,8 @@
         "lon": -0.1278
       },
       "country": "United Kingdom",
-      "site": "isomorphiclabs.com"
+      "site": "isomorphiclabs.com",
+      "logo": "episodes/2026-12-13-isomorphic-labs/company.png"
     },
     "deal": {
       "amount": "$5B",
@@ -100,28 +101,1306 @@
     "question": "The Nobel is already won. The next test is a drug in a human trial.",
     "source": {
       "name": "TechCrunch Venture",
-      "url": "https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/"
+      "url": "https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/",
+      "title": "Isomorphic Labs raises $5B as it looks to take drug candidates to clinical trials",
+      "published": "Nov 17, 2026",
+      "logo": "episodes/2026-12-13-isomorphic-labs/outlet.png"
     },
     "scenes": [
       {
         "kind": "hook",
-        "narration": "Demis Hassabis's drug lab raised five billion dollars. Yet none of its drugs has reached a human trial."
+        "narration": "Demis Hassabis's drug lab raised five billion dollars. Yet none of its drugs has reached a human trial.",
+        "audio": "episodes/2026-12-13-isomorphic-labs/0.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Demis",
+            "start": 0.0,
+            "end": 0.348
+          },
+          {
+            "text": "Hassabis's",
+            "start": 0.406,
+            "end": 0.975
+          },
+          {
+            "text": "drug",
+            "start": 1.022,
+            "end": 1.242
+          },
+          {
+            "text": "lab",
+            "start": 1.3,
+            "end": 1.463
+          },
+          {
+            "text": "raised",
+            "start": 1.544,
+            "end": 1.788
+          },
+          {
+            "text": "five",
+            "start": 1.858,
+            "end": 2.136
+          },
+          {
+            "text": "billion",
+            "start": 2.171,
+            "end": 2.461
+          },
+          {
+            "text": "dollars.",
+            "start": 2.508,
+            "end": 3.03
+          },
+          {
+            "text": "Yet",
+            "start": 3.286,
+            "end": 3.46
+          },
+          {
+            "text": "none",
+            "start": 3.529,
+            "end": 3.715
+          },
+          {
+            "text": "of",
+            "start": 3.738,
+            "end": 3.785
+          },
+          {
+            "text": "its",
+            "start": 3.831,
+            "end": 3.947
+          },
+          {
+            "text": "drugs",
+            "start": 3.994,
+            "end": 4.284
+          },
+          {
+            "text": "has",
+            "start": 4.319,
+            "end": 4.435
+          },
+          {
+            "text": "reached",
+            "start": 4.505,
+            "end": 4.772
+          },
+          {
+            "text": "a",
+            "start": 4.807,
+            "end": 4.841
+          },
+          {
+            "text": "human",
+            "start": 4.888,
+            "end": 5.155
+          },
+          {
+            "text": "trial.",
+            "start": 5.201,
+            "end": 6.037
+          }
+        ],
+        "durationSec": 6.187
       },
       {
         "kind": "map",
-        "narration": "The lab is Isomorphic Labs, out of London. It announced this Series C on November seventeenth. Greenoaks and Sequoia Capital co-led. Andreessen Horowitz joined as a new backer, and every existing investor came back."
+        "narration": "The lab is Isomorphic Labs, out of London. It announced this Series C on November seventeenth. Greenoaks and Sequoia Capital co-led. Andreessen Horowitz joined as a new backer, and every existing investor came back.",
+        "audio": "episodes/2026-12-13-isomorphic-labs/1.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "The",
+            "start": 0.0,
+            "end": 0.139
+          },
+          {
+            "text": "lab",
+            "start": 0.209,
+            "end": 0.43
+          },
+          {
+            "text": "is",
+            "start": 0.488,
+            "end": 0.569
+          },
+          {
+            "text": "Isomorphic",
+            "start": 0.685,
+            "end": 1.382
+          },
+          {
+            "text": "Labs,",
+            "start": 1.451,
+            "end": 1.892
+          },
+          {
+            "text": "out",
+            "start": 2.009,
+            "end": 2.241
+          },
+          {
+            "text": "of",
+            "start": 2.299,
+            "end": 2.357
+          },
+          {
+            "text": "London.",
+            "start": 2.426,
+            "end": 2.914
+          },
+          {
+            "text": "It",
+            "start": 3.251,
+            "end": 3.402
+          },
+          {
+            "text": "announced",
+            "start": 3.437,
+            "end": 3.831
+          },
+          {
+            "text": "this",
+            "start": 3.866,
+            "end": 4.005
+          },
+          {
+            "text": "Series",
+            "start": 4.063,
+            "end": 4.435
+          },
+          {
+            "text": "C",
+            "start": 4.458,
+            "end": 4.586
+          },
+          {
+            "text": "on",
+            "start": 4.772,
+            "end": 4.888
+          },
+          {
+            "text": "November",
+            "start": 4.946,
+            "end": 5.317
+          },
+          {
+            "text": "seventeenth.",
+            "start": 5.364,
+            "end": 6.084
+          },
+          {
+            "text": "Greenoaks",
+            "start": 6.478,
+            "end": 7.036
+          },
+          {
+            "text": "and",
+            "start": 7.07,
+            "end": 7.163
+          },
+          {
+            "text": "Sequoia",
+            "start": 7.221,
+            "end": 7.639
+          },
+          {
+            "text": "Capital",
+            "start": 7.697,
+            "end": 8.139
+          },
+          {
+            "text": "co-led.",
+            "start": 8.22,
+            "end": 8.882
+          },
+          {
+            "text": "Andreessen",
+            "start": 9.218,
+            "end": 9.776
+          },
+          {
+            "text": "Horowitz",
+            "start": 9.834,
+            "end": 10.275
+          },
+          {
+            "text": "joined",
+            "start": 10.356,
+            "end": 10.693
+          },
+          {
+            "text": "as",
+            "start": 10.728,
+            "end": 10.809
+          },
+          {
+            "text": "a",
+            "start": 10.855,
+            "end": 10.879
+          },
+          {
+            "text": "new",
+            "start": 10.948,
+            "end": 11.076
+          },
+          {
+            "text": "backer,",
+            "start": 11.134,
+            "end": 11.633
+          },
+          {
+            "text": "and",
+            "start": 11.796,
+            "end": 11.958
+          },
+          {
+            "text": "every",
+            "start": 12.04,
+            "end": 12.365
+          },
+          {
+            "text": "existing",
+            "start": 12.423,
+            "end": 12.887
+          },
+          {
+            "text": "investor",
+            "start": 12.934,
+            "end": 13.41
+          },
+          {
+            "text": "came",
+            "start": 13.468,
+            "end": 13.688
+          },
+          {
+            "text": "back.",
+            "start": 13.735,
+            "end": 14.489
+          }
+        ],
+        "durationSec": 14.639,
+        "shots": [
+          {
+            "kind": "globe",
+            "from": 0.0,
+            "to": 3.5
+          },
+          {
+            "kind": "image",
+            "from": 3.5,
+            "to": 6.478,
+            "text": "It announced this Series C on November seventeenth.",
+            "s0": 3.251,
+            "s1": 6.084,
+            "icon": "<path fill=\"currentColor\" d=\"M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z\"/>",
+            "image": "episodes/2026-12-13-isomorphic-labs/broll/c15.jpg",
+            "w": 1280,
+            "h": 852,
+            "credit": "Photo: Colin, CC BY-SA 3.0, Wikimedia Commons"
+          },
+          {
+            "kind": "image",
+            "from": 6.478,
+            "to": 9.218,
+            "text": "Greenoaks and Sequoia Capital co-led.",
+            "s0": 6.478,
+            "s1": 8.882,
+            "icon": "<path fill=\"currentColor\" d=\"M64.12 147.8a4 4 0 0 1-4 4.2H16a8 8 0 0 1-7.8-6.17a8.35 8.35 0 0 1 1.62-6.93A67.8 67.8 0 0 1 37 117.51a40 40 0 1 1 66.46-35.8a3.94 3.94 0 0 1-2.27 4.18A64.08 64.08 0 0 0 64 144c0 1.28 0 2.54.12 3.8m182-8.91A67.76 67.76 0 0 0 219 117.51a40 40 0 1 0-66.46-35.8a3.94 3.94 0 0 0 2.27 4.18A64.08 64.08 0 0 1 192 144c0 1.28 0 2.54-.12 3.8a4 4 0 0 0 4 4.2H240a8 8 0 0 0 7.8-6.17a8.33 8.33 0 0 0-1.63-6.94Zm-89 43.18a48 48 0 1 0-58.37 0A72.13 72.13 0 0 0 65.07 212A8 8 0 0 0 72 224h112a8 8 0 0 0 6.93-12a72.15 72.15 0 0 0-33.74-29.93Z\"/>",
+            "image": "episodes/2026-12-13-isomorphic-labs/broll/c21.jpg",
+            "w": 1280,
+            "h": 960,
+            "credit": "Photo: SapphireDreamer, CC0, Wikimedia Commons"
+          },
+          {
+            "kind": "image",
+            "from": 9.218,
+            "to": 11.928,
+            "text": "Andreessen Horowitz joined as a new backer, and every existing investor came back.",
+            "s0": 9.218,
+            "s1": 14.489,
+            "label": "AlphaFold protein structure",
+            "icon": "<path fill=\"currentColor\" d=\"M200 204.5V232a8 8 0 0 1-16 0v-27.5a63.67 63.67 0 0 0-35.38-57.25l-48.4-24.19A79.58 79.58 0 0 1 56 51.5V24a8 8 0 0 1 16 0v27.5a63.67 63.67 0 0 0 35.38 57.25l48.4 24.19A79.58 79.58 0 0 1 200 204.5M163.18 192H83.91a8 8 0 0 1-8-8.53a8.18 8.18 0 0 1 8.27-7.47h65.52a4 4 0 0 0 2.75-6.9a48.2 48.2 0 0 0-11-7.53L94.8 138.23a4 4 0 0 0-4.08.3A79.51 79.51 0 0 0 56 204.5v27.23a8.17 8.17 0 0 0 7.47 8.27a8 8 0 0 0 8.53-8v-16h92a4 4 0 0 0 4-4v-7.5a49 49 0 0 0-.9-9.32a4 4 0 0 0-3.92-3.18m28.29-176a8.17 8.17 0 0 0-7.47 8.27V40H92a4 4 0 0 0-4 4v7.5a49 49 0 0 0 .9 9.32A4 4 0 0 0 92.82 64h79a8.18 8.18 0 0 1 8.25 7.47a8 8 0 0 1-8 8.53H106.3a4 4 0 0 0-2.75 6.9a48.2 48.2 0 0 0 11 7.53l46.67 23.34a4 4 0 0 0 4.08-.3A79.51 79.51 0 0 0 200 51.5V24a8 8 0 0 0-8.53-8\"/>",
+            "image": "episodes/2026-12-13-isomorphic-labs/broll/v1.jpg",
+            "w": 1080,
+            "h": 810,
+            "credit": "Video: isomorphiclabs.com",
+            "video": "episodes/2026-12-13-isomorphic-labs/broll/v1.mp4"
+          },
+          {
+            "kind": "image",
+            "from": 11.928,
+            "to": 14.639,
+            "text": "Andreessen Horowitz joined as a new backer, and every existing investor came back.",
+            "s0": 9.218,
+            "s1": 14.489,
+            "label": "AlphaFold protein structure",
+            "icon": "<path fill=\"currentColor\" d=\"M200 204.5V232a8 8 0 0 1-16 0v-27.5a63.67 63.67 0 0 0-35.38-57.25l-48.4-24.19A79.58 79.58 0 0 1 56 51.5V24a8 8 0 0 1 16 0v27.5a63.67 63.67 0 0 0 35.38 57.25l48.4 24.19A79.58 79.58 0 0 1 200 204.5M163.18 192H83.91a8 8 0 0 1-8-8.53a8.18 8.18 0 0 1 8.27-7.47h65.52a4 4 0 0 0 2.75-6.9a48.2 48.2 0 0 0-11-7.53L94.8 138.23a4 4 0 0 0-4.08.3A79.51 79.51 0 0 0 56 204.5v27.23a8.17 8.17 0 0 0 7.47 8.27a8 8 0 0 0 8.53-8v-16h92a4 4 0 0 0 4-4v-7.5a49 49 0 0 0-.9-9.32a4 4 0 0 0-3.92-3.18m28.29-176a8.17 8.17 0 0 0-7.47 8.27V40H92a4 4 0 0 0-4 4v7.5a49 49 0 0 0 .9 9.32A4 4 0 0 0 92.82 64h79a8.18 8.18 0 0 1 8.25 7.47a8 8 0 0 1-8 8.53H106.3a4 4 0 0 0-2.75 6.9a48.2 48.2 0 0 0 11 7.53l46.67 23.34a4 4 0 0 0 4.08-.3A79.51 79.51 0 0 0 200 51.5V24a8 8 0 0 0-8.53-8\"/>",
+            "image": "episodes/2026-12-13-isomorphic-labs/broll/v0.jpg",
+            "w": 1080,
+            "h": 1080,
+            "credit": "Video: isomorphiclabs.com",
+            "video": "episodes/2026-12-13-isomorphic-labs/broll/v0.mp4"
+          }
+        ]
       },
       {
         "kind": "deal",
-        "narration": "Isomorphic spun out of Google DeepMind in twenty twenty one. It builds on AlphaFold, which predicts protein shapes. Its engine uses AI models to design molecules that could become medicines. Eli Lilly, Novartis and Johnson and Johnson are partners. It reports positive preclinical results in cancer and immunology."
+        "narration": "Isomorphic spun out of Google DeepMind in twenty twenty one. It builds on AlphaFold, which predicts protein shapes. Its engine uses AI models to design molecules that could become medicines. Eli Lilly, Novartis and Johnson and Johnson are partners. It reports positive preclinical results in cancer and immunology.",
+        "audio": "episodes/2026-12-13-isomorphic-labs/2.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Isomorphic",
+            "start": 0.0,
+            "end": 0.813
+          },
+          {
+            "text": "spun",
+            "start": 0.882,
+            "end": 1.161
+          },
+          {
+            "text": "out",
+            "start": 1.207,
+            "end": 1.358
+          },
+          {
+            "text": "of",
+            "start": 1.416,
+            "end": 1.474
+          },
+          {
+            "text": "Google",
+            "start": 1.544,
+            "end": 1.858
+          },
+          {
+            "text": "DeepMind",
+            "start": 1.892,
+            "end": 2.415
+          },
+          {
+            "text": "in",
+            "start": 2.635,
+            "end": 2.775
+          },
+          {
+            "text": "twenty",
+            "start": 2.821,
+            "end": 3.17
+          },
+          {
+            "text": "twenty",
+            "start": 3.204,
+            "end": 3.518
+          },
+          {
+            "text": "one.",
+            "start": 3.599,
+            "end": 3.924
+          },
+          {
+            "text": "It",
+            "start": 4.261,
+            "end": 4.4
+          },
+          {
+            "text": "builds",
+            "start": 4.458,
+            "end": 4.748
+          },
+          {
+            "text": "on",
+            "start": 4.795,
+            "end": 4.888
+          },
+          {
+            "text": "AlphaFold,",
+            "start": 4.969,
+            "end": 5.724
+          },
+          {
+            "text": "which",
+            "start": 5.84,
+            "end": 6.037
+          },
+          {
+            "text": "predicts",
+            "start": 6.084,
+            "end": 6.455
+          },
+          {
+            "text": "protein",
+            "start": 6.525,
+            "end": 6.954
+          },
+          {
+            "text": "shapes.",
+            "start": 7.012,
+            "end": 7.535
+          },
+          {
+            "text": "Its",
+            "start": 7.755,
+            "end": 7.941
+          },
+          {
+            "text": "engine",
+            "start": 8.011,
+            "end": 8.382
+          },
+          {
+            "text": "uses",
+            "start": 8.44,
+            "end": 8.777
+          },
+          {
+            "text": "AI",
+            "start": 8.87,
+            "end": 9.172
+          },
+          {
+            "text": "models",
+            "start": 9.242,
+            "end": 9.59
+          },
+          {
+            "text": "to",
+            "start": 9.648,
+            "end": 9.729
+          },
+          {
+            "text": "design",
+            "start": 9.799,
+            "end": 10.136
+          },
+          {
+            "text": "molecules",
+            "start": 10.182,
+            "end": 10.762
+          },
+          {
+            "text": "that",
+            "start": 10.948,
+            "end": 11.111
+          },
+          {
+            "text": "could",
+            "start": 11.146,
+            "end": 11.285
+          },
+          {
+            "text": "become",
+            "start": 11.32,
+            "end": 11.587
+          },
+          {
+            "text": "medicines.",
+            "start": 11.622,
+            "end": 12.307
+          },
+          {
+            "text": "Eli",
+            "start": 12.643,
+            "end": 13.061
+          },
+          {
+            "text": "Lilly,",
+            "start": 13.154,
+            "end": 13.607
+          },
+          {
+            "text": "Novartis",
+            "start": 13.723,
+            "end": 14.362
+          },
+          {
+            "text": "and",
+            "start": 14.431,
+            "end": 14.571
+          },
+          {
+            "text": "Johnson",
+            "start": 14.652,
+            "end": 15.023
+          },
+          {
+            "text": "and",
+            "start": 15.058,
+            "end": 15.128
+          },
+          {
+            "text": "Johnson",
+            "start": 15.186,
+            "end": 15.534
+          },
+          {
+            "text": "are",
+            "start": 15.569,
+            "end": 15.662
+          },
+          {
+            "text": "partners.",
+            "start": 15.697,
+            "end": 16.266
+          },
+          {
+            "text": "It",
+            "start": 16.521,
+            "end": 16.649
+          },
+          {
+            "text": "reports",
+            "start": 16.707,
+            "end": 17.067
+          },
+          {
+            "text": "positive",
+            "start": 17.125,
+            "end": 17.554
+          },
+          {
+            "text": "preclinical",
+            "start": 17.601,
+            "end": 18.181
+          },
+          {
+            "text": "results",
+            "start": 18.251,
+            "end": 18.669
+          },
+          {
+            "text": "in",
+            "start": 18.739,
+            "end": 18.843
+          },
+          {
+            "text": "cancer",
+            "start": 18.913,
+            "end": 19.273
+          },
+          {
+            "text": "and",
+            "start": 19.307,
+            "end": 19.377
+          },
+          {
+            "text": "immunology.",
+            "start": 19.412,
+            "end": 20.434
+          }
+        ],
+        "durationSec": 20.584,
+        "shots": [
+          {
+            "kind": "image",
+            "from": 0.0,
+            "to": 2.131,
+            "text": "Isomorphic spun out of Google DeepMind in twenty twenty one.",
+            "s0": 0.0,
+            "s1": 3.924,
+            "label": "AlphaFold protein structure",
+            "icon": "<path fill=\"currentColor\" d=\"M200 204.5V232a8 8 0 0 1-16 0v-27.5a63.67 63.67 0 0 0-35.38-57.25l-48.4-24.19A79.58 79.58 0 0 1 56 51.5V24a8 8 0 0 1 16 0v27.5a63.67 63.67 0 0 0 35.38 57.25l48.4 24.19A79.58 79.58 0 0 1 200 204.5M163.18 192H83.91a8 8 0 0 1-8-8.53a8.18 8.18 0 0 1 8.27-7.47h65.52a4 4 0 0 0 2.75-6.9a48.2 48.2 0 0 0-11-7.53L94.8 138.23a4 4 0 0 0-4.08.3A79.51 79.51 0 0 0 56 204.5v27.23a8.17 8.17 0 0 0 7.47 8.27a8 8 0 0 0 8.53-8v-16h92a4 4 0 0 0 4-4v-7.5a49 49 0 0 0-.9-9.32a4 4 0 0 0-3.92-3.18m28.29-176a8.17 8.17 0 0 0-7.47 8.27V40H92a4 4 0 0 0-4 4v7.5a49 49 0 0 0 .9 9.32A4 4 0 0 0 92.82 64h79a8.18 8.18 0 0 1 8.25 7.47a8 8 0 0 1-8 8.53H106.3a4 4 0 0 0-2.75 6.9a48.2 48.2 0 0 0 11 7.53l46.67 23.34a4 4 0 0 0 4.08-.3A79.51 79.51 0 0 0 200 51.5V24a8 8 0 0 0-8.53-8\"/>",
+            "image": "episodes/2026-12-13-isomorphic-labs/broll/v1.jpg",
+            "w": 1080,
+            "h": 810,
+            "credit": "Video: isomorphiclabs.com",
+            "video": "episodes/2026-12-13-isomorphic-labs/broll/v1.mp4"
+          },
+          {
+            "kind": "image",
+            "from": 2.131,
+            "to": 4.261,
+            "text": "Isomorphic spun out of Google DeepMind in twenty twenty one.",
+            "s0": 0.0,
+            "s1": 3.924,
+            "label": "AlphaFold protein structure",
+            "icon": "<path fill=\"currentColor\" d=\"M200 204.5V232a8 8 0 0 1-16 0v-27.5a63.67 63.67 0 0 0-35.38-57.25l-48.4-24.19A79.58 79.58 0 0 1 56 51.5V24a8 8 0 0 1 16 0v27.5a63.67 63.67 0 0 0 35.38 57.25l48.4 24.19A79.58 79.58 0 0 1 200 204.5M163.18 192H83.91a8 8 0 0 1-8-8.53a8.18 8.18 0 0 1 8.27-7.47h65.52a4 4 0 0 0 2.75-6.9a48.2 48.2 0 0 0-11-7.53L94.8 138.23a4 4 0 0 0-4.08.3A79.51 79.51 0 0 0 56 204.5v27.23a8.17 8.17 0 0 0 7.47 8.27a8 8 0 0 0 8.53-8v-16h92a4 4 0 0 0 4-4v-7.5a49 49 0 0 0-.9-9.32a4 4 0 0 0-3.92-3.18m28.29-176a8.17 8.17 0 0 0-7.47 8.27V40H92a4 4 0 0 0-4 4v7.5a49 49 0 0 0 .9 9.32A4 4 0 0 0 92.82 64h79a8.18 8.18 0 0 1 8.25 7.47a8 8 0 0 1-8 8.53H106.3a4 4 0 0 0-2.75 6.9a48.2 48.2 0 0 0 11 7.53l46.67 23.34a4 4 0 0 0 4.08-.3A79.51 79.51 0 0 0 200 51.5V24a8 8 0 0 0-8.53-8\"/>",
+            "image": "episodes/2026-12-13-isomorphic-labs/broll/v0.jpg",
+            "w": 1080,
+            "h": 1080,
+            "credit": "Video: isomorphiclabs.com",
+            "video": "episodes/2026-12-13-isomorphic-labs/broll/v0.mp4"
+          },
+          {
+            "kind": "image",
+            "from": 4.261,
+            "to": 6.008,
+            "text": "It builds on AlphaFold, which predicts protein shapes.",
+            "s0": 4.261,
+            "s1": 7.535,
+            "label": "AlphaFold protein structure",
+            "icon": "<path fill=\"currentColor\" d=\"M200 204.5V232a8 8 0 0 1-16 0v-27.5a63.67 63.67 0 0 0-35.38-57.25l-48.4-24.19A79.58 79.58 0 0 1 56 51.5V24a8 8 0 0 1 16 0v27.5a63.67 63.67 0 0 0 35.38 57.25l48.4 24.19A79.58 79.58 0 0 1 200 204.5M163.18 192H83.91a8 8 0 0 1-8-8.53a8.18 8.18 0 0 1 8.27-7.47h65.52a4 4 0 0 0 2.75-6.9a48.2 48.2 0 0 0-11-7.53L94.8 138.23a4 4 0 0 0-4.08.3A79.51 79.51 0 0 0 56 204.5v27.23a8.17 8.17 0 0 0 7.47 8.27a8 8 0 0 0 8.53-8v-16h92a4 4 0 0 0 4-4v-7.5a49 49 0 0 0-.9-9.32a4 4 0 0 0-3.92-3.18m28.29-176a8.17 8.17 0 0 0-7.47 8.27V40H92a4 4 0 0 0-4 4v7.5a49 49 0 0 0 .9 9.32A4 4 0 0 0 92.82 64h79a8.18 8.18 0 0 1 8.25 7.47a8 8 0 0 1-8 8.53H106.3a4 4 0 0 0-2.75 6.9a48.2 48.2 0 0 0 11 7.53l46.67 23.34a4 4 0 0 0 4.08-.3A79.51 79.51 0 0 0 200 51.5V24a8 8 0 0 0-8.53-8\"/>",
+            "image": "episodes/2026-12-13-isomorphic-labs/broll/c9.jpg",
+            "w": 1600,
+            "h": 1563,
+            "credit": "Image: isomorphiclabs.com"
+          },
+          {
+            "kind": "image",
+            "from": 6.008,
+            "to": 7.755,
+            "text": "It builds on AlphaFold, which predicts protein shapes.",
+            "s0": 4.261,
+            "s1": 7.535,
+            "label": "AI designs medicine molecules",
+            "icon": "<path fill=\"currentColor\" d=\"M221.69 199.77L160 96.92V40h8a8 8 0 0 0 0-16H88a8 8 0 0 0 0 16h8v56.92L34.31 199.77A16 16 0 0 0 48 224h160a16 16 0 0 0 13.72-24.23Zm-90.08-42.91c-15.91-8.05-31.05-12.32-45.22-12.81l24.47-40.8a7.93 7.93 0 0 0 1.14-4.11V40h32v59.14a7.93 7.93 0 0 0 1.14 4.11L183.36 167c-11.96 2.34-29.07 1.34-51.75-10.14\"/>",
+            "image": "episodes/2026-12-13-isomorphic-labs/broll/c10.jpg",
+            "w": 1170,
+            "h": 1600,
+            "credit": "Image: isomorphiclabs.com"
+          },
+          {
+            "kind": "image",
+            "from": 7.755,
+            "to": 10.199,
+            "text": "Its engine uses AI models to design molecules that could become medicines.",
+            "s0": 7.755,
+            "s1": 12.307,
+            "label": "AI designs medicine molecules",
+            "icon": "<path fill=\"currentColor\" d=\"M221.69 199.77L160 96.92V40h8a8 8 0 0 0 0-16H88a8 8 0 0 0 0 16h8v56.92L34.31 199.77A16 16 0 0 0 48 224h160a16 16 0 0 0 13.72-24.23Zm-90.08-42.91c-15.91-8.05-31.05-12.32-45.22-12.81l24.47-40.8a7.93 7.93 0 0 0 1.14-4.11V40h32v59.14a7.93 7.93 0 0 0 1.14 4.11L183.36 167c-11.96 2.34-29.07 1.34-51.75-10.14\"/>",
+            "image": "episodes/2026-12-13-isomorphic-labs/broll/c9.jpg",
+            "w": 1600,
+            "h": 1563,
+            "credit": "Image: isomorphiclabs.com"
+          },
+          {
+            "kind": "image",
+            "from": 10.199,
+            "to": 12.643,
+            "text": "Its engine uses AI models to design molecules that could become medicines.",
+            "s0": 7.755,
+            "s1": 12.307,
+            "label": "AI designs medicine molecules",
+            "icon": "<path fill=\"currentColor\" d=\"M221.69 199.77L160 96.92V40h8a8 8 0 0 0 0-16H88a8 8 0 0 0 0 16h8v56.92L34.31 199.77A16 16 0 0 0 48 224h160a16 16 0 0 0 13.72-24.23Zm-90.08-42.91c-15.91-8.05-31.05-12.32-45.22-12.81l24.47-40.8a7.93 7.93 0 0 0 1.14-4.11V40h32v59.14a7.93 7.93 0 0 0 1.14 4.11L183.36 167c-11.96 2.34-29.07 1.34-51.75-10.14\"/>",
+            "image": "episodes/2026-12-13-isomorphic-labs/broll/c10.jpg",
+            "w": 1170,
+            "h": 1600,
+            "credit": "Image: isomorphiclabs.com"
+          },
+          {
+            "kind": "card",
+            "from": 12.643,
+            "to": 14.582
+          },
+          {
+            "kind": "globe",
+            "from": 14.582,
+            "to": 16.521
+          },
+          {
+            "kind": "image",
+            "from": 16.521,
+            "to": 18.553,
+            "text": "It reports positive preclinical results in cancer and immunology.",
+            "s0": 16.521,
+            "s1": 20.434,
+            "label": "Demis Hassabis",
+            "icon": "<path fill=\"currentColor\" d=\"M230.93 220a8 8 0 0 1-6.93 4H32a8 8 0 0 1-6.92-12c15.23-26.33 38.7-45.21 66.09-54.16a72 72 0 1 1 73.66 0c27.39 8.95 50.86 27.83 66.09 54.16a8 8 0 0 1 .01 8\"/>",
+            "image": "episodes/2026-12-13-isomorphic-labs/broll/c12.jpg",
+            "w": 1000,
+            "h": 1000,
+            "credit": "Image: isomorphiclabs.com"
+          },
+          {
+            "kind": "image",
+            "from": 18.553,
+            "to": 20.584,
+            "text": "It reports positive preclinical results in cancer and immunology.",
+            "s0": 16.521,
+            "s1": 20.434,
+            "icon": "<path fill=\"currentColor\" d=\"M230.93 220a8 8 0 0 1-6.93 4H32a8 8 0 0 1-6.92-12c15.23-26.33 38.7-45.21 66.09-54.16a72 72 0 1 1 73.66 0c27.39 8.95 50.86 27.83 66.09 54.16a8 8 0 0 1 .01 8\"/>",
+            "image": "episodes/2026-12-13-isomorphic-labs/broll/c14.jpg",
+            "w": 1200,
+            "h": 800,
+            "credit": "Image: techcrunch.com"
+          }
+        ]
       },
       {
         "kind": "chart",
-        "narration": "The checks keep growing. Six hundred million in March twenty twenty five. Two point one billion in May twenty twenty six. Then five billion."
+        "narration": "The checks keep growing. Six hundred million in March twenty twenty five. Two point one billion in May twenty twenty six. Then five billion.",
+        "audio": "episodes/2026-12-13-isomorphic-labs/3.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "The",
+            "start": 0.0,
+            "end": 0.139
+          },
+          {
+            "text": "checks",
+            "start": 0.197,
+            "end": 0.546
+          },
+          {
+            "text": "keep",
+            "start": 0.592,
+            "end": 0.778
+          },
+          {
+            "text": "growing.",
+            "start": 0.836,
+            "end": 1.3
+          },
+          {
+            "text": "Six",
+            "start": 1.637,
+            "end": 1.904
+          },
+          {
+            "text": "hundred",
+            "start": 1.962,
+            "end": 2.218
+          },
+          {
+            "text": "million",
+            "start": 2.264,
+            "end": 2.543
+          },
+          {
+            "text": "in",
+            "start": 2.601,
+            "end": 2.659
+          },
+          {
+            "text": "March",
+            "start": 2.717,
+            "end": 2.984
+          },
+          {
+            "text": "twenty",
+            "start": 3.03,
+            "end": 3.32
+          },
+          {
+            "text": "twenty",
+            "start": 3.355,
+            "end": 3.622
+          },
+          {
+            "text": "five.",
+            "start": 3.68,
+            "end": 4.168
+          },
+          {
+            "text": "Two",
+            "start": 4.458,
+            "end": 4.656
+          },
+          {
+            "text": "point",
+            "start": 4.737,
+            "end": 4.957
+          },
+          {
+            "text": "one",
+            "start": 5.016,
+            "end": 5.178
+          },
+          {
+            "text": "billion",
+            "start": 5.213,
+            "end": 5.573
+          },
+          {
+            "text": "in",
+            "start": 5.666,
+            "end": 5.805
+          },
+          {
+            "text": "May",
+            "start": 5.863,
+            "end": 6.014
+          },
+          {
+            "text": "twenty",
+            "start": 6.072,
+            "end": 6.351
+          },
+          {
+            "text": "twenty",
+            "start": 6.385,
+            "end": 6.664
+          },
+          {
+            "text": "six.",
+            "start": 6.722,
+            "end": 7.245
+          },
+          {
+            "text": "Then",
+            "start": 7.465,
+            "end": 7.663
+          },
+          {
+            "text": "five",
+            "start": 7.755,
+            "end": 8.011
+          },
+          {
+            "text": "billion.",
+            "start": 8.046,
+            "end": 8.731
+          }
+        ],
+        "durationSec": 8.881
       },
       {
         "kind": "take",
-        "narration": "So why put more into one lab than the UK's entire biotech sector raised in the first nine months of the year? This is the first raise since Hassabis left his post as head of DeepMind to focus on drug discovery, moving into a chairman role there. He shares a Nobel Prize for AlphaFold. Biotech money is increasingly concentrated in a few giant deals. The Nobel is already won. The next test is a drug in a human trial."
+        "narration": "So why put more into one lab than the UK's entire biotech sector raised in the first nine months of the year? This is the first raise since Hassabis left his post as head of DeepMind to focus on drug discovery, moving into a chairman role there. He shares a Nobel Prize for AlphaFold. Biotech money is increasingly concentrated in a few giant deals. The Nobel is already won. The next test is a drug in a human trial.",
+        "audio": "episodes/2026-12-13-isomorphic-labs/4.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "So",
+            "start": 0.0,
+            "end": 0.186
+          },
+          {
+            "text": "why",
+            "start": 0.255,
+            "end": 0.453
+          },
+          {
+            "text": "put",
+            "start": 0.522,
+            "end": 0.708
+          },
+          {
+            "text": "more",
+            "start": 0.778,
+            "end": 0.975
+          },
+          {
+            "text": "into",
+            "start": 1.01,
+            "end": 1.184
+          },
+          {
+            "text": "one",
+            "start": 1.3,
+            "end": 1.498
+          },
+          {
+            "text": "lab",
+            "start": 1.544,
+            "end": 1.776
+          },
+          {
+            "text": "than",
+            "start": 1.834,
+            "end": 1.962
+          },
+          {
+            "text": "the",
+            "start": 1.997,
+            "end": 2.067
+          },
+          {
+            "text": "UK's",
+            "start": 2.125,
+            "end": 2.508
+          },
+          {
+            "text": "entire",
+            "start": 2.554,
+            "end": 2.926
+          },
+          {
+            "text": "biotech",
+            "start": 2.972,
+            "end": 3.471
+          },
+          {
+            "text": "sector",
+            "start": 3.529,
+            "end": 3.889
+          },
+          {
+            "text": "raised",
+            "start": 3.947,
+            "end": 4.284
+          },
+          {
+            "text": "in",
+            "start": 4.47,
+            "end": 4.586
+          },
+          {
+            "text": "the",
+            "start": 4.621,
+            "end": 4.69
+          },
+          {
+            "text": "first",
+            "start": 4.748,
+            "end": 5.016
+          },
+          {
+            "text": "nine",
+            "start": 5.074,
+            "end": 5.271
+          },
+          {
+            "text": "months",
+            "start": 5.306,
+            "end": 5.538
+          },
+          {
+            "text": "of",
+            "start": 5.573,
+            "end": 5.631
+          },
+          {
+            "text": "the",
+            "start": 5.677,
+            "end": 5.747
+          },
+          {
+            "text": "year?",
+            "start": 5.805,
+            "end": 6.269
+          },
+          {
+            "text": "This",
+            "start": 6.606,
+            "end": 6.803
+          },
+          {
+            "text": "is",
+            "start": 6.861,
+            "end": 6.943
+          },
+          {
+            "text": "the",
+            "start": 6.989,
+            "end": 7.059
+          },
+          {
+            "text": "first",
+            "start": 7.117,
+            "end": 7.396
+          },
+          {
+            "text": "raise",
+            "start": 7.477,
+            "end": 7.93
+          },
+          {
+            "text": "since",
+            "start": 8.092,
+            "end": 8.348
+          },
+          {
+            "text": "Hassabis",
+            "start": 8.371,
+            "end": 8.847
+          },
+          {
+            "text": "left",
+            "start": 8.905,
+            "end": 9.102
+          },
+          {
+            "text": "his",
+            "start": 9.149,
+            "end": 9.253
+          },
+          {
+            "text": "post",
+            "start": 9.311,
+            "end": 9.683
+          },
+          {
+            "text": "as",
+            "start": 9.903,
+            "end": 10.066
+          },
+          {
+            "text": "head",
+            "start": 10.136,
+            "end": 10.275
+          },
+          {
+            "text": "of",
+            "start": 10.31,
+            "end": 10.368
+          },
+          {
+            "text": "DeepMind",
+            "start": 10.437,
+            "end": 11.041
+          },
+          {
+            "text": "to",
+            "start": 11.378,
+            "end": 11.494
+          },
+          {
+            "text": "focus",
+            "start": 11.575,
+            "end": 11.912
+          },
+          {
+            "text": "on",
+            "start": 11.97,
+            "end": 12.04
+          },
+          {
+            "text": "drug",
+            "start": 12.098,
+            "end": 12.307
+          },
+          {
+            "text": "discovery,",
+            "start": 12.376,
+            "end": 13.038
+          },
+          {
+            "text": "moving",
+            "start": 13.201,
+            "end": 13.514
+          },
+          {
+            "text": "into",
+            "start": 13.549,
+            "end": 13.688
+          },
+          {
+            "text": "a",
+            "start": 13.758,
+            "end": 13.781
+          },
+          {
+            "text": "chairman",
+            "start": 13.839,
+            "end": 14.187
+          },
+          {
+            "text": "role",
+            "start": 14.245,
+            "end": 14.443
+          },
+          {
+            "text": "there.",
+            "start": 14.478,
+            "end": 14.768
+          },
+          {
+            "text": "He",
+            "start": 15.023,
+            "end": 15.139
+          },
+          {
+            "text": "shares",
+            "start": 15.197,
+            "end": 15.499
+          },
+          {
+            "text": "a",
+            "start": 15.546,
+            "end": 15.569
+          },
+          {
+            "text": "Nobel",
+            "start": 15.639,
+            "end": 15.964
+          },
+          {
+            "text": "Prize",
+            "start": 16.045,
+            "end": 16.347
+          },
+          {
+            "text": "for",
+            "start": 16.382,
+            "end": 16.486
+          },
+          {
+            "text": "AlphaFold.",
+            "start": 16.556,
+            "end": 17.334
+          },
+          {
+            "text": "Biotech",
+            "start": 17.67,
+            "end": 18.17
+          },
+          {
+            "text": "money",
+            "start": 18.228,
+            "end": 18.437
+          },
+          {
+            "text": "is",
+            "start": 18.483,
+            "end": 18.564
+          },
+          {
+            "text": "increasingly",
+            "start": 18.622,
+            "end": 19.18
+          },
+          {
+            "text": "concentrated",
+            "start": 19.226,
+            "end": 19.9
+          },
+          {
+            "text": "in",
+            "start": 19.946,
+            "end": 20.004
+          },
+          {
+            "text": "a",
+            "start": 20.039,
+            "end": 20.062
+          },
+          {
+            "text": "few",
+            "start": 20.12,
+            "end": 20.294
+          },
+          {
+            "text": "giant",
+            "start": 20.364,
+            "end": 20.666
+          },
+          {
+            "text": "deals.",
+            "start": 20.724,
+            "end": 21.281
+          },
+          {
+            "text": "The",
+            "start": 21.618,
+            "end": 21.734
+          },
+          {
+            "text": "Nobel",
+            "start": 21.804,
+            "end": 22.14
+          },
+          {
+            "text": "is",
+            "start": 22.21,
+            "end": 22.291
+          },
+          {
+            "text": "already",
+            "start": 22.338,
+            "end": 22.698
+          },
+          {
+            "text": "won.",
+            "start": 22.767,
+            "end": 23.197
+          },
+          {
+            "text": "The",
+            "start": 23.591,
+            "end": 23.708
+          },
+          {
+            "text": "next",
+            "start": 23.777,
+            "end": 24.033
+          },
+          {
+            "text": "test",
+            "start": 24.067,
+            "end": 24.381
+          },
+          {
+            "text": "is",
+            "start": 24.439,
+            "end": 24.532
+          },
+          {
+            "text": "a",
+            "start": 24.578,
+            "end": 24.602
+          },
+          {
+            "text": "drug",
+            "start": 24.648,
+            "end": 24.903
+          },
+          {
+            "text": "in",
+            "start": 24.973,
+            "end": 25.043
+          },
+          {
+            "text": "a",
+            "start": 25.078,
+            "end": 25.101
+          },
+          {
+            "text": "human",
+            "start": 25.147,
+            "end": 25.437
+          },
+          {
+            "text": "trial.",
+            "start": 25.484,
+            "end": 26.239
+          }
+        ],
+        "durationSec": 26.389,
+        "shots": [
+          {
+            "kind": "quote",
+            "from": 0.0,
+            "to": 6.606,
+            "text": "So why put more into one lab than the UK's entire biotech sector raised in the first nine months of the year?",
+            "s0": 0.0,
+            "s1": 6.269
+          },
+          {
+            "kind": "quote",
+            "from": 6.606,
+            "to": 15.023,
+            "text": "This is the first raise since Hassabis left his post as head of DeepMind to focus on drug discovery, moving into a chairman role there.",
+            "s0": 6.606,
+            "s1": 14.768
+          },
+          {
+            "kind": "quote",
+            "from": 15.023,
+            "to": 17.67,
+            "text": "He shares a Nobel Prize for AlphaFold.",
+            "s0": 15.023,
+            "s1": 17.334
+          },
+          {
+            "kind": "quote",
+            "from": 17.67,
+            "to": 21.618,
+            "text": "Biotech money is increasingly concentrated in a few giant deals.",
+            "s0": 17.67,
+            "s1": 21.281
+          },
+          {
+            "kind": "quote",
+            "from": 21.618,
+            "to": 23.591,
+            "text": "The Nobel is already won.",
+            "s0": 21.618,
+            "s1": 23.197
+          },
+          {
+            "kind": "card",
+            "from": 23.591,
+            "to": 26.389
+          }
+        ]
       }
     ],
     "visuals": [
@@ -277,7 +1556,7 @@
     "hookLogo": false
   },
   "review": {
-    "status": "draft",
+    "status": "posted",
     "inbox_id": "3ddd561d3db5",
     "pick_reason": "",
     "appeal": 9,

@@ -18,3 +18,28 @@ time,workflow,model,effort,kind,purpose,stop_reason,input_tokens,output_tokens,c
 2026-12-13T19:12:05+00:00,Capital Map preview,claude-opus-5-5,high,helper,reviewer,end_turn,10516,2171,0,0.0855
 2026-12-13T19:15:18+00:00,Capital Map preview,claude-opus-5-5,high,script,,end_turn,15547,13751,0,0.3372
 2026-12-13T19:15:41+00:00,Capital Map preview,claude-opus-5-5,high,helper,reviewer,end_turn,9763,2835,0,0.0958
+2026-12-13T19:24:58+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,103,,0
+2026-12-13T19:25:00+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,215,,0
+2026-12-13T19:25:02+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,314,,0
+2026-12-13T19:25:04+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,140,,0
+2026-12-13T19:25:06+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,417,,0
+2026-12-13T19:25:11+00:00,Capital Map approve,claude-sonnet-5-5,medium,helper,,end_turn,2933,649,0,0.0124
+2026-12-13T19:29:55+00:00,Capital Map approve,claude-sonnet-5-5,medium,helper,,end_turn,10661,235,0,0.0237
+2026-12-13T19:35:35+00:00,Capital Map approve,claude-opus-5-5,high,helper,visual-check,end_turn,3104,1121,0,0.0348
+2026-12-13T19:35:38+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,110,,0
+2026-12-13T19:35:41+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,305,,0
+2026-12-13T19:35:43+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,384,,0
+2026-12-13T19:35:46+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,318,,0
+2026-12-13T19:35:51+00:00,Capital Map approve,claude-sonnet-5-5,medium,helper,,end_turn,2949,662,0,0.0125
+2026-12-13T19:45:36+00:00,Capital Map approve,claude-sonnet-5-5,medium,helper,,end_turn,7046,235,0,0.0164
+2026-12-13T19:50:33+00:00,Capital Map approve,claude-opus-5-5,high,helper,visual-check,end_turn,3180,1731,0,0.0473
+2026-12-13T19:50:34+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,158,,0
+2026-12-13T19:50:35+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,107,,0
+2026-12-13T19:50:37+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,139,,0
+2026-12-13T19:50:38+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,235,,0
+2026-12-13T19:50:40+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,255,,0
+2026-12-13T19:50:44+00:00,Capital Map approve,claude-sonnet-5-5,medium,helper,,end_turn,2790,429,0,0.0099
+2026-12-13T19:51:12+00:00,Capital Map approve,claude-sonnet-5-5,medium,helper,,end_turn,7001,174,0,0.0157
+2026-12-13T19:55:22+00:00,Capital Map approve,claude-opus-5-5,high,helper,visual-check,end_turn,3805,1376,0,0.0427
+2026-12-13T19:55:23+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,162,,0
+2026-12-13T19:59:11+00:00,Capital Map approve,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,149,,0

@@ -2,7 +2,7 @@
   "episode": {
     "id": "2026-12-13-valkai",
     "date": "Dec 13, 2026",
-    "kicker": "SERIES B · AI FOR PHARMA",
+    "kicker": "SERIES B \u00b7 AI FOR PHARMA",
     "headline": "$1.5B valuation, nearly two years in",
     "hookText": "SEQUOIA, A16Z, INDEX BACK VALKAI. $1.5B VALUATION.",
     "punch": {
@@ -18,7 +18,8 @@
         "lon": -74.006
       },
       "country": "United States",
-      "site": "valkai.com"
+      "site": "valkai.com",
+      "logo": "episodes/2026-12-13-valkai/company.svg"
     },
     "deal": {
       "amount": "Undisclosed",
@@ -59,24 +60,1055 @@
     "question": "Sequoia, a16z and Index aren't backing a chatbot. They're backing faster drug launches.",
     "source": {
       "name": "TechCrunch Venture",
-      "url": "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/"
+      "url": "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/",
+      "title": "AI drug discovery startup Valkai hits $1.5B valuation after checks from Sequoia, Index, a16z",
+      "published": "Dec 9, 2026",
+      "logo": "episodes/2026-12-13-valkai/outlet.png"
     },
     "scenes": [
       {
         "kind": "hook",
-        "narration": "Sequoia, a16z and Index back Valkai. Valuation: one and a half billion dollars. Yet it's nearly two years old."
+        "narration": "Sequoia, a16z and Index back Valkai. Valuation: one and a half billion dollars. Yet it's nearly two years old.",
+        "audio": "episodes/2026-12-13-valkai/0.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Sequoia,",
+            "start": 0.0,
+            "end": 0.743
+          },
+          {
+            "text": "a16z",
+            "start": 0.824,
+            "end": 1.707
+          },
+          {
+            "text": "and",
+            "start": 1.892,
+            "end": 2.043
+          },
+          {
+            "text": "Index",
+            "start": 2.113,
+            "end": 2.473
+          },
+          {
+            "text": "back",
+            "start": 2.531,
+            "end": 2.717
+          },
+          {
+            "text": "Valkai.",
+            "start": 2.798,
+            "end": 3.483
+          },
+          {
+            "text": "Valuation:",
+            "start": 3.738,
+            "end": 4.528
+          },
+          {
+            "text": "one",
+            "start": 4.783,
+            "end": 4.957
+          },
+          {
+            "text": "and",
+            "start": 4.981,
+            "end": 5.05
+          },
+          {
+            "text": "a",
+            "start": 5.085,
+            "end": 5.108
+          },
+          {
+            "text": "half",
+            "start": 5.166,
+            "end": 5.352
+          },
+          {
+            "text": "billion",
+            "start": 5.422,
+            "end": 5.735
+          },
+          {
+            "text": "dollars.",
+            "start": 5.782,
+            "end": 6.351
+          },
+          {
+            "text": "Yet",
+            "start": 6.571,
+            "end": 6.745
+          },
+          {
+            "text": "it's",
+            "start": 6.803,
+            "end": 6.92
+          },
+          {
+            "text": "nearly",
+            "start": 6.966,
+            "end": 7.198
+          },
+          {
+            "text": "two",
+            "start": 7.245,
+            "end": 7.384
+          },
+          {
+            "text": "years",
+            "start": 7.454,
+            "end": 7.651
+          },
+          {
+            "text": "old.",
+            "start": 7.721,
+            "end": 8.359
+          }
+        ],
+        "durationSec": 8.509
       },
       {
         "kind": "map",
-        "narration": "Valkai is based in New York, run by twenty nine year old Vignesh Rajendran. Index Ventures led its Series B, announced Wednesday, December ninth. Sequoia and Andreessen Horowitz are in too. Valkai didn't say how big this round was. Across all its rounds, it has raised more than two hundred fifty million."
+        "narration": "Valkai is based in New York, run by twenty nine year old Vignesh Rajendran. Index Ventures led its Series B, announced Wednesday, December ninth. Sequoia and Andreessen Horowitz are in too. Valkai didn't say how big this round was. Across all its rounds, it has raised more than two hundred fifty million.",
+        "audio": "episodes/2026-12-13-valkai/1.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Valkai",
+            "start": 0.0,
+            "end": 0.464
+          },
+          {
+            "text": "is",
+            "start": 0.511,
+            "end": 0.592
+          },
+          {
+            "text": "based",
+            "start": 0.65,
+            "end": 0.906
+          },
+          {
+            "text": "in",
+            "start": 0.952,
+            "end": 1.022
+          },
+          {
+            "text": "New",
+            "start": 1.08,
+            "end": 1.196
+          },
+          {
+            "text": "York,",
+            "start": 1.242,
+            "end": 1.707
+          },
+          {
+            "text": "run",
+            "start": 1.892,
+            "end": 2.09
+          },
+          {
+            "text": "by",
+            "start": 2.148,
+            "end": 2.264
+          },
+          {
+            "text": "twenty",
+            "start": 2.322,
+            "end": 2.67
+          },
+          {
+            "text": "nine",
+            "start": 2.728,
+            "end": 2.914
+          },
+          {
+            "text": "year",
+            "start": 2.937,
+            "end": 3.065
+          },
+          {
+            "text": "old",
+            "start": 3.123,
+            "end": 3.251
+          },
+          {
+            "text": "Vignesh",
+            "start": 3.309,
+            "end": 3.715
+          },
+          {
+            "text": "Rajendran.",
+            "start": 3.773,
+            "end": 4.493
+          },
+          {
+            "text": "Index",
+            "start": 4.83,
+            "end": 5.236
+          },
+          {
+            "text": "Ventures",
+            "start": 5.306,
+            "end": 5.666
+          },
+          {
+            "text": "led",
+            "start": 5.712,
+            "end": 5.863
+          },
+          {
+            "text": "its",
+            "start": 5.909,
+            "end": 6.026
+          },
+          {
+            "text": "Series",
+            "start": 6.06,
+            "end": 6.42
+          },
+          {
+            "text": "B,",
+            "start": 6.467,
+            "end": 6.827
+          },
+          {
+            "text": "announced",
+            "start": 6.989,
+            "end": 7.361
+          },
+          {
+            "text": "Wednesday,",
+            "start": 7.43,
+            "end": 7.872
+          },
+          {
+            "text": "December",
+            "start": 7.906,
+            "end": 8.255
+          },
+          {
+            "text": "ninth.",
+            "start": 8.301,
+            "end": 8.731
+          },
+          {
+            "text": "Sequoia",
+            "start": 8.951,
+            "end": 9.439
+          },
+          {
+            "text": "and",
+            "start": 9.497,
+            "end": 9.578
+          },
+          {
+            "text": "Andreessen",
+            "start": 9.636,
+            "end": 10.077
+          },
+          {
+            "text": "Horowitz",
+            "start": 10.136,
+            "end": 10.565
+          },
+          {
+            "text": "are",
+            "start": 10.623,
+            "end": 10.762
+          },
+          {
+            "text": "in",
+            "start": 10.797,
+            "end": 10.867
+          },
+          {
+            "text": "too.",
+            "start": 10.925,
+            "end": 11.366
+          },
+          {
+            "text": "Valkai",
+            "start": 11.761,
+            "end": 12.156
+          },
+          {
+            "text": "didn't",
+            "start": 12.202,
+            "end": 12.4
+          },
+          {
+            "text": "say",
+            "start": 12.434,
+            "end": 12.562
+          },
+          {
+            "text": "how",
+            "start": 12.62,
+            "end": 12.725
+          },
+          {
+            "text": "big",
+            "start": 12.794,
+            "end": 12.945
+          },
+          {
+            "text": "this",
+            "start": 12.992,
+            "end": 13.119
+          },
+          {
+            "text": "round",
+            "start": 13.177,
+            "end": 13.386
+          },
+          {
+            "text": "was.",
+            "start": 13.444,
+            "end": 13.932
+          },
+          {
+            "text": "Across",
+            "start": 14.153,
+            "end": 14.524
+          },
+          {
+            "text": "all",
+            "start": 14.571,
+            "end": 14.71
+          },
+          {
+            "text": "its",
+            "start": 14.768,
+            "end": 14.872
+          },
+          {
+            "text": "rounds,",
+            "start": 14.93,
+            "end": 15.244
+          },
+          {
+            "text": "it",
+            "start": 15.279,
+            "end": 15.348
+          },
+          {
+            "text": "has",
+            "start": 15.383,
+            "end": 15.465
+          },
+          {
+            "text": "raised",
+            "start": 15.523,
+            "end": 15.743
+          },
+          {
+            "text": "more",
+            "start": 15.79,
+            "end": 15.917
+          },
+          {
+            "text": "than",
+            "start": 15.941,
+            "end": 16.057
+          },
+          {
+            "text": "two",
+            "start": 16.103,
+            "end": 16.289
+          },
+          {
+            "text": "hundred",
+            "start": 16.359,
+            "end": 16.626
+          },
+          {
+            "text": "fifty",
+            "start": 16.684,
+            "end": 16.985
+          },
+          {
+            "text": "million.",
+            "start": 17.044,
+            "end": 17.787
+          }
+        ],
+        "durationSec": 17.937,
+        "shots": [
+          {
+            "kind": "globe",
+            "from": 0.0,
+            "to": 17.937
+          }
+        ]
       },
       {
         "kind": "deal",
-        "narration": "What does it do? Drug companies keep their data locked in dozens of separate systems. Valkai connects to more than a hundred data sources, then runs AI agents on the paperwork: trial design, evidence, regulatory filings. Every step is logged for review. AbbVie and Bausch plus Lomb are customers. At one pharma customer, a handoff analysis that took weeks now takes two to three days."
+        "narration": "What does it do? Drug companies keep their data locked in dozens of separate systems. Valkai connects to more than a hundred data sources, then runs AI agents on the paperwork: trial design, evidence, regulatory filings. Every step is logged for review. AbbVie and Bausch plus Lomb are customers. At one pharma customer, a handoff analysis that took weeks now takes two to three days.",
+        "audio": "episodes/2026-12-13-valkai/2.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "What",
+            "start": 0.0,
+            "end": 0.197
+          },
+          {
+            "text": "does",
+            "start": 0.232,
+            "end": 0.337
+          },
+          {
+            "text": "it",
+            "start": 0.383,
+            "end": 0.453
+          },
+          {
+            "text": "do?",
+            "start": 0.499,
+            "end": 0.894
+          },
+          {
+            "text": "Drug",
+            "start": 1.231,
+            "end": 1.474
+          },
+          {
+            "text": "companies",
+            "start": 1.544,
+            "end": 1.927
+          },
+          {
+            "text": "keep",
+            "start": 1.985,
+            "end": 2.159
+          },
+          {
+            "text": "their",
+            "start": 2.206,
+            "end": 2.345
+          },
+          {
+            "text": "data",
+            "start": 2.403,
+            "end": 2.717
+          },
+          {
+            "text": "locked",
+            "start": 2.786,
+            "end": 3.03
+          },
+          {
+            "text": "in",
+            "start": 3.077,
+            "end": 3.158
+          },
+          {
+            "text": "dozens",
+            "start": 3.239,
+            "end": 3.576
+          },
+          {
+            "text": "of",
+            "start": 3.622,
+            "end": 3.68
+          },
+          {
+            "text": "separate",
+            "start": 3.75,
+            "end": 4.122
+          },
+          {
+            "text": "systems.",
+            "start": 4.145,
+            "end": 4.83
+          },
+          {
+            "text": "Valkai",
+            "start": 5.166,
+            "end": 5.608
+          },
+          {
+            "text": "connects",
+            "start": 5.666,
+            "end": 5.991
+          },
+          {
+            "text": "to",
+            "start": 6.037,
+            "end": 6.095
+          },
+          {
+            "text": "more",
+            "start": 6.165,
+            "end": 6.304
+          },
+          {
+            "text": "than",
+            "start": 6.327,
+            "end": 6.444
+          },
+          {
+            "text": "a",
+            "start": 6.467,
+            "end": 6.49
+          },
+          {
+            "text": "hundred",
+            "start": 6.56,
+            "end": 6.896
+          },
+          {
+            "text": "data",
+            "start": 6.943,
+            "end": 7.21
+          },
+          {
+            "text": "sources,",
+            "start": 7.268,
+            "end": 7.906
+          },
+          {
+            "text": "then",
+            "start": 7.999,
+            "end": 8.173
+          },
+          {
+            "text": "runs",
+            "start": 8.231,
+            "end": 8.44
+          },
+          {
+            "text": "AI",
+            "start": 8.522,
+            "end": 8.824
+          },
+          {
+            "text": "agents",
+            "start": 8.893,
+            "end": 9.276
+          },
+          {
+            "text": "on",
+            "start": 9.334,
+            "end": 9.404
+          },
+          {
+            "text": "the",
+            "start": 9.439,
+            "end": 9.509
+          },
+          {
+            "text": "paperwork:",
+            "start": 9.543,
+            "end": 10.275
+          },
+          {
+            "text": "trial",
+            "start": 10.612,
+            "end": 10.925
+          },
+          {
+            "text": "design,",
+            "start": 10.983,
+            "end": 11.494
+          },
+          {
+            "text": "evidence,",
+            "start": 11.61,
+            "end": 12.26
+          },
+          {
+            "text": "regulatory",
+            "start": 12.388,
+            "end": 12.968
+          },
+          {
+            "text": "filings.",
+            "start": 13.026,
+            "end": 13.676
+          },
+          {
+            "text": "Every",
+            "start": 14.071,
+            "end": 14.361
+          },
+          {
+            "text": "step",
+            "start": 14.408,
+            "end": 14.652
+          },
+          {
+            "text": "is",
+            "start": 14.71,
+            "end": 14.779
+          },
+          {
+            "text": "logged",
+            "start": 14.849,
+            "end": 15.116
+          },
+          {
+            "text": "for",
+            "start": 15.151,
+            "end": 15.267
+          },
+          {
+            "text": "review.",
+            "start": 15.325,
+            "end": 15.755
+          },
+          {
+            "text": "AbbVie",
+            "start": 16.045,
+            "end": 16.382
+          },
+          {
+            "text": "and",
+            "start": 16.44,
+            "end": 16.556
+          },
+          {
+            "text": "Bausch",
+            "start": 16.614,
+            "end": 16.962
+          },
+          {
+            "text": "plus",
+            "start": 17.078,
+            "end": 17.322
+          },
+          {
+            "text": "Lomb",
+            "start": 17.403,
+            "end": 17.612
+          },
+          {
+            "text": "are",
+            "start": 17.682,
+            "end": 17.798
+          },
+          {
+            "text": "customers.",
+            "start": 17.833,
+            "end": 18.483
+          },
+          {
+            "text": "At",
+            "start": 18.82,
+            "end": 18.982
+          },
+          {
+            "text": "one",
+            "start": 19.052,
+            "end": 19.249
+          },
+          {
+            "text": "pharma",
+            "start": 19.284,
+            "end": 19.551
+          },
+          {
+            "text": "customer,",
+            "start": 19.597,
+            "end": 20.12
+          },
+          {
+            "text": "a",
+            "start": 20.282,
+            "end": 20.352
+          },
+          {
+            "text": "handoff",
+            "start": 20.433,
+            "end": 20.793
+          },
+          {
+            "text": "analysis",
+            "start": 20.84,
+            "end": 21.374
+          },
+          {
+            "text": "that",
+            "start": 21.56,
+            "end": 21.734
+          },
+          {
+            "text": "took",
+            "start": 21.769,
+            "end": 21.954
+          },
+          {
+            "text": "weeks",
+            "start": 22.012,
+            "end": 22.268
+          },
+          {
+            "text": "now",
+            "start": 22.326,
+            "end": 22.465
+          },
+          {
+            "text": "takes",
+            "start": 22.535,
+            "end": 22.779
+          },
+          {
+            "text": "two",
+            "start": 22.825,
+            "end": 22.976
+          },
+          {
+            "text": "to",
+            "start": 23.034,
+            "end": 23.092
+          },
+          {
+            "text": "three",
+            "start": 23.139,
+            "end": 23.347
+          },
+          {
+            "text": "days.",
+            "start": 23.382,
+            "end": 24.149
+          }
+        ],
+        "durationSec": 24.299,
+        "shots": [
+          {
+            "kind": "card",
+            "from": 0.0,
+            "to": 1.231
+          },
+          {
+            "kind": "globe",
+            "from": 1.231,
+            "to": 18.82
+          },
+          {
+            "kind": "image",
+            "from": 18.82,
+            "to": 21.559,
+            "text": "At one pharma customer, a handoff analysis that took weeks now takes two to three days.",
+            "s0": 18.82,
+            "s1": 24.149,
+            "label": "Process over science",
+            "icon": "<path fill=\"currentColor\" d=\"M200 75.64V40a16 16 0 0 0-16-16H72a16 16 0 0 0-16 16v36a16.08 16.08 0 0 0 6.41 12.8l52.26 39.2l-52.27 39.2A16.07 16.07 0 0 0 56 180v36a16 16 0 0 0 16 16h112a16 16 0 0 0 16-16v-35.64a16 16 0 0 0-6.36-12.77L141.26 128l52.38-39.59A16.05 16.05 0 0 0 200 75.64\"/>",
+            "image": "episodes/2026-12-13-valkai/broll/v1.jpg",
+            "w": 1080,
+            "h": 608,
+            "credit": "Video: valkai.com",
+            "video": "episodes/2026-12-13-valkai/broll/v1.mp4"
+          },
+          {
+            "kind": "globe",
+            "from": 21.5595,
+            "to": 24.299
+          }
+        ]
       },
       {
         "kind": "take",
-        "narration": "So why would Sequoia, a16z and Index pile into paperwork software? Valkai says most of drug development's time goes to process, not science. Index's math: reaching market even six months earlier can mean billions in extra revenue. Sequoia, a16z and Index aren't backing a chatbot. They're backing faster drug launches."
+        "narration": "So why would Sequoia, a16z and Index pile into paperwork software? Valkai says most of drug development's time goes to process, not science. Index's math: reaching market even six months earlier can mean billions in extra revenue. Sequoia, a16z and Index aren't backing a chatbot. They're backing faster drug launches.",
+        "audio": "episodes/2026-12-13-valkai/3.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "So",
+            "start": 0.0,
+            "end": 0.186
+          },
+          {
+            "text": "why",
+            "start": 0.244,
+            "end": 0.406
+          },
+          {
+            "text": "would",
+            "start": 0.453,
+            "end": 0.615
+          },
+          {
+            "text": "Sequoia,",
+            "start": 0.65,
+            "end": 1.219
+          },
+          {
+            "text": "a16z",
+            "start": 1.254,
+            "end": 2.078
+          },
+          {
+            "text": "and",
+            "start": 2.299,
+            "end": 2.426
+          },
+          {
+            "text": "Index",
+            "start": 2.496,
+            "end": 2.879
+          },
+          {
+            "text": "pile",
+            "start": 2.937,
+            "end": 3.193
+          },
+          {
+            "text": "into",
+            "start": 3.216,
+            "end": 3.355
+          },
+          {
+            "text": "paperwork",
+            "start": 3.425,
+            "end": 3.889
+          },
+          {
+            "text": "software?",
+            "start": 3.947,
+            "end": 4.516
+          },
+          {
+            "text": "Valkai",
+            "start": 4.853,
+            "end": 5.317
+          },
+          {
+            "text": "says",
+            "start": 5.375,
+            "end": 5.561
+          },
+          {
+            "text": "most",
+            "start": 5.642,
+            "end": 5.909
+          },
+          {
+            "text": "of",
+            "start": 5.956,
+            "end": 6.014
+          },
+          {
+            "text": "drug",
+            "start": 6.06,
+            "end": 6.246
+          },
+          {
+            "text": "development's",
+            "start": 6.304,
+            "end": 6.769
+          },
+          {
+            "text": "time",
+            "start": 6.815,
+            "end": 7.082
+          },
+          {
+            "text": "goes",
+            "start": 7.129,
+            "end": 7.303
+          },
+          {
+            "text": "to",
+            "start": 7.338,
+            "end": 7.396
+          },
+          {
+            "text": "process,",
+            "start": 7.454,
+            "end": 8.127
+          },
+          {
+            "text": "not",
+            "start": 8.29,
+            "end": 8.452
+          },
+          {
+            "text": "science.",
+            "start": 8.499,
+            "end": 9.091
+          },
+          {
+            "text": "Index's",
+            "start": 9.427,
+            "end": 9.95
+          },
+          {
+            "text": "math:",
+            "start": 10.019,
+            "end": 10.472
+          },
+          {
+            "text": "reaching",
+            "start": 10.762,
+            "end": 11.099
+          },
+          {
+            "text": "market",
+            "start": 11.157,
+            "end": 11.494
+          },
+          {
+            "text": "even",
+            "start": 11.552,
+            "end": 11.761
+          },
+          {
+            "text": "six",
+            "start": 11.831,
+            "end": 12.051
+          },
+          {
+            "text": "months",
+            "start": 12.121,
+            "end": 12.353
+          },
+          {
+            "text": "earlier",
+            "start": 12.423,
+            "end": 12.783
+          },
+          {
+            "text": "can",
+            "start": 13.003,
+            "end": 13.166
+          },
+          {
+            "text": "mean",
+            "start": 13.212,
+            "end": 13.363
+          },
+          {
+            "text": "billions",
+            "start": 13.433,
+            "end": 13.839
+          },
+          {
+            "text": "in",
+            "start": 13.886,
+            "end": 13.944
+          },
+          {
+            "text": "extra",
+            "start": 14.002,
+            "end": 14.246
+          },
+          {
+            "text": "revenue.",
+            "start": 14.292,
+            "end": 14.745
+          },
+          {
+            "text": "Sequoia,",
+            "start": 15.14,
+            "end": 15.848
+          },
+          {
+            "text": "a16z",
+            "start": 15.929,
+            "end": 16.753
+          },
+          {
+            "text": "and",
+            "start": 16.939,
+            "end": 17.067
+          },
+          {
+            "text": "Index",
+            "start": 17.125,
+            "end": 17.531
+          },
+          {
+            "text": "aren't",
+            "start": 17.717,
+            "end": 18.042
+          },
+          {
+            "text": "backing",
+            "start": 18.088,
+            "end": 18.39
+          },
+          {
+            "text": "a",
+            "start": 18.437,
+            "end": 18.46
+          },
+          {
+            "text": "chatbot.",
+            "start": 18.506,
+            "end": 19.087
+          },
+          {
+            "text": "They're",
+            "start": 19.308,
+            "end": 19.54
+          },
+          {
+            "text": "backing",
+            "start": 19.563,
+            "end": 19.865
+          },
+          {
+            "text": "faster",
+            "start": 19.934,
+            "end": 20.283
+          },
+          {
+            "text": "drug",
+            "start": 20.329,
+            "end": 20.538
+          },
+          {
+            "text": "launches.",
+            "start": 20.608,
+            "end": 21.409
+          }
+        ],
+        "durationSec": 21.559,
+        "shots": [
+          {
+            "kind": "quote",
+            "from": 0.0,
+            "to": 4.853,
+            "text": "So why would Sequoia, a16z and Index pile into paperwork software?",
+            "s0": 0.0,
+            "s1": 4.516
+          },
+          {
+            "kind": "quote",
+            "from": 4.853,
+            "to": 9.427,
+            "text": "Valkai says most of drug development's time goes to process, not science.",
+            "s0": 4.853,
+            "s1": 9.091
+          },
+          {
+            "kind": "quote",
+            "from": 9.427,
+            "to": 15.14,
+            "text": "Index's math: reaching market even six months earlier can mean billions in extra revenue.",
+            "s0": 9.427,
+            "s1": 14.745
+          },
+          {
+            "kind": "quote",
+            "from": 15.14,
+            "to": 19.308,
+            "text": "Sequoia, a16z and Index aren't backing a chatbot.",
+            "s0": 15.14,
+            "s1": 19.087
+          },
+          {
+            "kind": "card",
+            "from": 19.308,
+            "to": 21.559
+          }
+        ]
       }
     ],
     "visuals": [
@@ -240,7 +1272,7 @@
     "hookLogo": false
   },
   "review": {
-    "status": "draft",
+    "status": "held",
     "inbox_id": "0a521836f987",
     "pick_reason": "",
     "appeal": 10,

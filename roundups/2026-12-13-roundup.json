@@ -210,7 +210,7 @@
     ]
   },
   "review": {
-    "status": "draft",
+    "status": "rejected",
     "amount_evidence": {
       "Blue Origin": "raised $10 billion in what it described as an oversubscribed Series A financing",
       "Amca": "secured $660 million in Series C round led by Andreessen Horowitz",

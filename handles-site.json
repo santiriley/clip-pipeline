@@ -15,5 +15,21 @@
   "checked": "2026-12-12T14:08:37+00:00",
   "handles": {},
   "source": "https://blueorigin.com"
+ },
+ "edgerun.com": {
+  "checked": "2026-12-13T20:02:55+00:00",
+  "handles": {
+   "instagram": "@edgerun_inc",
+   "x": "@edgerun_inc",
+   "youtube": "@edgerun_inc"
+  },
+  "source": "https://edgerun.com"
+ },
+ "isomorphiclabs.com": {
+  "checked": "2026-12-13T19:35:35+00:00",
+  "handles": {
+   "x": "@IsomorphicLabs"
+  },
+  "source": "https://isomorphiclabs.com"
  }
 }
