@@ -93,6 +93,14 @@ jobs:
           run-id: ${{ inputs.from_run }}
           github-token: ${{ github.token }}
           path: capitalmap/data/remade
+      # which=move-posts: the MP4s an approve run posted, re-uploaded unchanged at the new times.
+      - uses: actions/download-artifact@v4
+        if: inputs.which == 'move-posts'
+        with:
+          name: capital-map-videos
+          run-id: ${{ inputs.from_run }}
+          github-token: ${{ github.token }}
+          path: capitalmap/data/moved
       - name: Render previews
         env:
           CAPMAP_RUN: ${{ inputs.writer == 'production' && 'production' || 'test' }}  # test: Sonnet, not Opus
@@ -127,7 +135,7 @@ jobs:
             : > "$RUNNER_TEMP/roundup.log"; : > "$RUNNER_TEMP/yc.log"; exit 0
           fi
           if [ "$WHICH" = "move-posts" ]; then set -o pipefail  # deal_id = story ids (space separated); notes = "dry" for a dry run
-            python -m capmap move-posts $DEAL_ID --start-in "${START_IN:-15}" --gap "${GAP:-180}" $([ "$NOTES" = dry ] && echo --dry) 2>&1 | tee "$RUNNER_TEMP/deal.log"
+            python -m capmap move-posts $DEAL_ID --start-in "${START_IN:-15}" --gap "${GAP:-180}" --dir data/moved $([ "$NOTES" = dry ] && echo --dry) 2>&1 | tee "$RUNNER_TEMP/deal.log"
             [ "$NOTES" = dry ] || ci/data.sh save "moved posts: $DEAL_ID"
             : > "$RUNNER_TEMP/roundup.log"; : > "$RUNNER_TEMP/yc.log"; exit 0
           fi

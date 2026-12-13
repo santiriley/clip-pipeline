@@ -24,6 +24,9 @@ class FakePostiz:
             out.append({"postId": nid})
         return out
 
+    def upload(self, f):
+        return {"id": "up-" + f.name, "path": "https://up/" + f.name}
+
     def delete(self, pid):
         FakePostiz.deleted.append(pid)
         FakePostiz.posts.pop(pid, None)
@@ -40,13 +43,15 @@ def test_move_makes_new_posts_first_then_deletes_old(tmp_path, monkeypatch):
         "b1": {"id": "b1", "group": "g2", "content": "cap B", "integration": {"id": "tt"},
                "image": json.dumps([{"id": "m2", "path": "https://x/w.mp4"}]), "settings": json.dumps({"__type": "tiktok"})},
         "b2": {"id": "b2", "group": "g2", "content": "cap B2", "integrationId": "yt",
-               "image": [{"id": "m2", "path": "https://x/w.mp4"}], "settings": {"__type": "youtube", "title": "T"}},
+               "settings": {"__type": "youtube", "title": "T"}},
     }
+    (tmp_path / "ep-hook-b.mp4").write_bytes(b"x")
     cfg = {"work_dir": tmp_path, "posting": {"api_url": "u", "api_key": "k", "mode": "schedule"}}
     m._ledger(cfg, {"episode": "ep", "video": "v.mp4", "scheduled_for": when, "postiz_post_ids": "a1,b1,b2",
                     "status": "schedule", "slot_local": "Mon 07:30 America/Costa_Rica",
-                    "platform_times": json.dumps({"instagram": when}), "hook_variants": '{"a": {"post_ids": ["a1"]}}'})
-    m.move_posts(cfg, ["ep"], 15, 180)
+                    "platform_times": json.dumps({"instagram": when}), "hook_variants": '{"a": {"post_ids": ["a1"]}, "b": {"post_ids": ["b1", "b2"]}}'})
+    m.move_posts(cfg, ["ep"], 15, 180, files_dir=str(tmp_path))
+    assert FakePostiz.made[1]["posts"][1]["value"][0]["image"] == [{"id": "up-ep-hook-b.mp4", "path": "https://up/ep-hook-b.mp4"}]
     assert len(FakePostiz.made) == 2
     assert FakePostiz.made[0]["posts"][0]["settings"]["is_trial_reel"] is True
     assert FakePostiz.made[1]["posts"][1]["integration"] == {"id": "yt"}

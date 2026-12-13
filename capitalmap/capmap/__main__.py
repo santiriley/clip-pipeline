@@ -262,7 +262,7 @@ def _as_list(v):
     return v
 
 
-def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = False) -> None:
+def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = False, files_dir: str = "data/videos") -> None:
     """Move already scheduled stories to new times, unchanged: same video, caption and settings on every channel.
     Story k goes `start_in` + k*`gap` minutes from now. New posts are made and checked first; only then are the
     old ones deleted, so a failure leaves the old schedule in place and nothing posts twice."""
@@ -292,7 +292,7 @@ def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = Fals
     if listed:
         sample = next(iter(listed.values()))
         log(f"  Postiz post fields: {sorted(sample)}")
-    bodies = []
+    bodies, uploads = [], {}
     for ep_id, row, ids, old_when, when in plans:
         groups: dict[str, list] = {}
         for pid in ids:
@@ -301,16 +301,18 @@ def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = Fals
                 raise SystemExit(f"{ep_id}: post {pid} is not in Postiz's list; nothing changed")
             integ = (p.get("integration") or {}).get("id") or p.get("integrationId")
             media = _as_list(p.get("image")) or []
-            if not media:  # the list leaves media out; one post's own record has it
-                full = api.get_post(pid) if hasattr(api, "get_post") else None
-                if dry and full is not None:
-                    log(f"  post {pid} record: {json.dumps(full)[:1500]}")
-                rec = full or {}
-                if isinstance(rec, dict) and isinstance(rec.get("posts"), list):
-                    rec = next((x for x in rec["posts"] if str(x.get("id")) == pid), rec["posts"][0] if rec["posts"] else {})
-                media = _as_list((rec or {}).get("image")) or []
-                for v in (rec or {}).get("value") or []:
-                    media = media or _as_list(v.get("image")) or []
+            if not media:  # the public list leaves media out: re-upload the exact file this post was made from
+                hv = json.loads(row.get("hook_variants") or "{}")
+                v = next((k for k, e in hv.items() if pid in e.get("post_ids", [])), "a")
+                f = Path(files_dir) / (f"{ep_id}.mp4" if v == "a" else f"{ep_id}-hook-{v}.mp4")
+                if not f.exists():
+                    raise SystemExit(f"{ep_id}: post {pid} needs {f.name}, which is not in {files_dir}; nothing changed")
+                if dry:
+                    media = [{"id": "dry", "path": f"(would upload) {f.name} {f.stat().st_size // 1024} KB"}]
+                else:
+                    if f not in uploads:
+                        uploads[f] = api.upload(f)
+                    media = [uploads[f]]
             settings = _as_list(p.get("settings")) or {}
             if not (integ and p.get("content") and media and all(m.get("path") for m in media)):
                 raise SystemExit(f"{ep_id}: post {pid} is missing its channel, caption or video; nothing changed")
@@ -537,6 +539,7 @@ def main() -> None:
     mv.add_argument("--start-in", type=int, default=15, help="minutes from now for the first story")
     mv.add_argument("--gap", type=int, default=180, help="minutes between stories")
     mv.add_argument("--dry", action="store_true")
+    mv.add_argument("--dir", default="data/videos", help="the MP4s the posts were made from (an approve run's files)")
     rd = sub.add_parser("redraft", help="rewrite one existing draft through the writer and crew, keeping its id")
     rd.add_argument("id")
     rd.add_argument("--notes", default="")
@@ -687,7 +690,7 @@ def main() -> None:
     elif args.cmd == "post-remade":
         post_remade(cfg, args.id, args.dir)
     elif args.cmd == "move-posts":
-        move_posts(cfg, args.ids, args.start_in, args.gap, args.dry)
+        move_posts(cfg, args.ids, args.start_in, args.gap, args.dry, args.dir)
     elif args.cmd == "redraft":
         redraft(cfg, args.id, args.notes)
     elif args.cmd == "preview":
