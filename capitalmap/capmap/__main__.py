@@ -416,6 +416,9 @@ def main() -> None:
     sub.add_parser("preview-roundup", help="test render of a roundup draft (latest if no id); uploads, never posts").add_argument("id", nargs="?", default="")
     sub.add_parser("integrations", help="list Postiz channel ids for config / repo variables")
     sub.add_parser("costs", help="Claude spend from data/costs.csv: today by workflow, last 7 days by day").add_argument("--days", type=int, default=7)
+    rd = sub.add_parser("redraft", help="rewrite one existing draft through the writer and crew, keeping its id")
+    rd.add_argument("id")
+    rd.add_argument("--notes", default="")
     pv = sub.add_parser("preview", help="test render of the current writer + template; uploads the MP4, never posts")
     pv.add_argument("id", nargs="?", default="")
     pv.add_argument("--yc", action="store_true")
@@ -558,6 +561,8 @@ def main() -> None:
                 held.append(ep_id)
         made = [i for i in ids if i not in held]
         log(f"made: {', '.join(made) or 'nothing (skipped)'}" + (f"; held by the check: {', '.join(held)}" if held else ""))
+    elif args.cmd == "redraft":
+        redraft(cfg, args.id, args.notes)
     elif args.cmd == "preview":
         preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company, args.notes)
     elif args.cmd == "preview-roundup":
@@ -630,6 +635,33 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", not
         log(f"preview {ep['company']['name']}{' (YC explainer)' if yc_episode else ''}: {m.get('path')}")
     else:
         log(f"preview saved: {video}")
+
+
+def redraft(cfg, ep_id: str, notes: str = "") -> None:
+    """Rewrite an existing deal or YC draft with today's writer and crew (production model), under the same id, so its
+    number on the day's issue still points at it. Fails loudly if the new draft would land under another id."""
+    old = write.load_draft(cfg, ep_id)
+    name = old["episode"]["company"]["name"]
+    if kind_of(ep_id) == "yc":
+        from . import yc
+        ep = yc.draft(cfg, log, company=name, notes=notes)
+    else:
+        item = next((i for i in fetch.load_inbox(cfg) if i["id"] == old["review"]["inbox_id"]), None)
+        if not item:
+            raise SystemExit(f"{ep_id}: its inbox story is gone")
+        item = {**item, "company": name, "appeal": old["review"].get("appeal"),
+                "lead_investor": next((i["name"] for i in old["episode"]["investors"] if i["lead"]), "")}
+        ep = write.write_one(cfg, item, log, notes=notes)
+    if not ep:
+        raise SystemExit(f"{ep_id}: the writer produced no usable episode; the old draft is unchanged")
+    if ep["id"] != ep_id:
+        raise SystemExit(f"{ep_id}: the rewrite landed as {ep['id']}, not under the same id")
+    _set_status(cfg, ep_id, "draft")
+    log(f"redrafted {ep_id}:")
+    log(f"  on screen: {ep.get('hookText', '')}")
+    for sc in ep["scenes"]:
+        log(f"  {sc['kind'].upper()}: {sc['narration']}")
+    log(f"  question: {ep.get('question', '')}")
 
 
 def preview_roundup(cfg, rid: str = "") -> None:

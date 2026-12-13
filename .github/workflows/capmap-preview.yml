@@ -95,6 +95,11 @@ jobs:
           YC_COMPANY: ${{ inputs.yc_company }}
           NOTES: ${{ inputs.notes }}
         run: |
+          if [ "$WHICH" = "redraft" ]; then set -o pipefail  # rewrite one saved draft in place (deal_id = its draft id) and save the data branch
+            python -m capmap redraft "$DEAL_ID" --notes "$NOTES" 2>&1 | tee "$RUNNER_TEMP/deal.log"
+            ci/data.sh save "redraft $DEAL_ID"
+            : > "$RUNNER_TEMP/roundup.log"; : > "$RUNNER_TEMP/yc.log"; exit 0
+          fi
           want() { case ",$(printf '%s' "$WHICH" | tr -d ' ')," in *,"$1",*) return 0 ;; *) return 1 ;; esac; }
           if want roundup; then python -m capmap preview-roundup 2>&1 | tee "$RUNNER_TEMP/roundup.log" || true
           else : > "$RUNNER_TEMP/roundup.log"; fi
