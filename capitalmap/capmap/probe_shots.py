@@ -1,10 +1,35 @@
-"""Read-only probe: ask the shot planner for today's stories under a few model settings and report the diagrams it
+"""Read-only probe: ask the shot planner for today's stories under a few schema settings and report the diagrams it
 returns for the [explain] lines. Fetches no pictures, renders nothing, changes no draft (Santi, Dec 13)."""
-from . import write
-from .broll import ShotPlans, shot_prompt
+from pydantic import BaseModel, Field
 
-VARIANTS = [("claude-sonnet-5-5", "medium", 3000), ("claude-sonnet-5-5", "medium", 8000),
-            ("claude-opus-5-5", "low", 3000)]
+from . import write
+from .broll import DiagramSpec, ShotPlan, ShotPlans, shot_prompt
+
+
+class ShotPlanReq(ShotPlan):
+    diagram: DiagramSpec = Field(description="Required on every sentence. For sentences marked [explain]: an ink "
+                                 "drawing that shows what the sentence says the product does (flow, stack, compare, "
+                                 "checklist or meter, 1-4 items). For every other sentence: kind none with no items")
+
+
+class ShotPlansReq(BaseModel):
+    shots: list[ShotPlanReq]
+
+
+class ExplainDiagram(BaseModel):
+    sentence: int = Field(description="Index of a sentence marked [explain]")
+    diagram: DiagramSpec
+
+
+class ShotPlansList(BaseModel):
+    shots: list[ShotPlan]
+    diagrams: list[ExplainDiagram] = Field(description="One entry for every sentence marked [explain], in order, "
+                                           "each an ink drawing of what that sentence says the product does")
+
+
+MODEL, EFFORT, CAP = "claude-sonnet-5-5", "medium", 6000
+VARIANTS = [("optional (live)", ShotPlans), ("required", ShotPlansReq), ("required", ShotPlansReq),
+            ("separate list", ShotPlansList), ("separate list", ShotPlansList)]
 
 
 def run(cfg, ids: list[str], log=print) -> None:
@@ -14,17 +39,21 @@ def run(cfg, ids: list[str], log=print) -> None:
         scenes = [s for s in ep["scenes"] if s["kind"] in ("map", "deal", "take") and s.get("words")]
         flat, explain, take_paper, prompt = shot_prompt(ep, scenes)
         log(f"{ep_id}: {len(flat)} sentences, {len(explain)} marked [explain]")
-        for model, effort, cap in VARIANTS:
-            msg = _client().messages.parse(model=model, max_tokens=cap, output_config={"effort": effort},
-                                           messages=[{"role": "user", "content": prompt}], output_format=ShotPlans)
-            shots = {s.sentence: s for s in (msg.parsed_output.shots if msg.parsed_output else [])}
-            marks = []
+        for name, schema in VARIANTS:
+            msg = _client().messages.parse(model=MODEL, max_tokens=CAP, output_config={"effort": EFFORT},
+                                           messages=[{"role": "user", "content": prompt}], output_format=schema)
+            out = msg.parsed_output
+            shots = {s.sentence: s for s in (out.shots if out else [])}
+            if schema is ShotPlansList:
+                diags = {d.sentence: d.diagram for d in (out.diagrams if out else [])}
+            else:
+                diags = {i: s.diagram for i, s in shots.items()}
+            marks, drawn = [], 0
             for i in sorted(explain):
-                d = shots[i].diagram if i in shots else None
-                marks.append("missing" if i not in shots else "null" if d is None else
-                             f"{d.kind}({len(d.items)})")
-            drawn = sum(1 for i in explain if i in shots and shots[i].diagram and shots[i].diagram.kind != "none"
-                        and 1 <= len(shots[i].diagram.items) <= 4)
+                d = diags.get(i)
+                marks.append("null" if d is None else f"{d.kind}({len(d.items)})")
+                if d is not None and d.kind != "none" and 1 <= len(d.items) <= 4:
+                    drawn += 1
             u = msg.usage
-            log(f"  {model} {effort} max {cap}: stop {msg.stop_reason}, out {u.output_tokens} tok, "
-                f"{len(shots)} shots, drawn {drawn}/{len(explain)}: {' '.join(marks)}")
+            log(f"  {name}: stop {msg.stop_reason}, in {u.input_tokens} out {u.output_tokens} tok, {len(shots)} shots, "
+                f"drawn {drawn}/{len(explain)}: {' '.join(marks)}")
