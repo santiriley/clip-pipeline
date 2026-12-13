@@ -3,6 +3,8 @@
 # to snapshots.csv on the capmap-stats branch (the time series for forecasting 7-day views from the first hours).
 # Updates the "Capital Map stats" issue (assigned to the owner). Postiz allows 30 API calls an hour, shared with posting,
 # so a run spends at most 16 and skips while an approve, preview, customer or long-form run is going.
+# Watch time and retention come straight from YouTube Analytics and Instagram insights (capmap/retention.py), not
+# from Postiz; each is skipped until its secrets are set (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN; IG_ACCESS_TOKEN).
 name: Capital Map stats
 
 on:
@@ -17,6 +19,7 @@ on:
     paths:
       - .github/workflows/capmap-stats.yml
       - capitalmap/capmap/stats.py
+      - capitalmap/capmap/retention.py
 
 permissions:
   contents: write
@@ -67,6 +70,12 @@ jobs:
           POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
           POSTIZ_API_URL: https://api.postiz.com/public/v1
           STATS_DEBUG: ${{ github.event_name != 'schedule' && '1' || '' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_GRAPH_HOST: ${{ vars.IG_GRAPH_HOST || 'graph.instagram.com' }}
+          IG_USER_ID: ${{ vars.IG_USER_ID || 'me' }}
         run: |
           python -m capmap.stats update "$RUNNER_TEMP/stats" --ledger "$RUNNER_TEMP/ledger.csv" \
             --budget "${{ inputs.budget || (github.event_name == 'pull_request' && '6') || '16' }}"

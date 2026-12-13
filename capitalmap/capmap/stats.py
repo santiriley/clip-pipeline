@@ -22,6 +22,7 @@ from pathlib import Path
 
 import requests
 
+from . import retention
 from .hooks import hook_of
 from .growth import cta_of, daily_series, format_of_content, kind_of_content, script_variant_of, section, test_format_of
 
@@ -115,7 +116,7 @@ def views_of(metrics: list) -> tuple[int | None, dict]:
 
 HOURLY = timedelta(hours=48)  # read every hour while a post is this young
 SNAP_COLS = ["checked_at", "age_hours", "episode", "platform", "post_id", "published_at", "views", "likes",
-             "comments", "shares", "saves", "reach", "metrics", "hook"]
+             "comments", "shares", "saves", "reach", "metrics", "hook"] + retention.COLS
 
 
 def due(p: dict, t: datetime) -> bool:
@@ -184,6 +185,7 @@ def snapshot_row(pid: str, rec: dict, t: datetime) -> dict:
         "reach": pick("Reach"),
         "metrics": json.dumps(m, sort_keys=True),
         "hook": rec.get("hook", ""),
+        **retention.cells(rec),
     }
 
 
@@ -221,6 +223,7 @@ def order(todo: list, t: datetime) -> list:
 
 def update(state: Path, budget: int, log=print, ledger: Path | None = None) -> None:
     api, posts, t = Api(), load(state), now()
+    yt, ig = retention.YouTube.from_env(), retention.Instagram.from_env()
     episodes, hooks = episodes_from_ledger(ledger), hooks_from_ledger(ledger)
     listed = api.get("/posts", startDate=f"{FIRST_DAY}T00:00:00.000Z",
                      endDate=(t + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
@@ -268,6 +271,12 @@ def update(state: Path, budget: int, log=print, ledger: Path | None = None) -> N
         rec.update({"views": v, "metrics": flat, "checked": t.isoformat(), "error": ""})
         if v is not None:
             rec.setdefault("history", {})[t.strftime("%Y-%m-%d")] = v
+        if rec["platform"] in ("YT", "IG"):  # watch time and retention, straight from the platform (no Postiz calls)
+            try:
+                rec["retention"] = retention.read_for(rec, t, yt, ig)
+            except Exception as e:
+                rec["retention"] = {}
+                log(f"  retention {rec['platform']} {rec['title'][:40]}: {e}")
         if flat:
             snaps.append(snapshot_row(pid, rec, t))
         if os.getenv("STATS_DEBUG") and rec["platform"] not in shown:
@@ -277,7 +286,9 @@ def update(state: Path, budget: int, log=print, ledger: Path | None = None) -> N
         time.sleep(1)
     save(state, posts)
     append_snapshots(state, snaps)
-    log(f"{len(snaps)} snapshots logged, {api.calls} Postiz calls")
+    log(f"{len(snaps)} snapshots logged, {api.calls} Postiz calls, "
+        f"retention: YouTube {'off' if not yt else str(yt.calls) + ' calls'}, "
+        f"Instagram {'off' if not ig else str(ig.calls) + ' calls'}")
     try:  # channel totals (YT watch time, followers): once a day, 1 + one call per channel, only if the budget allows
         if budget - api.calls >= 7:
             channels(api, state, t, log)
