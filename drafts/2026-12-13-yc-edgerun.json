@@ -306,8 +306,8 @@
             "text": "Edgerun is in Y Combinator's summer twenty twenty six batch, based in California, with engineers in Kyiv.",
             "s0": 0.0,
             "s1": 6.362,
-            "label": "Hip exoskeleton worn at waist",
-            "icon": "<path fill=\"currentColor\" d=\"M120 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m88 88c-28.64 0-41.81-13.3-55.75-27.37c-3.53-3.57-7.18-7.26-11-10.58c-37-32.14-96.22 22.73-98.72 25.08a8 8 0 0 0 10.95 11.66A164 164 0 0 1 84 113c13.78-7.38 25.39-10.23 34.7-8.58L64.66 228.81a8 8 0 0 0 4.15 10.52A7.8 7.8 0 0 0 72 240a8 8 0 0 0 7.34-4.81l33.59-77.27l31.07 22.2V232a8 8 0 0 0 16 0v-56a8 8 0 0 0-3.35-6.51l-37.2-26.57L132.88 112c2.64 2.44 5.26 5.07 8 7.84C155.05 134.19 172.69 152 208 152a8 8 0 0 0 0-16\"/>",
+            "label": "Edgerun engineers in Kyiv",
+            "icon": "<path fill=\"currentColor\" d=\"M128 16a88.1 88.1 0 0 0-88 88c0 75.3 80 132.17 83.41 134.55a8 8 0 0 0 9.18 0C136 236.17 216 179.3 216 104a88.1 88.1 0 0 0-88-88m0 56a32 32 0 1 1-32 32a32 32 0 0 1 32-32\"/>",
             "image": "episodes/2026-12-13-yc-edgerun/broll/v0.jpg",
             "w": 1080,
             "h": 608,
@@ -675,103 +675,104 @@
         "durationSec": 13.803,
         "shots": [
           {
-            "kind": "image",
+            "kind": "diagram",
             "from": 0.0,
             "to": 2.763,
+            "diagram": {
+              "kind": "stack",
+              "title": "HIP SYSTEM",
+              "items": [
+                {
+                  "icon": "user",
+                  "label": "Soldier",
+                  "value": ""
+                },
+                {
+                  "icon": "tool",
+                  "label": "Waist unit",
+                  "value": ""
+                }
+              ],
+              "blocked": -1
+            },
             "text": "The fix: a hip system worn at the waist.",
             "s0": 0.0,
-            "s1": 2.589,
-            "label": "Hip exoskeleton worn at waist",
-            "icon": "<path fill=\"currentColor\" d=\"M120 48a32 32 0 1 1 32 32a32 32 0 0 1-32-32m88 88c-28.64 0-41.81-13.3-55.75-27.37c-3.53-3.57-7.18-7.26-11-10.58c-37-32.14-96.22 22.73-98.72 25.08a8 8 0 0 0 10.95 11.66A164 164 0 0 1 84 113c13.78-7.38 25.39-10.23 34.7-8.58L64.66 228.81a8 8 0 0 0 4.15 10.52A7.8 7.8 0 0 0 72 240a8 8 0 0 0 7.34-4.81l33.59-77.27l31.07 22.2V232a8 8 0 0 0 16 0v-56a8 8 0 0 0-3.35-6.51l-37.2-26.57L132.88 112c2.64 2.44 5.26 5.07 8 7.84C155.05 134.19 172.69 152 208 152a8 8 0 0 0 0-16\"/>",
-            "image": "episodes/2026-12-13-yc-edgerun/broll/c4.jpg",
-            "w": 1600,
-            "h": 1422,
-            "credit": "Image: edgerun.com"
+            "s1": 2.589
           },
           {
-            "kind": "image",
+            "kind": "diagram",
             "from": 2.763,
-            "to": 4.284,
-            "text": "It reads your gait and pushes you forward, like an e-bike.",
-            "s0": 2.763,
-            "s1": 5.433,
-            "label": "Gait sensed, then forward push",
-            "icon": "<path fill=\"currentColor\" d=\"M70.8 184H32a8 8 0 0 1 0-16h38.8a8 8 0 1 1 0 16m32 16H48a8 8 0 0 0 0 16h54.8a8 8 0 1 0 0-16m128.36-33.37l-28.63-14.31A47.74 47.74 0 0 1 176 109.39V80a8 8 0 0 0-7.93-8A48.05 48.05 0 0 1 120 24.07a8 8 0 0 0-12.83-6.44L45.11 64.68a4 4 0 0 0-.41 6l51.44 51.44a8.19 8.19 0 0 1 .6 11.09a8 8 0 0 1-11.71.43l-53-53a4 4 0 0 0-6.44 1.09a16 16 0 0 0 3.12 18.22L142.4 213.66a8 8 0 0 0 5.66 2.34H224a16 16 0 0 0 16-16v-19.06a15.92 15.92 0 0 0-8.84-14.31\"/>",
-            "image": "episodes/2026-12-13-yc-edgerun/broll/v0.jpg",
-            "w": 1080,
-            "h": 608,
-            "credit": "Video: edgerun.com",
-            "video": "episodes/2026-12-13-yc-edgerun/broll/v0.mp4"
-          },
-          {
-            "kind": "image",
-            "from": 4.284,
             "to": 5.805,
+            "diagram": {
+              "kind": "flow",
+              "title": "LIKE AN E-BIKE",
+              "items": [
+                {
+                  "icon": "user",
+                  "label": "Your gait",
+                  "value": ""
+                },
+                {
+                  "icon": "chip",
+                  "label": "Reads motion",
+                  "value": ""
+                },
+                {
+                  "icon": "bolt",
+                  "label": "Pushes forward",
+                  "value": ""
+                }
+              ],
+              "blocked": -1
+            },
             "text": "It reads your gait and pushes you forward, like an e-bike.",
             "s0": 2.763,
-            "s1": 5.433,
-            "label": "Gait sensed, then forward push",
-            "icon": "<path fill=\"currentColor\" d=\"M70.8 184H32a8 8 0 0 1 0-16h38.8a8 8 0 1 1 0 16m32 16H48a8 8 0 0 0 0 16h54.8a8 8 0 1 0 0-16m128.36-33.37l-28.63-14.31A47.74 47.74 0 0 1 176 109.39V80a8 8 0 0 0-7.93-8A48.05 48.05 0 0 1 120 24.07a8 8 0 0 0-12.83-6.44L45.11 64.68a4 4 0 0 0-.41 6l51.44 51.44a8.19 8.19 0 0 1 .6 11.09a8 8 0 0 1-11.71.43l-53-53a4 4 0 0 0-6.44 1.09a16 16 0 0 0 3.12 18.22L142.4 213.66a8 8 0 0 0 5.66 2.34H224a16 16 0 0 0 16-16v-19.06a15.92 15.92 0 0 0-8.84-14.31\"/>",
-            "image": "episodes/2026-12-13-yc-edgerun/broll/c5.jpg",
-            "w": 1600,
-            "h": 1422,
-            "credit": "Image: edgerun.com"
+            "s1": 5.433
           },
           {
-            "kind": "image",
+            "kind": "diagram",
             "from": 5.805,
-            "to": 8.278,
-            "text": "Edgerun says that cuts effort under a combat load by thirty to forty five percent.",
-            "s0": 5.805,
-            "s1": 10.437,
-            "label": "Effort cut under combat load",
-            "icon": "<path fill=\"currentColor\" d=\"M200 64v128a16 16 0 0 1-16 16h-16a16 16 0 0 1-16-16v-56h-48v56a16 16 0 0 1-16 16H72a16 16 0 0 1-16-16V64a16 16 0 0 1 16-16h16a16 16 0 0 1 16 16v56h48V64a16 16 0 0 1 16-16h16a16 16 0 0 1 16 16M36 72h-4a16 16 0 0 0-16 16v32H8.27A8.18 8.18 0 0 0 0 127.47A8 8 0 0 0 8 136h8v32a16 16 0 0 0 16 16h4a4 4 0 0 0 4-4V76a4 4 0 0 0-4-4m220 55.47a8.18 8.18 0 0 0-8.25-7.47H240V88a16 16 0 0 0-16-16h-4a4 4 0 0 0-4 4v104a4 4 0 0 0 4 4h4a16 16 0 0 0 16-16v-32h8a8 8 0 0 0 8-8.53\"/>",
-            "image": "episodes/2026-12-13-yc-edgerun/broll/c8.jpg",
-            "w": 1200,
-            "h": 670,
-            "credit": "Image: edgerun.com"
-          },
-          {
-            "kind": "image",
-            "from": 8.278,
             "to": 10.751,
+            "diagram": {
+              "kind": "meter",
+              "title": "LESS EFFORT",
+              "items": [
+                {
+                  "icon": "bolt",
+                  "label": "Effort cut",
+                  "value": "30-45%"
+                }
+              ],
+              "blocked": -1
+            },
             "text": "Edgerun says that cuts effort under a combat load by thirty to forty five percent.",
             "s0": 5.805,
-            "s1": 10.437,
-            "label": "Effort cut under combat load",
-            "icon": "<path fill=\"currentColor\" d=\"M200 64v128a16 16 0 0 1-16 16h-16a16 16 0 0 1-16-16v-56h-48v56a16 16 0 0 1-16 16H72a16 16 0 0 1-16-16V64a16 16 0 0 1 16-16h16a16 16 0 0 1 16 16v56h48V64a16 16 0 0 1 16-16h16a16 16 0 0 1 16 16M36 72h-4a16 16 0 0 0-16 16v32H8.27A8.18 8.18 0 0 0 0 127.47A8 8 0 0 0 8 136h8v32a16 16 0 0 0 16 16h4a4 4 0 0 0 4-4V76a4 4 0 0 0-4-4m220 55.47a8.18 8.18 0 0 0-8.25-7.47H240V88a16 16 0 0 0-16-16h-4a4 4 0 0 0-4 4v104a4 4 0 0 0 4 4h4a16 16 0 0 0 16-16v-32h8a8 8 0 0 0 8-8.53\"/>",
-            "image": "episodes/2026-12-13-yc-edgerun/broll/c6.jpg",
-            "w": 1200,
-            "h": 670,
-            "credit": "Image: edgerun.com"
+            "s1": 10.437
           },
           {
-            "kind": "image",
+            "kind": "diagram",
             "from": 10.751,
-            "to": 12.277,
-            "text": "The first batch is being sold to Ukrainian brigades.",
-            "s0": 10.751,
-            "s1": 13.653,
-            "label": "Effort cut under combat load",
-            "icon": "<path fill=\"currentColor\" d=\"M200 64v128a16 16 0 0 1-16 16h-16a16 16 0 0 1-16-16v-56h-48v56a16 16 0 0 1-16 16H72a16 16 0 0 1-16-16V64a16 16 0 0 1 16-16h16a16 16 0 0 1 16 16v56h48V64a16 16 0 0 1 16-16h16a16 16 0 0 1 16 16M36 72h-4a16 16 0 0 0-16 16v32H8.27A8.18 8.18 0 0 0 0 127.47A8 8 0 0 0 8 136h8v32a16 16 0 0 0 16 16h4a4 4 0 0 0 4-4V76a4 4 0 0 0-4-4m220 55.47a8.18 8.18 0 0 0-8.25-7.47H240V88a16 16 0 0 0-16-16h-4a4 4 0 0 0-4 4v104a4 4 0 0 0 4 4h4a16 16 0 0 0 16-16v-32h8a8 8 0 0 0 8-8.53\"/>",
-            "image": "episodes/2026-12-13-yc-edgerun/broll/c8.jpg",
-            "w": 1200,
-            "h": 670,
-            "credit": "Image: edgerun.com"
-          },
-          {
-            "kind": "image",
-            "from": 12.277,
             "to": 13.803,
+            "diagram": {
+              "kind": "flow",
+              "title": "FIRST BATCH",
+              "items": [
+                {
+                  "icon": "factory",
+                  "label": "First batch",
+                  "value": ""
+                },
+                {
+                  "icon": "user",
+                  "label": "Ukrainian brigades",
+                  "value": ""
+                }
+              ],
+              "blocked": -1
+            },
             "text": "The first batch is being sold to Ukrainian brigades.",
             "s0": 10.751,
-            "s1": 13.653,
-            "label": "Effort cut under combat load",
-            "icon": "<path fill=\"currentColor\" d=\"M200 64v128a16 16 0 0 1-16 16h-16a16 16 0 0 1-16-16v-56h-48v56a16 16 0 0 1-16 16H72a16 16 0 0 1-16-16V64a16 16 0 0 1 16-16h16a16 16 0 0 1 16 16v56h48V64a16 16 0 0 1 16-16h16a16 16 0 0 1 16 16M36 72h-4a16 16 0 0 0-16 16v32H8.27A8.18 8.18 0 0 0 0 127.47A8 8 0 0 0 8 136h8v32a16 16 0 0 0 16 16h4a4 4 0 0 0 4-4V76a4 4 0 0 0-4-4m220 55.47a8.18 8.18 0 0 0-8.25-7.47H240V88a16 16 0 0 0-16-16h-4a4 4 0 0 0-4 4v104a4 4 0 0 0 4 4h4a16 16 0 0 0 16-16v-32h8a8 8 0 0 0 8-8.53\"/>",
-            "image": "episodes/2026-12-13-yc-edgerun/broll/c6.jpg",
-            "w": 1200,
-            "h": 670,
-            "credit": "Image: edgerun.com"
+            "s1": 13.653
           }
         ]
       },
@@ -1000,9 +1001,26 @@
         "durationSec": 16.032,
         "shots": [
           {
-            "kind": "quote",
+            "kind": "diagram",
             "from": 0.0,
             "to": 5.05,
+            "diagram": {
+              "kind": "compare",
+              "title": "TOO HEAVY",
+              "items": [
+                {
+                  "icon": "alert",
+                  "label": "Weight",
+                  "value": ""
+                },
+                {
+                  "icon": "check",
+                  "label": "Benefit given back",
+                  "value": ""
+                }
+              ],
+              "blocked": -1
+            },
             "text": "Sixty years of military exoskeletons failed, too heavy for what they gave back.",
             "s0": 0.0,
             "s1": 4.737
@@ -1016,9 +1034,31 @@
             "s1": 5.793
           },
           {
-            "kind": "quote",
+            "kind": "diagram",
             "from": 6.107,
             "to": 10.704,
+            "diagram": {
+              "kind": "flow",
+              "title": "ROBOT BOOM HELPS",
+              "items": [
+                {
+                  "icon": "agent",
+                  "label": "Humanoid boom",
+                  "value": ""
+                },
+                {
+                  "icon": "tool",
+                  "label": "Light motors",
+                  "value": ""
+                },
+                {
+                  "icon": "user",
+                  "label": "Wearable",
+                  "value": ""
+                }
+              ],
+              "blocked": -1
+            },
             "text": "Its founder says the humanoid robot boom made motors light enough to wear.",
             "s0": 6.107,
             "s1": 10.391
