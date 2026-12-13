@@ -759,11 +759,8 @@ def plan(cfg, ep: dict, log=print) -> dict:
         return ep
 
 
-def _plan(cfg, ep: dict, log) -> dict:
-    from .write import _client
-    scenes = [s for s in ep["scenes"] if s["kind"] in ("map", "deal", "take") and s.get("words")]
-    if not scenes:
-        return ep
+def shot_prompt(ep: dict, scenes: list[dict]) -> tuple[list[dict], set, set, str]:
+    """(sentences, the [explain] ones, the take's paper ones, the planner's prompt) for the shot planner."""
     per = [(s, [{**x, "scene": s["kind"], "_scene": s} for x in sentences(s)]) for s in scenes]
     flat = [x for _, ss in per for x in ss]
     # The take reasons on the same paper page until its question (Santi, Dec 11), so its sentences before the last
@@ -778,11 +775,8 @@ def _plan(cfg, ep: dict, log) -> dict:
     take_paper |= {i for i, x in enumerate(flat) if id(x.get("_scene")) in settled}
     explain = {i for i, x in enumerate(flat) if x.get("scene") == "deal"} | take_paper
     listing = "\n".join(f"{i}. {'[explain] ' if i in explain else ''}{x['text']}" for i, x in enumerate(flat))
-    model, effort = shot_model(cfg)
     who = f"{ep['company']['name']}: {ep['company']['what']}"
-    msg = _client().messages.parse(
-        model=model, max_tokens=3000, output_config={"effort": effort},
-        messages=[{"role": "user", "content": (
+    return flat, explain, take_paper, (
             f"A short video about {who}. For each narration sentence, say what a picture on screen should show so the "
             "viewer sees what is being said (the product, the machine, the place, the customer, the problem), and one "
             "Phosphor icon for it (shown as a badge on the footage). Then a "
@@ -800,7 +794,19 @@ def _plan(cfg, ep: dict, log) -> dict:
             "flow, layers of technology a stack, a before and after with figures a compare, a list of what it does a "
             "checklist, one striking spoken figure a meter. Use kind none for a question or a line a drawing can't "
             "help.\n\nYou are also the sound designer: give a sound only to the one to three sentences where a real "
-            "sound effect would make the moment land, and leave every other sound empty.\n\n" + listing)}],
+            "sound effect would make the moment land, and leave every other sound empty.\n\n" + listing)
+
+
+def _plan(cfg, ep: dict, log) -> dict:
+    from .write import _client
+    scenes = [s for s in ep["scenes"] if s["kind"] in ("map", "deal", "take") and s.get("words")]
+    if not scenes:
+        return ep
+    flat, explain, take_paper, prompt = shot_prompt(ep, scenes)
+    model, effort = shot_model(cfg)
+    msg = _client().messages.parse(
+        model=model, max_tokens=3000, output_config={"effort": effort},
+        messages=[{"role": "user", "content": prompt}],
         output_format=ShotPlans,
     )
     shots = {s.sentence: s for s in (msg.parsed_output.shots if msg.parsed_output else [])}

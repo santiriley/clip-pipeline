@@ -543,6 +543,7 @@ def main() -> None:
     mv.add_argument("--gap", type=int, default=180, help="minutes between stories")
     mv.add_argument("--dry", action="store_true")
     mv.add_argument("--dir", default="data/videos", help="the MP4s the posts were made from (an approve run's files)")
+    sub.add_parser("probe-shots", help="read-only: what diagrams the shot planner returns per model").add_argument("ids", nargs="+")
     rd = sub.add_parser("redraft", help="rewrite one existing draft through the writer and crew, keeping its id")
     rd.add_argument("id")
     rd.add_argument("--notes", default="")
@@ -694,6 +695,9 @@ def main() -> None:
         post_remade(cfg, args.id, args.dir)
     elif args.cmd == "move-posts":
         move_posts(cfg, args.ids, args.start_in, args.gap, args.dry, args.dir)
+    elif args.cmd == "probe-shots":
+        from .probe_shots import run as probe
+        probe(cfg, args.ids, log)
     elif args.cmd == "redraft":
         redraft(cfg, args.id, args.notes)
     elif args.cmd == "preview":
