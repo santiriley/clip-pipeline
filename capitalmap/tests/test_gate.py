@@ -33,13 +33,10 @@ def test_captions_must_cover_each_narrated_scene():
 
 
 def test_sound_reads_earshot_measures(monkeypatch):
-    import sys
-    fake = SimpleNamespace(loudness=lambda x: {
+    monkeypatch.setattr(gate, "measure", lambda x: {
         "integrated_lufs": -19.5, "true_peak_dbtp": 0.2, "clipping": {"runs": 2, "times": [4.1]},
         "silences": [{"start": 0, "end": 0.4, "where": "lead-in"}, {"start": 10, "end": 12, "kind": "drop"},
                      {"start": 20, "end": 20.8}]})
-    monkeypatch.setitem(sys.modules, "earshot", SimpleNamespace(timeline=fake))
-    monkeypatch.setitem(sys.modules, "earshot.timeline", fake)
     monkeypatch.setattr(gate, "_load_mono", lambda p: None)
     fails, warns = gate.sound("v.mp4", gate.settings({}))
     assert "loudness -19.5 LUFS, target -14" in fails and "true peak +0.2 dBTP" in fails
@@ -104,3 +101,24 @@ def test_probe_and_frames_on_a_real_file(tmp_path):
     assert gate._probe_with_ffmpeg(video, s)[0] == [] and 11 < gate._probe_with_ffmpeg(video, s)[2] < 13
     ffails, _ = gate.frames(video, dur, s)
     assert ffails  # all black and frozen
+
+
+def test_measure_on_real_samples():
+    import numpy as np
+    from earshot import audio
+    sr = audio.SR
+    tone = 0.3 * np.sin(2 * np.pi * 220 * np.arange(sr * 4) / sr)
+    x = np.concatenate([tone, np.zeros(sr * 2), tone])
+    x[sr: sr + 10] = 1.0  # a clipped run
+    r = gate.measure(x)
+    assert -20 < r["integrated_lufs"] < -5 and r["clipping"]["runs"] == 1
+    assert any(s["where"] == "middle" and 3.5 < s["start"] < 4.5 and s["end"] > 5.5 for s in r["silences"])
+
+
+def test_pcm16k_decodes_with_ffmpeg(tmp_path):
+    import subprocess
+    v = tmp_path / "t.mp4"
+    subprocess.run([gate._tool("ffmpeg"), "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=1",
+                    str(v)], check=True)
+    pcm = gate._pcm16k(v)
+    assert 15000 < len(pcm) < 17500 and pcm.dtype.name == "float32"

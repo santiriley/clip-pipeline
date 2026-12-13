@@ -164,13 +164,43 @@ def _load_mono(path: Path):
         return audio.load(str(wav), mono=True, cache=False)
 
 
+def measure(x) -> dict:
+    """Loudness, true peak, clipping and drop-outs of mono samples at earshot.audio.SR, with Earshot's base install
+    (its BS.1770 meter in earshot.features; earshot.timeline needs the torch extra, which the runner leaves out)."""
+    import numpy as np
+    from earshot import audio, features
+    sr = audio.SR
+    x = np.asarray(x, dtype=np.float64)
+    lufs = features.integrated_lufs(x)
+    hot = np.abs(x) >= 0.999
+    starts = np.flatnonzero(hot[1:] & ~hot[:-1]) + 1 if len(x) > 1 else np.array([], dtype=int)
+    if len(x) and hot[0]:
+        starts = np.concatenate([[0], starts])
+    runs = [i for i in starts if hot[i:i + 3].all()]  # 3 samples in a row at full scale
+    t, mom = features.loudness_curve(x, 0.4, 0.1)
+    quiet = mom < -50
+    silences, i, dur = [], 0, len(x) / sr
+    while i < len(quiet):
+        if quiet[i]:
+            j = i
+            while j + 1 < len(quiet) and quiet[j + 1]:
+                j += 1
+            a, b = max(0.0, t[i] - 0.2), min(dur, t[j] + 0.2)
+            where = "lead-in" if a <= 0.3 else "tail" if b >= dur - 0.3 else "middle"
+            silences.append({"start": a, "end": b, "where": where})
+            i = j + 1
+        else:
+            i += 1
+    return {"integrated_lufs": None if lufs <= -69.9 else lufs, "true_peak_dbtp": features.true_peak_dbtp(x),
+            "clipping": {"runs": len(runs), "times": [i / sr for i in runs[:5]]}, "silences": silences}
+
+
 def sound(video: Path, s: dict) -> tuple[list[str], list[str]]:
     """Earshot's loudness picture of the final mix: level, true peak, clipping and drop-outs."""
     try:
-        from earshot import timeline
-        r = timeline.loudness(_load_mono(video))
+        r = measure(_load_mono(video))
     except Exception as e:  # not installed, or the file has no readable audio
-        return [], [f"sound not measured ({type(e).__name__})"]
+        return [], [f"sound not measured ({type(e).__name__}: {str(e)[:80]})"]
     fails, warns = [], []
     lufs, peak = r.get("integrated_lufs"), r.get("true_peak_dbtp")
     if lufs is None:
@@ -211,9 +241,17 @@ def compare(script: str, heard: str) -> tuple[float, list[str]]:
     return matched / len(a), diffs[:8]
 
 
+def _pcm16k(video: Path):
+    """The mix as 16 kHz mono float32, decoded with our own ffmpeg (faster-whisper's PyAV decoder breaks on PyAV 19)."""
+    import numpy as np
+    out = subprocess.run([_tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-i", str(video), "-vn", "-ac", "1",
+                          "-ar", "16000", "-f", "f32le", "-"], check=True, capture_output=True).stdout
+    return np.frombuffer(out, dtype=np.float32)
+
+
 def transcribe(video: Path, model: str) -> str:
     from faster_whisper import WhisperModel
-    segments, _ = WhisperModel(model, device="cpu", compute_type="int8").transcribe(str(video), language="en",
+    segments, _ = WhisperModel(model, device="cpu", compute_type="int8").transcribe(_pcm16k(video), language="en",
                                                                                      vad_filter=False)
     return " ".join(seg.text for seg in segments)
 
@@ -224,7 +262,7 @@ def speech(ep: dict, video: Path, s: dict) -> tuple[list[str], list[str]]:
     try:
         heard = transcribe(video, s["whisper_model"])
     except Exception as e:
-        return [], [f"speech not transcribed ({type(e).__name__})"]
+        return [], [f"speech not transcribed ({type(e).__name__}{': ' + str(e)[:80] if str(e) else ''})"]
     share, diffs = compare(script, heard)
     if share < s["min_match"]:
         return [f"only {share:.0%} of the script is heard as written (misread, stumble or music over the voice): "
