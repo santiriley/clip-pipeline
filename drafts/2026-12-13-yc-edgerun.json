@@ -4,10 +4,10 @@
     "date": "Dec 13, 2026",
     "kicker": "YC S26 \u00b7 DEFENSE EXOSKELETONS",
     "headline": "Powered legs for soldiers",
-    "hookText": "Y COMBINATOR-BACKED EXOSKELETONS FOR SOLDIERS.",
+    "hookText": "YC-BACKED POWERED LEGS. FIELD TESTING IN UKRAINE.",
     "punch": {
       "word": "POWERED.",
-      "label": "$5M YC S26"
+      "label": "$5M PRE-SEED TOTAL"
     },
     "company": {
       "name": "Edgerun",
@@ -23,12 +23,12 @@
     "deal": {
       "amount": "$5M",
       "amountValue": 5.0,
-      "round": "YC S26"
+      "round": "PRE-SEED TOTAL"
     },
     "investors": [
       {
         "name": "Y Combinator",
-        "lead": true,
+        "lead": false,
         "city": {
           "name": "San Francisco",
           "lat": 37.7749,
@@ -36,8 +36,38 @@
         }
       }
     ],
-    "take": "Robot money is arming the infantry. Motors are finally light enough to wear.",
-    "question": "Would you strap on powered legs?",
+    "chart": {
+      "title": "What a soldier carries (kg)",
+      "footnote": "Figures according to Edgerun CEO David Venegas, via Defense News.",
+      "points": [
+        {
+          "label": "WWI",
+          "value": 27.0,
+          "display": "27 kg",
+          "highlight": false
+        },
+        {
+          "label": "WWII",
+          "value": 40.0,
+          "display": "40 kg",
+          "highlight": false
+        },
+        {
+          "label": "AFGHANISTAN",
+          "value": 50.0,
+          "display": "50 kg",
+          "highlight": false
+        },
+        {
+          "label": "TODAY",
+          "value": 60.0,
+          "display": "Up to 60 kg",
+          "highlight": true
+        }
+      ]
+    },
+    "take": "Humanoid robot motors made exoskeletons wearable. Edgerun's first customer wears a uniform.",
+    "question": "Would you trust powered legs under a combat load?",
     "source": {
       "name": "Y Combinator",
       "url": "https://www.ycombinator.com/companies/edgerun"
@@ -45,138 +75,154 @@
     "scenes": [
       {
         "kind": "hook",
-        "narration": "Y Combinator backed powered legs for soldiers. About five million dollars so far. Yet the load doesn't get lighter."
+        "narration": "Y Combinator backed powered legs for soldiers. About five million dollars raised in pre-seed funding. But the proving ground isn't California. It's Ukraine."
       },
       {
         "kind": "map",
-        "narration": "Edgerun is in Y Combinator's Summer twenty twenty six batch, based in San Francisco. The money is pre-seed. The proving ground is Ukraine, where a Kyiv field team tests it daily with soldiers."
+        "narration": "Edgerun is in Y Combinator's summer twenty twenty six batch, based in San Francisco, with engineers in Kyiv."
+      },
+      {
+        "kind": "chart",
+        "narration": "The problem: weight. Soldiers carried twenty seven kilos in World War One. Forty in World War Two. Fifty in Afghanistan. Up to sixty today."
       },
       {
         "kind": "deal",
-        "narration": "It straps on at the waist, reads your gait, and adds torque as your hip drives forward. Pushing you forward like an e-bike. Edgerun says it cuts the effort of moving under a combat load by thirty to forty five percent. Who pays? Militaries. A first batch, hundreds of units, is being sold to Ukrainian brigades."
+        "narration": "The fix: a hip system worn at the waist. It reads your gait and pushes you forward, like an e-bike. Edgerun says that cuts effort under a combat load by thirty to forty five percent. The first batch, hundreds of units, is being sold to Ukrainian brigades."
       },
       {
         "kind": "take",
-        "narration": "So why build legs that don't lighten the load? Drones stretched the kill zone, so troops walk farther. And the humanoid robot boom built motors light enough to wear. Robot money is arming the infantry. Would you strap on powered legs?"
+        "narration": "Sixty years of military exoskeletons failed, too heavy for what they gave back. Why now? The humanoid robot boom made motors light enough to wear. Edgerun's first customer wears a uniform. Would you trust powered legs under a combat load?"
       }
     ],
     "visuals": [
       {
         "at_seconds": 0.5,
+        "kind": "callout",
+        "text": "Y Combinator, San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 3.0,
         "kind": "tag",
         "text": "$5M",
         "place": ""
       },
       {
-        "at_seconds": 3.0,
+        "at_seconds": 5.5,
+        "kind": "callout",
+        "text": "Ukraine",
+        "place": "Kyiv"
+      },
+      {
+        "at_seconds": 8.0,
         "kind": "fill",
         "text": "United States",
         "place": "San Francisco"
       },
       {
-        "at_seconds": 6.5,
-        "kind": "callout",
-        "text": "San Francisco",
-        "place": "San Francisco"
-      },
-      {
-        "at_seconds": 9.5,
-        "kind": "count",
-        "text": "$5M",
-        "place": ""
-      },
-      {
-        "at_seconds": 12.5,
-        "kind": "fill",
-        "text": "Ukraine",
-        "place": "Kyiv"
-      },
-      {
-        "at_seconds": 15.5,
+        "at_seconds": 11.0,
         "kind": "callout",
         "text": "Kyiv",
         "place": "Kyiv"
       },
       {
+        "at_seconds": 14.0,
+        "kind": "count",
+        "text": "27 kg",
+        "place": ""
+      },
+      {
+        "at_seconds": 16.5,
+        "kind": "count",
+        "text": "40 kg",
+        "place": ""
+      },
+      {
         "at_seconds": 18.5,
         "kind": "count",
-        "text": "100+ field tests",
-        "place": "Kyiv"
-      },
-      {
-        "at_seconds": 21.5,
-        "kind": "count",
-        "text": "500 km",
+        "text": "50 kg",
         "place": ""
       },
       {
-        "at_seconds": 25.0,
-        "kind": "count",
-        "text": "30-45%",
-        "place": ""
-      },
-      {
-        "at_seconds": 28.5,
-        "kind": "count",
-        "text": "12 hours",
-        "place": ""
-      },
-      {
-        "at_seconds": 32.0,
-        "kind": "tag",
-        "text": "Hundreds of units",
-        "place": "Kyiv"
-      },
-      {
-        "at_seconds": 35.5,
-        "kind": "callout",
-        "text": "Ukraine",
-        "place": "Kyiv"
-      },
-      {
-        "at_seconds": 39.0,
+        "at_seconds": 20.5,
         "kind": "count",
         "text": "60 kg",
         "place": ""
       },
       {
-        "at_seconds": 42.0,
+        "at_seconds": 24.0,
+        "kind": "tag",
+        "text": "12 HOURS",
+        "place": ""
+      },
+      {
+        "at_seconds": 27.0,
+        "kind": "count",
+        "text": "30-45%",
+        "place": ""
+      },
+      {
+        "at_seconds": 30.5,
+        "kind": "count",
+        "text": "100+ field tests",
+        "place": "Kyiv"
+      },
+      {
+        "at_seconds": 33.5,
+        "kind": "count",
+        "text": "500 km",
+        "place": ""
+      },
+      {
+        "at_seconds": 36.5,
+        "kind": "tag",
+        "text": "HUNDREDS OF UNITS",
+        "place": ""
+      },
+      {
+        "at_seconds": 39.5,
         "kind": "callout",
         "text": "Ukraine",
         "place": "Kyiv"
       },
       {
-        "at_seconds": 45.0,
+        "at_seconds": 42.5,
         "kind": "count",
+        "text": "60 years",
+        "place": ""
+      },
+      {
+        "at_seconds": 46.0,
+        "kind": "tag",
         "text": "$50B",
         "place": ""
       },
       {
-        "at_seconds": 48.5,
+        "at_seconds": 49.0,
         "kind": "callout",
         "text": "San Francisco",
         "place": "San Francisco"
       },
       {
-        "at_seconds": 51.5,
-        "kind": "tag",
-        "text": "$5M",
+        "at_seconds": 52.0,
+        "kind": "count",
+        "text": "30-45%",
         "place": ""
       }
     ],
-    "hookAngle": "name",
+    "hookAngle": "contrast",
     "hookVariants": [
       {
         "id": "b",
         "angle": "cause",
-        "narration": "Y Combinator's Edgerun spent months testing in Ukraine. Now, with about five million dollars raised, first sales are weeks away.",
-        "hookText": "MONTHS OF UKRAINE TESTS. FIRST SALES WITHIN WEEKS."
+        "narration": "Y Combinator's Edgerun has been testing exoskeletons in Ukraine. About five million dollars raised in pre-seed funding. Now its first batch is being sold there.",
+        "hookText": "UKRAINE FIELD TESTS. FIRST BATCH BEING SOLD."
       },
       {
         "id": "c",
         "angle": "stake",
-        "narration": "Y Combinator backed soldiers against their own gear. About five million dollars so far. Gear evacuates more troops than enemy contact.",
-        "hookText": "LOAD EVACUATES MORE SOLDIERS THAN ENEMY CONTACT."
+        "narration": "Y Combinator backed help for overloaded soldiers. About five million dollars raised in pre-seed funding. Its exoskeleton pushes every step forward.",
+        "hookText": "YC BACKS POWERED LEGS FOR OVERLOADED SOLDIERS."
       }
     ],
     "format": "yc",
@@ -189,24 +235,28 @@
   "review": {
     "status": "draft",
     "inbox_id": "yc-edgerun",
-    "pick_reason": "Military exoskeletons is a product anyone can picture instantly, with a bold, slightly controversial edge. US company, defense angle has performed well for us before.",
-    "appeal": 9,
+    "pick_reason": "picked by hand",
+    "appeal": 0,
     "amount_evidence": "has raised about $5 million in pre-seed funding",
-    "chart_evidence": [],
+    "chart_evidence": [
+      "having increased from 27 kilograms in World War I",
+      "to 40 kg in World War II",
+      "and 50 kg in Afghanistan",
+      "The amount of kit soldiers are carrying today averages up to 60 kilograms"
+    ],
     "facts_to_check": [
-      "Location conflict: the brief says San Francisco, Defense News calls Edgerun 'Palo Alto, California-based'.",
-      "Funding is 'about $5 million in pre-seed' per Defense News; no lead investor or date named. Confirm the figure and whether it includes the YC standard deal.",
-      "Device weight conflict: YC page says 10 lb, Defense News says around 6 pounds. Script avoids stating weight.",
-      "Testing start conflict: YC page says field tests since May, Defense News says testing in Ukraine since March. Script says 'months'.",
-      "Sales to Ukraine are expected, not completed: first batch 'in the process of selling', revenue expected in four to six weeks as of Nov. 30. Recheck status before posting.",
+      "HQ conflict: brief and YC page context say San Francisco, Defense News calls Edgerun 'Palo Alto, California-based'.",
+      "Amount: 'about $5 million in pre-seed funding' per Defense News; confirm whether this includes the YC investment and whether any later round has closed (Venegas planned to raise again within a month of Nov. 30).",
+      "Sales status: first batch of 'hundreds of units' is in the process of being sold to Ukrainian brigades; revenue expected in four to six weeks as of Nov. 30. Do not describe as sold or delivered.",
+      "Field testing start: Defense News says since March, YC page says since May. Script avoids the month.",
+      "Device weight conflict: YC page says 10 lb, Defense News says around 6 pounds. Script avoids the weight.",
+      "Soldier load figures (27, 40, 50, up to 60 kg) are attributed to CEO David Venegas, not an independent study.",
       "30-45% effort reduction is the company's own claim.",
-      "'Load carriage causes twice as many evacuations as enemy contact' (stake hook variant) is from Edgerun's YC page; verify the underlying source.",
-      "Kyiv field team: YC page says Kyiv field office; Defense News says about 12 people in Ukraine.",
-      "Y Combinator HQ city (San Francisco) is from general knowledge.",
-      "Batch YC S26 taken from the brief; confirm on the YC company page.",
-      "$50B humanoid robot investment figure in visuals is the CEO's claim via Defense News.",
+      "Batch label YC S26 (Summer 2026) taken from the brief.",
+      "Y Combinator's San Francisco location is from general knowledge, not the source text.",
+      "'Sixty years of military exoskeletons' failing is from the YC company page's own framing.",
       "Y Combinator HQ (San Francisco) is from the model's knowledge, not the article"
     ],
-    "first_comment": "Send this to someone who thinks robotics money only builds humanoids."
+    "first_comment": "Send this to someone who has carried a full combat load and knows what every kilo costs."
   }
 }

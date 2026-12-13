@@ -16,3 +16,5 @@ time,workflow,model,effort,kind,purpose,stop_reason,input_tokens,output_tokens,c
 2026-12-13T19:10:00+00:00,Capital Map preview,claude-sonnet-5-5,medium,helper,researcher,end_turn,7272,1751,0,0.0321
 2026-12-13T19:11:47+00:00,Capital Map preview,claude-opus-5-5,high,script,,end_turn,16356,12270,0,0.3108
 2026-12-13T19:12:05+00:00,Capital Map preview,claude-opus-5-5,high,helper,reviewer,end_turn,10516,2171,0,0.0855
+2026-12-13T19:15:18+00:00,Capital Map preview,claude-opus-5-5,high,script,,end_turn,15547,13751,0,0.3372
+2026-12-13T19:15:41+00:00,Capital Map preview,claude-opus-5-5,high,helper,reviewer,end_turn,9763,2835,0,0.0958
