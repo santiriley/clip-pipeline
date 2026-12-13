@@ -855,7 +855,11 @@ def _plan(cfg, ep: dict, log) -> dict:
             c = cands[b.pop("img")]
             sp = shots.get(b.pop("sent", -1))
             if sp:
-                b["label"] = sp.shows
+                # The label is what the planner wanted the shot to show, not what a stock or Commons picture shows:
+                # "FIELD TESTS IN UKRAINE" over a stock soldier (Edgerun, Dec 13) read as the company's own tests.
+                # Only the company's own pictures and videos carry it.
+                if c.get("origin", "").startswith("company"):
+                    b["label"] = sp.shows
                 svg = icon_svg(sp.icon)
                 if svg:
                     b["icon"] = svg
