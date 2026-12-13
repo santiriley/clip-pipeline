@@ -581,6 +581,11 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
     for u, credit, origin in urls:
         if len(found) >= 22:
             break
+        if origin == "article" and re.search(r"(\.png|\.svg|logo)", urlparse(u).path.lower()):
+            # Other outlets' PNG cards are headline graphics with words printed on them (Valkai, Dec 13: a
+            # 'Valkai Raises $250m' card under a script that says $250M is the total). Their words are not checked.
+            log(f"    skipped an article graphic: {u.split('?')[0][:120]}")
+            continue
         got = _load(cfg, u, folder, len(found))
         if not got:
             continue
@@ -820,7 +825,7 @@ def _plan(cfg, ep: dict, log) -> dict:
         "the leader speaking, the place). Best of all is footage of the story itself: the company's own video "
         "(origin 'company video' or 'youtube video about the company': its product, demo, founders, news segment), "
         "then 'stock video' or 'commons video' of the exact subject; the company's own product photos and screenshots come next; a Commons photo must show the "
-        "actual subject (the right aircraft, place or object), not a loose association; no logos, no text-heavy "
+        "actual subject (the right aircraft, place or object), not a loose association; Never a picture with words or numbers printed on it (a headline card, a '$250M' banner, a press-release graphic): its words are not fact-checked and can contradict the script. no logos, no text-heavy "
         "graphics, no blurry or tiny pictures, no watermarks; generic stock scenes (handshakes, people typing, "
         "office meetings, a city skyline unless the sentence is about that city, servers unless the sentence is about "
         "chips, GPUs or compute) are never a match; a person only if the picture's own source makes clear "
@@ -1052,7 +1057,7 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
         content.append({"type": "text", "text": (
             f"{d['company']}: {d['what']}. Narration: {sc['narration']}\nIt should show: {sp.shows}.\n\n"
             "Pick up to 2 candidates that literally show what this company makes or works on, best first. A VIDEO CLIP "
-            "of the right subject beats any photo. No logos, no text-heavy graphics, no blurry pictures, no watermarks, "
+            "of the right subject beats any photo. Never a picture with words or numbers printed on it (a headline card, a '$250M' banner, a press-release graphic): its words are not fact-checked and can contradict the script. No logos, no text-heavy graphics, no blurry pictures, no watermarks, "
             "no generic stock (handshakes, people typing, offices, skylines, cash), no person unless the picture's own "
             "source makes clear who it is and they matter to this deal. Empty if nothing truly fits.")})
         pick = _client().messages.parse(model=model, max_tokens=500, output_config={"effort": "low"},
