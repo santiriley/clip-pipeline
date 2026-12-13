@@ -812,7 +812,10 @@ def remake_story(cfg, ep_id: str) -> None:
     d = write.load_draft(cfg, ep_id)
     if d["review"]["status"] not in ("approved", "held", "posted"):
         raise SystemExit(f"{ep_id} is '{d['review']['status']}'; remake takes an approved, held or scheduled story")
-    ep = attach(cfg, narrate(cfg, d["episode"], log), log)
+    ep = dict(d["episode"])
+    for k in ("music", "sfx"):  # a story that was already posted points at its old score: build this render's own
+        ep.pop(k, None)
+    ep = attach(cfg, narrate(cfg, ep, log), log)
     from .broll import plan as broll
     ep = broll(cfg, ep, log)
     _report_length(ep)
