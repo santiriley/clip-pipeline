@@ -415,6 +415,7 @@ def main() -> None:
     ad.add_argument("--day", default="", help="digest date, YYYY-MM-DD (from the issue title)")
     sub.add_parser("preview-roundup", help="test render of a roundup draft (latest if no id); uploads, never posts").add_argument("id", nargs="?", default="")
     sub.add_parser("integrations", help="list Postiz channel ids for config / repo variables")
+    sub.add_parser("costs", help="Claude spend from data/costs.csv: today by workflow, last 7 days by day").add_argument("--days", type=int, default=7)
     pv = sub.add_parser("preview", help="test render of the current writer + template; uploads the MP4, never posts")
     pv.add_argument("id", nargs="?", default="")
     pv.add_argument("--yc", action="store_true")
@@ -557,6 +558,9 @@ def main() -> None:
         preview_roundup(cfg, args.id)
     elif args.cmd == "customer":
         customer(cfg, args.action, args.brief, silent=args.silent, rewrite=args.rewrite, post=args.post)
+    elif args.cmd == "costs":
+        from .costs import report
+        print(report(cfg["work_dir"] / "costs.csv", args.days))
     elif args.cmd == "integrations":
         from .postiz import Postiz
         for i in Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).integrations():

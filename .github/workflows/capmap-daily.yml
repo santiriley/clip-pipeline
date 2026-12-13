@@ -70,11 +70,13 @@ jobs:
       - name: Fetch and draft
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CAPMAP_SCRIPT_EFFORT: ${{ vars.CAPMAP_SCRIPT_EFFORT }}
           CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
         run: |
           set -o pipefail
           python -m capmap daily 2>&1 | tee "$RUNNER_TEMP/daily.log"
           python -m capmap digest --out "$RUNNER_TEMP/digest.md" > /dev/null
+          { echo; echo "---"; python -m capmap costs || true; } >> "$RUNNER_TEMP/digest.md"
           # The same list at a fixed public address, for the 7:47 AM "morning picks" check, which can't use the GitHub API:
           # https://raw.githubusercontent.com/santiriley/clip-pipeline/capmap-data/picks/latest.md
           mkdir -p data/picks

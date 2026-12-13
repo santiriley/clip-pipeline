@@ -295,21 +295,68 @@ def call_settings(model: str | None, effort: str, max_tokens: int, script: bool 
     if test_run():
         return TEST_MODEL, effort, max_tokens
     if script:
-        return model or PROD_MODEL, PROD_EFFORT, max(max_tokens, PROD_MAX_TOKENS)
+        # CAPMAP_SCRIPT_EFFORT (a repo variable) can lower script effort without a code change, e.g. to xhigh.
+        effort_ = os.environ.get("CAPMAP_SCRIPT_EFFORT", "").strip() or PROD_EFFORT
+        return model or PROD_MODEL, effort_, max(max_tokens, PROD_MAX_TOKENS)
     return model or PROD_MODEL, effort, max_tokens
+
+
+# Opus 5.5 list prices, dollars per million tokens (input, output). Cache reads bill at $0.20, cache writes at 1.25x input.
+PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
+FALLBACK_EFFORT, FALLBACK_MAX_TOKENS = "high", 32000  # used once when a script call runs out of room with no answer
+
+
+def call_cost(model: str, usage) -> float:
+    """Dollars for one call at list price, from the response's usage block (thinking counts as output)."""
+    pin, pout = PRICES.get(model, PRICES["claude-opus-5-5"])
+    u = lambda k: int(getattr(usage, k, 0) or 0)
+    return round((u("input_tokens") * pin + u("output_tokens") * pout + u("cache_read_input_tokens") * 0.20
+                  + u("cache_creation_input_tokens") * pin * 1.25) / 1e6, 4)
+
+
+def log_cost(model: str, effort: str, script: bool, msg, purpose: str = "") -> None:
+    """One row per Claude call in data/costs.csv (on capmap-data), so the costs report sees what each run spent."""
+    usage = getattr(msg, "usage", None)
+    if usage is None:
+        return
+    path = Path(os.environ.get("CAPMAP_COST_LOG") or Path(__file__).resolve().parent.parent / "data" / "costs.csv")
+    if not path.parent.exists():
+        return
+    new = not path.exists()
+    row = [datetime.now(timezone.utc).isoformat(timespec="seconds"), os.environ.get("GITHUB_WORKFLOW", "local"), model,
+           effort, "script" if script else "helper", purpose, getattr(msg, "stop_reason", ""),
+           getattr(usage, "input_tokens", 0), getattr(usage, "output_tokens", 0),
+           getattr(usage, "cache_read_input_tokens", 0) or 0, f"{call_cost(model, usage):.4f}"]
+    with path.open("a") as f:
+        if new:
+            f.write("time,workflow,model,effort,kind,purpose,stop_reason,input_tokens,output_tokens,cache_read_tokens,usd\n")
+        f.write(",".join(str(x).replace(",", " ") for x in row) + "\n")
 
 
 class _Messages:
     def __init__(self, client: anthropic.Anthropic):
         self._client = client
 
+    def _stream(self, **kw):
+        # Streamed: a max-effort call can run past the SDK's 10-minute limit for a plain request.
+        with self._client.messages.stream(**kw) as stream:
+            return stream.get_final_message()
+
     def parse(self, *, model: str | None = None, max_tokens: int, output_config: dict | None = None, script: bool = False,
-              **kw):
+              purpose: str = "", **kw):
         oc = dict(output_config or {})
         model, oc["effort"], max_tokens = call_settings(model, oc.get("effort", "high"), max_tokens, script)
-        # Streamed: a max-effort call can run past the SDK's 10-minute limit for a plain request.
-        with self._client.messages.stream(model=model, max_tokens=max_tokens, output_config=oc, **kw) as stream:
-            return stream.get_final_message()
+        msg = self._stream(model=model, max_tokens=max_tokens, output_config=oc, **kw)
+        log_cost(model, oc["effort"], script, msg, purpose)
+        # Dec 13: at max effort the writer spent all 64k tokens thinking and returned no script, four times in a row
+        # (about 10 minutes and $1.30 each). When that happens, ask once more at high effort instead of skipping the story.
+        if (getattr(msg, "stop_reason", "") == "max_tokens" and not getattr(msg, "parsed_output", None)
+                and oc["effort"] in ("max", "xhigh")):
+            print(f"  {model} at {oc['effort']} effort ran out of room with no answer; retrying once at {FALLBACK_EFFORT}")
+            oc = {**oc, "effort": FALLBACK_EFFORT}
+            msg = self._stream(model=model, max_tokens=FALLBACK_MAX_TOKENS, output_config=oc, **kw)
+            log_cost(model, oc["effort"], script, msg, (purpose + " fallback").strip())
+        return msg
 
 
 class _Claude:
@@ -512,7 +559,7 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
             skipped(f"{item['title'][:60]}: writer reply could not be read ({type(e).__name__})", log)
             return None
         if msg.stop_reason == "refusal" or not msg.parsed_output:
-            skipped(f"{item['title'][:60]}: writer declined", log)
+            skipped(f"{item['title'][:60]}: writer declined (stop: {msg.stop_reason})", log)
             return None
         d = msg.parsed_output
         if not d.usable:
