@@ -3,10 +3,11 @@ from types import SimpleNamespace
 from capmap import write
 
 
-def test_production_scripts_run_opus_at_max_with_room(monkeypatch):
+def test_production_scripts_run_opus_at_high_with_room(monkeypatch):
     monkeypatch.delenv("CAPMAP_RUN", raising=False)
-    assert write.call_settings("claude-opus-5-5", "high", 16000, script=True) == ("claude-opus-5-5", "max", 64000)
-    assert write.call_settings(None, "high", 3000, script=True) == ("claude-opus-5-5", "max", 64000)
+    monkeypatch.delenv("CAPMAP_SCRIPT_EFFORT", raising=False)
+    assert write.call_settings("claude-opus-5-5", "high", 16000, script=True) == ("claude-opus-5-5", "high", 64000)
+    assert write.call_settings(None, "high", 3000, script=True) == ("claude-opus-5-5", "high", 64000)
 
 
 def test_production_helpers_keep_their_own_effort(monkeypatch):
@@ -43,7 +44,7 @@ def test_parse_streams_with_the_policy(monkeypatch):
                      output_format=int)
     assert out.parsed_output == "ok"
     assert seen["model"] == "claude-opus-5-5" and seen["max_tokens"] == 64000
-    assert seen["output_config"] == {"effort": "max"} and seen["output_format"] is int
+    assert seen["output_config"] == {"effort": "high"} and seen["output_format"] is int
 
 
 def test_the_five_narration_calls_are_marked_as_scripts():
@@ -51,3 +52,61 @@ def test_the_five_narration_calls_are_marked_as_scripts():
     src = Path(write.__file__).parent
     counts = {f: (src / f).read_text().count("script=True,") for f in ["brief.py", "roundup.py", "write.py", "yc.py"]}
     assert counts == {"brief.py": 1, "roundup.py": 2, "write.py": 1, "yc.py": 1}
+
+
+def _fake_client(replies, seen):
+    class Stream:
+        def __init__(self, reply):
+            self.reply = reply
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def get_final_message(self):
+            return self.reply
+
+    def stream(**kw):
+        seen.append(kw)
+        return Stream(replies.pop(0))
+
+    return write._Messages(SimpleNamespace(messages=SimpleNamespace(stream=stream)))
+
+
+def test_script_that_runs_out_of_room_retries_once_at_high(monkeypatch, tmp_path):
+    monkeypatch.delenv("CAPMAP_RUN", raising=False)
+    monkeypatch.setenv("CAPMAP_SCRIPT_EFFORT", "max")
+    monkeypatch.setenv("CAPMAP_COST_LOG", str(tmp_path / "costs.csv"))
+    usage = SimpleNamespace(input_tokens=10000, output_tokens=64000, cache_read_input_tokens=0, cache_creation_input_tokens=0)
+    seen = []
+    msgs = _fake_client([SimpleNamespace(parsed_output=None, stop_reason="max_tokens", usage=usage),
+                         SimpleNamespace(parsed_output="script", stop_reason="end_turn", usage=usage)], seen)
+    out = msgs.parse(model="claude-opus-5-5", max_tokens=16000, output_config={"effort": "high"}, script=True, messages=[])
+    assert out.parsed_output == "script"
+    assert [s["output_config"]["effort"] for s in seen] == ["max", "high"]
+    assert seen[1]["max_tokens"] == write.FALLBACK_MAX_TOKENS
+    log = (tmp_path / "costs.csv").read_text().splitlines()
+    assert len(log) == 3 and "max_tokens" in log[1] and log[1].endswith("1.3200")
+
+
+def test_a_normal_answer_is_not_retried(monkeypatch, tmp_path):
+    monkeypatch.delenv("CAPMAP_RUN", raising=False)
+    monkeypatch.setenv("CAPMAP_COST_LOG", str(tmp_path / "costs.csv"))
+    seen = []
+    msgs = _fake_client([SimpleNamespace(parsed_output="ok", stop_reason="end_turn")], seen)
+    assert msgs.parse(model="claude-opus-5-5", max_tokens=3000, output_config={"effort": "low"}, messages=[]).parsed_output == "ok"
+    assert len(seen) == 1
+
+
+def test_costs_report_sums_by_day(tmp_path):
+    from datetime import datetime, timezone
+    from capmap.costs import report
+    p = tmp_path / "costs.csv"
+    p.write_text("time,workflow,model,effort,kind,purpose,stop_reason,input_tokens,output_tokens,cache_read_tokens,usd\n"
+                 "2026-12-13T11:40:00+00:00,Capital Map daily,claude-opus-5-5,max,script,,max_tokens,1,1,0,1.3000\n"
+                 "2026-12-13T11:50:00+00:00,Capital Map daily,claude-opus-5-5,high,script,,end_turn,1,1,0,0.2000\n"
+                 "2026-12-12T11:50:00+00:00,Capital Map daily,claude-opus-5-5,low,helper,,end_turn,1,1,0,0.0500\n")
+    out = report(p, 7, datetime(2026, 12, 13, 20, tzinfo=timezone.utc))
+    assert "today:** $1.50" in out and "Last 7 days:** $1.55" in out and "$1.30 on calls that ran out of room" in out

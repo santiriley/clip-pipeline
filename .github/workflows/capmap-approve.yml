@@ -47,6 +47,7 @@ jobs:
           COMMENT: ${{ github.event.comment.body }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # b-roll picks
+          CAPMAP_SCRIPT_EFFORT: ${{ vars.CAPMAP_SCRIPT_EFFORT }}
           POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}
           POSTIZ_API_URL: https://api.postiz.com/public/v1
           POSTIZ_YOUTUBE_ID: ${{ vars.POSTIZ_YOUTUBE_ID }}
