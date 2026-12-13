@@ -567,7 +567,7 @@ def main() -> None:
         made = [i for i in ids if i not in held]
         log(f"made: {', '.join(made) or 'nothing (skipped)'}" + (f"; held by the check: {', '.join(held)}" if held else ""))
     elif args.cmd == "remake":
-        remake(cfg, args.id)
+        remake_story(cfg, args.id)
     elif args.cmd == "post-remade":
         post_remade(cfg, args.id, args.dir)
     elif args.cmd == "redraft":
@@ -673,7 +673,7 @@ def redraft(cfg, ep_id: str, notes: str = "") -> None:
     log(f"  question: {ep.get('question', '')}")
 
 
-def remake(cfg, ep_id: str) -> None:
+def remake_story(cfg, ep_id: str) -> None:
     """Re-render an approved or held story as make() would, without posting: narrate (cached), b-roll, render, hook
     variants, the check as a report, and a Postiz media upload of each MP4 for a tappable link (nothing scheduled).
     The episode and file names go to data/videos/<id>.remake.json beside the MP4s, so `post-remade` can later post
