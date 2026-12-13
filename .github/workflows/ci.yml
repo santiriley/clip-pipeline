@@ -86,4 +86,5 @@ jobs:
           git init -q -b animate-previews
           git add -A
           git -c user.name="capmap-bot" -c user.email="capmap-bot@users.noreply.github.com" commit -qm "stills for ${{ github.event.pull_request.head.sha }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" animate-previews
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" animate-previews \
+            || echo "::warning::Stills not pushed; another PR run in the stack pushed at the same moment."

@@ -4,6 +4,11 @@
 // =====================================================================
 function scene() {
   paperSheet('pg', { ruled: false });
+  ctx.save(); ctx.translate(70, 0); // the layout was built around x 470; this centres it on 540
+  try { body(); } finally { ctx.restore(); }
+}
+
+function body() {
   const cu = TIMELINE.cues, prompt = 'pine hills at sunrise';
   capText('FLUX', 90, 400, 96, C.ink, { frac: ev(0.05, 0.3) });
   capText('words in, image out', 92, 460, 38, C.faded, { weight: 600, frac: ev(0.25, 0.4) });
