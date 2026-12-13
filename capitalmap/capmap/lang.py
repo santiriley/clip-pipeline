@@ -8,8 +8,8 @@ is neutral Latin American Spanish, written for the ear.
   Spanish word exists ("startup" and "dólar" are fine; "trackear", "deal" and "mainstream" are not).
 - 10^9 is "mil millones", never "billón" (in Spanish a billón is a million millions). Name the currency the first time:
   "300 millones de dólares", "2000 millones de euros".
-- Write thousands without separators ("1500 millones", "25 000 millones"): a comma or a period means opposite things
-  across Latin America. Round figures in narration when that keeps the meaning ("casi 3 %").
+- Never put a comma or a period inside a number ("1500 millones", "25 000 millones"): each means the opposite
+  thing in different Latin American countries. Round figures in narration when that keeps the meaning ("casi 3 %").
 - Place and country names as Spanish-language media write them: Estados Unidos, Reino Unido, Londres, Nueva York.
   People and companies keep their own names.
 - Report effects on prices, currency, remittances, rates or jobs when the sources support them. Never tell the viewer

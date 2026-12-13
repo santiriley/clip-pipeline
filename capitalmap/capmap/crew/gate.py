@@ -23,6 +23,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from .. import config
+
 DEFAULTS = {
     "mode": "block",
     "min_s": 10.0, "max_s": 180.0, "width": 1080, "height": 1920,
@@ -65,6 +67,9 @@ def settings(cfg: dict | None) -> dict:
     s = {**DEFAULTS, **((cfg or {}).get("gate") or {})}
     if s["mode"] is False or s["mode"] not in ("block", "report", "off"):
         s["mode"] = "off" if s["mode"] is False else "block"
+    s["language"] = config.language(cfg or {})
+    if s["language"] != "en" and str(s["whisper_model"]).endswith(".en"):
+        s["whisper_model"] = s["whisper_model"][:-3]  # an English-only model can't hear another channel's language
     return s
 
 
@@ -219,7 +224,7 @@ def sound(video: Path, s: dict) -> tuple[list[str], list[str]]:
     return fails, warns
 
 
-WORD = re.compile(r"[a-z0-9]+")
+WORD = re.compile(r"[^\W_]+")  # letters and digits, accents included (dólares, año)
 
 
 def _words(text: str) -> list[str]:
@@ -251,9 +256,9 @@ def _pcm16k(video: Path):
     return _pcm(video, 16000)
 
 
-def transcribe(video: Path, model: str) -> str:
+def transcribe(video: Path, model: str, language: str = "en") -> str:
     from faster_whisper import WhisperModel
-    segments, _ = WhisperModel(model, device="cpu", compute_type="int8").transcribe(_pcm16k(video), language="en",
+    segments, _ = WhisperModel(model, device="cpu", compute_type="int8").transcribe(_pcm16k(video), language=language,
                                                                                      vad_filter=False)
     return " ".join(seg.text for seg in segments)
 
@@ -262,7 +267,7 @@ def speech(ep: dict, video: Path, s: dict) -> tuple[list[str], list[str]]:
     """What Simon is heard saying in the finished mix, against the script."""
     script = " ".join(sc.get("narration", "") for sc in ep.get("scenes", []))
     try:
-        heard = transcribe(video, s["whisper_model"])
+        heard = transcribe(video, s["whisper_model"], s.get("language", "en"))
     except Exception as e:
         return [], [f"speech not transcribed ({type(e).__name__}{': ' + str(e)[:80] if str(e) else ''})"]
     share, diffs = compare(script, heard)

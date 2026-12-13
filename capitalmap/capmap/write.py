@@ -557,7 +557,7 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
             others += "\n\n" + pack_notes
     if cfg.get("crew", {}).get("lessons", False):
         from .crew.analyst import writer_notes
-        lessons = writer_notes(Path(__file__).resolve().parent.parent / "data")
+        lessons = writer_notes(Path(cfg.get("work_dir") or Path(__file__).resolve().parent.parent / "data"))
         if lessons:
             others += "\n\n" + lessons
     paywall_note = "This outlet is partly paywalled; if the body looks cut off, rely on what is there and flag gaps." if item.get("paywall") != "none" else ""

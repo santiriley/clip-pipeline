@@ -12,7 +12,11 @@ What a channel file changes, and what it can't touch:
   so a missing id skips that platform. It can never post to Capital Map's accounts by accident.
 - **Its language.** `channel.language: es` adds the Spanish rules in `capmap/lang.py` to the writer's prompt.
 - **Its sources.** `sources_file: sources.es.yaml` swaps the feed list.
-- Anything else in `config.yaml` (voice, slots, checker, qa) can be overridden the same way.
+- Anything else in `config.yaml` (voice, slots, `crew`, `gate`) can be overridden the same way.
+
+The crew follows the channel's language where it matters today: the check before posting (`crew/gate.py`) hears the
+voice with a multilingual Whisper model and the channel's language. The reviewer's and the vision check's prompts
+still describe Capital Map's deal videos; a channel with another format needs its own versions of those first.
 
 Example:
 
@@ -23,8 +27,8 @@ channel:
 sources_file: sources.es.yaml
 voice:
   voice_id: ""        # chosen from three Spanish samples before launch
-checker:
-  mode: block
+gate:
+  mode: report        # hold nothing while the new format is calibrated
 posting:
   timezone: America/Costa_Rica
 ```

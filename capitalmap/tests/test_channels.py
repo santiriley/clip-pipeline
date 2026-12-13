@@ -18,7 +18,7 @@ def setup(tmp_path, monkeypatch):
     channels = tmp_path / "channels"
     channels.mkdir()
     (channels / "es-world.yaml").write_text(yaml.safe_dump({"channel": {"name": "Mundo", "language": "es"},
-                                                            "checker": {"mode": "block"}}))
+                                                            "gate": {"mode": "report"}}))
     return cfg_path, channels, tmp_path
 
 
@@ -48,7 +48,7 @@ def test_extra_channel_never_inherits_capital_map_accounts(setup, monkeypatch):
     assert cfg["channel"]["env_prefix"] == "POSTIZ_ES_WORLD_"
     assert cfg["posting"]["platforms"]["instagram"]["integration_id"] == ""
     assert cfg["work_dir"] == (tmp / "data" / "es-world").resolve()
-    assert cfg["checker"]["mode"] == "block"
+    assert cfg["gate"]["mode"] == "report"
 
 
 def test_extra_channel_reads_its_own_ids(setup, monkeypatch):
@@ -65,6 +65,28 @@ def test_spanish_channel_gets_spanish_writer_rules(setup):
     cfg = config.load(str(cfg_path), channel="es-world", channels_dir=channels)
     rules = lang.writer_rules(cfg)
     assert "mil millones" in rules and "vosotros" in rules
+
+
+def test_spanish_rules_reach_the_writer_prompt_and_english_stays_unchanged(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+    from capmap import write
+    seen = []
+
+    def parse(**kw):
+        seen.append(kw)
+        raise RuntimeError("stop")  # the writer call: only its prompt matters here
+
+    monkeypatch.setattr(write, "article_text", lambda cfg, url: "x" * 3000)
+    monkeypatch.setattr(write, "corroborate", lambda *a, **k: [])
+    monkeypatch.setattr(write, "_client", lambda: SimpleNamespace(messages=SimpleNamespace(parse=parse)))
+    item = {"title": "Brasil sube tasas", "url": "u", "source": "s", "summary": "", "published": "2026-12-13",
+            "paywall": "none", "company": ""}
+    crew = {"researcher": False, "reviewer": False}
+    for channel, spanish in [({"language": "es"}, True), ({}, False)]:
+        seen.clear()
+        cfg = {"work_dir": tmp_path, "crew": crew, "channel": channel}
+        assert write.write_one(cfg, dict(item), lambda *a: None) is None
+        assert ("mil millones" in seen[-1]["system"]) is spanish
 
 
 def test_unknown_channel_is_an_error(setup):
