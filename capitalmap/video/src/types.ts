@@ -46,6 +46,9 @@ export type VisualBeat = {
 /** Quiet music under the voice. volume is a linear gain, about 0.08 for -22 dB. */
 export type MusicBed = { src: string; volume: number };
 
+/** A sound effect under the narration (capmap/score.py cues, made with Earshot). at: seconds from the scene start. */
+export type Cue = { at: number; src: string; volume?: number };
+
 export type Scene = {
   kind: SceneKind;
   /** Shots chosen after narration (capmap/broll.py). Without them the scene's card runs for the whole scene. */
@@ -59,6 +62,8 @@ export type Scene = {
   audioOffsetSec?: number;
   /** Word timings in seconds, relative to the scene start. Filled by the TTS step. */
   words?: Word[];
+  /** Sound effects for this scene, written at render time (capmap/score.py cues). */
+  cues?: Cue[];
 };
 
 export type ChartPoint = { label: string; value: number; display: string; highlight?: boolean };

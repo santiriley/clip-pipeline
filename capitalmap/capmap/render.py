@@ -66,8 +66,21 @@ def loudnorm(path: Path) -> None:
     tmp.replace(path)
 
 
+def _cues(cfg, ep: dict, log=print) -> None:
+    """Sound cues the shot planner asked for (score.cues). Shorts only: the other templates don't play them yet.
+    Never fails the render."""
+    if ep.get("format") in ("roundup", "longform", "investor-map", "carousel"):
+        return
+    try:
+        from .score import cues
+        cues(cfg, ep, Path(cfg["render"]["video_dir"]) / "public", log)
+    except Exception as e:  # noqa: BLE001
+        log(f"  sound cues left out: {type(e).__name__}: {str(e)[:160]}")
+
+
 def render(cfg, ep: dict, log=print) -> Path:
     _music(cfg, ep)
+    _cues(cfg, ep, log)
     vd, props = _prep(cfg, ep)
     out = cfg["work_dir"] / "videos" / f"{ep['id']}.mp4"
     comp = {"roundup": "Roundup", "longform": "Longform", "investor-map": "InvestorMap"}.get(ep.get("format", ""), "CapitalMap")
