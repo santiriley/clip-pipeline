@@ -1,0 +1,12 @@
+time,workflow,model,effort,kind,purpose,stop_reason,input_tokens,output_tokens,cache_read_tokens,usd
+2026-12-13T16:46:14+00:00,Capital Map daily drafts,claude-opus-5-5,low,helper,,end_turn,4899,10,0,0.0198
+2026-12-13T16:46:18+00:00,Capital Map daily drafts,claude-opus-5-5,low,helper,,end_turn,5141,331,0,0.0272
+2026-12-13T16:47:53+00:00,Capital Map daily drafts,claude-opus-5-5,high,script,,end_turn,14707,9426,0,0.2473
+2026-12-13T16:48:38+00:00,Capital Map daily drafts,claude-opus-5-5,high,script,,end_turn,17082,5853,0,0.1854
+2026-12-13T16:48:44+00:00,Capital Map daily drafts,claude-opus-5-5,low,helper,,end_turn,5608,598,0,0.0344
+2026-12-13T16:50:41+00:00,Capital Map daily drafts,claude-opus-5-5,high,script,,end_turn,13596,9539,0,0.2452
+2026-12-13T16:52:28+00:00,Capital Map daily drafts,claude-opus-5-5,high,script,,end_turn,13440,12623,0,0.3062
+2026-12-13T16:53:06+00:00,Capital Map daily drafts,claude-opus-5-5,high,script,,end_turn,16580,5124,0,0.1688
+2026-12-13T16:53:11+00:00,Capital Map daily drafts,claude-opus-5-5,low,helper,,end_turn,12202,231,0,0.0534
+2026-12-13T16:55:10+00:00,Capital Map daily drafts,claude-opus-5-5,high,script,,end_turn,15437,13890,0,0.3395
+2026-12-13T16:56:21+00:00,Capital Map daily drafts,claude-opus-5-5,high,script,,end_turn,14316,7973,0,0.2167

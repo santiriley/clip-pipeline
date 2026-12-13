@@ -1,0 +1,277 @@
+{
+  "episode": {
+    "id": "2026-12-13-rogo",
+    "date": "Dec 13, 2026",
+    "kicker": "SERIES E \u00b7 FINANCE AI",
+    "headline": "Rogo raises a $400M Series E",
+    "hookText": "7 OF 8 LARGEST INVESTMENT BANKS USE ROGO",
+    "punch": {
+      "word": "TRIPLED.",
+      "label": "$400M SERIES E"
+    },
+    "company": {
+      "name": "Rogo",
+      "what": "AI platform that automates research and workflows for finance",
+      "city": {
+        "name": "New York",
+        "lat": 40.7128,
+        "lon": -74.006
+      },
+      "country": "United States"
+    },
+    "deal": {
+      "amount": "$400M",
+      "amountValue": 400.0,
+      "round": "Series E",
+      "valuation": "$3.75B"
+    },
+    "investors": [
+      {
+        "name": "Bessemer Venture Partners",
+        "lead": true,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "name": "General Catalyst",
+        "lead": true,
+        "city": {
+          "name": "Cambridge, MA",
+          "lat": 42.3736,
+          "lon": -71.1097
+        }
+      },
+      {
+        "name": "Pershing Square",
+        "lead": false,
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "name": "Sequoia",
+        "lead": false,
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        }
+      },
+      {
+        "name": "Kleiner Perkins",
+        "lead": false,
+        "city": {
+          "name": "Menlo Park",
+          "lat": 37.453,
+          "lon": -122.1817
+        }
+      }
+    ],
+    "take": "In finance, AI doesn't win the pilot. It wins the seat count.",
+    "question": "Rogo is inside Wall Street's largest banks. Now it's spreading from desk to desk.",
+    "source": {
+      "name": "AlleyWatch (NYC daily funding report)",
+      "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-10-2026/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Rogo is inside Wall Street's largest banks. Now it raised four hundred million dollars."
+      },
+      {
+        "kind": "map",
+        "narration": "Rogo is based in New York. This week it announced a four hundred million dollar Series E at a three point seven five billion dollar valuation. Bessemer Venture Partners and General Catalyst co-led. Pershing Square joined, and Sequoia and Kleiner Perkins came back in."
+      },
+      {
+        "kind": "deal",
+        "narration": "What does it do? Rogo puts AI into the daily work of finance. Research, models, memos, diligence. It plugs into a firm's own data and keeps the firm in control. And it sends its own bankers to build workflows with clients. Clients include seven of the eight largest global investment banks, among more than five hundred financial institutions. Adoption sped up after it launched Felix."
+      },
+      {
+        "kind": "take",
+        "narration": "Why would the largest banks hand their work to a company founded in twenty twenty one? Because once it's in, it spreads. Among its twenty largest clients of at least a year, seats more than tripled. Annual recurring revenue passed one hundred million dollars, up close to sixfold since January. In finance, AI doesn't win the pilot. It wins the seat count. Rogo is inside Wall Street's largest banks. Now it's spreading from desk to desk."
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.5,
+        "kind": "callout",
+        "text": "Wall Street",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 3.0,
+        "kind": "count",
+        "text": "$400M",
+        "place": ""
+      },
+      {
+        "at_seconds": 5.5,
+        "kind": "fill",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 8.5,
+        "kind": "tag",
+        "text": "$400M Series E",
+        "place": ""
+      },
+      {
+        "at_seconds": 11.5,
+        "kind": "count",
+        "text": "$3.75B",
+        "place": ""
+      },
+      {
+        "at_seconds": 14.5,
+        "kind": "tag",
+        "text": "$3.75B valuation",
+        "place": ""
+      },
+      {
+        "at_seconds": 17.5,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 20.5,
+        "kind": "callout",
+        "text": "Wall Street",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 23.5,
+        "kind": "tag",
+        "text": "Research. Models. Memos. Diligence.",
+        "place": ""
+      },
+      {
+        "at_seconds": 27.0,
+        "kind": "tag",
+        "text": "Forward-deployed bankers",
+        "place": ""
+      },
+      {
+        "at_seconds": 30.5,
+        "kind": "count",
+        "text": "7 of 8",
+        "place": ""
+      },
+      {
+        "at_seconds": 33.5,
+        "kind": "tag",
+        "text": "7 of 8 largest investment banks",
+        "place": ""
+      },
+      {
+        "at_seconds": 36.5,
+        "kind": "count",
+        "text": "500+",
+        "place": ""
+      },
+      {
+        "at_seconds": 39.5,
+        "kind": "tag",
+        "text": "Felix",
+        "place": ""
+      },
+      {
+        "at_seconds": 42.5,
+        "kind": "count",
+        "text": "2021",
+        "place": ""
+      },
+      {
+        "at_seconds": 46.0,
+        "kind": "tag",
+        "text": "Top 20 clients",
+        "place": ""
+      },
+      {
+        "at_seconds": 49.5,
+        "kind": "count",
+        "text": "3x seats",
+        "place": ""
+      },
+      {
+        "at_seconds": 53.0,
+        "kind": "count",
+        "text": "$100M ARR",
+        "place": ""
+      },
+      {
+        "at_seconds": 56.5,
+        "kind": "count",
+        "text": "~6x since January",
+        "place": ""
+      },
+      {
+        "at_seconds": 60.0,
+        "kind": "tag",
+        "text": "$100M+ ARR",
+        "place": ""
+      },
+      {
+        "at_seconds": 63.5,
+        "kind": "callout",
+        "text": "Wall Street",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 66.5,
+        "kind": "count",
+        "text": "7 of 8",
+        "place": ""
+      },
+      {
+        "at_seconds": 69.5,
+        "kind": "tag",
+        "text": "3x seats",
+        "place": ""
+      }
+    ],
+    "hookAngle": "name",
+    "hookVariants": [
+      {
+        "id": "b",
+        "angle": "stake",
+        "narration": "Rogo brings AI into Wall Street's daily work. It just raised four hundred million dollars.",
+        "hookText": "AI IN WALL STREET'S DAY-TO-DAY WORK"
+      }
+    ],
+    "scriptVariant": "story-shape",
+    "testFormat": "deal",
+    "leadFrame": "place",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "4adb8959f367",
+    "pick_reason": "This is the only single-company deal in the list. The other two items are trend roundups, not funding rounds. Rogo is a New York AI startup that builds tools for Wall Street and finance work, so the hook can lean on AI and jobs or money. Even so, it is niche enterprise software with little to film. The source is a tier 2 daily report with thin details, so appeal stays low. Use it only if the full report gives the round size and lead investor.",
+    "appeal": 4,
+    "amount_evidence": "has raised $400M in Series E funding led by Bessemer Venture Partners and General Catalyst",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "Investor HQ cities are from general knowledge, not the source: Bessemer Venture Partners (San Francisco), General Catalyst (Cambridge, MA), Pershing Square (New York), Sequoia and Kleiner Perkins (Menlo Park).",
+      "'Wall Street's largest banks' paraphrases 'seven of the eight largest global investment banks'; the deal scene states the exact figure.",
+      "Sequoia and Kleiner Perkins participation comes from the PR Newswire release (existing investors), not the AlleyWatch report.",
+      "Announcement date of Dec 10, 2026 supports 'this week'.",
+      "ARR 'close to sixfold since January' and 'surpassed $100 million' come from the press release.",
+      "Seat tripling applies to the 20 largest clients that have been with Rogo for at least a year, not all clients.",
+      "Founding year 2021 from AlleyWatch.",
+      "Cause hook order (Felix launch, then accelerated adoption, then the round) relies on Bessemer's quote; confirm Felix is a Rogo product launched before the round.",
+      "Bessemer Venture Partners HQ (San Francisco) is from the model's knowledge, not the article",
+      "General Catalyst HQ (Cambridge, MA) is from the model's knowledge, not the article",
+      "Pershing Square HQ (New York) is from the model's knowledge, not the article",
+      "Sequoia HQ (Menlo Park) is from the model's knowledge, not the article",
+      "Kleiner Perkins HQ (Menlo Park) is from the model's knowledge, not the article"
+    ],
+    "first_comment": "Send this to someone building AI for a regulated industry."
+  }
+}

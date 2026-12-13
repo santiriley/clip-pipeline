@@ -2,7 +2,7 @@
  "fund": "Insight Partners",
  "url": "https://www.insightpartners.com/wp-json/insight/v1/get-companies?page={page}",
  "region": "US",
- "updated": "2026-12-13T11:36:07.724180+00:00",
+ "updated": "2026-12-13T16:44:16.667892+00:00",
  "companies": {
   "customer-analytics": {
    "name": "Customer Analytics",
@@ -933,6 +933,511 @@
    "name": "StormForge",
    "url": "",
    "first_seen": "2026-12-09T11:35:56.486279+00:00"
+  },
+  "dwl": {
+   "name": "DWL",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "unit": {
+   "name": "Unit",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "firemon": {
+   "name": "FireMon",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "overjet": {
+   "name": "Overjet",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "marketmax": {
+   "name": "MarketMAX",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "nuvemshop-tiendanube": {
+   "name": "Nuvemshop Tiendanube",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "canditech-ltd": {
+   "name": "Canditech Ltd.",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "ory": {
+   "name": "ORY",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "dash": {
+   "name": "Dash",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "iad": {
+   "name": "IAD",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "sento": {
+   "name": "sento",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "vetted": {
+   "name": "Vetted",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "project-canary": {
+   "name": "Project Canary",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "y42": {
+   "name": "y42",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "calamu-technologies": {
+   "name": "Calamu Technologies",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "appsmith-software-pvt-ltd": {
+   "name": "Appsmith Software Pvt,. Ltd.",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "deepdub": {
+   "name": "deepdub",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "prisma-photonics": {
+   "name": "Prisma Photonics",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "bluewhite": {
+   "name": "Bluewhite",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "root": {
+   "name": "Root",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "coast": {
+   "name": "Coast",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "noname-security": {
+   "name": "Noname Security",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "sware": {
+   "name": "Sware",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "apna": {
+   "name": "Apna",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "velocity": {
+   "name": "Velocity",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "sylvera-ltd": {
+   "name": "Sylvera, Ltd.",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "fridge-no-more": {
+   "name": "Fridge No More",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "laminar": {
+   "name": "Laminar",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "dazz": {
+   "name": "Dazz",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "fancraze": {
+   "name": "FanCraze",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "dolphinsearch": {
+   "name": "DolphinSearch",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "candy-fanatics": {
+   "name": "Candy Fanatics",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "kyverna-therapeutics": {
+   "name": "Kyverna Therapeutics",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "usadata-inc": {
+   "name": "USADATA, Inc.",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "von": {
+   "name": "Von",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "briya": {
+   "name": "Briya",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "saks-off-5th": {
+   "name": "Saks OFF 5TH",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "motive": {
+   "name": "Motive",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "zone-company": {
+   "name": "Zone & Company",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "liblab": {
+   "name": "Liblab",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "pomelo": {
+   "name": "Pomelo",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "dem-bio": {
+   "name": "DEM Bio",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "m3ter": {
+   "name": "M3ter",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "duck-creek-technologies": {
+   "name": "Duck Creek Technologies",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "bardeen": {
+   "name": "bardeen",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "nistevo": {
+   "name": "Nistevo",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "1047-games": {
+   "name": "1047 Games",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "karmaloop": {
+   "name": "karmaloop",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "reco": {
+   "name": "Reco",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "electronic-payment-exchange-inc": {
+   "name": "Electronic payment Exchange Inc",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "flip": {
+   "name": "Flip",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "bullhorn": {
+   "name": "Bullhorn",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "vanilla": {
+   "name": "Vanilla",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "manugistics": {
+   "name": "Manugistics",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "nanomosaic": {
+   "name": "NanoMosaic",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "procuri": {
+   "name": "Procuri",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "yubi": {
+   "name": "Yubi",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "punch-software": {
+   "name": "Punch Software",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "designstripe": {
+   "name": "designstripe",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "threadless-skinny-cm-holdings": {
+   "name": "Threadless ( Skinny CM Holdings)",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "eql": {
+   "name": "EQL",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "seeq": {
+   "name": "Seeq",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "beatport": {
+   "name": "Beatport",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "divx-inc-nasdaqgs-divx": {
+   "name": "DivX, Inc. (NasdaqGS:DIVX)",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "keeper-security": {
+   "name": "Keeper Security",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "realink-com": {
+   "name": "Realink.com",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "e2open": {
+   "name": "e2open",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "exclaimer": {
+   "name": "Exclaimer",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "a-place-for-mom": {
+   "name": "A Place for Mom",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "exact-target": {
+   "name": "Exact Target",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "precisely": {
+   "name": "Precisely",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "voicegenie": {
+   "name": "VoiceGenie",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "coade": {
+   "name": "Coade",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "enverus": {
+   "name": "Enverus",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "gamma-technologies": {
+   "name": "Gamma Technologies",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "i2-technologies-inc-think-systems": {
+   "name": "I2 Technologies Inc (THINK SYSTEMS)",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "onstation": {
+   "name": "OnStation",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "newegg": {
+   "name": "Newegg",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "dorado-software-inc": {
+   "name": "Dorado Software Inc",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "platespin": {
+   "name": "Platespin",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "acronis": {
+   "name": "Acronis",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "lytx": {
+   "name": "Lytx",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "shutterstock-com": {
+   "name": "shutterstock.com",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "poms": {
+   "name": "POMS",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "datacore": {
+   "name": "Datacore",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "incredibuild": {
+   "name": "Incredibuild",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "slm-software-company": {
+   "name": "SLM Software Company",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "allscripts-healthcare-solutions": {
+   "name": "Allscripts Healthcare Solutions",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "tenable": {
+   "name": "Tenable",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "jagex": {
+   "name": "Jagex",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "synquest": {
+   "name": "SynQuest",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "seebeyond": {
+   "name": "SeeBeyond",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "primavera-systems": {
+   "name": "Primavera Systems",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "ces-international": {
+   "name": "CES International",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "eeye-digital": {
+   "name": "eeye digital",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "cherwell-software": {
+   "name": "Cherwell Software",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "astaro": {
+   "name": "astaro",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "lakeside-software": {
+   "name": "Lakeside Software",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "nexon-inc": {
+   "name": "Nexon Inc",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "metalogix": {
+   "name": "Metalogix",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "docusign": {
+   "name": "DocuSign",
+   "url": "",
+   "first_seen": "2026-12-13T16:44:16.667892+00:00"
   }
  }
 }

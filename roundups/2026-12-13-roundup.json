@@ -1,0 +1,226 @@
+{
+  "episode": {
+    "id": "2026-12-13-roundup",
+    "format": "roundup",
+    "date": "Dec 13, 2026",
+    "kicker": "$12B ACROSS 9 ROUNDS",
+    "mode": "week",
+    "title": "THE LAST 7 DAYS IN VC",
+    "lineOrder": "money-first",
+    "deals": [
+      {
+        "company": "Blue Origin",
+        "what": "Reusable rockets, lunar landers, satellite systems",
+        "amount": "$10B",
+        "amountValue": 10000.0,
+        "round": "Series A",
+        "lead": "Coatue and Jeff Bezos",
+        "source": "Crunchbase News",
+        "url": "https://news.crunchbase.com/venture/biggest-funding-rounds-ai-space-defense-blue-origin-amca/",
+        "country": "US",
+        "city": {
+          "name": "Kent, WA",
+          "lat": 47.3826903,
+          "lon": -122.2270272
+        }
+      },
+      {
+        "company": "Amca",
+        "what": "Clears engineering chokepoints for defense customers",
+        "amount": "$660M",
+        "amountValue": 660.0,
+        "round": "Series C",
+        "lead": "Andreessen Horowitz",
+        "source": "Crunchbase News",
+        "url": "https://news.crunchbase.com/venture/biggest-funding-rounds-ai-space-defense-blue-origin-amca/",
+        "country": "US",
+        "city": {
+          "name": "Los Angeles",
+          "lat": 34.0522,
+          "lon": -118.2437
+        }
+      },
+      {
+        "company": "Arondite",
+        "what": "Defense tech with UK military contracts",
+        "amount": "$30M",
+        "amountValue": 30.0,
+        "round": "Undisclosed",
+        "lead": "HV",
+        "source": "Sifted",
+        "url": "https://sifted.eu/articles/defence-startup-arondite-fundraise-uk-military-contracts/",
+        "country": "GB",
+        "city": {
+          "name": "London",
+          "lat": 51.5074,
+          "lon": -0.1278
+        }
+      },
+      {
+        "company": "A24",
+        "what": "Film studio behind horror hit Backrooms",
+        "amount": "$400M",
+        "amountValue": 400.0,
+        "round": "Funding round",
+        "lead": "",
+        "source": "NYT DealBook",
+        "url": "https://www.nytimes.com/2026/12/07/business/dealbook/a24-400-million-fundraising.html",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "Runlayer",
+        "what": "Secures and governs companies' AI agents",
+        "amount": "$90M",
+        "amountValue": 90.0,
+        "round": "Series B",
+        "lead": "ICONIQ Capital",
+        "source": "AlleyWatch (NYC daily funding report)",
+        "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-10-2026/",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "Rogo",
+        "what": "AI research and analysis for finance",
+        "amount": "$400M",
+        "amountValue": 400.0,
+        "round": "Series E",
+        "lead": "Bessemer Venture Partners and General Catalyst",
+        "source": "AlleyWatch (NYC daily funding report)",
+        "url": "https://www.alleywatch.com/2026/12/the-new-york-tech-daily-funding-report-12-10-2026/",
+        "country": "US",
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "company": "Atom Computing",
+        "what": "Builds utility-scale quantum computers",
+        "amount": "$355M",
+        "amountValue": 355.0,
+        "round": "Series D",
+        "lead": "USIT",
+        "source": "Crunchbase News",
+        "url": "https://news.crunchbase.com/quantum/quantum-computing-startups-vc-funding-quobly-atom-chart/",
+        "country": "US",
+        "city": {
+          "name": "Boulder, CO",
+          "lat": 40.015,
+          "lon": -105.2705
+        }
+      },
+      {
+        "company": "Quobly",
+        "what": "Silicon-based quantum computers",
+        "amount": "$27M",
+        "amountValue": 27.0,
+        "round": "Series A extension",
+        "lead": "",
+        "source": "Crunchbase News",
+        "url": "https://news.crunchbase.com/quantum/quantum-computing-startups-vc-funding-quobly-atom-chart/",
+        "country": "FR",
+        "city": {
+          "name": "Grenoble",
+          "lat": 45.1875602,
+          "lon": 5.7357819
+        }
+      },
+      {
+        "company": "Rivan Industries",
+        "what": "Scaling synthetic gas production",
+        "amount": "$100M",
+        "amountValue": 100.0,
+        "round": "Series B",
+        "lead": "Ribbit Capital",
+        "source": "UKTN",
+        "url": "https://www.uktech.news/climate-tech/rivan-industries-raises-100m-series-b-to-scale-synthetic-gas-production-20261209",
+        "country": "GB",
+        "city": {
+          "name": "London",
+          "lat": 51.5074,
+          "lon": -0.1278
+        }
+      }
+    ],
+    "scenes": [
+      {
+        "kind": "intro",
+        "narration": "The last 7 days in VC. Ten billion dollars for Jeff Bezos' rocket company, and defense money keeps pouring in."
+      },
+      {
+        "kind": "deal",
+        "deal": 0,
+        "narration": "Blue Origin, ten billion dollars, Series A, led by Coatue and Jeff Bezos. It builds reusable rockets, lunar landers and satellites."
+      },
+      {
+        "kind": "deal",
+        "deal": 1,
+        "narration": "Amca, six hundred sixty million, Series C, led by Andreessen Horowitz. It clears engineering chokepoints for customers like the U.S. Army."
+      },
+      {
+        "kind": "deal",
+        "deal": 2,
+        "narration": "Arondite, thirty million dollars, led by HV. It builds defense tech and already holds UK military contracts."
+      },
+      {
+        "kind": "deal",
+        "deal": 3,
+        "narration": "A24, four hundred million dollars at about a five billion valuation. It's the film studio behind the horror hit Backrooms."
+      },
+      {
+        "kind": "deal",
+        "deal": 4,
+        "narration": "Runlayer, ninety million, Series B, led by ICONIQ. Satya Nadella joined. It secures and governs the AI agents companies run."
+      },
+      {
+        "kind": "deal",
+        "deal": 5,
+        "narration": "Rogo, four hundred million dollars, Series E, led by Bessemer and General Catalyst. Its AI automates research and analysis for financial firms."
+      },
+      {
+        "kind": "deal",
+        "deal": 6,
+        "narration": "Atom Computing, three hundred fifty five million, Series D, led by USIT at a six billion valuation. It builds utility-scale quantum computers."
+      },
+      {
+        "kind": "deal",
+        "deal": 7,
+        "narration": "Quobly, from France, twenty seven million, extending its Series A. It builds quantum computers based on silicon."
+      },
+      {
+        "kind": "deal",
+        "deal": 8,
+        "narration": "Rivan Industries, one hundred million, Series B, led by Ribbit Capital. It's a London startup scaling up synthetic gas production."
+      },
+      {
+        "kind": "outro",
+        "narration": "Rockets, defense, quantum computers and synthetic fuel. Money is moving from apps to hardware. Will hardware startups pay investors back like software did?"
+      }
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "amount_evidence": {
+      "Blue Origin": "raised $10 billion in what it described as an oversubscribed Series A financing",
+      "Amca": "secured $660 million in Series C round led by Andreessen Horowitz",
+      "Arondite": "Defence startup Arondite raises $30m led by HV after securing UK military contracts",
+      "A24": "A24, the Studio Behind \u2018You Can See Everything,\u2019 Raises $400 Million",
+      "Runlayer": "has raised $90M in Series B funding led by ICONIQ Capital",
+      "Rogo": "has raised $400M in Series E funding led by Bessemer Venture Partners and General Catalyst",
+      "Atom Computing": "announced that it raised $355 million in a Series D round led by USIT at a $6 billion post-money valuation",
+      "Quobly": "reported a $27 million extension of its Series A",
+      "Rivan Industries": "has raised $100m in a Series B funding round led by Ribbit Capital"
+    }
+  }
+}
