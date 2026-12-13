@@ -1,0 +1,44 @@
+# Weekly analyst (capitalmap/capmap/crew/analyst.py): one Sonnet pass over the last four weeks of views and scripts.
+# Writes lessons/latest.md and a dated copy on capmap-data. Mondays 4:10 AM Costa Rica, an hour before the daily drafts, so the two never push to capmap-data at once.
+# About $0.10-0.20 a run. The writer reads its notes only when crew.lessons is on in the config.
+name: Capital Map analyst
+
+on:
+  schedule:
+    - cron: "10 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Its own group: in the capmap group a later approve run would replace it while it waits.
+concurrency: capmap-analyst
+
+jobs:
+  analyst:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: capitalmap
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: capitalmap/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: ci/data.sh restore
+      - name: Fetch the view counts
+        run: |
+          git fetch --depth=1 origin capmap-stats
+          mkdir -p "$RUNNER_TEMP/stats"
+          git show FETCH_HEAD:posts.json > "$RUNNER_TEMP/stats/posts.json"
+      - name: Analyse
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python -m capmap.crew.analyst "$RUNNER_TEMP/stats" data | tee "$RUNNER_TEMP/lessons.md"
+          cat "$RUNNER_TEMP/lessons.md" >> "$GITHUB_STEP_SUMMARY"
+      - run: ci/data.sh save "lessons $(date -u +%F)"
