@@ -175,3 +175,14 @@ posting:
 crew:
   screener: true   # Haiku drops roundups, repeats and non-deals before the writer runs (~$0.01 a day)
   researcher: true # Sonnet fact pack with a quote per fact, conflicts and gaps, read before writing (~$0.04 a story)
+
+# The check before posting (capmap/crew/gate.py), after every render and before Postiz. block (default) holds a video
+# that fails; reply `force N` on the digest to post it anyway. report only logs. Checks: file and length (ffprobe),
+# black or frozen picture (ffmpeg), loudness, peaks, clipping and drop-outs (Earshot), the narration as heard against
+# the script (faster-whisper, free on the runner), captions, and one Opus look at a frame a second (~$0.10 a video).
+gate:
+  mode: block
+  min_match: 0.80         # share of script words the transcript must match
+  whisper_model: base.en  # ~150 MB, downloaded once per run
+  vision: true
+  vision_effort: high
