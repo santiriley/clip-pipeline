@@ -170,3 +170,7 @@ posting:
       integration_id: ""
       settings:
         __type: facebook
+
+# The crew around the writer (capmap/crew). Each step can be switched off here.
+crew:
+  screener: true   # Haiku drops roundups, repeats and non-deals before the writer runs (~$0.01 a day)
