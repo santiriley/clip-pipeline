@@ -416,15 +416,12 @@ def main() -> None:
     ad.add_argument("--day", default="", help="digest date, YYYY-MM-DD (from the issue title)")
     sub.add_parser("preview-roundup", help="test render of a roundup draft (latest if no id); uploads, never posts").add_argument("id", nargs="?", default="")
     sub.add_parser("integrations", help="list Postiz channel ids for config / repo variables")
-    q = sub.add_parser("qa", help="check a rendered video: black frames, dead air, loudness (ffmpeg, free)")
-    q.add_argument("video")
-    q.add_argument("--sheet", default="", help="also write a 1-frame-per-second contact sheet PNG here")
-    q.add_argument("--vision", action="store_true", help="also ask the vision model to read the sheet (paid call)")
     sub.add_parser("costs", help="Claude spend from data/costs.csv: today by workflow, last 7 days by day").add_argument("--days", type=int, default=7)
     pv = sub.add_parser("preview", help="test render of the current writer + template; uploads the MP4, never posts")
     pv.add_argument("id", nargs="?", default="")
     pv.add_argument("--yc", action="store_true")
     pv.add_argument("--yc-company", default="", help="with --yc: this company (name or YC slug) instead of a fresh pick")
+    pv.add_argument("--notes", default="", help="editor notes the writer and the reviewer must follow for this story")
     r = sub.add_parser("render")
     r.add_argument("id")
     r.add_argument("--silent", action="store_true", help="skip narration; captions use estimated timing")
@@ -545,38 +542,29 @@ def main() -> None:
             raise SystemExit("Reply with `approve 1 3` or `skip`.")
         day = args.day or None
         ids = digest.resolve(cfg, nums, day) if nums else []
-        remake = args.comment.strip().lower().startswith("remake")
-        if not remake:
+        first = args.comment.strip().lower()
+        remake, force = first.startswith("remake"), first.startswith("force")
+        if not (remake or force):
             digest.reject_rest(cfg, ids, day)
+        held = []
         for ep_id in ids:
             if remake:  # take the scheduled version down first, so the new one gets its slot
                 unschedule(cfg, ep_id.split(":", 1)[1] if ep_id.startswith("roundup:") else ep_id)
             if ep_id.startswith("roundup:"):
-                make_roundup(cfg, ep_id.split(":", 1)[1])
+                if not make_roundup(cfg, ep_id.split(":", 1)[1], force=force):
+                    held.append(ep_id)
                 continue
             _set_status(cfg, ep_id, "approved")
-            make(cfg, ep_id)
-        log(f"made: {', '.join(ids) or 'nothing (skipped)'}")
+            if not make(cfg, ep_id, force=force):
+                held.append(ep_id)
+        made = [i for i in ids if i not in held]
+        log(f"made: {', '.join(made) or 'nothing (skipped)'}" + (f"; held by the check: {', '.join(held)}" if held else ""))
     elif args.cmd == "preview":
-        preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company)
+        preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company, args.notes)
     elif args.cmd == "preview-roundup":
         preview_roundup(cfg, args.id)
     elif args.cmd == "customer":
         customer(cfg, args.action, args.brief, silent=args.silent, rewrite=args.rewrite, post=args.post)
-    elif args.cmd == "qa":
-        from . import qa
-        if not qa.available():
-            raise SystemExit("qa needs ffmpeg and ffprobe on PATH")
-        rep = qa.report(Path(args.video), cfg)
-        if args.sheet or args.vision:
-            sheet = qa.contact_sheet(Path(args.video), Path(args.sheet or Path(args.video).with_suffix(".sheet.png")))
-            log(f"contact sheet: {sheet}")
-            if args.vision:
-                found = qa.vision_review({**cfg, "qa": {**(cfg.get("qa") or {}), "vision": True}}, sheet, log) or []
-                rep["vision"] = found
-                rep["issues"] += [f"vision: {x}" for x in found]
-                rep["ok"] = not rep["issues"]
-        log(json.dumps(rep, indent=2))
     elif args.cmd == "costs":
         from .costs import report
         print(report(cfg["work_dir"] / "costs.csv", args.days))
@@ -586,7 +574,7 @@ def main() -> None:
             log(f"{i.get('providerIdentifier', i.get('identifier', '?')):<22} {i.get('id')}  {i.get('name', '')}")
 
 
-def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> None:
+def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", notes: str = "") -> None:
     """A full test of today's writer and template on real material: rewrite (or draft), narrate, render, then upload
     the MP4 to Postiz media for a tappable link. Nothing is scheduled; run without saving the data branch.
     With no id, the newest unposted draft of that kind is used (a fresh YC candidate if none is unposted)."""
@@ -603,7 +591,7 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> 
                 log(f"preview yc: {yc_company} (newest unposted draft {picked['episode']['id']})")
             else:
                 log("preview yc: no unposted YC draft; drafting a fresh candidate")
-        ep = yc.draft(cfg, log, company=yc_company)
+        ep = yc.draft(cfg, log, company=yc_company, notes=notes)
     else:
         if not ep_id:
             picked = newest_unposted(cfg, "deal") or newest_unposted(cfg, "deal", posted_ok=True)
@@ -617,7 +605,7 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> 
             raise SystemExit(f"{ep_id}: its inbox story is gone")
         item = {**item, "company": d["episode"]["company"]["name"], "appeal": d["review"].get("appeal"),
                 "lead_investor": next((i["name"] for i in d["episode"]["investors"] if i["lead"]), "")}
-        ep = write.write_one(cfg, item, log)
+        ep = write.write_one(cfg, item, log, notes=notes)
     if not ep:
         raise SystemExit("preview: the writer produced no usable episode")
     rv = write.load_draft(cfg, ep["id"])["review"]
@@ -633,6 +621,10 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> 
     ep = broll(cfg, ep, log)
     _report_length(ep)
     video = render(cfg, ep, log)
+    if (cfg.get("gate") or {}).get("preview", True):  # the check before posting, as a report: a preview never posts
+        from .crew import gate
+        res = gate.run({**cfg, "gate": {**(cfg.get("gate") or {}), "mode": "report"}}, ep, video, log)
+        log(f"  check before posting: {'PASS' if not res['fails'] else 'WOULD HOLD: ' + '; '.join(res['fails'][:3])}")
     if cfg["posting"].get("api_key"):
         from .postiz import Postiz
         m = Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).upload(video)
@@ -673,7 +665,17 @@ def preview_roundup(cfg, rid: str = "") -> None:
         log(f"preview saved: {video}")
 
 
-def make(cfg, ep_id: str) -> None:
+def _checked(cfg, ep: dict, video, label: str, force: bool) -> bool:
+    """The check before posting (crew/gate.py). False holds the post; 'force N' on the digest posts it anyway."""
+    from .crew import gate
+    result = gate.run({**cfg, "gate": {**(cfg.get("gate") or {}), "mode": "report"}} if force else cfg, ep, video, log)
+    if not result["ok"]:
+        skipped(f"{label} held, not posted: {'; '.join(result['fails'][:3])}. The video is in the run's artifacts; "
+                "reply `force <number>` on the digest to post it anyway.", log)
+    return result["ok"]
+
+
+def make(cfg, ep_id: str, force: bool = False) -> bool:
     from .render import render
     from .sourceshot import attach
     from .tts import narrate
@@ -687,7 +689,7 @@ def make(cfg, ep_id: str) -> None:
         write.save_draft(cfg, ep, d["review"])
         cmd_post(cfg, ep, video, first_comment=d["review"].get("first_comment", ""))
         _set_status(cfg, ep_id, "posted")
-        return
+        return True
     if d["episode"].get("customer"):
         raise SystemExit(f"{ep_id} is a customer video, delivered privately. To also post it publicly: "
                          f"python -m capmap customer render {d['episode']['customer']['brief']} --post")
@@ -704,11 +706,9 @@ def make(cfg, ep_id: str) -> None:
     _report_length(ep)
     write.save_draft(cfg, ep, d["review"])
     video = render(cfg, ep, log)
-    from . import qa
-    rep = qa.run(cfg, video, log)
-    if rep:
-        d["review"]["qa"] = rep
-        write.save_draft(cfg, ep, d["review"])
+    if not _checked(cfg, ep, video, ep_id, force):
+        _set_status(cfg, ep_id, "held")
+        return False
     hook_videos = None
     from . import hooks
     if hooks.settings(cfg)["enabled"] and ep.get("hookVariants"):
@@ -717,6 +717,7 @@ def make(cfg, ep_id: str) -> None:
     _set_status(cfg, ep_id, "posted")
     if d["review"].get("first_comment"):
         log(f"  first comment {ep['company']['name']}: {d['review']['first_comment']}")
+    return True
 
 
 def validate_brief(path: str) -> None:
@@ -787,7 +788,7 @@ def customer(cfg, action: str, path: str, silent: bool = False, rewrite: bool = 
     write.save_draft(cfg, ep, d["review"])
 
 
-def make_roundup(cfg, rid: str) -> None:
+def make_roundup(cfg, rid: str, force: bool = False) -> bool:
     from . import roundup
     from .render import render
     from .tts import narrate
@@ -803,13 +804,14 @@ def make_roundup(cfg, rid: str) -> None:
     d["review"]["status"] = "approved"
     roundup.save(cfg, ep, d["review"])
     video = render(cfg, ep, log)
-    from . import qa
-    rep = qa.run(cfg, video, log)
-    if rep:
-        d["review"]["qa"] = rep
+    if not _checked(cfg, ep, video, f"roundup {rid}", force):
+        d["review"]["status"] = "held"
+        roundup.save(cfg, ep, d["review"])
+        return False
     cmd_post(cfg, ep, video)
     d["review"]["status"] = "posted"
     roundup.save(cfg, ep, d["review"])
+    return True
 
 if __name__ == "__main__":
     main()

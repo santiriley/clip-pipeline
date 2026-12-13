@@ -39,12 +39,14 @@ def test_parse_streams_with_the_policy(monkeypatch):
         return Stream()
 
     monkeypatch.delenv("CAPMAP_RUN", raising=False)
-    msgs = write._Messages(SimpleNamespace(messages=SimpleNamespace(stream=stream)))
+    ns = SimpleNamespace(stream=stream)
+    msgs = write._Messages(SimpleNamespace(messages=ns, beta=SimpleNamespace(messages=ns)))
     out = msgs.parse(model="claude-opus-5-5", max_tokens=3000, output_config={"effort": "high"}, script=True, messages=[],
                      output_format=int)
     assert out.parsed_output == "ok"
     assert seen["model"] == "claude-opus-5-5" and seen["max_tokens"] == 64000
     assert seen["output_config"] == {"effort": "high"} and seen["output_format"] is int
+    assert seen["fallbacks"] == "default" and seen["betas"] == [write.FALLBACK_BETA]
 
 
 def test_the_five_narration_calls_are_marked_as_scripts():
@@ -72,7 +74,8 @@ def _fake_client(replies, seen):
         seen.append(kw)
         return Stream(replies.pop(0))
 
-    return write._Messages(SimpleNamespace(messages=SimpleNamespace(stream=stream)))
+    ns = SimpleNamespace(stream=stream)
+    return write._Messages(SimpleNamespace(messages=ns, beta=SimpleNamespace(messages=ns)))
 
 
 def test_script_that_runs_out_of_room_retries_once_at_high(monkeypatch, tmp_path):
@@ -110,3 +113,56 @@ def test_costs_report_sums_by_day(tmp_path):
                  "2026-12-12T11:50:00+00:00,Capital Map daily,claude-opus-5-5,low,helper,,end_turn,1,1,0,0.0500\n")
     out = report(p, 7, datetime(2026, 12, 13, 20, tzinfo=timezone.utc))
     assert "today:** $1.50" in out and "Last 7 days:** $1.55" in out and "$1.30 on calls that ran out of room" in out
+
+
+def test_haiku_calls_skip_the_fallback_and_refusals_log_their_category(monkeypatch, tmp_path):
+    monkeypatch.delenv("CAPMAP_RUN", raising=False)
+    monkeypatch.setenv("CAPMAP_COST_LOG", str(tmp_path / "costs.csv"))
+    usage = SimpleNamespace(input_tokens=1000, output_tokens=100, cache_read_input_tokens=0, cache_creation_input_tokens=0)
+    seen = []
+    msgs = _fake_client([SimpleNamespace(parsed_output=None, stop_reason="refusal", usage=usage,
+                                         stop_details=SimpleNamespace(category="bio"))], seen)
+    msgs.parse(model="claude-haiku-5-5", max_tokens=500, output_config={"effort": "low"}, messages=[], purpose="screen")
+    assert "fallbacks" not in seen[0]
+    row = (tmp_path / "costs.csv").read_text().splitlines()[1]
+    assert ",refusal:bio," in row and ",screen," in row
+
+
+def test_a_rejected_fallback_request_is_sent_plain(monkeypatch):
+    import anthropic, httpx2
+    monkeypatch.delenv("CAPMAP_RUN", raising=False)
+    plain = []
+
+    def beta_stream(**kw):
+        raise anthropic.BadRequestError("no", response=httpx2.Response(400, request=httpx2.Request("POST", "https://x")),
+                                        body=None)
+
+    class Stream:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def get_final_message(self):
+            return SimpleNamespace(parsed_output="ok", stop_reason="end_turn")
+
+    def stream(**kw):
+        plain.append(kw)
+        return Stream()
+
+    msgs = write._Messages(SimpleNamespace(messages=SimpleNamespace(stream=stream),
+                                           beta=SimpleNamespace(messages=SimpleNamespace(stream=beta_stream))))
+    assert msgs.parse(model="claude-opus-5-5", max_tokens=100, messages=[]).parsed_output == "ok"
+    assert "fallbacks" not in plain[0]
+
+
+def test_costs_report_counts_refusals_and_voice(tmp_path):
+    from datetime import datetime, timezone
+    from capmap.costs import report
+    p = tmp_path / "costs.csv"
+    p.write_text("time,workflow,model,effort,kind,purpose,stop_reason,input_tokens,output_tokens,cache_read_tokens,usd\n"
+                 "2026-12-13T11:40:00+00:00,daily,claude-opus-5-5,high,script,,refusal:bio,1,1,0,0.0100\n"
+                 "2026-12-13T12:40:00+00:00,approve,elevenlabs eleven_v3,,voice,scene 1,,0,820,0,0\n")
+    out = report(p, 7, datetime(2026, 12, 13, 20, tzinfo=timezone.utc))
+    assert "refusal:bio x1" in out and "820 new characters" in out

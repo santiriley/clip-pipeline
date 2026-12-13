@@ -78,7 +78,9 @@ class DiagramSpec(BaseModel):
 
 class ShotPlan(BaseModel):
     sentence: int
-    shows: str = Field(description="What the picture should show, concretely, in under 7 words; it is also the on-screen label over the picture, e.g. 'Lockheed U-2 spy plane', 'Lovable app builder'")
+    shows: str = Field(description="What the picture should show, concretely, in under 7 words; it is also the on-screen "
+                       "label over the picture, e.g. 'Lockheed U-2 spy plane', 'Lovable app builder'. A person is named alone, with no job title or role "
+                       "('Demis Hassabis', never 'DeepMind chief'): titles change and the label is not fact-checked")
     commons_query: str = Field(description="2-4 word Wikimedia Commons search for real footage or a photo of a "
                                "specific, nameable subject, e.g. 'Lockheed U-2', 'Airbus Zephyr', 'Emmanuel Macron', "
                                "'Nvidia H100'. Never money, banknotes, keyboards, screens, offices or other generic "
@@ -87,6 +89,10 @@ class ShotPlan(BaseModel):
                                         "that shows what the sentence says the product does")
 
 
+    sound: str = Field(default="", description="Leave empty for almost every sentence. Only where a sound effect "
+                       "would land a moment (a rocket launching, a cash register, a stamp on a contract, a factory "
+                       "line starting), a few plain words for it, e.g. 'short rocket launch'. Never music, never a "
+                       "voice, at most three in the whole video")
     icon: str = Field(default="", description="One Phosphor icon name (phosphoricons.com, kebab-case) for the thing "
                       "this sentence is about, e.g. 'airplane-tilt', 'factory', 'cpu', 'rocket-launch', 'shield-check', "
                       "'currency-dollar', 'robot', 'heartbeat', 'globe-hemisphere-west', 'buildings'")
@@ -575,6 +581,11 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
     for u, credit, origin in urls:
         if len(found) >= 22:
             break
+        if origin == "article" and re.search(r"(\.png|\.svg|logo)", urlparse(u).path.lower()):
+            # Other outlets' PNG cards are headline graphics with words printed on them (Valkai, Dec 13: a
+            # 'Valkai Raises $250m' card under a script that says $250M is the total). Their words are not checked.
+            log(f"    skipped an article graphic: {u.split('?')[0][:120]}")
+            continue
         got = _load(cfg, u, folder, len(found))
         if not got:
             continue
@@ -700,6 +711,31 @@ def paper_photo_picks(paper: dict[int, str], picks: dict[int, list[int]], cands:
     return out
 
 
+SHOTS_MODEL, SHOTS_EFFORT = "claude-sonnet-5-5", "medium"
+MAX_SOUNDS = 3
+
+
+def shot_model(cfg) -> tuple[str, str]:
+    """The shot planner's model and effort: Sonnet 5.5 at medium (Santi, Dec 13), unless config says otherwise."""
+    sp = (cfg.get("crew") or {}).get("shot_planner") or {}
+    return sp.get("model", SHOTS_MODEL), sp.get("effort", SHOTS_EFFORT)
+
+
+def plan_sounds(flat: list[dict], shots: dict, limit: int = MAX_SOUNDS) -> int:
+    """Put the planner's sound ideas on their scenes as {at, want} (seconds from the scene start). score.cues makes them."""
+    for x in flat:
+        x["_scene"].pop("sounds", None)
+    n = 0
+    for i, x in enumerate(flat):
+        sp = shots.get(i)
+        want = (getattr(sp, "sound", "") or "").strip()
+        if not want or n >= limit:
+            continue
+        x["_scene"].setdefault("sounds", []).append({"at": round(max(0.0, x["start"]), 3), "want": want[:60]})
+        n += 1
+    return n
+
+
 def plan(cfg, ep: dict, log=print) -> dict:
     """Add scene beats (with b-roll images) to a narrated episode, plus the cover's cut-out. Never fails the render."""
     from .punch import attach
@@ -730,10 +766,10 @@ def _plan(cfg, ep: dict, log) -> dict:
     take_paper |= {i for i, x in enumerate(flat) if id(x.get("_scene")) in settled}
     explain = {i for i, x in enumerate(flat) if x.get("scene") == "deal"} | take_paper
     listing = "\n".join(f"{i}. {'[explain] ' if i in explain else ''}{x['text']}" for i, x in enumerate(flat))
-    model = cfg.get("writer", {}).get("model", "claude-opus-5-5")
+    model, effort = shot_model(cfg)
     who = f"{ep['company']['name']}: {ep['company']['what']}"
     msg = _client().messages.parse(
-        model=model, max_tokens=3000, output_config={"effort": "low"},
+        model=model, max_tokens=3000, output_config={"effort": effort},
         messages=[{"role": "user", "content": (
             f"A short video about {who}. For each narration sentence, say what a picture on screen should show so the "
             "viewer sees what is being said (the product, the machine, the place, the customer, the problem), and one "
@@ -751,10 +787,15 @@ def _plan(cfg, ep: dict, log) -> dict:
             "diagram never names an investor or a city. Pick the kind that fits the sentence's shape: a process is a "
             "flow, layers of technology a stack, a before and after with figures a compare, a list of what it does a "
             "checklist, one striking spoken figure a meter. Use kind none for a question or a line a drawing can't "
-            "help.\n\n" + listing)}],
+            "help.\n\nYou are also the sound designer: give a sound only to the one to three sentences where a real "
+            "sound effect would make the moment land, and leave every other sound empty.\n\n" + listing)}],
         output_format=ShotPlans,
     )
     shots = {s.sentence: s for s in (msg.parsed_output.shots if msg.parsed_output else [])}
+    if (cfg.get("crew") or {}).get("sound_cues", True):
+        n = plan_sounds(flat, shots)
+        if n:
+            log(f"  sound cues planned: {n}")
     public = Path(cfg["render"]["video_dir"]) / "public"
     folder = public / "episodes" / ep["id"] / "broll"
     shutil.rmtree(folder, ignore_errors=True)
@@ -784,7 +825,7 @@ def _plan(cfg, ep: dict, log) -> dict:
         "the leader speaking, the place). Best of all is footage of the story itself: the company's own video "
         "(origin 'company video' or 'youtube video about the company': its product, demo, founders, news segment), "
         "then 'stock video' or 'commons video' of the exact subject; the company's own product photos and screenshots come next; a Commons photo must show the "
-        "actual subject (the right aircraft, place or object), not a loose association; no logos, no text-heavy "
+        "actual subject (the right aircraft, place or object), not a loose association; Never a picture with words or numbers printed on it (a headline card, a '$250M' banner, a press-release graphic): its words are not fact-checked and can contradict the script. no logos, no text-heavy "
         "graphics, no blurry or tiny pictures, no watermarks; generic stock scenes (handshakes, people typing, "
         "office meetings, a city skyline unless the sentence is about that city, servers unless the sentence is about "
         "chips, GPUs or compute) are never a match; a person only if the picture's own source makes clear "
@@ -794,7 +835,7 @@ def _plan(cfg, ep: dict, log) -> dict:
         "exactly the named thing in its [show: ...]; anything less, leave it empty, and a drawing is used instead.")})
     picks = {}
     if cands:
-        msg = _client().messages.parse(model=model, max_tokens=3000, output_config={"effort": "medium"},
+        msg = _client().messages.parse(model=model, max_tokens=3000, output_config={"effort": effort},
                                        messages=[{"role": "user", "content": content}], output_format=Picks)
         picks = {p.sentence: p.images for p in (msg.parsed_output.picks if msg.parsed_output else [])}
     paper_photos = paper_photo_picks(paper, picks, cands)
@@ -814,7 +855,11 @@ def _plan(cfg, ep: dict, log) -> dict:
             c = cands[b.pop("img")]
             sp = shots.get(b.pop("sent", -1))
             if sp:
-                b["label"] = sp.shows
+                # The label is what the planner wanted the shot to show, not what a stock or Commons picture shows:
+                # "FIELD TESTS IN UKRAINE" over a stock soldier (Edgerun, Dec 13) read as the company's own tests.
+                # Only the company's own pictures and videos carry it.
+                if c.get("origin", "").startswith("company"):
+                    b["label"] = sp.shows
                 svg = icon_svg(sp.icon)
                 if svg:
                     b["icon"] = svg
@@ -937,7 +982,7 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
     from .write import _client
     deals = ep["deals"]
     scenes = {s["deal"]: s for s in ep["scenes"] if s["kind"] == "deal" and s.get("deal") is not None}
-    model = cfg.get("writer", {}).get("model", "claude-opus-5-5")
+    model, _ = shot_model(cfg)  # Sonnet 5.5; each call keeps its own effort
     listing = "\n".join(f"{n}. {d['company']} ({d['what']}): {scenes[n]['narration'] if n in scenes else ''}"
                         for n, d in enumerate(deals))
     msg = _client().messages.parse(
@@ -1016,7 +1061,7 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
         content.append({"type": "text", "text": (
             f"{d['company']}: {d['what']}. Narration: {sc['narration']}\nIt should show: {sp.shows}.\n\n"
             "Pick up to 2 candidates that literally show what this company makes or works on, best first. A VIDEO CLIP "
-            "of the right subject beats any photo. No logos, no text-heavy graphics, no blurry pictures, no watermarks, "
+            "of the right subject beats any photo. Never a picture with words or numbers printed on it (a headline card, a '$250M' banner, a press-release graphic): its words are not fact-checked and can contradict the script. No logos, no text-heavy graphics, no blurry pictures, no watermarks, "
             "no generic stock (handshakes, people typing, offices, skylines, cash), no person unless the picture's own "
             "source makes clear who it is and they matter to this deal. Empty if nothing truly fits.")})
         pick = _client().messages.parse(model=model, max_tokens=500, output_config={"effort": "low"},

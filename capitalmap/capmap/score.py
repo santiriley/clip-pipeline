@@ -4,6 +4,7 @@ and a tick for the graphics.
 
 score(ep, out_dir) writes music.wav, whoosh.wav, hit.wav and tick.wav, and returns their paths under public/.
 """
+import shutil
 import wave
 from pathlib import Path
 
@@ -155,3 +156,72 @@ def score(ep: dict, public: Path, log=print) -> dict:
     ep["sfx"] = {k: f"{rel}/{k}.wav" for k in ("whoosh", "hit", "tick")}
     log(f"score: {total / 60:.1f} min bed, moods {[m for _, m in spans]}")
     return ep
+
+
+# Sound cues for the Shorts (crew 4, Santi, Dec 13): the shot planner names a few moments in words (broll.py puts
+# them on scene["sounds"]), Earshot makes each one in code (MIT, no model, no download, about a second each), and the
+# template plays them under Simon (CapitalMap.tsx, scene.cues). The map-to-page cut always gets a paper whoosh.
+PAGE_CUT = "a soft paper whoosh for a page turn transition"
+CUE_LUFS = -20.0   # momentary max; Simon sits near -14 integrated, so a cue stays under the voice
+CUE_MAX_S = 2.0
+
+
+def page_cuts(ep: dict) -> list[dict]:
+    """The deal scenes that open the paper page straight from the map (or the hook)."""
+    sc = ep.get("scenes") or []
+    return [s for k, s in enumerate(sc) if s.get("kind") == "deal" and k > 0 and sc[k - 1].get("kind") in ("map", "hook")]
+
+
+def _earshot(want: str, out: Path, seed: int) -> bool:
+    from earshot.make import make
+    make(want, str(out), mono=True, lufs=CUE_LUFS, seed=seed, dur=CUE_MAX_S)
+    return out.exists() and out.stat().st_size > 1000
+
+
+def cues(cfg, ep: dict, public: Path, log=print) -> int:
+    """Write the episode's sound cues under public/episodes/<id>/cues/ and put them on the scenes as scene["cues"]:
+    [{at, src, volume}]. Never fails the render: without Earshot the page cut falls back to the built-in whoosh and
+    the other cues are left out. Returns how many cues were written."""
+    crew = cfg.get("crew") or {}
+    for s in ep.get("scenes") or []:
+        s.pop("cues", None)
+    if crew.get("sound_cues", True) is False:
+        return 0
+    volume = float(crew.get("cue_volume", 0.8))
+    folder = public / "episodes" / ep["id"] / "cues"
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True, exist_ok=True)
+    rel = f"episodes/{ep['id']}/cues"
+    wants = [(s, 0.0, PAGE_CUT) for s in page_cuts(ep)]
+    wants += [(s, float(c["at"]), c["want"]) for s in ep.get("scenes") or [] for c in s.get("sounds") or [] if c.get("want")]
+    try:
+        import earshot.make  # noqa: F401
+        have = True
+    except Exception:  # noqa: BLE001
+        have = False
+        log("  sound cues: earshot is not installed, so only the page-cut whoosh plays")
+    made, n = {}, 0
+    for k, (scene, at, want) in enumerate(wants):
+        name = f"cue{k}.wav"
+        if want in made:
+            name = made[want]
+        else:
+            try:
+                if have:
+                    ok = _earshot(want, folder / name, seed=k)
+                elif want == PAGE_CUT:
+                    _wav(folder / name, 0.6 * _whoosh())
+                    ok = True
+                else:
+                    ok = False
+            except Exception as e:  # noqa: BLE001
+                log(f"  sound cue '{want}' left out: {type(e).__name__}: {str(e)[:120]}")
+                ok = False
+            if not ok:
+                continue
+            made[want] = name
+        scene.setdefault("cues", []).append({"at": round(max(0.0, at), 3), "src": f"{rel}/{name}", "volume": volume})
+        n += 1
+    if n:
+        log(f"  sound cues: {n} ({', '.join(sorted(made))})")
+    return n

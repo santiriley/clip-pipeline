@@ -362,6 +362,9 @@ def cached_speech(client, folder: Path, voice_id: str, body: dict) -> tuple[byte
         except ValueError:
             pass
     audio, alignment = client.synthesize(voice_id, body)
+    from . import costs
+    costs.append(model=f"elevenlabs {body.get('model_id', '')}".strip(), kind="voice", purpose=voice_id[:8],
+                 output_tokens=len(body.get("text", "")), usd="0")  # the Creator plan is monthly: characters are the cost
     mp3.write_bytes(audio)
     meta.write_text(json.dumps(alignment))
     return audio, alignment, False

@@ -45,7 +45,13 @@ def loudnorm(path: Path) -> None:
     """Two-pass EBU R128: -14 LUFS integrated, -1 dB true peak."""
     ff = shutil.which("ffmpeg")
     if not ff:
-        return
+        # GitHub's runners have no ffmpeg on the PATH, so this step was skipped there without a word and the videos
+        # went out unnormalised (the check before posting measured Edgerun at about -17, Dec 13). Use imageio-ffmpeg's.
+        try:
+            import imageio_ffmpeg
+            ff = imageio_ffmpeg.get_ffmpeg_exe()
+        except Exception:
+            return
     probe = subprocess.run(
         [ff, "-hide_banner", "-i", str(path), "-af", "loudnorm=I=-14:TP=-1:LRA=11:print_format=json", "-f", "null", "-"],
         capture_output=True, text=True,
@@ -66,8 +72,21 @@ def loudnorm(path: Path) -> None:
     tmp.replace(path)
 
 
+def _cues(cfg, ep: dict, log=print) -> None:
+    """Sound cues the shot planner asked for (score.cues). Shorts only: the other templates don't play them yet.
+    Never fails the render."""
+    if ep.get("format") in ("roundup", "longform", "investor-map", "carousel"):
+        return
+    try:
+        from .score import cues
+        cues(cfg, ep, Path(cfg["render"]["video_dir"]) / "public", log)
+    except Exception as e:  # noqa: BLE001
+        log(f"  sound cues left out: {type(e).__name__}: {str(e)[:160]}")
+
+
 def render(cfg, ep: dict, log=print) -> Path:
     _music(cfg, ep)
+    _cues(cfg, ep, log)
     vd, props = _prep(cfg, ep)
     out = cfg["work_dir"] / "videos" / f"{ep['id']}.mp4"
     comp = {"roundup": "Roundup", "longform": "Longform", "investor-map": "InvestorMap"}.get(ep.get("format", ""), "CapitalMap")

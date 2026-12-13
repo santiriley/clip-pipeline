@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from .fetch import article_text, corroborate, load_inbox, mark
 from .geocode import Geocoder
-from . import checker, lang, story
+from . import costs, lang, story
 from .notes import skipped
 
 STYLE = """You write scripts for Capital Map, a faceless short-video account (TikTok, Reels, Shorts) that explains one
@@ -303,6 +303,8 @@ def call_settings(model: str | None, effort: str, max_tokens: int, script: bool 
 
 # Opus 5.5 list prices, dollars per million tokens (input, output). Cache reads bill at $0.20, cache writes at 1.25x input.
 PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
+FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5"}  # Haiku 5.5 has no server-side fallback
+FALLBACK_BETA = "server-side-fallback-2026-07-01"
 FALLBACK_EFFORT, FALLBACK_MAX_TOKENS = "high", 32000  # used once when a script call runs out of room with no answer
 
 
@@ -315,22 +317,22 @@ def call_cost(model: str, usage) -> float:
 
 
 def log_cost(model: str, effort: str, script: bool, msg, purpose: str = "") -> None:
-    """One row per Claude call in data/costs.csv (on capmap-data), so the costs report sees what each run spent."""
+    """One row per Claude call in data/costs.csv (on capmap-data), so the costs report sees what each run spent.
+    A refusal is logged as "refusal:<category>"; when a fallback model answered, the model column names it."""
     usage = getattr(msg, "usage", None)
     if usage is None:
         return
-    path = Path(os.environ.get("CAPMAP_COST_LOG") or Path(__file__).resolve().parent.parent / "data" / "costs.csv")
-    if not path.parent.exists():
-        return
-    new = not path.exists()
-    row = [datetime.now(timezone.utc).isoformat(timespec="seconds"), os.environ.get("GITHUB_WORKFLOW", "local"), model,
-           effort, "script" if script else "helper", purpose, getattr(msg, "stop_reason", ""),
-           getattr(usage, "input_tokens", 0), getattr(usage, "output_tokens", 0),
-           getattr(usage, "cache_read_input_tokens", 0) or 0, f"{call_cost(model, usage):.4f}"]
-    with path.open("a") as f:
-        if new:
-            f.write("time,workflow,model,effort,kind,purpose,stop_reason,input_tokens,output_tokens,cache_read_tokens,usd\n")
-        f.write(",".join(str(x).replace(",", " ") for x in row) + "\n")
+    stop = getattr(msg, "stop_reason", "") or ""
+    if stop == "refusal":
+        stop = f"refusal:{getattr(getattr(msg, 'stop_details', None), 'category', None) or 'unknown'}"
+    served = getattr(msg, "model", None) or model
+    if not isinstance(served, str):
+        served = model
+    costs.append(model=served if served == model else f"{served} (fallback from {model})", effort=effort,
+                 kind="script" if script else "helper", purpose=purpose, stop_reason=stop,
+                 input_tokens=getattr(usage, "input_tokens", 0), output_tokens=getattr(usage, "output_tokens", 0),
+                 cache_read_tokens=getattr(usage, "cache_read_input_tokens", 0) or 0,
+                 usd=f"{call_cost(served if served in PRICES else model, usage):.4f}")
 
 
 class _Messages:
@@ -338,7 +340,15 @@ class _Messages:
         self._client = client
 
     def _stream(self, **kw):
-        # Streamed: a max-effort call can run past the SDK's 10-minute limit for a plain request.
+        # Streamed: a long call can run past the SDK's 10-minute limit for a plain request.
+        # Opus 5.5 and Sonnet 5.5 ask for a server-side fallback: if a safety check declines the story (biotech deals are
+        # the likely case), the API re-runs it on the model Anthropic recommends for that category instead of losing it.
+        if kw.get("model") in FALLBACK_MODELS and os.environ.get("CAPMAP_FALLBACKS", "on") != "off":
+            try:
+                with self._client.beta.messages.stream(betas=[FALLBACK_BETA], fallbacks="default", **kw) as stream:
+                    return stream.get_final_message()
+            except anthropic.BadRequestError as e:
+                print(f"  fallback request rejected ({str(e)[:120]}); sending it plain")
         with self._client.messages.stream(**kw) as stream:
             return stream.get_final_message()
 
@@ -500,21 +510,7 @@ def checked_variants(d: Draft, sources: list[str], entities: list[str], log=prin
     return out
 
 
-def _check_sources(item: dict, text: str, extra: list[dict]) -> list[dict]:
-    """What the writer saw, in the shape the Checker reads: the headline and summary count as a source too."""
-    head = {"name": f"{item.get('source', '')} headline and summary", "url": item.get("url", ""),
-            "text": f"{item.get('title', '')}\n{item.get('summary', '')}"}
-    main = {"name": item.get("source", ""), "url": item.get("url", ""), "text": text or ""}
-    return [head, main] + [{"name": e.get("source", ""), "url": e.get("url", ""), "text": e.get("text", "")} for e in extra]
-
-
-def _run_check(cfg, item: dict, d: "Draft", text: str, extra: list[dict], log) -> dict | None:
-    return checker.check(cfg, " ".join(s.narration for s in d.scenes),
-                         [d.hook_text, d.kicker, d.headline, d.take, d.question],
-                         _check_sources(item, text, extra), log)
-
-
-def _finish_episode(cfg, item, d: Draft, log, text, extra, variant, episode_format, check: dict | None = None) -> dict | None:
+def _finish_episode(cfg, item, d: Draft, log, text, extra, variant, episode_format) -> dict | None:
     blob = f"{item.get('title', '')} {item.get('summary', '')}"
     item["script_variant"] = variant
     item["test_format"] = story.test_format_for(blob, episode_format)
@@ -522,10 +518,6 @@ def _finish_episode(cfg, item, d: Draft, log, text, extra, variant, episode_form
     if episode_format == "origin":
         extra_ep = {**(extra_ep or {}), "id": f"{datetime.now():%Y-%m-%d}-origin-{_slug(d.company_name)}"}
     ep = assemble(cfg, item, d, log, extra=extra_ep)
-    if ep and check:
-        review = load_draft(cfg, ep["id"])["review"]
-        review["checker"] = check
-        save_draft(cfg, ep, review)
     h = verified_handle(d.company_x_handle, [text or ""] + [e["text"] for e in extra])
     if ep and h:
         ep["company"]["handles"] = {"x": h}
@@ -534,8 +526,15 @@ def _finish_episode(cfg, item, d: Draft, log, text, extra, variant, episode_form
 
 
 def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str = "",
-              episode_format: str = "deal") -> dict | None:
+              episode_format: str = "deal", screen: bool = False, notes: str = "") -> dict | None:
     text = article_text(cfg, item["url"])
+    # Only the daily run screens (screen=True); a preview rewrites a story that was already chosen.
+    if screen and cfg.get("crew", {}).get("screener", True):
+        from .crew.screener import screen
+        verdict = screen(_client().messages, item, text, covered(cfg))
+        if verdict and not verdict.keep:
+            skipped(f"{item['title'][:60]}: screener dropped it ({verdict.kind}: {verdict.reason[:80]})", log)
+            return None
     extra = corroborate(cfg, item, item.get("company", ""), investor=item.get("lead_investor", ""), log=log)
     full = [t for t in [text] if len(t or "") >= MIN_TEXT] + [e["text"] for e in extra]
     if not full:
@@ -549,6 +548,18 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
     if funds_listing:
         others += ("\n\nPORTFOLIO CHECK: " + item.get("company", "") + " is listed on the public portfolio page of: "
                    + ", ".join(funds_listing) + ". Supporting context only: it confirms a relationship, not this round.")
+    pack_notes = ""
+    if cfg.get("crew", {}).get("researcher", True):
+        from .crew.researcher import research
+        from .crew.researcher import notes as pack_block
+        pack_notes = pack_block(research(_client().messages, item, text, extra))
+        if pack_notes:
+            others += "\n\n" + pack_notes
+    if cfg.get("crew", {}).get("lessons", False):
+        from .crew.analyst import writer_notes
+        lessons = writer_notes(Path(__file__).resolve().parent.parent / "data")
+        if lessons:
+            others += "\n\n" + lessons
     paywall_note = "This outlet is partly paywalled; if the body looks cut off, rely on what is there and flag gaps." if item.get("paywall") != "none" else ""
     messages = [{"role": "user", "content": (
         f"Write a Capital Map episode for this story. {paywall_note}\n\n"
@@ -564,6 +575,8 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
     system = story.with_variant(STYLE, cfg, variant) + (("\n" + rules) if rules else "")
     if lang.writer_rules(cfg):
         system += "\n\n" + lang.writer_rules(cfg)
+    if notes.strip():
+        system += "\nNOTES FROM THE EDITOR (a person) for this story. Follow them where the sources allow:\n" + notes.strip()
     for attempt in range(2):
         try:
             msg = _client().messages.parse(
@@ -592,20 +605,9 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
         hook_issues = _hook_issues(d.hook_text, hook_narration, sources, entities)
         d.hook_variants = checked_variants(d, sources, entities, log)
         if not bad and not hook_issues:
-            chk = _run_check(cfg, item, d, text, extra, log)
-            if chk and chk["verdict"] == "fail" and checker.settings(cfg)["mode"] == "block":
-                if attempt == 0:
-                    log(f"  {item['title'][:60]}: fact check asked for a rewrite")
-                    messages = messages + [
-                        {"role": "assistant", "content": d.model_dump_json()},
-                        {"role": "user", "content": checker.rewrite_note(chk) + " Rewrite the episode. Drop what the "
-                            f"sources don't support; if what is left is too thin for {floor} words of substance, set "
-                            "usable to false."},
-                    ]
-                    continue
-                skipped(f"{item['title'][:60]}: failed the fact check after a rewrite", log)
-                return None
-            return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format, check=chk)
+            d = reviewed(cfg, d, [(item["source"], text or "")] + [(e["source"], e["text"]) for e in extra],
+                         pack_notes, notes, sources, entities, log)
+            return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format)
         log(f"  {item['title'][:60]}: rewrite needed: {bad or hook_issues}")
         note = []
         if bad:
@@ -631,13 +633,27 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
                 scene.narration = narr
                 break
         log(f"  {item['title'][:60]}: hook fell back to a generic line ({hook})")
-        chk = _run_check(cfg, item, d, text, extra, log)
-        if chk and chk["verdict"] == "fail" and checker.settings(cfg)["mode"] == "block":
-            skipped(f"{item['title'][:60]}: failed the fact check", log)
-            return None
-        return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format, check=chk)
+        return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format)
     skipped(f"{item['title'][:60]}: narration still had meta lines after a rewrite", log)
     return None
+
+
+def reviewed(cfg, d: Draft, texts: list[tuple[str, str]], pack: str, notes: str, sources: list[str],
+             entities: list[str], log=print) -> Draft:
+    """The script after the fact-checker and editor (crew/reviewer.py), or unchanged when it is off, fails, or its
+    fix would break the writer's own checks (meta lines, hook names)."""
+    if not cfg.get("crew", {}).get("reviewer", True):
+        return d
+    from .crew.reviewer import review, sources_text
+    new, issues = review(_client().messages, d, sources_text(texts, pack), notes, log)
+    if new is d:
+        return d
+    hook_narration = next((s.narration for s in new.scenes if s.kind == "hook"), "")
+    if meta_lines(new) or (sources and _hook_issues(new.hook_text, hook_narration, sources, entities)):
+        log("  reviewer: its fix failed the writer's checks; kept the writer's script")
+        return d
+    new.hook_variants = checked_variants(new, sources, entities, log) if sources else new.hook_variants
+    return new
 
 
 def verified_handle(handle: str, texts: list[str]) -> str:
@@ -788,7 +804,6 @@ def save_draft(cfg, ep: dict, review: dict) -> None:
     lines += ["", "## Check before approving", "", f"- Amount, per source: \"{review['amount_evidence']}\""]
     lines += [f"- Chart value, per source: \"{e}\"" for e in review["chart_evidence"]]
     lines += [f"- {f}" for f in review["facts_to_check"]]
-    lines += checker.markdown(review.get("checker"))
     lines += ["", f"Approve: `python -m capmap approve {ep['id']}` · Kill: `python -m capmap reject {ep['id']}`",
               f"Edit the script in drafts/{ep['id']}.json, then run `python -m capmap show {ep['id']}` to refresh this file."]
     md.write_text("\n".join(lines) + "\n")
@@ -821,7 +836,7 @@ def draft_day(cfg, log=print) -> list[dict]:
                 break
             log(f"  writing: {item['title'][:80]}")
             try:
-                ep = write_one(cfg, item, log, variant=story.script_variant(cfg, n0 + len(out)))
+                ep = write_one(cfg, item, log, variant=story.script_variant(cfg, n0 + len(out)), screen=True)
             except Exception as e:
                 skipped(f"{item['title'][:60]}: writer failed ({type(e).__name__})", log)
                 ep = None

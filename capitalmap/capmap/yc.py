@@ -192,7 +192,7 @@ def _texts(cfg, c: dict, log=print) -> tuple[str, list[dict]]:
     return primary, extra
 
 
-def draft(cfg, log=print, company: str = "") -> dict | None:
+def draft(cfg, log=print, company: str = "", notes: str = "") -> dict | None:
     """Today's YC explainer draft, or None. Never raises past the caller's guard for a bad directory answer."""
     y = cfg.get("writer", {}).get("yc", {})
     # A named company is a hand pick (the preview). It must still be found after that morning's draft.
@@ -225,7 +225,8 @@ def draft(cfg, log=print, company: str = "") -> dict | None:
                 max_tokens=16000,
                 output_config={"effort": "high"},
                 script=True,  # the narration itself: high effort in production
-                system=STYLE + "\n" + YC_RULES,
+                system=STYLE + "\n" + YC_RULES + (("\nNOTES FROM THE EDITOR (a person) for this story. Follow them "
+                                                   "where the sources allow:\n" + notes.strip()) if notes.strip() else ""),
                 messages=messages,
                 output_format=Draft,
             )
@@ -241,12 +242,19 @@ def draft(cfg, log=print, company: str = "") -> dict | None:
                                        {"role": "user", "content": "These lines talk about the source or sound "
                                         "machine-written: " + " | ".join(bad) + ". Rewrite without them."}]
                 continue
+            from .write import reviewed
+            label = d.round
+            directory = f"YC BATCH: {c.get('batch', '')}\nLOCATION: {c.get('all_locations', '')}"
+            d = reviewed(cfg, d, [("YC directory", directory), ("Y Combinator", primary)] + [(e["source"], e["text"]) for e in extra], "", notes,
+                         [], [], log)
             item = {"id": f"yc-{c['slug']}", "source": "Y Combinator",
                     "url": c.get("url") or f"https://www.ycombinator.com/companies/{c['slug']}",
                     "pick_reason": p.reason, "appeal": p.appeal}
             ep = assemble(cfg, item, d, log, extra={
                 "id": f"{datetime.now():%Y-%m-%d}-yc-{_slug(c['name'])}", "format": "yc", "series": SERIES,
-                "deal": {"round": d.round if d.round.upper().startswith("YC") else short_batch(c.get("batch", "")),
+                # The batch, unless the reviewer relabelled the amount (a total raised is not YC's money).
+                "deal": {"round": d.round if d.round.upper().startswith("YC") or d.round != label
+                         else short_batch(c.get("batch", "")),
                          # Under $1M is YC's own standard deal, not news: the card shows the batch instead.
                          **({} if (d.amount_usd_millions or 0) >= 1 else {"amount": "", "amountValue": 0})}})
             if ep:
