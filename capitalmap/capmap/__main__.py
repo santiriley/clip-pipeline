@@ -48,7 +48,8 @@ def _set_status(cfg, ep_id: str, status: str) -> dict:
 
 
 LEDGER_FIELDS = ["logged_at", "episode", "video", "scheduled_for", "postiz_post_ids", "status",
-                 "kind", "slot_local", "platform_times", "cta", "format", "script_variant", "test_format"]
+                 "kind", "slot_local", "platform_times", "cta", "format", "script_variant", "test_format",
+                 "hook_variants"]
 
 # Videos that count toward posting.max_videos_per_day. Ids ending in -carousel are old slide posts, not a video slot.
 VIDEO_KINDS = {"deal", "yc", "roundup", "investor-map", "origin"}
@@ -259,7 +260,7 @@ def _report_length(ep: dict) -> None:
     log(f"  narration: {secs:.1f}s{note}")
 
 
-def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "") -> None:
+def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "", hook_videos: list[dict] | None = None) -> None:
     if ep.get("format") == "investor-map":
         from .investor_map import publish
         return publish(cfg, ep, video, first_comment, log, _schedule, len(_live(cfg)))
@@ -309,15 +310,23 @@ def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "") -> None:
     _schedule(cfg, ep["id"], [video], caption, title, slots, label,
               extra={"cta": variant, "script_variant": ep.get("scriptVariant") or "control",
                      "test_format": ep.get("testFormat") or "deal"},
-              comments=comments, captions=per_platform or None)
+              comments=comments, captions=per_platform or None, hooks=_hook_plan(ep, video, hook_videos))
+
+
+def _hook_plan(ep: dict, video: Path, hook_videos: list[dict] | None) -> list[dict] | None:
+    """[{id, angle, file}], the main video first, when the story has rendered hook variants; else None."""
+    if not hook_videos:
+        return None
+    return [{"id": "a", "angle": ep.get("hookAngle") or "name", "file": video}, *hook_videos]
 
 
 def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slots: list[str], label: str,
               only: set[str] | None = None, captions: dict[str, str] | None = None, extra: dict | None = None,
-              comments: dict[str, str] | None = None) -> None:
+              comments: dict[str, str] | None = None, hooks: list[dict] | None = None) -> None:
     """Upload once, then one Postiz create per distinct posting time (normally one for every platform).
     `captions` overrides the caption per platform name; `comments` adds the account's first comment per platform
-    name; `extra` adds ledger columns."""
+    name; `extra` adds ledger columns. `hooks` ([{id, angle, file}], main video first) posts each hook variant to
+    its own platforms (hooks.assign), tags each caption with its "Hook:" line, and still logs one ledger row."""
     from zoneinfo import ZoneInfo
     from .postiz import Postiz, build_body, group_times, next_slot, platform_times
     posting = cfg["posting"]
@@ -332,11 +341,34 @@ def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slot
              and (not only or p.get("settings", {}).get("__type", n) in only)]
     times = platform_times(when, names, lists, tz, rotation or 0, _taken_by_platform(cfg)) if lists else {n: when for n in names}
     media = [api.upload(f) for f in files]
-    ids = []
-    for t, group in group_times(times):
-        res = api.create(build_body(media, caption, title, t, posting, only=only, names=group, captions=captions,
-                                    comments=comments))
-        ids += [str(r.get("postId")) for r in res] if isinstance(res, list) else [str(res)]
+    ids, hook_log = [], {}
+    plan = _hook_groups(cfg, hooks, names, len(_live(cfg))) if hooks else [(None, set(names), media, {})]
+    for v, plats, vmedia, extra_settings in plan:
+        if v is not None and v["id"] != "a":
+            vmedia = [api.upload(Path(v["file"]))]
+        elif v is not None:
+            vmedia = media
+        cap, caps = caption, captions
+        if v is not None:
+            from .captions import with_lines
+            from .hooks import line
+            cap = with_lines(caption, [line(v)])
+            caps = {n: with_lines(c, [line(v)]) for n, c in (captions or {}).items()}
+        vids = []
+        for t, group in group_times({n: t for n, t in times.items() if n in plats}):
+            res = api.create(build_body(vmedia, cap, title, t, posting, only=only, names=group, captions=caps,
+                                        comments=comments, settings_extra=extra_settings))
+            vids += [str(r.get("postId")) for r in res] if isinstance(res, list) else [str(res)]
+        ids += vids
+        if v is not None:
+            entry = hook_log.setdefault(v["id"], {"angle": v["angle"], "platforms": [], "post_ids": []})
+            entry["platforms"] += sorted(plats)
+            entry["post_ids"] += vids
+            if extra_settings:
+                entry["trial_reel"] = True
+            log(f"  hook {v['id']} ({v['angle']}): {', '.join(sorted(plats))}")
+    if hook_log:
+        extra = {**(extra or {}), "hook_variants": json.dumps(hook_log, sort_keys=True)}
     local = when.astimezone(ZoneInfo(tz))
     _ledger(cfg, {"episode": ep_id, "video": str(files[0]), "scheduled_for": when.isoformat(), "postiz_post_ids": ",".join(ids),
                   "status": posting.get("mode", "draft"), "slot_local": f"{local:%a %H:%M} {tz}",
@@ -347,6 +379,22 @@ def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slot
             log(f"    {n}: {t:%a %b %d %H:%M}")
     if media and media[0].get("path"):
         log(f"  preview {label}: {media[0]['path']}")
+
+
+def _hook_groups(cfg, hooks: list[dict], names: list[str], rotation: int) -> list[tuple]:
+    """[(variant, platform names, None, extra settings)] for one story's hook test. With hooks.instagram_trial on,
+    Instagram leaves the rotation and every variant also posts there as a trial reel (shown to non-followers first;
+    Instagram promotes the winner to followers by itself with SS_PERFORMANCE)."""
+    from .hooks import assign, settings
+    hs = settings(cfg)
+    trial = hs["instagram_trial"] and "instagram" in names
+    rest = [n for n in names if not (trial and n == "instagram")]
+    by_id = {v["id"]: v for v in hooks}
+    plan = [(by_id[i], set(ns), None, {}) for i, ns in assign(hs["groups"], rest, list(by_id), rotation).items()]
+    if trial:
+        reel = {"instagram": {"is_trial_reel": True, "graduation_strategy": hs["graduation"]}}
+        plan += [(v, {"instagram"}, None, reel) for v in hooks]
+    return plan
 
 
 def main() -> None:
@@ -633,7 +681,11 @@ def make(cfg, ep_id: str) -> None:
     _report_length(ep)
     write.save_draft(cfg, ep, d["review"])
     video = render(cfg, ep, log)
-    cmd_post(cfg, ep, video, first_comment=d["review"].get("first_comment", ""))
+    hook_videos = None
+    from . import hooks
+    if hooks.settings(cfg)["enabled"] and ep.get("hookVariants"):
+        hook_videos = hooks.make_variants(cfg, ep, log, narrate=narrate, render=render) or None
+    cmd_post(cfg, ep, video, first_comment=d["review"].get("first_comment", ""), hook_videos=hook_videos)
     _set_status(cfg, ep_id, "posted")
     if d["review"].get("first_comment"):
         log(f"  first comment {ep['company']['name']}: {d['review']['first_comment']}")

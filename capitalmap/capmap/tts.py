@@ -394,7 +394,8 @@ def voice_speed(cfg, ep: dict | None = None) -> float:
     return _speed(cfg, ep)
 
 
-def narrate(cfg, ep: dict, log=print, client=None) -> dict:
+def narrate(cfg, ep: dict, log=print, client=None, only: set[int] | None = None) -> dict:
+    """Voice every scene, or only the scenes in `only` (a hook variant re-voices its hook line and keeps the rest)."""
     v = cfg.get("voice", {})
     if client is None:
         key = os.getenv("ELEVENLABS_API_KEY", "")
@@ -414,9 +415,11 @@ def narrate(cfg, ep: dict, log=print, client=None) -> dict:
     # single_take is off by default. One call costs about the same characters as the
     # scenes do today (ElevenLabs bills the text, not the number of requests) and uses
     # 1 request instead of one per scene: about 4-5 for a deal, about 10 for a roundup.
-    if v.get("single_take"):
+    if v.get("single_take") and only is None:
         return _narrate_single(cfg, ep, v, narrations, log)
     for i, s in enumerate(ep["scenes"]):
+        if only is not None and i not in only:
+            continue
         body = speech_body(
             narrations[i], model_id, settings,
             " ".join(narrations[:i])[-500:] or None,

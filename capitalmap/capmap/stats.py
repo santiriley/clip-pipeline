@@ -22,6 +22,7 @@ from pathlib import Path
 
 import requests
 
+from .hooks import hook_of
 from .growth import cta_of, daily_series, format_of_content, kind_of_content, script_variant_of, section, test_format_of
 
 FIRST_DAY = "2026-12-04"  # first Capital Map posts
@@ -114,7 +115,7 @@ def views_of(metrics: list) -> tuple[int | None, dict]:
 
 HOURLY = timedelta(hours=48)  # read every hour while a post is this young
 SNAP_COLS = ["checked_at", "age_hours", "episode", "platform", "post_id", "published_at", "views", "likes",
-             "comments", "shares", "saves", "reach", "metrics"]
+             "comments", "shares", "saves", "reach", "metrics", "hook"]
 
 
 def due(p: dict, t: datetime) -> bool:
@@ -146,6 +147,23 @@ def episodes_from_ledger(path: Path | None) -> dict:
     return out
 
 
+def hooks_from_ledger(path: Path | None) -> dict:
+    """Postiz post id -> 'b:cause' for posts that were part of a hook test (ledger column hook_variants)."""
+    if not path or not path.exists():
+        return {}
+    out = {}
+    with path.open(newline="") as f:
+        for row in csv.DictReader(f):
+            try:
+                hv = json.loads(row.get("hook_variants") or "{}")
+            except ValueError:
+                continue
+            for vid, v in hv.items():
+                for pid in v.get("post_ids", []):
+                    out[str(pid)] = f"{vid}:{v.get('angle', '')}"
+    return out
+
+
 def snapshot_row(pid: str, rec: dict, t: datetime) -> dict:
     m = rec.get("metrics") or {}
 
@@ -165,6 +183,7 @@ def snapshot_row(pid: str, rec: dict, t: datetime) -> dict:
         "saves": pick("Saves", "Bookmarks"),
         "reach": pick("Reach"),
         "metrics": json.dumps(m, sort_keys=True),
+        "hook": rec.get("hook", ""),
     }
 
 
@@ -174,6 +193,15 @@ def append_snapshots(state: Path, rows: list[dict]) -> None:
     state.mkdir(parents=True, exist_ok=True)
     f = state / "snapshots.csv"
     new = not f.exists()
+    if not new:
+        with f.open(newline="") as fh:
+            old = list(csv.DictReader(fh))
+            head = list(old[0].keys()) if old else SNAP_COLS
+        if head != SNAP_COLS:  # an older log without the newest columns: rewrite it once, old rows keep blanks
+            with f.open("w", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=SNAP_COLS, extrasaction="ignore")
+                w.writeheader()
+                w.writerows(old)
     with f.open("a", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=SNAP_COLS)
         if new:
@@ -193,7 +221,7 @@ def order(todo: list, t: datetime) -> list:
 
 def update(state: Path, budget: int, log=print, ledger: Path | None = None) -> None:
     api, posts, t = Api(), load(state), now()
-    episodes = episodes_from_ledger(ledger)
+    episodes, hooks = episodes_from_ledger(ledger), hooks_from_ledger(ledger)
     listed = api.get("/posts", startDate=f"{FIRST_DAY}T00:00:00.000Z",
                      endDate=(t + timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
     for p in listed.get("posts", listed if isinstance(listed, list) else []):
@@ -210,6 +238,7 @@ def update(state: Path, budget: int, log=print, ledger: Path | None = None) -> N
             "cta": cta_of(html.unescape(re.sub(r"<[^>]+>", " ", p.get("content", "")))),
             "script_variant": script_variant_of(p.get("content") or ""),
             "test_format": test_format_of(p.get("content") or ""),
+            "hook": hooks.get(p["id"]) or hook_of(p.get("content") or ""),
             "deleted": False,
         })
         if episodes.get(p["id"]):
@@ -296,6 +325,26 @@ def _fmt(n) -> str:
     return f"{n / 1000:.1f}k" if n >= 10000 else f"{n:,}"
 
 
+def hook_table(posts: list[dict]) -> list[str]:
+    """Median views by hook angle and platform, for posts tagged by the hook test. Empty until one has run."""
+    from statistics import median
+    cells = defaultdict(list)
+    for p in posts:
+        if p.get("hook") and p.get("views") is not None:
+            cells[(p["hook"].split(":")[-1] or "?", p["platform"])].append(p["views"])
+    if not cells:
+        return []
+    angles = sorted({a for a, _ in cells})
+    plats = [c for c in ORDER if any(pl == c for _, pl in cells)]
+    out = ["", "**Hook test:** median views per post by hook angle (posts in brackets). Platforms differ, so compare "
+           "angles within a column.", "", "| Angle | " + " | ".join(plats) + " |", "|---|" + "---|" * len(plats)]
+    for a in angles:
+        out.append(f"| {a} | " + " | ".join(
+            f"{_fmt(round(median(cells[(a, pl)])))} ({len(cells[(a, pl)])})" if cells.get((a, pl)) else " "
+            for pl in plats) + " |")
+    return out
+
+
 def report(state: Path, out: Path, tz: str = "America/Costa_Rica") -> None:
     from zoneinfo import ZoneInfo
     posts = [p for p in load(state).values() if p.get("state") == "PUBLISHED" and not p.get("deleted")]
@@ -333,6 +382,7 @@ def report(state: Path, out: Path, tz: str = "America/Costa_Rica") -> None:
         name = f"[{name}]({url})" if url else name
         lines.append(f"| {d} | {name} | " + " | ".join(_fmt(cells.get(c)) if c in cells else " " for c in cols)
                      + f" | **{_fmt(total)}** | {sends_per_1k(g) if sends_per_1k(g) is not None else '–'} |")
+    lines += hook_table(posts)
     errs = [p for p in posts if p.get("error")]
     if errs:
         lines += ["", f"<details><summary>{len(errs)} posts Postiz couldn't read</summary>", ""]
