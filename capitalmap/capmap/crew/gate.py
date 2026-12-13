@@ -154,14 +154,10 @@ def frames(video: Path, dur: float, s: dict) -> tuple[list[str], list[str]]:
 # ---- sound ----
 
 def _load_mono(path: Path):
-    """The mix as mono samples. The audio is pulled out with our own ffmpeg first, because Earshot reads video only
-    through an ffmpeg on the PATH, which GitHub's runners lack."""
+    """The mix as mono float32 samples at Earshot's rate, decoded with our own ffmpeg: Earshot's loader calls an
+    ffmpeg on the PATH, which GitHub's runners lack."""
     from earshot import audio
-    with tempfile.TemporaryDirectory() as tmp:
-        wav = Path(tmp) / "mix.wav"
-        subprocess.run([_tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y", "-i", str(path), "-vn", "-ac", "2",
-                        "-ar", str(audio.SR), str(wav)], check=True, capture_output=True)
-        return audio.load(str(wav), mono=True, cache=False)
+    return _pcm(path, audio.SR)
 
 
 def measure(x) -> dict:
@@ -241,12 +237,17 @@ def compare(script: str, heard: str) -> tuple[float, list[str]]:
     return matched / len(a), diffs[:8]
 
 
-def _pcm16k(video: Path):
-    """The mix as 16 kHz mono float32, decoded with our own ffmpeg (faster-whisper's PyAV decoder breaks on PyAV 19)."""
+def _pcm(video: Path, rate: int):
+    """The mix as mono float32 at `rate`, decoded with our own ffmpeg."""
     import numpy as np
     out = subprocess.run([_tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-i", str(video), "-vn", "-ac", "1",
-                          "-ar", "16000", "-f", "f32le", "-"], check=True, capture_output=True).stdout
-    return np.frombuffer(out, dtype=np.float32)
+                          "-ar", str(rate), "-f", "f32le", "-"], check=True, capture_output=True).stdout
+    return np.frombuffer(out, dtype=np.float32).copy()
+
+
+def _pcm16k(video: Path):
+    """16 kHz for faster-whisper, whose own PyAV decoder breaks on PyAV 19."""
+    return _pcm(video, 16000)
 
 
 def transcribe(video: Path, model: str) -> str:

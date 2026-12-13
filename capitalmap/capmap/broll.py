@@ -78,7 +78,9 @@ class DiagramSpec(BaseModel):
 
 class ShotPlan(BaseModel):
     sentence: int
-    shows: str = Field(description="What the picture should show, concretely, in under 7 words; it is also the on-screen label over the picture, e.g. 'Lockheed U-2 spy plane', 'Lovable app builder'")
+    shows: str = Field(description="What the picture should show, concretely, in under 7 words; it is also the on-screen "
+                       "label over the picture, e.g. 'Lockheed U-2 spy plane', 'Lovable app builder'. A person is named alone, with no job title or role "
+                       "('Demis Hassabis', never 'DeepMind chief'): titles change and the label is not fact-checked")
     commons_query: str = Field(description="2-4 word Wikimedia Commons search for real footage or a photo of a "
                                "specific, nameable subject, e.g. 'Lockheed U-2', 'Airbus Zephyr', 'Emmanuel Macron', "
                                "'Nvidia H100'. Never money, banknotes, keyboards, screens, offices or other generic "
