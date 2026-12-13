@@ -768,6 +768,13 @@ def plan(cfg, ep: dict, log=print) -> dict:
 
 def shot_prompt(ep: dict, scenes: list[dict]) -> tuple[list[dict], set, set, str]:
     """(sentences, the [explain] ones, the take's paper ones, the planner's prompt) for the shot planner."""
+    p = _shot_parts(ep, scenes)
+    return p["flat"], p["explain"], p["take_paper"], p["prompt"]
+
+
+def _shot_parts(ep: dict, scenes: list[dict]) -> dict:
+    """Everything _plan needs from the sentences: per (scene, its sentences), flat, settled, explain, take_paper,
+    who and the planner's prompt. The sentence dicts in per and flat are the same objects."""
     per = [(s, [{**x, "scene": s["kind"], "_scene": s} for x in sentences(s)]) for s in scenes]
     flat = [x for _, ss in per for x in ss]
     # The take reasons on the same paper page until its question (Santi, Dec 11), so its sentences before the last
@@ -783,7 +790,7 @@ def shot_prompt(ep: dict, scenes: list[dict]) -> tuple[list[dict], set, set, str
     explain = {i for i, x in enumerate(flat) if x.get("scene") == "deal"} | take_paper
     listing = "\n".join(f"{i}. {'[explain] ' if i in explain else ''}{x['text']}" for i, x in enumerate(flat))
     who = f"{ep['company']['name']}: {ep['company']['what']}"
-    return flat, explain, take_paper, (
+    return dict(per=per, flat=flat, settled=settled, explain=explain, take_paper=take_paper, who=who, prompt=(
             f"A short video about {who}. For each narration sentence, say what a picture on screen should show so the "
             "viewer sees what is being said (the product, the machine, the place, the customer, the problem), and one "
             "Phosphor icon for it (shown as a badge on the footage). Then a "
@@ -801,7 +808,7 @@ def shot_prompt(ep: dict, scenes: list[dict]) -> tuple[list[dict], set, set, str
             "flow, layers of technology a stack, a before and after with figures a compare, a list of what it does a "
             "checklist, one striking spoken figure a meter. Use kind none for a question or a line a drawing can't "
             "help.\n\nYou are also the sound designer: give a sound only to the one to three sentences where a real "
-            "sound effect would make the moment land, and leave every other sound empty.\n\n" + listing)
+            "sound effect would make the moment land, and leave every other sound empty.\n\n" + listing))
 
 
 def _plan(cfg, ep: dict, log) -> dict:
@@ -809,7 +816,9 @@ def _plan(cfg, ep: dict, log) -> dict:
     scenes = [s for s in ep["scenes"] if s["kind"] in ("map", "deal", "take") and s.get("words")]
     if not scenes:
         return ep
-    flat, explain, take_paper, prompt = shot_prompt(ep, scenes)
+    parts = _shot_parts(ep, scenes)
+    per, flat, settled, explain, take_paper, who, prompt = (parts[k] for k in (
+        "per", "flat", "settled", "explain", "take_paper", "who", "prompt"))
     model, effort = shot_model(cfg)
     shots, best = {}, -1
     for attempt in range(2):  # every published video needs drawings (Santi, Dec 13): ask once more if none came back
