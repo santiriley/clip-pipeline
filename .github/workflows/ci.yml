@@ -46,6 +46,8 @@ jobs:
   animate:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: write  # only to push the stills to the animate-previews branch
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -74,3 +76,14 @@ jobs:
         with:
           name: animate-pieces
           path: ${{ runner.temp }}/out
+      # The stills and review notes on a throwaway branch, readable with a plain git fetch (one commit, replaced each run).
+      - name: Push the stills to animate-previews
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          d="$RUNNER_TEMP/previews"
+          mkdir -p "$d" && cp "$RUNNER_TEMP"/out/*.png "$RUNNER_TEMP"/out/*.txt "$d"/
+          cd "$d"
+          git init -q -b animate-previews
+          git add -A
+          git -c user.name="capmap-bot" -c user.email="capmap-bot@users.noreply.github.com" commit -qm "stills for ${{ github.event.pull_request.head.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" animate-previews
