@@ -147,7 +147,9 @@ def frames(video: Path, dur: float, s: dict) -> tuple[list[str], list[str]]:
     starts = [float(x) for x in re.findall(r"freeze_start:\s*([\d.]+)", log)]
     if dur and len(starts) > len(freezes):  # a freeze that runs to the end never logs its duration
         freezes.append(dur - starts[-1])
-    fails += [f"picture frozen for {d:.1f}s" for d in freezes if d > s["freeze_s"]]
+    # Say where, so the held video can be fixed without downloading it (Valkai, Dec 13).
+    fails += [f"picture frozen for {d:.1f}s" + (f" from {starts[k]:.1f}s" if k < len(starts) else "")
+              for k, d in enumerate(freezes) if d > s["freeze_s"]]
     return fails, []
 
 
@@ -285,6 +287,14 @@ def captions(ep: dict) -> tuple[list[str], list[str]]:
     return fails, []
 
 
+def drawings(ep: dict) -> tuple[list[str], list[str]]:
+    """Every video that posts has at least one drawn diagram (Santi, Dec 13: 'we have to have diagrams in all
+    publishes')."""
+    if any(b.get("kind") == "diagram" for sc in ep.get("scenes", []) for b in sc.get("shots") or []):
+        return [], []
+    return ["no drawn diagrams anywhere in the video"], []
+
+
 # ---- the picture, looked at ----
 
 def contact_sheet(video: Path, out: Path, dur: float, cols: int = 6, width: int = 200) -> Path:
@@ -334,7 +344,7 @@ def run(cfg: dict, ep: dict, video: Path, log=print) -> dict:
     if s["mode"] == "off":
         return {"ok": True, "fails": [], "warns": []}
     fails, warns, dur = probe(video, s)
-    for f, w in (frames(video, dur, s), sound(video, s), speech(ep, video, s), captions(ep), look(cfg, ep, video, s, dur, log)):
+    for f, w in (frames(video, dur, s), sound(video, s), speech(ep, video, s), captions(ep), drawings(ep), look(cfg, ep, video, s, dur, log)):
         fails += f
         warns += w
     for line in fails:

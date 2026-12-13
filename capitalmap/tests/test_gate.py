@@ -57,6 +57,7 @@ def test_run_holds_in_block_mode_and_only_reports_otherwise(monkeypatch):
     monkeypatch.setattr(gate, "sound", lambda *a: ([], []))
     monkeypatch.setattr(gate, "speech", lambda *a: ([], ["heard differently: x"]))
     monkeypatch.setattr(gate, "captions", lambda *a: ([], []))
+    monkeypatch.setattr(gate, "drawings", lambda *a: ([], []))
     monkeypatch.setattr(gate, "look", lambda *a: ([], []))
     quiet = lambda *a: None  # noqa: E731
     assert gate.run({}, {}, "v.mp4", quiet) == {"ok": False, "fails": ["no audio stream"], "warns": ["heard differently: x"]}
@@ -122,3 +123,10 @@ def test_pcm16k_decodes_with_ffmpeg(tmp_path):
                     str(v)], check=True)
     pcm = gate._pcm16k(v)
     assert 15000 < len(pcm) < 17500 and pcm.dtype.name == "float32"
+
+
+def test_a_video_with_no_drawn_diagram_is_held():
+    ep = {"scenes": [{"kind": "deal", "shots": [{"kind": "image"}, {"kind": "quote"}]}, {"kind": "map"}]}
+    assert gate.drawings(ep)[0] == ["no drawn diagrams anywhere in the video"]
+    ep["scenes"][0]["shots"].append({"kind": "diagram"})
+    assert gate.drawings(ep) == ([], [])
