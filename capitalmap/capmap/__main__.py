@@ -540,18 +540,23 @@ def main() -> None:
             raise SystemExit("Reply with `approve 1 3` or `skip`.")
         day = args.day or None
         ids = digest.resolve(cfg, nums, day) if nums else []
-        remake = args.comment.strip().lower().startswith("remake")
-        if not remake:
+        first = args.comment.strip().lower()
+        remake, force = first.startswith("remake"), first.startswith("force")
+        if not (remake or force):
             digest.reject_rest(cfg, ids, day)
+        held = []
         for ep_id in ids:
             if remake:  # take the scheduled version down first, so the new one gets its slot
                 unschedule(cfg, ep_id.split(":", 1)[1] if ep_id.startswith("roundup:") else ep_id)
             if ep_id.startswith("roundup:"):
-                make_roundup(cfg, ep_id.split(":", 1)[1])
+                if not make_roundup(cfg, ep_id.split(":", 1)[1], force=force):
+                    held.append(ep_id)
                 continue
             _set_status(cfg, ep_id, "approved")
-            make(cfg, ep_id)
-        log(f"made: {', '.join(ids) or 'nothing (skipped)'}")
+            if not make(cfg, ep_id, force=force):
+                held.append(ep_id)
+        made = [i for i in ids if i not in held]
+        log(f"made: {', '.join(made) or 'nothing (skipped)'}" + (f"; held by the check: {', '.join(held)}" if held else ""))
     elif args.cmd == "preview":
         preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company)
     elif args.cmd == "preview-roundup":
@@ -654,7 +659,17 @@ def preview_roundup(cfg, rid: str = "") -> None:
         log(f"preview saved: {video}")
 
 
-def make(cfg, ep_id: str) -> None:
+def _checked(cfg, ep: dict, video, label: str, force: bool) -> bool:
+    """The check before posting (crew/gate.py). False holds the post; 'force N' on the digest posts it anyway."""
+    from .crew import gate
+    result = gate.run({**cfg, "gate": {**(cfg.get("gate") or {}), "mode": "report"}} if force else cfg, ep, video, log)
+    if not result["ok"]:
+        skipped(f"{label} held, not posted: {'; '.join(result['fails'][:3])}. The video is in the run's artifacts; "
+                "reply `force <number>` on the digest to post it anyway.", log)
+    return result["ok"]
+
+
+def make(cfg, ep_id: str, force: bool = False) -> bool:
     from .render import render
     from .sourceshot import attach
     from .tts import narrate
@@ -668,7 +683,7 @@ def make(cfg, ep_id: str) -> None:
         write.save_draft(cfg, ep, d["review"])
         cmd_post(cfg, ep, video, first_comment=d["review"].get("first_comment", ""))
         _set_status(cfg, ep_id, "posted")
-        return
+        return True
     if d["episode"].get("customer"):
         raise SystemExit(f"{ep_id} is a customer video, delivered privately. To also post it publicly: "
                          f"python -m capmap customer render {d['episode']['customer']['brief']} --post")
@@ -685,6 +700,9 @@ def make(cfg, ep_id: str) -> None:
     _report_length(ep)
     write.save_draft(cfg, ep, d["review"])
     video = render(cfg, ep, log)
+    if not _checked(cfg, ep, video, ep_id, force):
+        _set_status(cfg, ep_id, "held")
+        return False
     hook_videos = None
     from . import hooks
     if hooks.settings(cfg)["enabled"] and ep.get("hookVariants"):
@@ -693,6 +711,7 @@ def make(cfg, ep_id: str) -> None:
     _set_status(cfg, ep_id, "posted")
     if d["review"].get("first_comment"):
         log(f"  first comment {ep['company']['name']}: {d['review']['first_comment']}")
+    return True
 
 
 def validate_brief(path: str) -> None:
@@ -763,7 +782,7 @@ def customer(cfg, action: str, path: str, silent: bool = False, rewrite: bool = 
     write.save_draft(cfg, ep, d["review"])
 
 
-def make_roundup(cfg, rid: str) -> None:
+def make_roundup(cfg, rid: str, force: bool = False) -> bool:
     from . import roundup
     from .render import render
     from .tts import narrate
@@ -779,9 +798,14 @@ def make_roundup(cfg, rid: str) -> None:
     d["review"]["status"] = "approved"
     roundup.save(cfg, ep, d["review"])
     video = render(cfg, ep, log)
+    if not _checked(cfg, ep, video, f"roundup {rid}", force):
+        d["review"]["status"] = "held"
+        roundup.save(cfg, ep, d["review"])
+        return False
     cmd_post(cfg, ep, video)
     d["review"]["status"] = "posted"
     roundup.save(cfg, ep, d["review"])
+    return True
 
 if __name__ == "__main__":
     main()
