@@ -174,3 +174,4 @@ posting:
 # The crew around the writer (capmap/crew). Each step can be switched off here.
 crew:
   screener: true   # Haiku drops roundups, repeats and non-deals before the writer runs (~$0.01 a day)
+  researcher: true # Sonnet fact pack with a quote per fact, conflicts and gaps, read before writing (~$0.04 a story)

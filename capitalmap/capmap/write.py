@@ -548,6 +548,11 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
     if funds_listing:
         others += ("\n\nPORTFOLIO CHECK: " + item.get("company", "") + " is listed on the public portfolio page of: "
                    + ", ".join(funds_listing) + ". Supporting context only: it confirms a relationship, not this round.")
+    if cfg.get("crew", {}).get("researcher", True):
+        from .crew.researcher import notes, research
+        pack_notes = notes(research(_client().messages, item, text, extra))
+        if pack_notes:
+            others += "\n\n" + pack_notes
     paywall_note = "This outlet is partly paywalled; if the body looks cut off, rely on what is there and flag gaps." if item.get("paywall") != "none" else ""
     messages = [{"role": "user", "content": (
         f"Write a Capital Map episode for this story. {paywall_note}\n\n"
