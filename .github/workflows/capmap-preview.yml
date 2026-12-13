@@ -47,7 +47,7 @@ permissions:
 
 # Queue paid runs. A newer run waits; it does not cancel one that is already buying audio.
 concurrency:
-  group: capmap-preview
+  group: capmap-preview${{ inputs.which == 'move-posts' && '-move' || '' }}  # moving posts renders nothing, so it need not wait
   cancel-in-progress: false
 
 jobs:
@@ -71,11 +71,13 @@ jobs:
           cache-dependency-path: capitalmap/video/package-lock.json
       - run: pip install -r requirements.txt
       - run: npm ci --no-fund --no-audit && npx remotion browser ensure
+        if: inputs.which != 'move-posts'
         working-directory: capitalmap/video
       - run: ci/data.sh restore
       # Raw mp3 + alignment. A new key each run so the saved cache includes this run's misses;
       # restore-keys loads the newest previous cache. The data branch copy (ci/data.sh save on daily/approve) is kept too.
       - name: TTS audio cache
+        if: inputs.which != 'move-posts'
         uses: actions/cache@v4
         with:
           path: capitalmap/data/tts-cache
@@ -122,6 +124,11 @@ jobs:
           if [ "$WHICH" = "post-remade" ]; then set -o pipefail  # schedule exactly the files of a remake run
             python -m capmap post-remade "$DEAL_ID" --dir data/remade 2>&1 | tee "$RUNNER_TEMP/deal.log"
             ci/data.sh save "posted remade $DEAL_ID"
+            : > "$RUNNER_TEMP/roundup.log"; : > "$RUNNER_TEMP/yc.log"; exit 0
+          fi
+          if [ "$WHICH" = "move-posts" ]; then set -o pipefail  # deal_id = story ids (space separated); notes = "dry" for a dry run
+            python -m capmap move-posts $DEAL_ID --start-in "${START_IN:-15}" --gap "${GAP:-180}" $([ "$NOTES" = dry ] && echo --dry) 2>&1 | tee "$RUNNER_TEMP/deal.log"
+            [ "$NOTES" = dry ] || ci/data.sh save "moved posts: $DEAL_ID"
             : > "$RUNNER_TEMP/roundup.log"; : > "$RUNNER_TEMP/yc.log"; exit 0
           fi
           if [ "$WHICH" = "redraft" ]; then set -o pipefail  # rewrite one saved draft in place (deal_id = its draft id) and save the data branch

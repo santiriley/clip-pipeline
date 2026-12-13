@@ -36,6 +36,13 @@ class Postiz:
     def create(self, body: dict):
         return self._check(self.s.post(f"{self.url}/posts", json=body, timeout=60))
 
+    def list_posts(self, start: datetime, end: datetime) -> list[dict]:
+        fmt = "%Y-%m-%dT%H:%M:%S.000Z"
+        res = self._check(self.s.get(f"{self.url}/posts", timeout=60, params={
+            "startDate": start.astimezone(ZoneInfo("UTC")).strftime(fmt),
+            "endDate": end.astimezone(ZoneInfo("UTC")).strftime(fmt)}))
+        return res.get("posts", res) if isinstance(res, dict) else res
+
 
 def rotate(seq: list, k: int) -> list:
     """seq started at position k (wrapping): the posting-time test walks its candidate times this way."""

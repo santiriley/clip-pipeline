@@ -253,6 +253,107 @@ def unschedule(cfg, ep_id: str) -> int:
     return n
 
 
+def _as_list(v):
+    if isinstance(v, str):
+        try:
+            v = json.loads(v or "null")
+        except ValueError:
+            return None
+    return v
+
+
+def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = False) -> None:
+    """Move already scheduled stories to new times, unchanged: same video, caption and settings on every channel.
+    Story k goes `start_in` + k*`gap` minutes from now. New posts are made and checked first; only then are the
+    old ones deleted, so a failure leaves the old schedule in place and nothing posts twice."""
+    from datetime import timedelta, timezone
+    from zoneinfo import ZoneInfo
+    from .postiz import Postiz
+    posting = cfg["posting"]
+    api = Postiz(posting["api_url"], posting["api_key"])
+    rows = _live(cfg)
+    tz = ZoneInfo(next((r["slot_local"].split()[-1] for r in rows if r.get("episode") in ep_ids and r.get("slot_local")),
+                       "America/Costa_Rica"))
+    now = datetime.now(timezone.utc)
+    plans = []
+    for k, ep_id in enumerate(ep_ids):
+        mine = [r for r in rows if r.get("episode") == ep_id and r.get("postiz_post_ids")]
+        if len(mine) != 1:
+            raise SystemExit(f"{ep_id}: expected one live ledger row, found {len(mine)}; nothing changed")
+        row = mine[0]
+        old_when = datetime.fromisoformat(row["scheduled_for"])
+        if old_when <= now:
+            raise SystemExit(f"{ep_id}: its time {old_when} has passed; nothing changed")
+        when = (now + timedelta(minutes=start_in + k * gap)).replace(second=0, microsecond=0)
+        plans.append((ep_id, row, [i.strip() for i in row["postiz_post_ids"].split(",")], old_when, when))
+    lo = min(p[3] for p in plans) - timedelta(days=1)
+    hi = max(p[3] for p in plans) + timedelta(days=1)
+    listed = {str(p.get("id")): p for p in api.list_posts(lo, hi)}
+    if listed:
+        sample = next(iter(listed.values()))
+        log(f"  Postiz post fields: {sorted(sample)}")
+    bodies = []
+    for ep_id, row, ids, old_when, when in plans:
+        groups: dict[str, list] = {}
+        for pid in ids:
+            p = listed.get(pid)
+            if not p:
+                raise SystemExit(f"{ep_id}: post {pid} is not in Postiz's list; nothing changed")
+            integ = (p.get("integration") or {}).get("id") or p.get("integrationId")
+            media = _as_list(p.get("image")) or []
+            settings = _as_list(p.get("settings")) or {}
+            if not (integ and p.get("content") and media and all(m.get("path") for m in media)):
+                raise SystemExit(f"{ep_id}: post {pid} is missing its channel, caption or video; nothing changed")
+            groups.setdefault(str(p.get("group") or pid), []).append((pid, {
+                "integration": {"id": integ},
+                "value": [{"content": p["content"], "image": [{"id": m.get("id"), "path": m["path"]} for m in media]}],
+                "settings": settings}))
+            log(f"  {ep_id} {pid}: {settings.get('__type', '?')} {len(p['content'])} chars, video {media[0]['path'].rsplit('/', 1)[-1]}"
+                f"{' (trial reel)' if settings.get('is_trial_reel') else ''}")
+        for g, items in groups.items():
+            bodies.append((ep_id, row, [i for i, _ in items], when, {
+                "type": posting.get("mode", "draft"),
+                "date": when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+                "shortLink": False, "tags": [], "posts": [b for _, b in items]}))
+        log(f"  {ep_id}: {old_when.astimezone(tz):%a %b %d %H:%M} -> {when.astimezone(tz):%a %b %d %H:%M} CR "
+            f"({len(ids)} posts in {len(groups)} group(s))")
+    if dry:
+        log("  dry run: nothing changed")
+        return
+    made: dict[str, dict[str, str]] = {}
+    for ep_id, row, old_ids, when, body in bodies:
+        res = api.create(body)
+        new_ids = [str(r.get("postId")) for r in res] if isinstance(res, list) else [str(res)]
+        if len(new_ids) != len(old_ids):
+            raise SystemExit(f"{ep_id}: Postiz made {len(new_ids)} posts for {len(old_ids)}; old posts kept, check Postiz")
+        made.setdefault(ep_id, {}).update(dict(zip(old_ids, new_ids)))
+    check = {str(p.get("id")): p for p in api.list_posts(now - timedelta(hours=1), hi)}
+    for ep_id, mapping in made.items():
+        missing = [n for n in mapping.values() if n not in check]
+        if missing:
+            raise SystemExit(f"{ep_id}: new posts {missing} are not listed yet; old posts kept, check Postiz before deleting")
+    for ep_id, row, ids, old_when, when in plans:
+        for pid in ids:
+            api.delete(pid)
+        _ledger(cfg, {"episode": ep_id, "video": row.get("video", ""), "scheduled_for": "",
+                      "postiz_post_ids": row["postiz_post_ids"], "status": "deleted"})
+        mapping = made[ep_id]
+        hv = row.get("hook_variants") or ""
+        for o, n in mapping.items():
+            hv = hv.replace(o, n)
+        local = when.astimezone(tz)
+        _ledger(cfg, {**{k: v for k, v in row.items() if k != "logged_at"},
+                      "scheduled_for": when.astimezone(tz).isoformat(),
+                      "postiz_post_ids": ",".join(mapping[i] for i in ids),
+                      "slot_local": f"{local:%a %H:%M} {tz.key}",
+                      "platform_times": json.dumps({n: when.astimezone(tz).isoformat() for n in json.loads(row.get("platform_times") or "{}")}),
+                      "hook_variants": hv})
+        after = {str(p.get("id")) for p in api.list_posts(lo, hi)}
+        left = [i for i in ids if i in after]
+        log(f"  moved {ep_id} to {local:%a %b %d %H:%M} CR: new {','.join(mapping[i] for i in ids)}; "
+            f"{'old posts deleted' if not left else 'OLD POSTS STILL LISTED: ' + ','.join(left)}")
+
+
 def _report_length(ep: dict) -> None:
     secs = sum(s.get("durationSec") or 0 for s in ep["scenes"])
     limit = 80 if ep.get("scriptVariant") == "story-shape" else 58
@@ -421,6 +522,11 @@ def main() -> None:
     pr = sub.add_parser("post-remade", help="post exactly the files a remake run made")
     pr.add_argument("id")
     pr.add_argument("--dir", default="data/videos")
+    mv = sub.add_parser("move-posts", help="move scheduled stories to new times, same posts (new made before old deleted)")
+    mv.add_argument("ids", nargs="+")
+    mv.add_argument("--start-in", type=int, default=15, help="minutes from now for the first story")
+    mv.add_argument("--gap", type=int, default=180, help="minutes between stories")
+    mv.add_argument("--dry", action="store_true")
     rd = sub.add_parser("redraft", help="rewrite one existing draft through the writer and crew, keeping its id")
     rd.add_argument("id")
     rd.add_argument("--notes", default="")
@@ -570,6 +676,8 @@ def main() -> None:
         remake_story(cfg, args.id)
     elif args.cmd == "post-remade":
         post_remade(cfg, args.id, args.dir)
+    elif args.cmd == "move-posts":
+        move_posts(cfg, args.ids, args.start_in, args.gap, args.dry)
     elif args.cmd == "redraft":
         redraft(cfg, args.id, args.notes)
     elif args.cmd == "preview":
