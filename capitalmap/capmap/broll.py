@@ -87,6 +87,10 @@ class ShotPlan(BaseModel):
                                         "that shows what the sentence says the product does")
 
 
+    sound: str = Field(default="", description="Leave empty for almost every sentence. Only where a sound effect "
+                       "would land a moment (a rocket launching, a cash register, a stamp on a contract, a factory "
+                       "line starting), a few plain words for it, e.g. 'short rocket launch'. Never music, never a "
+                       "voice, at most three in the whole video")
     icon: str = Field(default="", description="One Phosphor icon name (phosphoricons.com, kebab-case) for the thing "
                       "this sentence is about, e.g. 'airplane-tilt', 'factory', 'cpu', 'rocket-launch', 'shield-check', "
                       "'currency-dollar', 'robot', 'heartbeat', 'globe-hemisphere-west', 'buildings'")
@@ -700,6 +704,31 @@ def paper_photo_picks(paper: dict[int, str], picks: dict[int, list[int]], cands:
     return out
 
 
+SHOTS_MODEL, SHOTS_EFFORT = "claude-sonnet-5-5", "medium"
+MAX_SOUNDS = 3
+
+
+def shot_model(cfg) -> tuple[str, str]:
+    """The shot planner's model and effort: Sonnet 5.5 at medium (Santi, Dec 13), unless config says otherwise."""
+    sp = (cfg.get("crew") or {}).get("shot_planner") or {}
+    return sp.get("model", SHOTS_MODEL), sp.get("effort", SHOTS_EFFORT)
+
+
+def plan_sounds(flat: list[dict], shots: dict, limit: int = MAX_SOUNDS) -> int:
+    """Put the planner's sound ideas on their scenes as {at, want} (seconds from the scene start). score.cues makes them."""
+    for x in flat:
+        x["_scene"].pop("sounds", None)
+    n = 0
+    for i, x in enumerate(flat):
+        sp = shots.get(i)
+        want = (getattr(sp, "sound", "") or "").strip()
+        if not want or n >= limit:
+            continue
+        x["_scene"].setdefault("sounds", []).append({"at": round(max(0.0, x["start"]), 3), "want": want[:60]})
+        n += 1
+    return n
+
+
 def plan(cfg, ep: dict, log=print) -> dict:
     """Add scene beats (with b-roll images) to a narrated episode, plus the cover's cut-out. Never fails the render."""
     from .punch import attach
@@ -730,10 +759,10 @@ def _plan(cfg, ep: dict, log) -> dict:
     take_paper |= {i for i, x in enumerate(flat) if id(x.get("_scene")) in settled}
     explain = {i for i, x in enumerate(flat) if x.get("scene") == "deal"} | take_paper
     listing = "\n".join(f"{i}. {'[explain] ' if i in explain else ''}{x['text']}" for i, x in enumerate(flat))
-    model = cfg.get("writer", {}).get("model", "claude-opus-5-5")
+    model, effort = shot_model(cfg)
     who = f"{ep['company']['name']}: {ep['company']['what']}"
     msg = _client().messages.parse(
-        model=model, max_tokens=3000, output_config={"effort": "low"},
+        model=model, max_tokens=3000, output_config={"effort": effort},
         messages=[{"role": "user", "content": (
             f"A short video about {who}. For each narration sentence, say what a picture on screen should show so the "
             "viewer sees what is being said (the product, the machine, the place, the customer, the problem), and one "
@@ -751,10 +780,15 @@ def _plan(cfg, ep: dict, log) -> dict:
             "diagram never names an investor or a city. Pick the kind that fits the sentence's shape: a process is a "
             "flow, layers of technology a stack, a before and after with figures a compare, a list of what it does a "
             "checklist, one striking spoken figure a meter. Use kind none for a question or a line a drawing can't "
-            "help.\n\n" + listing)}],
+            "help.\n\nYou are also the sound designer: give a sound only to the one to three sentences where a real "
+            "sound effect would make the moment land, and leave every other sound empty.\n\n" + listing)}],
         output_format=ShotPlans,
     )
     shots = {s.sentence: s for s in (msg.parsed_output.shots if msg.parsed_output else [])}
+    if (cfg.get("crew") or {}).get("sound_cues", True):
+        n = plan_sounds(flat, shots)
+        if n:
+            log(f"  sound cues planned: {n}")
     public = Path(cfg["render"]["video_dir"]) / "public"
     folder = public / "episodes" / ep["id"] / "broll"
     shutil.rmtree(folder, ignore_errors=True)
@@ -794,7 +828,7 @@ def _plan(cfg, ep: dict, log) -> dict:
         "exactly the named thing in its [show: ...]; anything less, leave it empty, and a drawing is used instead.")})
     picks = {}
     if cands:
-        msg = _client().messages.parse(model=model, max_tokens=3000, output_config={"effort": "medium"},
+        msg = _client().messages.parse(model=model, max_tokens=3000, output_config={"effort": effort},
                                        messages=[{"role": "user", "content": content}], output_format=Picks)
         picks = {p.sentence: p.images for p in (msg.parsed_output.picks if msg.parsed_output else [])}
     paper_photos = paper_photo_picks(paper, picks, cands)
@@ -937,7 +971,7 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
     from .write import _client
     deals = ep["deals"]
     scenes = {s["deal"]: s for s in ep["scenes"] if s["kind"] == "deal" and s.get("deal") is not None}
-    model = cfg.get("writer", {}).get("model", "claude-opus-5-5")
+    model, _ = shot_model(cfg)  # Sonnet 5.5; each call keeps its own effort
     listing = "\n".join(f"{n}. {d['company']} ({d['what']}): {scenes[n]['narration'] if n in scenes else ''}"
                         for n, d in enumerate(deals))
     msg = _client().messages.parse(
