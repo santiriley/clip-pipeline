@@ -174,6 +174,7 @@ posting:
 # The crew around the writer (capmap/crew). Each step can be switched off here.
 crew:
   screener: true   # Haiku drops roundups, repeats and non-deals before the writer runs (~$0.01 a day)
+  reviewer: true   # Opus high fact-checker and script editor after the writer; fixes only wrong lines (~$0.10 a story)
   researcher: true # Sonnet fact pack with a quote per fact, conflicts and gaps, read before writing (~$0.04 a story)
   shot_planner: {model: claude-sonnet-5-5, effort: medium} # picks the pictures, drawings and sound ideas
   sound_cues: true # Earshot makes the planner's sound ideas plus a page-cut whoosh (free, ~1 s each)

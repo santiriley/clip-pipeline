@@ -526,7 +526,7 @@ def _finish_episode(cfg, item, d: Draft, log, text, extra, variant, episode_form
 
 
 def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str = "",
-              episode_format: str = "deal", screen: bool = False) -> dict | None:
+              episode_format: str = "deal", screen: bool = False, notes: str = "") -> dict | None:
     text = article_text(cfg, item["url"])
     # Only the daily run screens (screen=True); a preview rewrites a story that was already chosen.
     if screen and cfg.get("crew", {}).get("screener", True):
@@ -548,9 +548,11 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
     if funds_listing:
         others += ("\n\nPORTFOLIO CHECK: " + item.get("company", "") + " is listed on the public portfolio page of: "
                    + ", ".join(funds_listing) + ". Supporting context only: it confirms a relationship, not this round.")
+    pack_notes = ""
     if cfg.get("crew", {}).get("researcher", True):
-        from .crew.researcher import notes, research
-        pack_notes = notes(research(_client().messages, item, text, extra))
+        from .crew.researcher import research
+        from .crew.researcher import notes as pack_block
+        pack_notes = pack_block(research(_client().messages, item, text, extra))
         if pack_notes:
             others += "\n\n" + pack_notes
     if cfg.get("crew", {}).get("lessons", False):
@@ -571,6 +573,8 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
     variant = variant or item.get("script_variant") or story.script_variant(cfg, story.ab_index(cfg))
     floor = story.script_spec(cfg)["story_shape" if variant == "story-shape" else "control"]["min_words"]
     system = story.with_variant(STYLE, cfg, variant) + (("\n" + rules) if rules else "")
+    if notes.strip():
+        system += "\nNOTES FROM THE EDITOR (a person) for this story. Follow them where the sources allow:\n" + notes.strip()
     for attempt in range(2):
         try:
             msg = _client().messages.parse(
@@ -599,6 +603,8 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
         hook_issues = _hook_issues(d.hook_text, hook_narration, sources, entities)
         d.hook_variants = checked_variants(d, sources, entities, log)
         if not bad and not hook_issues:
+            d = reviewed(cfg, d, [(item["source"], text or "")] + [(e["source"], e["text"]) for e in extra],
+                         pack_notes, notes, sources, entities, log)
             return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format)
         log(f"  {item['title'][:60]}: rewrite needed: {bad or hook_issues}")
         note = []
@@ -628,6 +634,24 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
         return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format)
     skipped(f"{item['title'][:60]}: narration still had meta lines after a rewrite", log)
     return None
+
+
+def reviewed(cfg, d: Draft, texts: list[tuple[str, str]], pack: str, notes: str, sources: list[str],
+             entities: list[str], log=print) -> Draft:
+    """The script after the fact-checker and editor (crew/reviewer.py), or unchanged when it is off, fails, or its
+    fix would break the writer's own checks (meta lines, hook names)."""
+    if not cfg.get("crew", {}).get("reviewer", True):
+        return d
+    from .crew.reviewer import review, sources_text
+    new, issues = review(_client().messages, d, sources_text(texts, pack), notes, log)
+    if new is d:
+        return d
+    hook_narration = next((s.narration for s in new.scenes if s.kind == "hook"), "")
+    if meta_lines(new) or (sources and _hook_issues(new.hook_text, hook_narration, sources, entities)):
+        log("  reviewer: its fix failed the writer's checks; kept the writer's script")
+        return d
+    new.hook_variants = checked_variants(new, sources, entities, log) if sources else new.hook_variants
+    return new
 
 
 def verified_handle(handle: str, texts: list[str]) -> str:

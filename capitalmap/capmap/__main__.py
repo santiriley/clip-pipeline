@@ -420,6 +420,7 @@ def main() -> None:
     pv.add_argument("id", nargs="?", default="")
     pv.add_argument("--yc", action="store_true")
     pv.add_argument("--yc-company", default="", help="with --yc: this company (name or YC slug) instead of a fresh pick")
+    pv.add_argument("--notes", default="", help="editor notes the writer and the reviewer must follow for this story")
     r = sub.add_parser("render")
     r.add_argument("id")
     r.add_argument("--silent", action="store_true", help="skip narration; captions use estimated timing")
@@ -558,7 +559,7 @@ def main() -> None:
         made = [i for i in ids if i not in held]
         log(f"made: {', '.join(made) or 'nothing (skipped)'}" + (f"; held by the check: {', '.join(held)}" if held else ""))
     elif args.cmd == "preview":
-        preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company)
+        preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company, args.notes)
     elif args.cmd == "preview-roundup":
         preview_roundup(cfg, args.id)
     elif args.cmd == "customer":
@@ -572,7 +573,7 @@ def main() -> None:
             log(f"{i.get('providerIdentifier', i.get('identifier', '?')):<22} {i.get('id')}  {i.get('name', '')}")
 
 
-def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> None:
+def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", notes: str = "") -> None:
     """A full test of today's writer and template on real material: rewrite (or draft), narrate, render, then upload
     the MP4 to Postiz media for a tappable link. Nothing is scheduled; run without saving the data branch.
     With no id, the newest unposted draft of that kind is used (a fresh YC candidate if none is unposted)."""
@@ -589,7 +590,7 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> 
                 log(f"preview yc: {yc_company} (newest unposted draft {picked['episode']['id']})")
             else:
                 log("preview yc: no unposted YC draft; drafting a fresh candidate")
-        ep = yc.draft(cfg, log, company=yc_company)
+        ep = yc.draft(cfg, log, company=yc_company, notes=notes)
     else:
         if not ep_id:
             picked = newest_unposted(cfg, "deal") or newest_unposted(cfg, "deal", posted_ok=True)
@@ -603,7 +604,7 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> 
             raise SystemExit(f"{ep_id}: its inbox story is gone")
         item = {**item, "company": d["episode"]["company"]["name"], "appeal": d["review"].get("appeal"),
                 "lead_investor": next((i["name"] for i in d["episode"]["investors"] if i["lead"]), "")}
-        ep = write.write_one(cfg, item, log)
+        ep = write.write_one(cfg, item, log, notes=notes)
     if not ep:
         raise SystemExit("preview: the writer produced no usable episode")
     rv = write.load_draft(cfg, ep["id"])["review"]
@@ -619,6 +620,10 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "") -> 
     ep = broll(cfg, ep, log)
     _report_length(ep)
     video = render(cfg, ep, log)
+    if (cfg.get("gate") or {}).get("preview", True):  # the check before posting, as a report: a preview never posts
+        from .crew import gate
+        res = gate.run({**cfg, "gate": {**(cfg.get("gate") or {}), "mode": "report"}}, ep, video, log)
+        log(f"  check before posting: {'PASS' if res['ok'] else 'WOULD HOLD: ' + '; '.join(res['fails'][:3])}")
     if cfg["posting"].get("api_key"):
         from .postiz import Postiz
         m = Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).upload(video)

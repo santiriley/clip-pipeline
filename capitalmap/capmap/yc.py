@@ -192,7 +192,7 @@ def _texts(cfg, c: dict, log=print) -> tuple[str, list[dict]]:
     return primary, extra
 
 
-def draft(cfg, log=print, company: str = "") -> dict | None:
+def draft(cfg, log=print, company: str = "", notes: str = "") -> dict | None:
     """Today's YC explainer draft, or None. Never raises past the caller's guard for a bad directory answer."""
     y = cfg.get("writer", {}).get("yc", {})
     # A named company is a hand pick (the preview). It must still be found after that morning's draft.
@@ -225,7 +225,8 @@ def draft(cfg, log=print, company: str = "") -> dict | None:
                 max_tokens=16000,
                 output_config={"effort": "high"},
                 script=True,  # the narration itself: high effort in production
-                system=STYLE + "\n" + YC_RULES,
+                system=STYLE + "\n" + YC_RULES + (("\nNOTES FROM THE EDITOR (a person) for this story. Follow them "
+                                                   "where the sources allow:\n" + notes.strip()) if notes.strip() else ""),
                 messages=messages,
                 output_format=Draft,
             )
@@ -241,6 +242,9 @@ def draft(cfg, log=print, company: str = "") -> dict | None:
                                        {"role": "user", "content": "These lines talk about the source or sound "
                                         "machine-written: " + " | ".join(bad) + ". Rewrite without them."}]
                 continue
+            from .write import reviewed
+            d = reviewed(cfg, d, [("Y Combinator", primary)] + [(e["source"], e["text"]) for e in extra], "", notes,
+                         [], [], log)
             item = {"id": f"yc-{c['slug']}", "source": "Y Combinator",
                     "url": c.get("url") or f"https://www.ycombinator.com/companies/{c['slug']}",
                     "pick_reason": p.reason, "appeal": p.appeal}
