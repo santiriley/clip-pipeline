@@ -400,6 +400,7 @@ def _hook_groups(cfg, hooks: list[dict], names: list[str], rotation: int) -> lis
 def main() -> None:
     ap = argparse.ArgumentParser(prog="capmap", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=None)
+    ap.add_argument("--channel", default=None, help="a channel in channels/ (default: $CAPMAP_CHANNEL, else Capital Map)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("check-feeds", "check-funds", "portfolios", "fetch", "draft", "daily", "list", "sample", "yc"):
         sub.add_parser(name)
@@ -415,6 +416,10 @@ def main() -> None:
     ad.add_argument("--day", default="", help="digest date, YYYY-MM-DD (from the issue title)")
     sub.add_parser("preview-roundup", help="test render of a roundup draft (latest if no id); uploads, never posts").add_argument("id", nargs="?", default="")
     sub.add_parser("integrations", help="list Postiz channel ids for config / repo variables")
+    q = sub.add_parser("qa", help="check a rendered video: black frames, dead air, loudness (ffmpeg, free)")
+    q.add_argument("video")
+    q.add_argument("--sheet", default="", help="also write a 1-frame-per-second contact sheet PNG here")
+    q.add_argument("--vision", action="store_true", help="also ask the vision model to read the sheet (paid call)")
     pv = sub.add_parser("preview", help="test render of the current writer + template; uploads the MP4, never posts")
     pv.add_argument("id", nargs="?", default="")
     pv.add_argument("--yc", action="store_true")
@@ -431,7 +436,7 @@ def main() -> None:
     args = ap.parse_args()
     if args.cmd == "customer" and args.action == "validate":  # no config or API keys needed
         return validate_brief(args.brief)
-    cfg = config.load(args.config)
+    cfg = config.load(args.config, channel=args.channel)
 
     if args.cmd == "check-feeds":
         fetch.check_feeds(cfg, log)
@@ -557,6 +562,20 @@ def main() -> None:
         preview_roundup(cfg, args.id)
     elif args.cmd == "customer":
         customer(cfg, args.action, args.brief, silent=args.silent, rewrite=args.rewrite, post=args.post)
+    elif args.cmd == "qa":
+        from . import qa
+        if not qa.available():
+            raise SystemExit("qa needs ffmpeg and ffprobe on PATH")
+        rep = qa.report(Path(args.video), cfg)
+        if args.sheet or args.vision:
+            sheet = qa.contact_sheet(Path(args.video), Path(args.sheet or Path(args.video).with_suffix(".sheet.png")))
+            log(f"contact sheet: {sheet}")
+            if args.vision:
+                found = qa.vision_review({**cfg, "qa": {**(cfg.get("qa") or {}), "vision": True}}, sheet, log) or []
+                rep["vision"] = found
+                rep["issues"] += [f"vision: {x}" for x in found]
+                rep["ok"] = not rep["issues"]
+        log(json.dumps(rep, indent=2))
     elif args.cmd == "integrations":
         from .postiz import Postiz
         for i in Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).integrations():
@@ -681,6 +700,11 @@ def make(cfg, ep_id: str) -> None:
     _report_length(ep)
     write.save_draft(cfg, ep, d["review"])
     video = render(cfg, ep, log)
+    from . import qa
+    rep = qa.run(cfg, video, log)
+    if rep:
+        d["review"]["qa"] = rep
+        write.save_draft(cfg, ep, d["review"])
     hook_videos = None
     from . import hooks
     if hooks.settings(cfg)["enabled"] and ep.get("hookVariants"):
@@ -775,6 +799,10 @@ def make_roundup(cfg, rid: str) -> None:
     d["review"]["status"] = "approved"
     roundup.save(cfg, ep, d["review"])
     video = render(cfg, ep, log)
+    from . import qa
+    rep = qa.run(cfg, video, log)
+    if rep:
+        d["review"]["qa"] = rep
     cmd_post(cfg, ep, video)
     d["review"]["status"] = "posted"
     roundup.save(cfg, ep, d["review"])

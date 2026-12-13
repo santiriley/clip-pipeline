@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from .fetch import article_text, corroborate, load_inbox, mark
 from .geocode import Geocoder
-from . import story
+from . import checker, lang, story
 from .notes import skipped
 
 STYLE = """You write scripts for Capital Map, a faceless short-video account (TikTok, Reels, Shorts) that explains one
@@ -453,7 +453,21 @@ def checked_variants(d: Draft, sources: list[str], entities: list[str], log=prin
     return out
 
 
-def _finish_episode(cfg, item, d: Draft, log, text, extra, variant, episode_format) -> dict | None:
+def _check_sources(item: dict, text: str, extra: list[dict]) -> list[dict]:
+    """What the writer saw, in the shape the Checker reads: the headline and summary count as a source too."""
+    head = {"name": f"{item.get('source', '')} headline and summary", "url": item.get("url", ""),
+            "text": f"{item.get('title', '')}\n{item.get('summary', '')}"}
+    main = {"name": item.get("source", ""), "url": item.get("url", ""), "text": text or ""}
+    return [head, main] + [{"name": e.get("source", ""), "url": e.get("url", ""), "text": e.get("text", "")} for e in extra]
+
+
+def _run_check(cfg, item: dict, d: "Draft", text: str, extra: list[dict], log) -> dict | None:
+    return checker.check(cfg, " ".join(s.narration for s in d.scenes),
+                         [d.hook_text, d.kicker, d.headline, d.take, d.question],
+                         _check_sources(item, text, extra), log)
+
+
+def _finish_episode(cfg, item, d: Draft, log, text, extra, variant, episode_format, check: dict | None = None) -> dict | None:
     blob = f"{item.get('title', '')} {item.get('summary', '')}"
     item["script_variant"] = variant
     item["test_format"] = story.test_format_for(blob, episode_format)
@@ -461,6 +475,10 @@ def _finish_episode(cfg, item, d: Draft, log, text, extra, variant, episode_form
     if episode_format == "origin":
         extra_ep = {**(extra_ep or {}), "id": f"{datetime.now():%Y-%m-%d}-origin-{_slug(d.company_name)}"}
     ep = assemble(cfg, item, d, log, extra=extra_ep)
+    if ep and check:
+        review = load_draft(cfg, ep["id"])["review"]
+        review["checker"] = check
+        save_draft(cfg, ep, review)
     h = verified_handle(d.company_x_handle, [text or ""] + [e["text"] for e in extra])
     if ep and h:
         ep["company"]["handles"] = {"x": h}
@@ -497,6 +515,8 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
     variant = variant or item.get("script_variant") or story.script_variant(cfg, story.ab_index(cfg))
     floor = story.script_spec(cfg)["story_shape" if variant == "story-shape" else "control"]["min_words"]
     system = story.with_variant(STYLE, cfg, variant) + (("\n" + rules) if rules else "")
+    if lang.writer_rules(cfg):
+        system += "\n\n" + lang.writer_rules(cfg)
     for attempt in range(2):
         try:
             msg = _client().messages.parse(
@@ -525,7 +545,20 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
         hook_issues = _hook_issues(d.hook_text, hook_narration, sources, entities)
         d.hook_variants = checked_variants(d, sources, entities, log)
         if not bad and not hook_issues:
-            return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format)
+            chk = _run_check(cfg, item, d, text, extra, log)
+            if chk and chk["verdict"] == "fail" and checker.settings(cfg)["mode"] == "block":
+                if attempt == 0:
+                    log(f"  {item['title'][:60]}: fact check asked for a rewrite")
+                    messages = messages + [
+                        {"role": "assistant", "content": d.model_dump_json()},
+                        {"role": "user", "content": checker.rewrite_note(chk) + " Rewrite the episode. Drop what the "
+                            f"sources don't support; if what is left is too thin for {floor} words of substance, set "
+                            "usable to false."},
+                    ]
+                    continue
+                skipped(f"{item['title'][:60]}: failed the fact check after a rewrite", log)
+                return None
+            return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format, check=chk)
         log(f"  {item['title'][:60]}: rewrite needed: {bad or hook_issues}")
         note = []
         if bad:
@@ -551,7 +584,11 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
                 scene.narration = narr
                 break
         log(f"  {item['title'][:60]}: hook fell back to a generic line ({hook})")
-        return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format)
+        chk = _run_check(cfg, item, d, text, extra, log)
+        if chk and chk["verdict"] == "fail" and checker.settings(cfg)["mode"] == "block":
+            skipped(f"{item['title'][:60]}: failed the fact check", log)
+            return None
+        return _finish_episode(cfg, item, d, log, text, extra, variant, episode_format, check=chk)
     skipped(f"{item['title'][:60]}: narration still had meta lines after a rewrite", log)
     return None
 
@@ -704,6 +741,7 @@ def save_draft(cfg, ep: dict, review: dict) -> None:
     lines += ["", "## Check before approving", "", f"- Amount, per source: \"{review['amount_evidence']}\""]
     lines += [f"- Chart value, per source: \"{e}\"" for e in review["chart_evidence"]]
     lines += [f"- {f}" for f in review["facts_to_check"]]
+    lines += checker.markdown(review.get("checker"))
     lines += ["", f"Approve: `python -m capmap approve {ep['id']}` · Kill: `python -m capmap reject {ep['id']}`",
               f"Edit the script in drafts/{ep['id']}.json, then run `python -m capmap show {ep['id']}` to refresh this file."]
     md.write_text("\n".join(lines) + "\n")

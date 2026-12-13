@@ -87,6 +87,22 @@ hooks:
   instagram_trial: false
   graduation_strategy: SS_PERFORMANCE
 
+# The Checker (capmap/checker.py): a second model reads each finished script against its sources before narration.
+# off = no call (default); report = its findings go on the draft under "Check before approving"; block = a failing
+# script gets one rewrite with the findings, then is dropped. Runs on the writer's model policy (Opus in production,
+# Sonnet in test runs) at the effort below. About $0.05-0.15 per draft at Opus prices.
+checker:
+  mode: "off"                 # quoted: bare off is a boolean in YAML
+  min_score: 3                # hook, clarity or accuracy under this fails the check
+  effort: medium
+
+# Visual QA (capmap/qa.py) after every render: black frames, dead air inside the narration, loudness off -14 LUFS.
+# ffmpeg only, free; it reports in the run log and on the draft, and never blocks a post. vision: true also sends a
+# 1-frame-per-second contact sheet to the vision model (one paid call per video). Try any file: python -m capmap qa X.mp4
+qa:
+  enabled: true
+  vision: false
+
 posting:
   mode: draft                  # draft = lands in Postiz for you to release. Keep it that way.
   timezone: America/New_York

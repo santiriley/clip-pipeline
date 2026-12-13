@@ -101,6 +101,18 @@ day you may get none.
   built-in hub table, then OpenStreetMap, never from the model.
 - TikTok posts are marked `video_made_with_ai`.
 
+## Review jobs and other channels
+
+- **Checker** (`capmap/checker.py`, config `checker.mode`): a second model reads each finished script against its
+  sources and flags unsupported claims, wrong numbers, money advice, election endorsements, defamation risk, graphic
+  description and meta lines, then scores hook, clarity and accuracy. `report` puts the findings on the draft under
+  "Check before approving"; `block` gets one rewrite, then drops the draft. Off by default (each check is a paid call).
+- **Visual QA** (`capmap/qa.py`, config `qa`): after every render, ffmpeg checks for black frames, dead air inside the
+  narration and loudness off -14 LUFS. Free, report-only, on by default. `qa.vision: true` also sends a
+  1-frame-per-second contact sheet to the vision model. Check any file by hand: `python -m capmap qa video.mp4 --sheet s.png`.
+- **Channels** (`channels/README.md`): a second account runs the same pipeline from `channels/<id>.yaml`, with its own
+  data folder, its own Postiz ids and its own language. Nothing changes for Capital Map unless a channel is named.
+
 ## Cloud setup (already done)
 
 | What | Where |
