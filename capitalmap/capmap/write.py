@@ -278,11 +278,11 @@ PICK_RULES = (
 
 
 # Every Claude call goes through _client(), which sets the model and effort (Santi, Dec 12): in production everything runs
-# on Opus, and the calls that write the narration (script=True) run at its highest effort while picks and b-roll planning
-# keep their own effort; test runs (previews, CAPMAP_RUN=test) run on Sonnet at each call's own effort.
+# on Opus, and the calls that write the narration (script=True) run at high effort (Santi, Dec 13: max ran out of room and
+# wasted money; review is where heavy effort belongs) while picks and b-roll planning keep their own effort; test runs (previews, CAPMAP_RUN=test) run on Sonnet at each call's own effort.
 PROD_MODEL = "claude-opus-5-5"
-PROD_EFFORT = "max"
-PROD_MAX_TOKENS = 64000  # room for max-effort thinking plus the structured answer; only generated tokens are billed
+PROD_EFFORT = "high"
+PROD_MAX_TOKENS = 64000  # room for thinking plus the structured answer; only generated tokens are billed
 TEST_MODEL = "claude-sonnet-5-5"
 
 
@@ -295,7 +295,7 @@ def call_settings(model: str | None, effort: str, max_tokens: int, script: bool 
     if test_run():
         return TEST_MODEL, effort, max_tokens
     if script:
-        # CAPMAP_SCRIPT_EFFORT (a repo variable) can lower script effort without a code change, e.g. to xhigh.
+        # CAPMAP_SCRIPT_EFFORT (a repo variable) can change script effort without a code change, e.g. to xhigh.
         effort_ = os.environ.get("CAPMAP_SCRIPT_EFFORT", "").strip() or PROD_EFFORT
         return model or PROD_MODEL, effort_, max(max_tokens, PROD_MAX_TOKENS)
     return model or PROD_MODEL, effort, max_tokens

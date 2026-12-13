@@ -3,10 +3,11 @@ from types import SimpleNamespace
 from capmap import write
 
 
-def test_production_scripts_run_opus_at_max_with_room(monkeypatch):
+def test_production_scripts_run_opus_at_high_with_room(monkeypatch):
     monkeypatch.delenv("CAPMAP_RUN", raising=False)
-    assert write.call_settings("claude-opus-5-5", "high", 16000, script=True) == ("claude-opus-5-5", "max", 64000)
-    assert write.call_settings(None, "high", 3000, script=True) == ("claude-opus-5-5", "max", 64000)
+    monkeypatch.delenv("CAPMAP_SCRIPT_EFFORT", raising=False)
+    assert write.call_settings("claude-opus-5-5", "high", 16000, script=True) == ("claude-opus-5-5", "high", 64000)
+    assert write.call_settings(None, "high", 3000, script=True) == ("claude-opus-5-5", "high", 64000)
 
 
 def test_production_helpers_keep_their_own_effort(monkeypatch):
@@ -43,7 +44,7 @@ def test_parse_streams_with_the_policy(monkeypatch):
                      output_format=int)
     assert out.parsed_output == "ok"
     assert seen["model"] == "claude-opus-5-5" and seen["max_tokens"] == 64000
-    assert seen["output_config"] == {"effort": "max"} and seen["output_format"] is int
+    assert seen["output_config"] == {"effort": "high"} and seen["output_format"] is int
 
 
 def test_the_five_narration_calls_are_marked_as_scripts():
@@ -76,6 +77,7 @@ def _fake_client(replies, seen):
 
 def test_script_that_runs_out_of_room_retries_once_at_high(monkeypatch, tmp_path):
     monkeypatch.delenv("CAPMAP_RUN", raising=False)
+    monkeypatch.setenv("CAPMAP_SCRIPT_EFFORT", "max")
     monkeypatch.setenv("CAPMAP_COST_LOG", str(tmp_path / "costs.csv"))
     usage = SimpleNamespace(input_tokens=10000, output_tokens=64000, cache_read_input_tokens=0, cache_creation_input_tokens=0)
     seen = []
