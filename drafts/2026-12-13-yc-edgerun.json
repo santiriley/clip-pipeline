@@ -2,7 +2,7 @@
   "episode": {
     "id": "2026-12-13-yc-edgerun",
     "date": "Dec 13, 2026",
-    "kicker": "YC S26 \u00b7 DEFENSE EXOSKELETONS",
+    "kicker": "YC S26 · DEFENSE EXOSKELETONS",
     "headline": "Powered legs for soldiers",
     "hookText": "YC-BACKED POWERED LEGS. FIELD TESTING IN UKRAINE.",
     "punch": {
@@ -66,7 +66,7 @@
         }
       ]
     },
-    "take": "Humanoid robot motors made exoskeletons wearable. Edgerun's first customer wears a uniform.",
+    "take": "Founder: humanoid robot motors made exoskeletons wearable. First customer wears a uniform.",
     "question": "Would you trust powered legs under a combat load?",
     "source": {
       "name": "Y Combinator",
@@ -79,7 +79,7 @@
       },
       {
         "kind": "map",
-        "narration": "Edgerun is in Y Combinator's summer twenty twenty six batch, based in San Francisco, with engineers in Kyiv."
+        "narration": "Edgerun is in Y Combinator's summer twenty twenty six batch, based in California, with engineers in Kyiv."
       },
       {
         "kind": "chart",
@@ -87,11 +87,11 @@
       },
       {
         "kind": "deal",
-        "narration": "The fix: a hip system worn at the waist. It reads your gait and pushes you forward, like an e-bike. Edgerun says that cuts effort under a combat load by thirty to forty five percent. The first batch, hundreds of units, is being sold to Ukrainian brigades."
+        "narration": "The fix: a hip system worn at the waist. It reads your gait and pushes you forward, like an e-bike. Edgerun says that cuts effort under a combat load by thirty to forty five percent. The first batch is being sold to Ukrainian brigades."
       },
       {
         "kind": "take",
-        "narration": "Sixty years of military exoskeletons failed, too heavy for what they gave back. Why now? The humanoid robot boom made motors light enough to wear. Edgerun's first customer wears a uniform. Would you trust powered legs under a combat load?"
+        "narration": "Sixty years of military exoskeletons failed, too heavy for what they gave back. Why now? Its founder says the humanoid robot boom made motors light enough to wear. Edgerun's first customer wears a uniform. Would you trust powered legs under a combat load?"
       }
     ],
     "visuals": [

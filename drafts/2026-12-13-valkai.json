@@ -2,7 +2,7 @@
   "episode": {
     "id": "2026-12-13-valkai",
     "date": "Dec 13, 2026",
-    "kicker": "SERIES B \u00b7 AI FOR PHARMA",
+    "kicker": "SERIES B · AI FOR PHARMA",
     "headline": "$1.5B valuation, nearly two years in",
     "hookText": "SEQUOIA, A16Z, INDEX BACK VALKAI. $1.5B VALUATION.",
     "punch": {
@@ -55,7 +55,7 @@
         }
       }
     ],
-    "take": "The next serious AI money is in pharma's regulated back office, not the chat window.",
+    "take": "Valkai's bet: most drug development time goes to process, not science.",
     "question": "Sequoia, a16z and Index aren't backing a chatbot. They're backing faster drug launches.",
     "source": {
       "name": "TechCrunch Venture",
@@ -76,7 +76,7 @@
       },
       {
         "kind": "take",
-        "narration": "So why would Sequoia, a16z and Index pile into paperwork software? Because in pharma, the paperwork is the delay. Index's math: reaching market even six months earlier can mean billions in extra revenue. The next serious AI money is in the regulated back office, not the chat window. Sequoia, a16z and Index aren't backing a chatbot. They're backing faster drug launches."
+        "narration": "So why would Sequoia, a16z and Index pile into paperwork software? Valkai says most of drug development's time goes to process, not science. Index's math: reaching market even six months earlier can mean billions in extra revenue. Sequoia, a16z and Index aren't backing a chatbot. They're backing faster drug launches."
       }
     ],
     "visuals": [
@@ -230,7 +230,7 @@
       {
         "id": "b",
         "angle": "cause",
-        "narration": "Index met Valkai's founder right after he started. Then it led a Series B valuing it at one and a half billion.",
+        "narration": "Index led Valkai's Series B. It values the nearly two year old company at one and a half billion dollars.",
         "hookText": "INDEX LED VALKAI'S SERIES B. $1.5B VALUATION."
       }
     ],
