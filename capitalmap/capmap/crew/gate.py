@@ -147,7 +147,9 @@ def frames(video: Path, dur: float, s: dict) -> tuple[list[str], list[str]]:
     starts = [float(x) for x in re.findall(r"freeze_start:\s*([\d.]+)", log)]
     if dur and len(starts) > len(freezes):  # a freeze that runs to the end never logs its duration
         freezes.append(dur - starts[-1])
-    fails += [f"picture frozen for {d:.1f}s" for d in freezes if d > s["freeze_s"]]
+    # Say where, so the held video can be fixed without downloading it (Valkai, Dec 13).
+    fails += [f"picture frozen for {d:.1f}s" + (f" from {starts[k]:.1f}s" if k < len(starts) else "")
+              for k, d in enumerate(freezes) if d > s["freeze_s"]]
     return fails, []
 
 

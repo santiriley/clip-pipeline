@@ -416,6 +416,11 @@ def main() -> None:
     sub.add_parser("preview-roundup", help="test render of a roundup draft (latest if no id); uploads, never posts").add_argument("id", nargs="?", default="")
     sub.add_parser("integrations", help="list Postiz channel ids for config / repo variables")
     sub.add_parser("costs", help="Claude spend from data/costs.csv: today by workflow, last 7 days by day").add_argument("--days", type=int, default=7)
+    rm = sub.add_parser("remake", help="re-render an approved or held story without posting (see post-remade)")
+    rm.add_argument("id")
+    pr = sub.add_parser("post-remade", help="post exactly the files a remake run made")
+    pr.add_argument("id")
+    pr.add_argument("--dir", default="data/videos")
     rd = sub.add_parser("redraft", help="rewrite one existing draft through the writer and crew, keeping its id")
     rd.add_argument("id")
     rd.add_argument("--notes", default="")
@@ -561,6 +566,10 @@ def main() -> None:
                 held.append(ep_id)
         made = [i for i in ids if i not in held]
         log(f"made: {', '.join(made) or 'nothing (skipped)'}" + (f"; held by the check: {', '.join(held)}" if held else ""))
+    elif args.cmd == "remake":
+        remake(cfg, args.id)
+    elif args.cmd == "post-remade":
+        post_remade(cfg, args.id, args.dir)
     elif args.cmd == "redraft":
         redraft(cfg, args.id, args.notes)
     elif args.cmd == "preview":
@@ -662,6 +671,59 @@ def redraft(cfg, ep_id: str, notes: str = "") -> None:
     for sc in ep["scenes"]:
         log(f"  {sc['kind'].upper()}: {sc['narration']}")
     log(f"  question: {ep.get('question', '')}")
+
+
+def remake(cfg, ep_id: str) -> None:
+    """Re-render an approved or held story as make() would, without posting: narrate (cached), b-roll, render, hook
+    variants, the check as a report, and a Postiz media upload of each MP4 for a tappable link (nothing scheduled).
+    The episode and file names go to data/videos/<id>.remake.json beside the MP4s, so `post-remade` can later post
+    exactly the files that were looked at, not a fresh render with new b-roll picks."""
+    from .render import render
+    from .sourceshot import attach
+    from .tts import narrate
+    d = write.load_draft(cfg, ep_id)
+    if d["review"]["status"] not in ("approved", "held"):
+        raise SystemExit(f"{ep_id} is '{d['review']['status']}'; remake takes an approved or held story")
+    ep = attach(cfg, narrate(cfg, d["episode"], log), log)
+    from .broll import plan as broll
+    ep = broll(cfg, ep, log)
+    _report_length(ep)
+    write.save_draft(cfg, ep, d["review"])
+    video = render(cfg, ep, log)
+    from .crew import gate
+    res = gate.run({**cfg, "gate": {**(cfg.get("gate") or {}), "mode": "report"}}, ep, video, log)
+    log(f"  check before posting: {'PASS' if not res['fails'] else 'WOULD HOLD: ' + '; '.join(res['fails'][:3])}")
+    from . import hooks
+    hook_videos = []
+    if hooks.settings(cfg)["enabled"] and ep.get("hookVariants"):
+        hook_videos = hooks.make_variants(cfg, ep, log, narrate=narrate, render=render) or []
+    Path(video).with_name(f"{ep_id}.remake.json").write_text(json.dumps({
+        "episode": ep, "video": Path(video).name, "first_comment": d["review"].get("first_comment", ""),
+        "check": res["fails"], "hooks": [{**h, "file": Path(h["file"]).name} for h in hook_videos]}, indent=1))
+    if cfg["posting"].get("api_key"):
+        from .postiz import Postiz
+        pz = Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"])
+        log(f"preview {ep['company']['name']}: {pz.upload(video).get('path')}")
+        for h in hook_videos:
+            log(f"preview {ep['company']['name']} hook {h['id']}: {pz.upload(h['file']).get('path')}")
+
+
+def post_remade(cfg, ep_id: str, folder: str) -> None:
+    """Post the files a `remake` run made (downloaded from its artifacts into folder), on the normal Postiz slots."""
+    d = write.load_draft(cfg, ep_id)
+    if d["review"]["status"] == "posted":
+        raise SystemExit(f"{ep_id} is already posted")
+    base = Path(folder)
+    meta = json.loads((base / f"{ep_id}.remake.json").read_text())
+    video = base / meta["video"]
+    hook_videos = [{**h, "file": base / h["file"]} for h in meta.get("hooks", [])] or None
+    for f in [video] + [h["file"] for h in hook_videos or []]:
+        if not f.exists():
+            raise SystemExit(f"{ep_id}: {f.name} is missing from the remake's files; nothing was posted")
+    cmd_post(cfg, meta["episode"], video, first_comment=meta.get("first_comment", ""), hook_videos=hook_videos)
+    d["review"]["status"] = "posted"
+    write.save_draft(cfg, meta["episode"], d["review"])
+    log(f"posted the remade {ep_id}: {meta['video']}" + (f" + {len(hook_videos)} hook variants" if hook_videos else ""))
 
 
 def preview_roundup(cfg, rid: str = "") -> None:

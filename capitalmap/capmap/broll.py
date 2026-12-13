@@ -660,12 +660,22 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
         # dropping back to an empty map whenever one sentence has no exact match).
         near = [i for g in (gi - 1, gi + 1, gi - 2, gi + 2) for i in picks.get(g, [])]
         pool = [i for i in list(dict.fromkeys(picks.get(gi, []) + near)) if i < len(cands) and used_last.count(i) < MAX_USES]
+        if kind == "deal" and stat_done and not [i for i in pool if not used_last or i != used_last[-1]]:
+            # Nothing drawn and no picture: the line in ink on the page, not the bare receipt. A deal page with
+            # neither held still for 7 seconds and the check before posting stopped it (Valkai, Dec 13).
+            beats.append({"kind": "quote", "from": start, "to": end, "text": s["text"],
+                          "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
+            continue
         n = max(1, round((end - start) / MAX_BEAT + 0.49))
         step = (end - start) / n
         for j in range(n):
             # Never the same picture twice in a row; nothing left that fits: back to the map (the box drops out).
             choice = [i for i in pool if (not used_last or i != used_last[-1]) and used_last.count(i) < MAX_USES]
             a, z = start + j * step, start + (j + 1) * step
+            if not choice and kind == "deal" and stat_done:
+                beats.append({"kind": "quote", "from": a, "to": z, "text": s["text"],
+                              "s0": round(s["start"], 3), "s1": round(s["end"], 3)})
+                continue
             if not choice:
                 fallback = "card" if kind == "deal" and not stat_done else "globe"
                 stat_done = stat_done or fallback == "card"
@@ -683,6 +693,8 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
     merged = []
     for b in beats:
         if merged and b["kind"] in ("card", "globe") and merged[-1]["kind"] == b["kind"]:
+            merged[-1]["to"] = b["to"]
+        elif merged and b["kind"] == "quote" and merged[-1]["kind"] == "quote" and merged[-1]["text"] == b["text"]:
             merged[-1]["to"] = b["to"]
         elif merged and b["to"] - b["from"] < MIN_BEAT * 0.6:
             merged[-1]["to"] = b["to"]
