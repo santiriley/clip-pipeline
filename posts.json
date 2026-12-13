@@ -1507,7 +1507,7 @@
   "views": 0
  },
  "cmxizrv0a08j6qr06q6cda3qm": {
-  "checked": "2026-12-12T15:49:32.557855+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
@@ -1515,7 +1515,8 @@
   "format": "",
   "history": {
    "2026-12-11": 15,
-   "2026-12-12": 411
+   "2026-12-12": 411,
+   "2026-12-13": 411
   },
   "kind": "yc",
   "metrics": {
@@ -1534,7 +1535,7 @@
   "views": 411
  },
  "cmxizrv0t08j7qr06ahr1xags": {
-  "checked": "2026-12-12T15:49:32.557855+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
@@ -1542,14 +1543,15 @@
   "format": "",
   "history": {
    "2026-12-11": 7,
-   "2026-12-12": 18
+   "2026-12-12": 18,
+   "2026-12-13": 21
   },
   "kind": "yc",
   "metrics": {
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 18
+   "Views": 21
   },
   "platform": "YT",
   "publishDate": "2026-12-11T15:30:00.000Z",
@@ -1558,10 +1560,10 @@
   "test_format": "yc",
   "title": "Y Combinator backed a robot that stops drones. The DoW already bought one point six millio",
   "url": "https://www.youtube.com/watch?v=2gU_RISChXs",
-  "views": 18
+  "views": 21
  },
  "cmxizrv1808j8qr06u58bkb31": {
-  "checked": "2026-12-12T15:49:32.557855+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
@@ -1582,7 +1584,7 @@
   "views": null
  },
  "cmxizrv1z08j9qr062f4ewy5t": {
-  "checked": "2026-12-12T15:49:32.557855+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
@@ -1590,7 +1592,8 @@
   "format": "",
   "history": {
    "2026-12-11": 2,
-   "2026-12-12": 7
+   "2026-12-12": 7,
+   "2026-12-13": 7
   },
   "kind": "yc",
   "metrics": {
@@ -1611,7 +1614,7 @@
   "views": 7
  },
  "cmxizrv2g08jaqr06quhkzzuk": {
-  "checked": "2026-12-12T15:49:32.557855+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
@@ -1619,7 +1622,8 @@
   "format": "",
   "history": {
    "2026-12-11": 4,
-   "2026-12-12": 41
+   "2026-12-12": 41,
+   "2026-12-13": 41
   },
   "kind": "yc",
   "metrics": {
@@ -1637,21 +1641,22 @@
   "views": 41
  },
  "cmxj0di1809rmmx07ttmsw1x7": {
-  "checked": "2026-12-12T15:08:02.321122+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-11-roundup",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-12": 106
+   "2026-12-12": 106,
+   "2026-12-13": 152
   },
   "kind": "roundup",
   "metrics": {
    "Comments": 0,
    "Likes": 1,
    "Shares": 0,
-   "Views": 106
+   "Views": 152
   },
   "platform": "TT",
   "publishDate": "2026-12-11T22:30:00.000Z",
@@ -1660,24 +1665,25 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7718177369449696533",
-  "views": 106
+  "views": 152
  },
  "cmxj0di1n09rnmx07nsgw6wo0": {
-  "checked": "2026-12-12T15:08:02.321122+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-11-roundup",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-12": 9
+   "2026-12-12": 9,
+   "2026-12-13": 14
   },
   "kind": "roundup",
   "metrics": {
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 9
+   "Views": 14
   },
   "platform": "YT",
   "publishDate": "2026-12-11T22:30:00.000Z",
@@ -1686,26 +1692,27 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
   "url": "https://www.youtube.com/watch?v=EV01P-vI4iA",
-  "views": 9
+  "views": 14
  },
  "cmxj0di1y09romx07v2l48yd4": {
-  "checked": "2026-12-12T15:08:02.321122+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-11-roundup",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-12": 127
+   "2026-12-12": 127,
+   "2026-12-13": 136
   },
   "kind": "roundup",
   "metrics": {
    "Comments": 0,
    "Likes": 2,
-   "Reach": 117,
+   "Reach": 126,
    "Saves": 4,
    "Shares": 0,
-   "Views": 127
+   "Views": 136
   },
   "platform": "IG",
   "publishDate": "2026-12-11T22:30:00.000Z",
@@ -1714,22 +1721,23 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
   "url": "https://www.instagram.com/reel/Dg0zi_Noglf/",
-  "views": 127
+  "views": 136
  },
  "cmxj0di2k09rpmx07xcmdnkjt": {
-  "checked": "2026-12-12T15:08:02.321122+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-11-roundup",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-12": 5
+   "2026-12-12": 5,
+   "2026-12-13": 7
   },
   "kind": "roundup",
   "metrics": {
    "Bookmarks": 0,
-   "Impressions": 5,
+   "Impressions": 7,
    "Likes": 0,
    "Quotes": 0,
    "Replies": 0,
@@ -1742,22 +1750,23 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
   "url": "https://twitter.com/capitalmapdaily/status/2131517280680890379",
-  "views": 5
+  "views": 7
  },
  "cmxj0di2v09rqmx07vjtpm37m": {
-  "checked": "2026-12-12T15:08:02.321122+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-11-roundup",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-12": 36
+   "2026-12-12": 36,
+   "2026-12-13": 37
   },
   "kind": "roundup",
   "metrics": {
    "Engagement": 0,
-   "Plays": 36,
+   "Plays": 37,
    "Reactions": 0
   },
   "platform": "FB",
@@ -1767,7 +1776,7 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
   "url": "https://www.facebook.com/reel/2999010363817298",
-  "views": 36
+  "views": 37
  },
  "cmxkhq1hc173uqr06t33kyo46": {
   "cta": "3: Save this. The last line answers the first",
@@ -1840,21 +1849,22 @@
   "url": ""
  },
  "cmxki2lxs195jmx07dgnc42vq": {
-  "checked": "2026-12-12T15:49:32.557855+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-12": 6
+   "2026-12-12": 6,
+   "2026-12-13": 450
   },
   "kind": "yc",
   "metrics": {
    "Comments": 0,
-   "Likes": 0,
+   "Likes": 1,
    "Shares": 0,
-   "Views": 6
+   "Views": 450
   },
   "platform": "TT",
   "publishDate": "2026-12-12T15:30:00.000Z",
@@ -1862,25 +1872,26 @@
   "state": "PUBLISHED",
   "test_format": "yc",
   "title": "Long-range drone submarines.",
-  "url": "https://www.tiktok.com/@capitalmapdaily",
-  "views": 6
+  "url": "https://www.tiktok.com/@capitalmapdaily/video/7718440287755898133",
+  "views": 450
  },
  "cmxki2ly1195kmx07yis6orqz": {
-  "checked": "2026-12-12T15:49:32.557855+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-12": 0
+   "2026-12-12": 0,
+   "2026-12-13": 12
   },
   "kind": "yc",
   "metrics": {
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 0
+   "Views": 12
   },
   "platform": "YT",
   "publishDate": "2026-12-12T15:30:00.000Z",
@@ -1889,26 +1900,27 @@
   "test_format": "yc",
   "title": "Y Combinator backed drone submarines. Then a six and a half million dollar seed. Why?",
   "url": "https://www.youtube.com/watch?v=UhJJzcbcFSs",
-  "views": 0
+  "views": 12
  },
  "cmxki2lya195lmx076uv1g8zd": {
-  "checked": "2026-12-12T15:49:32.557855+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-12": 0
+   "2026-12-12": 0,
+   "2026-12-13": 71
   },
   "kind": "yc",
   "metrics": {
    "Comments": 0,
    "Likes": 0,
-   "Reach": 0,
+   "Reach": 66,
    "Saves": 0,
    "Shares": 0,
-   "Views": 0
+   "Views": 71
   },
   "platform": "IG",
   "publishDate": "2026-12-12T15:30:00.000Z",
@@ -1917,22 +1929,23 @@
   "test_format": "yc",
   "title": "Long-range drone submarines.",
   "url": "https://www.instagram.com/reel/Dg2oUhHqIbM/",
-  "views": 0
+  "views": 71
  },
  "cmxki2lyp195mmx07qltzo528": {
-  "checked": "2026-12-12T15:49:32.557855+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-12": 0
+   "2026-12-12": 0,
+   "2026-12-13": 3
   },
   "kind": "yc",
   "metrics": {
    "Bookmarks": 0,
-   "Impressions": 0,
+   "Impressions": 3,
    "Likes": 0,
    "Quotes": 0,
    "Replies": 0,
@@ -1945,22 +1958,23 @@
   "test_format": "yc",
   "title": "Long-range drone submarines.",
   "url": "https://twitter.com/capitalmapdaily/status/2131774251489259523",
-  "views": 0
+  "views": 3
  },
  "cmxki2lz2195nmx077tdpc2j9": {
-  "checked": "2026-12-12T15:49:32.557855+00:00",
+  "checked": "2026-12-13T00:35:28.181972+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-12": 0
+   "2026-12-12": 0,
+   "2026-12-13": 118
   },
   "kind": "yc",
   "metrics": {
    "Engagement": 0,
-   "Plays": 0,
+   "Plays": 118,
    "Reactions": 0
   },
   "platform": "FB",
@@ -1970,6 +1984,6 @@
   "test_format": "yc",
   "title": "Long-range drone submarines.",
   "url": "https://www.facebook.com/reel/1680150996821784",
-  "views": 0
+  "views": 118
  }
 }
