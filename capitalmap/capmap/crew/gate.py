@@ -13,6 +13,7 @@ config `gate.mode`: block (default: a failure holds the post), report (log only)
 import base64
 import difflib
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -35,7 +36,8 @@ DEFAULTS = {
 }
 
 VISION_RULES = """You check a finished vertical short video before it posts. The image is a contact sheet: one frame
-per second, left to right, top to bottom, numbered from 0. The video explains one startup funding round over a map,
+per second, left to right, top to bottom, six to a row; frame
+number = row x 6 + column, counting from 0 (it is also the second in the video). The video explains one startup funding round over a map,
 a beige company page and photos. Report only what you can see in the frames:
 - empty: a stage with nothing on it for 2 or more frames in a row (blank beige page, empty map with no label)
 - cut_off: text or a tag running off the edge, clipped, or covered by another element
@@ -84,10 +86,29 @@ def _ff_log(video: Path, *args: str) -> str:
 
 # ---- the file itself ----
 
+def _probe_with_ffmpeg(video: Path, s: dict) -> tuple[list[str], list[str], float]:
+    if not _tool("ffmpeg"):
+        return [], ["ffmpeg missing: file not probed"], 0.0
+    head = subprocess.run([_tool("ffmpeg"), "-hide_banner", "-i", str(video)], capture_output=True, text=True).stderr
+    m = re.search(r"Duration:\s*(\d+):(\d+):([\d.]+)", head)
+    dur = int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]) if m else 0.0
+    size = re.search(r"Stream #.*Video:.*?(\d{2,5})x(\d{2,5})", head)
+    fails = []
+    if not size:
+        fails.append("no video stream")
+    elif (int(size[1]), int(size[2])) != (s["width"], s["height"]):
+        fails.append(f"size {size[1]}x{size[2]}, expected {s['width']}x{s['height']}")
+    if not re.search(r"Stream #.*Audio:", head):
+        fails.append("no audio stream")
+    if not s["min_s"] <= dur <= s["max_s"]:
+        fails.append(f"length {dur:.1f}s is outside {s['min_s']:.0f}-{s['max_s']:.0f}s")
+    return fails, [], dur
+
+
 def probe(video: Path, s: dict) -> tuple[list[str], list[str], float]:
     """(fails, warns, duration) from ffprobe: streams, size and length."""
-    if not _tool("ffprobe"):
-        return [], ["ffprobe missing: file not probed"], 0.0
+    if not _tool("ffprobe"):  # GitHub's runners have no ffmpeg on the PATH; imageio-ffmpeg's binary still reads the header
+        return _probe_with_ffmpeg(video, s)
     r = subprocess.run([_tool("ffprobe"), "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video)],
                        capture_output=True, text=True)
     try:
@@ -133,8 +154,14 @@ def frames(video: Path, dur: float, s: dict) -> tuple[list[str], list[str]]:
 # ---- sound ----
 
 def _load_mono(path: Path):
+    """The mix as mono samples. The audio is pulled out with our own ffmpeg first, because Earshot reads video only
+    through an ffmpeg on the PATH, which GitHub's runners lack."""
     from earshot import audio
-    return audio.load(str(path), mono=True, cache=False)
+    with tempfile.TemporaryDirectory() as tmp:
+        wav = Path(tmp) / "mix.wav"
+        subprocess.run([_tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y", "-i", str(path), "-vn", "-ac", "2",
+                        "-ar", str(audio.SR), str(wav)], check=True, capture_output=True)
+        return audio.load(str(wav), mono=True, cache=False)
 
 
 def sound(video: Path, s: dict) -> tuple[list[str], list[str]]:
@@ -220,21 +247,23 @@ def captions(ep: dict) -> tuple[list[str], list[str]]:
 
 # ---- the picture, looked at ----
 
-def contact_sheet(video: Path, out: Path, cols: int = 6, width: int = 200) -> Path:
-    rows = 30
+def contact_sheet(video: Path, out: Path, dur: float, cols: int = 6, width: int = 200) -> Path:
+    """One frame a second (every two seconds past 90 s) tiled six to a row; tall sheets stay under the API's 8,000 px."""
+    fps = 1 if dur <= 90 else 0.5
+    rows = max(1, math.ceil(max(dur, 1) * fps / cols))
     subprocess.run([_tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y", "-i", str(video), "-vf",
-                    f"fps=1,scale={width}:-1,drawtext=text='%{{n}}':x=6:y=6:fontsize=22:fontcolor=red:box=1,"
-                    f"tile={cols}x{rows}", "-frames:v", "1", str(out)], check=True, capture_output=True)
+                    f"fps={fps},scale={width}:-1,tile={cols}x{rows}", "-frames:v", "1", str(out)],
+                   check=True, capture_output=True)
     return out
 
 
-def look(cfg: dict, ep: dict, video: Path, s: dict, log=print) -> tuple[list[str], list[str]]:
+def look(cfg: dict, ep: dict, video: Path, s: dict, dur: float = 60.0, log=print) -> tuple[list[str], list[str]]:
     if not s["vision"]:
         return [], []
     from ..write import _client
     try:
         with tempfile.TemporaryDirectory() as tmp:
-            sheet = contact_sheet(video, Path(tmp) / "sheet.png")
+            sheet = contact_sheet(video, Path(tmp) / "sheet.png", dur)
             data = base64.b64encode(sheet.read_bytes()).decode()
         names = ", ".join(filter(None, [ep.get("company", {}).get("name", "")]
                                  + [i.get("name", "") for i in ep.get("investors", [])]))
@@ -265,7 +294,7 @@ def run(cfg: dict, ep: dict, video: Path, log=print) -> dict:
     if s["mode"] == "off":
         return {"ok": True, "fails": [], "warns": []}
     fails, warns, dur = probe(video, s)
-    for f, w in (frames(video, dur, s), sound(video, s), speech(ep, video, s), captions(ep), look(cfg, ep, video, s, log)):
+    for f, w in (frames(video, dur, s), sound(video, s), speech(ep, video, s), captions(ep), look(cfg, ep, video, s, dur, log)):
         fails += f
         warns += w
     for line in fails:

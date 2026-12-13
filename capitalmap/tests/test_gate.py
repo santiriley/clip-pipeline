@@ -49,7 +49,7 @@ def test_sound_reads_earshot_measures(monkeypatch):
 
 def test_a_missing_tool_is_a_note_not_a_failure(monkeypatch):
     monkeypatch.setattr(gate, "_tool", lambda name: None)
-    assert gate.probe("v.mp4", gate.settings({}))[0] == []
+    assert gate.probe("v.mp4", gate.settings({})) == ([], ["ffmpeg missing: file not probed"], 0.0)
     assert gate.frames("v.mp4", 0, gate.settings({}))[0] == []
 
 
@@ -77,7 +77,7 @@ def test_look_asks_opus_at_high_effort_and_splits_by_severity(monkeypatch, tmp_p
         seen.append(kw)
         return SimpleNamespace(parsed_output=found, stop_reason="end_turn")
 
-    def sheet(video, out, **kw):
+    def sheet(video, out, dur, **kw):
         out.write_bytes(b"png")
         return out
 
@@ -101,5 +101,6 @@ def test_probe_and_frames_on_a_real_file(tmp_path):
     s = gate.settings({})
     fails, _, dur = gate.probe(video, s)
     assert fails == [] and 11 < dur < 13
+    assert gate._probe_with_ffmpeg(video, s)[0] == [] and 11 < gate._probe_with_ffmpeg(video, s)[2] < 13
     ffails, _ = gate.frames(video, dur, s)
     assert ffails  # all black and frozen
