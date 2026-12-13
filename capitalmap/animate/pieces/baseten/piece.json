@@ -1,0 +1,22 @@
+{
+  "name": "baseten",
+  "title": "Baseten: the plumbing under AI apps",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "bpm": 120,
+    "duration": 4.5,
+    "frames": 108
+  },
+  "storyFormat": "one drawn beat inside a Capital Map Short (no morph)",
+  "style": "capmap-beige",
+  "review": {
+    "safe": {
+      "top": 240,
+      "bottom": 420,
+      "right": 140
+    },
+    "refs": {}
+  }
+}

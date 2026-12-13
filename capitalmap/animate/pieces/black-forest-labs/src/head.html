@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black Forest Labs: FLUX turns words into images</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1714; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 16 / 9)); width: auto; aspect-ratio: 9 / 16; display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  BLACK FOREST LABS: FLUX TURNS WORDS INTO IMAGES — 9:16, 4.5s, 24fps. One drawn beat for a Capital Map Short, on the beige page
+//  (style capmap-beige). Remotion places the MP4 over the narration; the score here is not used.
+//  Build: node .claude/skills/animate/tools/build.mjs capitalmap/animate/pieces/black-forest-labs
+// =====================================================================
+const FPS = 24, W = 1080, H = 1920;
+const BPM = 120, BEAT = 60 / BPM, E8 = BEAT / 2, E16 = BEAT / 4;
+const DURATION = 4.5;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 240, bottom: 420, right: 140 };
+const HAND = '"DejaVu Sans", "Helvetica Neue", Arial, sans-serif';
+const CX = 470;
+const ERA_LIST = [[0, DURATION, () => scene()]];
+const SHOTS = [['beat', 0, 0.0, DURATION, "Black Forest Labs: FLUX turns words into images"]];
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T, safe: SAFE,
+  format: 'beat-cut',
+  shots: SHOTS.map(([key, era, t0, t1, title], i) => ({ id: i + 1, key, era, t0, t1, title })),
+  cuts: [], morphs: [],
+  cues: {"type": 0.4, "arrow": 2.0, "draw": 2.3},
+  acts: [{ name: '1 Beat', role: 'gift', t0: 0, t1: DURATION }],
+  board: [{ t: DURATION - 0.6, title: "Black Forest Labs: FLUX turns words into images", sound: 'none (Simon narrates)', next: 'back to the video' }],
+  narration: [],
+};
+window.TIMELINE = TIMELINE;
