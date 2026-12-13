@@ -2,7 +2,7 @@
  "fund": "Y Combinator",
  "url": "https://yc-oss.github.io/api/companies/all.json",
  "region": "US",
- "updated": "2026-12-12T11:36:16.782357+00:00",
+ "updated": "2026-12-13T11:36:07.724180+00:00",
  "companies": {
   "circuithub": {
    "name": "CircuitHub",
@@ -37875,6 +37875,18 @@
    "url": "https://sottoring.com",
    "batch": "Summer 2025",
    "first_seen": "2026-12-11T11:36:01.722890+00:00"
+  },
+  "intelligence": {
+   "name": "Intelligence",
+   "url": "https://intelligence.ai/",
+   "batch": "Summer 2025",
+   "first_seen": "2026-12-13T11:36:07.724180+00:00"
+  },
+  "before-health": {
+   "name": "Before Health",
+   "url": "https://before.co",
+   "batch": "Winter 2027",
+   "first_seen": "2026-12-13T11:36:07.724180+00:00"
   }
  }
 }
