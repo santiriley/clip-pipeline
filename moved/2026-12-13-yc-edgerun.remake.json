@@ -1,0 +1,1246 @@
+{
+ "episode": {
+  "id": "2026-12-13-yc-edgerun",
+  "date": "Dec 13, 2026",
+  "kicker": "YC S26 \u00b7 DEFENSE EXOSKELETONS",
+  "headline": "Powered legs for soldiers",
+  "hookText": "YC-BACKED POWERED LEGS. FIELD TESTING IN UKRAINE.",
+  "punch": {
+   "word": "POWERED.",
+   "label": "$5M PRE-SEED TOTAL"
+  },
+  "company": {
+   "name": "Edgerun",
+   "what": "Powered hip exoskeletons for soldiers",
+   "city": {
+    "name": "San Francisco",
+    "lat": 37.7749,
+    "lon": -122.4194
+   },
+   "country": "United States",
+   "site": "edgerun.com",
+   "logo": "episodes/2026-12-13-yc-edgerun/company.png"
+  },
+  "deal": {
+   "amount": "$5M",
+   "amountValue": 5.0,
+   "round": "PRE-SEED TOTAL"
+  },
+  "investors": [
+   {
+    "name": "Y Combinator",
+    "lead": false,
+    "city": {
+     "name": "San Francisco",
+     "lat": 37.7749,
+     "lon": -122.4194
+    }
+   }
+  ],
+  "chart": {
+   "title": "What a soldier carries (kg)",
+   "footnote": "Figures according to Edgerun CEO David Venegas, via Defense News.",
+   "points": [
+    {
+     "label": "WWI",
+     "value": 27.0,
+     "display": "27 kg",
+     "highlight": false
+    },
+    {
+     "label": "WWII",
+     "value": 40.0,
+     "display": "40 kg",
+     "highlight": false
+    },
+    {
+     "label": "AFGHANISTAN",
+     "value": 50.0,
+     "display": "50 kg",
+     "highlight": false
+    },
+    {
+     "label": "TODAY",
+     "value": 60.0,
+     "display": "Up to 60 kg",
+     "highlight": true
+    }
+   ]
+  },
+  "take": "Founder: humanoid robot motors made exoskeletons wearable. First customer wears a uniform.",
+  "question": "Would you trust powered legs under a combat load?",
+  "source": {
+   "name": "Y Combinator",
+   "url": "https://www.ycombinator.com/companies/edgerun",
+   "title": "Edgerun: Military exoskeletons",
+   "logo": "episodes/2026-12-13-yc-edgerun/outlet.png"
+  },
+  "scenes": [
+   {
+    "kind": "hook",
+    "narration": "Y Combinator backed powered legs for soldiers. About five million dollars raised in pre-seed funding. But the proving ground isn't California. It's Ukraine.",
+    "audio": "episodes/2026-12-13-yc-edgerun/0.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "Y",
+      "start": 0.0,
+      "end": 0.244
+     },
+     {
+      "text": "Combinator",
+      "start": 0.325,
+      "end": 0.871
+     },
+     {
+      "text": "backed",
+      "start": 0.917,
+      "end": 1.196
+     },
+     {
+      "text": "powered",
+      "start": 1.265,
+      "end": 1.614
+     },
+     {
+      "text": "legs",
+      "start": 1.66,
+      "end": 1.892
+     },
+     {
+      "text": "for",
+      "start": 1.939,
+      "end": 2.043
+     },
+     {
+      "text": "soldiers.",
+      "start": 2.101,
+      "end": 2.81
+     },
+     {
+      "text": "About",
+      "start": 3.123,
+      "end": 3.448
+     },
+     {
+      "text": "five",
+      "start": 3.518,
+      "end": 3.808
+     },
+     {
+      "text": "million",
+      "start": 3.843,
+      "end": 4.11
+     },
+     {
+      "text": "dollars",
+      "start": 4.168,
+      "end": 4.447
+     },
+     {
+      "text": "raised",
+      "start": 4.505,
+      "end": 4.76
+     },
+     {
+      "text": "in",
+      "start": 4.807,
+      "end": 4.865
+     },
+     {
+      "text": "pre-seed",
+      "start": 4.923,
+      "end": 5.41
+     },
+     {
+      "text": "funding.",
+      "start": 5.457,
+      "end": 6.002
+     },
+     {
+      "text": "But",
+      "start": 6.177,
+      "end": 6.327
+     },
+     {
+      "text": "the",
+      "start": 6.351,
+      "end": 6.42
+     },
+     {
+      "text": "proving",
+      "start": 6.467,
+      "end": 6.827
+     },
+     {
+      "text": "ground",
+      "start": 6.861,
+      "end": 7.129
+     },
+     {
+      "text": "isn't",
+      "start": 7.187,
+      "end": 7.407
+     },
+     {
+      "text": "California.",
+      "start": 7.442,
+      "end": 8.185
+     },
+     {
+      "text": "It's",
+      "start": 8.301,
+      "end": 8.487
+     },
+     {
+      "text": "Ukraine.",
+      "start": 8.568,
+      "end": 9.567
+     }
+    ],
+    "durationSec": 9.717
+   },
+   {
+    "kind": "map",
+    "narration": "Edgerun is in Y Combinator's summer twenty twenty six batch, based in California, with engineers in Kyiv.",
+    "audio": "episodes/2026-12-13-yc-edgerun/1.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "Edgerun",
+      "start": 0.0,
+      "end": 0.511
+     },
+     {
+      "text": "is",
+      "start": 0.592,
+      "end": 0.697
+     },
+     {
+      "text": "in",
+      "start": 0.755,
+      "end": 0.813
+     },
+     {
+      "text": "Y",
+      "start": 0.882,
+      "end": 1.045
+     },
+     {
+      "text": "Combinator's",
+      "start": 1.115,
+      "end": 1.707
+     },
+     {
+      "text": "summer",
+      "start": 1.741,
+      "end": 1.974
+     },
+     {
+      "text": "twenty",
+      "start": 2.02,
+      "end": 2.31
+     },
+     {
+      "text": "twenty",
+      "start": 2.345,
+      "end": 2.624
+     },
+     {
+      "text": "six",
+      "start": 2.659,
+      "end": 2.856
+     },
+     {
+      "text": "batch,",
+      "start": 2.914,
+      "end": 3.309
+     },
+     {
+      "text": "based",
+      "start": 3.46,
+      "end": 3.738
+     },
+     {
+      "text": "in",
+      "start": 3.785,
+      "end": 3.843
+     },
+     {
+      "text": "California,",
+      "start": 3.889,
+      "end": 4.574
+     },
+     {
+      "text": "with",
+      "start": 4.69,
+      "end": 4.853
+     },
+     {
+      "text": "engineers",
+      "start": 4.911,
+      "end": 5.317
+     },
+     {
+      "text": "in",
+      "start": 5.364,
+      "end": 5.422
+     },
+     {
+      "text": "Kyiv.",
+      "start": 5.492,
+      "end": 6.362
+     }
+    ],
+    "durationSec": 6.512,
+    "shots": [
+     {
+      "kind": "globe",
+      "from": 0.0,
+      "to": 3.5
+     },
+     {
+      "kind": "image",
+      "from": 3.5,
+      "to": 6.512,
+      "text": "Edgerun is in Y Combinator's summer twenty twenty six batch, based in California, with engineers in Kyiv.",
+      "s0": 0.0,
+      "s1": 6.362,
+      "label": "Edgerun engineers in Kyiv",
+      "icon": "<path fill=\"currentColor\" d=\"M128 16a88.1 88.1 0 0 0-88 88c0 75.3 80 132.17 83.41 134.55a8 8 0 0 0 9.18 0C136 236.17 216 179.3 216 104a88.1 88.1 0 0 0-88-88m0 56a32 32 0 1 1-32 32a32 32 0 0 1 32-32\"/>",
+      "image": "episodes/2026-12-13-yc-edgerun/broll/v0.jpg",
+      "w": 1080,
+      "h": 608,
+      "credit": "Video: edgerun.com",
+      "video": "episodes/2026-12-13-yc-edgerun/broll/v0.mp4"
+     }
+    ]
+   },
+   {
+    "kind": "chart",
+    "narration": "The problem: weight. Soldiers carried twenty seven kilos in World War One. Forty in World War Two. Fifty in Afghanistan. Up to sixty today.",
+    "audio": "episodes/2026-12-13-yc-edgerun/2.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "The",
+      "start": 0.0,
+      "end": 0.151
+     },
+     {
+      "text": "problem:",
+      "start": 0.209,
+      "end": 0.685
+     },
+     {
+      "text": "weight.",
+      "start": 0.778,
+      "end": 1.254
+     },
+     {
+      "text": "Soldiers",
+      "start": 1.567,
+      "end": 2.043
+     },
+     {
+      "text": "carried",
+      "start": 2.101,
+      "end": 2.403
+     },
+     {
+      "text": "twenty",
+      "start": 2.426,
+      "end": 2.775
+     },
+     {
+      "text": "seven",
+      "start": 2.821,
+      "end": 3.077
+     },
+     {
+      "text": "kilos",
+      "start": 3.135,
+      "end": 3.553
+     },
+     {
+      "text": "in",
+      "start": 3.611,
+      "end": 3.68
+     },
+     {
+      "text": "World",
+      "start": 3.738,
+      "end": 3.971
+     },
+     {
+      "text": "War",
+      "start": 4.029,
+      "end": 4.168
+     },
+     {
+      "text": "One.",
+      "start": 4.284,
+      "end": 4.644
+     },
+     {
+      "text": "Forty",
+      "start": 4.957,
+      "end": 5.352
+     },
+     {
+      "text": "in",
+      "start": 5.41,
+      "end": 5.457
+     },
+     {
+      "text": "World",
+      "start": 5.515,
+      "end": 5.747
+     },
+     {
+      "text": "War",
+      "start": 5.805,
+      "end": 5.956
+     },
+     {
+      "text": "Two.",
+      "start": 6.026,
+      "end": 6.42
+     },
+     {
+      "text": "Fifty",
+      "start": 6.664,
+      "end": 7.047
+     },
+     {
+      "text": "in",
+      "start": 7.082,
+      "end": 7.14
+     },
+     {
+      "text": "Afghanistan.",
+      "start": 7.198,
+      "end": 8.081
+     },
+     {
+      "text": "Up",
+      "start": 8.29,
+      "end": 8.452
+     },
+     {
+      "text": "to",
+      "start": 8.51,
+      "end": 8.568
+     },
+     {
+      "text": "sixty",
+      "start": 8.638,
+      "end": 8.998
+     },
+     {
+      "text": "today.",
+      "start": 9.056,
+      "end": 9.752
+     }
+    ],
+    "durationSec": 9.902
+   },
+   {
+    "kind": "deal",
+    "narration": "The fix: a hip system worn at the waist. It reads your gait and pushes you forward, like an e-bike. Edgerun says that cuts effort under a combat load by thirty to forty five percent. The first batch is being sold to Ukrainian brigades.",
+    "audio": "episodes/2026-12-13-yc-edgerun/3.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "The",
+      "start": 0.0,
+      "end": 0.139
+     },
+     {
+      "text": "fix:",
+      "start": 0.209,
+      "end": 0.72
+     },
+     {
+      "text": "a",
+      "start": 0.894,
+      "end": 0.952
+     },
+     {
+      "text": "hip",
+      "start": 1.045,
+      "end": 1.207
+     },
+     {
+      "text": "system",
+      "start": 1.277,
+      "end": 1.614
+     },
+     {
+      "text": "worn",
+      "start": 1.672,
+      "end": 1.869
+     },
+     {
+      "text": "at",
+      "start": 1.916,
+      "end": 1.974
+     },
+     {
+      "text": "the",
+      "start": 2.009,
+      "end": 2.078
+     },
+     {
+      "text": "waist.",
+      "start": 2.113,
+      "end": 2.589
+     },
+     {
+      "text": "It",
+      "start": 2.763,
+      "end": 2.902
+     },
+     {
+      "text": "reads",
+      "start": 2.961,
+      "end": 3.181
+     },
+     {
+      "text": "your",
+      "start": 3.216,
+      "end": 3.332
+     },
+     {
+      "text": "gait",
+      "start": 3.379,
+      "end": 3.599
+     },
+     {
+      "text": "and",
+      "start": 3.669,
+      "end": 3.75
+     },
+     {
+      "text": "pushes",
+      "start": 3.796,
+      "end": 4.075
+     },
+     {
+      "text": "you",
+      "start": 4.122,
+      "end": 4.191
+     },
+     {
+      "text": "forward,",
+      "start": 4.261,
+      "end": 4.598
+     },
+     {
+      "text": "like",
+      "start": 4.621,
+      "end": 4.783
+     },
+     {
+      "text": "an",
+      "start": 4.807,
+      "end": 4.865
+     },
+     {
+      "text": "e-bike.",
+      "start": 4.911,
+      "end": 5.433
+     },
+     {
+      "text": "Edgerun",
+      "start": 5.805,
+      "end": 6.223
+     },
+     {
+      "text": "says",
+      "start": 6.293,
+      "end": 6.548
+     },
+     {
+      "text": "that",
+      "start": 6.606,
+      "end": 6.734
+     },
+     {
+      "text": "cuts",
+      "start": 6.792,
+      "end": 7.059
+     },
+     {
+      "text": "effort",
+      "start": 7.129,
+      "end": 7.419
+     },
+     {
+      "text": "under",
+      "start": 7.477,
+      "end": 7.663
+     },
+     {
+      "text": "a",
+      "start": 7.697,
+      "end": 7.721
+     },
+     {
+      "text": "combat",
+      "start": 7.779,
+      "end": 8.115
+     },
+     {
+      "text": "load",
+      "start": 8.173,
+      "end": 8.417
+     },
+     {
+      "text": "by",
+      "start": 8.661,
+      "end": 8.812
+     },
+     {
+      "text": "thirty",
+      "start": 8.882,
+      "end": 9.195
+     },
+     {
+      "text": "to",
+      "start": 9.242,
+      "end": 9.288
+     },
+     {
+      "text": "forty",
+      "start": 9.346,
+      "end": 9.613
+     },
+     {
+      "text": "five",
+      "start": 9.671,
+      "end": 9.868
+     },
+     {
+      "text": "percent.",
+      "start": 9.892,
+      "end": 10.437
+     },
+     {
+      "text": "The",
+      "start": 10.751,
+      "end": 10.855
+     },
+     {
+      "text": "first",
+      "start": 10.913,
+      "end": 11.157
+     },
+     {
+      "text": "batch",
+      "start": 11.203,
+      "end": 11.447
+     },
+     {
+      "text": "is",
+      "start": 11.494,
+      "end": 11.552
+     },
+     {
+      "text": "being",
+      "start": 11.598,
+      "end": 11.761
+     },
+     {
+      "text": "sold",
+      "start": 11.83,
+      "end": 12.109
+     },
+     {
+      "text": "to",
+      "start": 12.144,
+      "end": 12.19
+     },
+     {
+      "text": "Ukrainian",
+      "start": 12.26,
+      "end": 12.736
+     },
+     {
+      "text": "brigades.",
+      "start": 12.782,
+      "end": 13.653
+     }
+    ],
+    "durationSec": 13.803,
+    "shots": [
+     {
+      "kind": "diagram",
+      "from": 0.0,
+      "to": 2.763,
+      "diagram": {
+       "kind": "stack",
+       "title": "HIP SYSTEM",
+       "items": [
+        {
+         "icon": "user",
+         "label": "Soldier",
+         "value": ""
+        },
+        {
+         "icon": "tool",
+         "label": "Waist unit",
+         "value": ""
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "The fix: a hip system worn at the waist.",
+      "s0": 0.0,
+      "s1": 2.589
+     },
+     {
+      "kind": "diagram",
+      "from": 2.763,
+      "to": 5.805,
+      "diagram": {
+       "kind": "flow",
+       "title": "LIKE AN E-BIKE",
+       "items": [
+        {
+         "icon": "user",
+         "label": "Your gait",
+         "value": ""
+        },
+        {
+         "icon": "chip",
+         "label": "Reads motion",
+         "value": ""
+        },
+        {
+         "icon": "bolt",
+         "label": "Pushes forward",
+         "value": ""
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "It reads your gait and pushes you forward, like an e-bike.",
+      "s0": 2.763,
+      "s1": 5.433
+     },
+     {
+      "kind": "diagram",
+      "from": 5.805,
+      "to": 10.751,
+      "diagram": {
+       "kind": "meter",
+       "title": "LESS EFFORT",
+       "items": [
+        {
+         "icon": "bolt",
+         "label": "Effort cut",
+         "value": "30-45%"
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "Edgerun says that cuts effort under a combat load by thirty to forty five percent.",
+      "s0": 5.805,
+      "s1": 10.437
+     },
+     {
+      "kind": "diagram",
+      "from": 10.751,
+      "to": 13.803,
+      "diagram": {
+       "kind": "flow",
+       "title": "FIRST BATCH",
+       "items": [
+        {
+         "icon": "factory",
+         "label": "First batch",
+         "value": ""
+        },
+        {
+         "icon": "user",
+         "label": "Ukrainian brigades",
+         "value": ""
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "The first batch is being sold to Ukrainian brigades.",
+      "s0": 10.751,
+      "s1": 13.653
+     }
+    ]
+   },
+   {
+    "kind": "take",
+    "narration": "Sixty years of military exoskeletons failed, too heavy for what they gave back. Why now? Its founder says the humanoid robot boom made motors light enough to wear. Edgerun's first customer wears a uniform. Would you trust powered legs under a combat load?",
+    "audio": "episodes/2026-12-13-yc-edgerun/4.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "Sixty",
+      "start": 0.0,
+      "end": 0.441
+     },
+     {
+      "text": "years",
+      "start": 0.488,
+      "end": 0.743
+     },
+     {
+      "text": "of",
+      "start": 0.789,
+      "end": 0.848
+     },
+     {
+      "text": "military",
+      "start": 0.917,
+      "end": 1.289
+     },
+     {
+      "text": "exoskeletons",
+      "start": 1.358,
+      "end": 2.194
+     },
+     {
+      "text": "failed,",
+      "start": 2.264,
+      "end": 2.786
+     },
+     {
+      "text": "too",
+      "start": 2.995,
+      "end": 3.193
+     },
+     {
+      "text": "heavy",
+      "start": 3.274,
+      "end": 3.506
+     },
+     {
+      "text": "for",
+      "start": 3.564,
+      "end": 3.669
+     },
+     {
+      "text": "what",
+      "start": 3.704,
+      "end": 3.843
+     },
+     {
+      "text": "they",
+      "start": 3.878,
+      "end": 3.994
+     },
+     {
+      "text": "gave",
+      "start": 4.04,
+      "end": 4.261
+     },
+     {
+      "text": "back.",
+      "start": 4.307,
+      "end": 4.737
+     },
+     {
+      "text": "Why",
+      "start": 5.05,
+      "end": 5.259
+     },
+     {
+      "text": "now?",
+      "start": 5.341,
+      "end": 5.793
+     },
+     {
+      "text": "Its",
+      "start": 6.107,
+      "end": 6.316
+     },
+     {
+      "text": "founder",
+      "start": 6.385,
+      "end": 6.745
+     },
+     {
+      "text": "says",
+      "start": 6.792,
+      "end": 6.978
+     },
+     {
+      "text": "the",
+      "start": 7.024,
+      "end": 7.094
+     },
+     {
+      "text": "humanoid",
+      "start": 7.14,
+      "end": 7.628
+     },
+     {
+      "text": "robot",
+      "start": 7.686,
+      "end": 8.046
+     },
+     {
+      "text": "boom",
+      "start": 8.092,
+      "end": 8.359
+     },
+     {
+      "text": "made",
+      "start": 8.568,
+      "end": 8.8
+     },
+     {
+      "text": "motors",
+      "start": 8.858,
+      "end": 9.218
+     },
+     {
+      "text": "light",
+      "start": 9.288,
+      "end": 9.52
+     },
+     {
+      "text": "enough",
+      "start": 9.567,
+      "end": 9.787
+     },
+     {
+      "text": "to",
+      "start": 9.834,
+      "end": 9.892
+     },
+     {
+      "text": "wear.",
+      "start": 9.961,
+      "end": 10.391
+     },
+     {
+      "text": "Edgerun's",
+      "start": 10.704,
+      "end": 11.192
+     },
+     {
+      "text": "first",
+      "start": 11.238,
+      "end": 11.494
+     },
+     {
+      "text": "customer",
+      "start": 11.54,
+      "end": 11.935
+     },
+     {
+      "text": "wears",
+      "start": 11.981,
+      "end": 12.19
+     },
+     {
+      "text": "a",
+      "start": 12.237,
+      "end": 12.272
+     },
+     {
+      "text": "uniform.",
+      "start": 12.341,
+      "end": 12.922
+     },
+     {
+      "text": "Would",
+      "start": 13.235,
+      "end": 13.433
+     },
+     {
+      "text": "you",
+      "start": 13.479,
+      "end": 13.549
+     },
+     {
+      "text": "trust",
+      "start": 13.607,
+      "end": 13.874
+     },
+     {
+      "text": "powered",
+      "start": 13.944,
+      "end": 14.28
+     },
+     {
+      "text": "legs",
+      "start": 14.315,
+      "end": 14.547
+     },
+     {
+      "text": "under",
+      "start": 14.605,
+      "end": 14.791
+     },
+     {
+      "text": "a",
+      "start": 14.838,
+      "end": 14.861
+     },
+     {
+      "text": "combat",
+      "start": 14.919,
+      "end": 15.267
+     },
+     {
+      "text": "load?",
+      "start": 15.314,
+      "end": 15.882
+     }
+    ],
+    "durationSec": 16.032,
+    "shots": [
+     {
+      "kind": "diagram",
+      "from": 0.0,
+      "to": 5.05,
+      "diagram": {
+       "kind": "compare",
+       "title": "TOO HEAVY",
+       "items": [
+        {
+         "icon": "alert",
+         "label": "Weight",
+         "value": ""
+        },
+        {
+         "icon": "check",
+         "label": "Benefit given back",
+         "value": ""
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "Sixty years of military exoskeletons failed, too heavy for what they gave back.",
+      "s0": 0.0,
+      "s1": 4.737
+     },
+     {
+      "kind": "quote",
+      "from": 5.05,
+      "to": 6.107,
+      "text": "Why now?",
+      "s0": 5.05,
+      "s1": 5.793
+     },
+     {
+      "kind": "diagram",
+      "from": 6.107,
+      "to": 10.704,
+      "diagram": {
+       "kind": "flow",
+       "title": "ROBOT BOOM HELPS",
+       "items": [
+        {
+         "icon": "agent",
+         "label": "Humanoid boom",
+         "value": ""
+        },
+        {
+         "icon": "tool",
+         "label": "Light motors",
+         "value": ""
+        },
+        {
+         "icon": "user",
+         "label": "Wearable",
+         "value": ""
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "Its founder says the humanoid robot boom made motors light enough to wear.",
+      "s0": 6.107,
+      "s1": 10.391
+     },
+     {
+      "kind": "quote",
+      "from": 10.704,
+      "to": 13.235,
+      "text": "Edgerun's first customer wears a uniform.",
+      "s0": 10.704,
+      "s1": 12.922
+     },
+     {
+      "kind": "card",
+      "from": 13.235,
+      "to": 16.032
+     }
+    ]
+   }
+  ],
+  "visuals": [
+   {
+    "at_seconds": 0.5,
+    "kind": "callout",
+    "text": "Y Combinator, San Francisco",
+    "place": "San Francisco"
+   },
+   {
+    "at_seconds": 3.0,
+    "kind": "tag",
+    "text": "$5M",
+    "place": ""
+   },
+   {
+    "at_seconds": 5.5,
+    "kind": "callout",
+    "text": "Ukraine",
+    "place": "Kyiv"
+   },
+   {
+    "at_seconds": 8.0,
+    "kind": "fill",
+    "text": "United States",
+    "place": "San Francisco"
+   },
+   {
+    "at_seconds": 11.0,
+    "kind": "callout",
+    "text": "Kyiv",
+    "place": "Kyiv"
+   },
+   {
+    "at_seconds": 14.0,
+    "kind": "count",
+    "text": "27 kg",
+    "place": ""
+   },
+   {
+    "at_seconds": 16.5,
+    "kind": "count",
+    "text": "40 kg",
+    "place": ""
+   },
+   {
+    "at_seconds": 18.5,
+    "kind": "count",
+    "text": "50 kg",
+    "place": ""
+   },
+   {
+    "at_seconds": 20.5,
+    "kind": "count",
+    "text": "60 kg",
+    "place": ""
+   },
+   {
+    "at_seconds": 24.0,
+    "kind": "tag",
+    "text": "12 HOURS",
+    "place": ""
+   },
+   {
+    "at_seconds": 27.0,
+    "kind": "count",
+    "text": "30-45%",
+    "place": ""
+   },
+   {
+    "at_seconds": 30.5,
+    "kind": "count",
+    "text": "100+ field tests",
+    "place": "Kyiv"
+   },
+   {
+    "at_seconds": 33.5,
+    "kind": "count",
+    "text": "500 km",
+    "place": ""
+   },
+   {
+    "at_seconds": 36.5,
+    "kind": "tag",
+    "text": "HUNDREDS OF UNITS",
+    "place": ""
+   },
+   {
+    "at_seconds": 39.5,
+    "kind": "callout",
+    "text": "Ukraine",
+    "place": "Kyiv"
+   },
+   {
+    "at_seconds": 42.5,
+    "kind": "count",
+    "text": "60 years",
+    "place": ""
+   },
+   {
+    "at_seconds": 46.0,
+    "kind": "tag",
+    "text": "$50B",
+    "place": ""
+   },
+   {
+    "at_seconds": 49.0,
+    "kind": "callout",
+    "text": "San Francisco",
+    "place": "San Francisco"
+   },
+   {
+    "at_seconds": 52.0,
+    "kind": "count",
+    "text": "30-45%",
+    "place": ""
+   }
+  ],
+  "hookAngle": "contrast",
+  "hookVariants": [
+   {
+    "id": "b",
+    "angle": "cause",
+    "narration": "Y Combinator's Edgerun has been testing exoskeletons in Ukraine. About five million dollars raised in pre-seed funding. Now its first batch is being sold there.",
+    "hookText": "UKRAINE FIELD TESTS. FIRST BATCH BEING SOLD."
+   },
+   {
+    "id": "c",
+    "angle": "stake",
+    "narration": "Y Combinator backed help for overloaded soldiers. About five million dollars raised in pre-seed funding. Its exoskeleton pushes every step forward.",
+    "hookText": "YC BACKS POWERED LEGS FOR OVERLOADED SOLDIERS."
+   }
+  ],
+  "format": "yc",
+  "series": "EXPLAINING THIS YC STARTUP",
+  "scriptVariant": "control",
+  "testFormat": "yc",
+  "leadFrame": "place",
+  "hookLogo": false,
+  "music": {
+   "src": "episodes/2026-12-13-yc-edgerun/music.wav",
+   "volume": 0.3981071705534972
+  },
+  "sfx": {
+   "whoosh": "episodes/2026-12-13-yc-edgerun/whoosh.wav",
+   "hit": "episodes/2026-12-13-yc-edgerun/hit.wav",
+   "tick": "episodes/2026-12-13-yc-edgerun/tick.wav"
+  }
+ },
+ "video": "2026-12-13-yc-edgerun.mp4",
+ "first_comment": "Send this to someone who has carried a full combat load and knows what every kilo costs.",
+ "check": [],
+ "hooks": [
+  {
+   "id": "b",
+   "angle": "cause",
+   "file": "2026-12-13-yc-edgerun-hook-b.mp4",
+   "episode": "2026-12-13-yc-edgerun-hook-b"
+  },
+  {
+   "id": "c",
+   "angle": "stake",
+   "file": "2026-12-13-yc-edgerun-hook-c.mp4",
+   "episode": "2026-12-13-yc-edgerun-hook-c"
+  }
+ ]
+}
