@@ -156,6 +156,27 @@ jobs:
             python -m capmap probe-shots $DEAL_ID 2>&1 | tee "$RUNNER_TEMP/deal.log"
             : > "$RUNNER_TEMP/roundup.log"; : > "$RUNNER_TEMP/yc.log"; exit 0
           fi
+          if [ "$WHICH" = "rerender" ]; then set -o pipefail  # test only: render a saved remake episode as is (no planning, no Claude), deal_id = story id
+            python - "$DEAL_ID" <<'PY' 2>&1 | tee "$RUNNER_TEMP/deal.log"
+          import json, sys
+          from pathlib import Path
+          from capmap import config
+          from capmap.render import render
+          from capmap.sourceshot import attach
+          from capmap.tts import narrate
+          cfg = config.load("config.yaml")
+          ep = json.loads(Path(f"data/moved/{sys.argv[1]}.remake.json").read_text())["episode"]
+          for k in ("music", "sfx"):
+              ep.pop(k, None)
+          ep = attach(cfg, narrate(cfg, ep, print), print)
+          for sc in ep["scenes"]:
+              for b in sc.get("shots") or []:
+                  if (b.get("diagram") or {}).get("kind") == "compare":
+                      print(sc["kind"], b["from"], b["to"], b["diagram"]["items"])
+          print("rendered", render(cfg, ep, print))
+          PY
+            : > "$RUNNER_TEMP/roundup.log"; : > "$RUNNER_TEMP/yc.log"; exit 0
+          fi
           if [ "$WHICH" = "redraft" ]; then set -o pipefail  # rewrite one saved draft in place (deal_id = its draft id) and save the data branch
             python -m capmap redraft "$DEAL_ID" --notes "$NOTES" 2>&1 | tee "$RUNNER_TEMP/deal.log"
             ci/data.sh save "redraft $DEAL_ID"
