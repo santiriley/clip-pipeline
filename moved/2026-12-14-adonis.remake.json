@@ -1,0 +1,1157 @@
+{
+ "episode": {
+  "id": "2026-12-14-adonis",
+  "date": "Dec 14, 2026",
+  "kicker": "SERIES C \u00b7 HEALTH TECH",
+  "headline": "Claims AI used by Mount Sinai raises $40M",
+  "hookText": "MOUNT SINAI USING ADONIS. FOUNDER BUILT TECH FOR INSURERS.",
+  "punch": {
+   "word": "ARMED.",
+   "label": "$40M SERIES C"
+  },
+  "company": {
+   "name": "Adonis",
+   "what": "AI that fixes hospital insurance claim problems",
+   "city": {
+    "name": "New York",
+    "lat": 40.7128,
+    "lon": -74.006
+   },
+   "country": "United States",
+   "site": "adonis.io",
+   "logo": "episodes/2026-12-14-adonis/company.png"
+  },
+  "deal": {
+   "amount": "$40M",
+   "amountValue": 40.0,
+   "round": "Series C"
+  },
+  "investors": [
+   {
+    "name": "Quadrille Capital",
+    "lead": true,
+    "city": {
+     "name": "Paris",
+     "lat": 48.8566,
+     "lon": 2.3522
+    }
+   },
+   {
+    "name": "General Catalyst",
+    "lead": false,
+    "city": {
+     "name": "Cambridge, MA",
+     "lat": 42.3736,
+     "lon": -71.1097
+    }
+   },
+   {
+    "name": "Bling Capital",
+    "lead": false,
+    "city": {
+     "name": "New York",
+     "lat": 40.7128,
+     "lon": -74.006
+    }
+   }
+  ],
+  "chart": {
+   "title": "Adonis rounds, by series",
+   "footnote": "Series A about mid-2023, Series B June 2024, Series C announced March 25, 2026. Total raised over $95M since 2022.",
+   "points": [
+    {
+     "label": "SERIES A",
+     "value": 17.3,
+     "display": "$17.3M",
+     "highlight": false
+    },
+    {
+     "label": "SERIES B",
+     "value": 31.0,
+     "display": "$31M",
+     "highlight": false
+    },
+    {
+     "label": "SERIES C",
+     "value": 40.0,
+     "display": "$40M",
+     "highlight": true
+    }
+   ]
+  },
+  "take": "Hospital billing is now AI against AI.",
+  "question": "So when the insurer's AI says no, whose AI answers for Mount Sinai?",
+  "source": {
+   "name": "AlleyWatch (NYC daily funding report)",
+   "url": "https://www.alleywatch.com/2026/03/adonis-ai-healthcare-payments-revenue-cycle-orchestration-platform-akash-magoon/",
+   "title": "Adonis Raises $40M as Health Systems Combat Rising Denial Rates with AI Orchestration",
+   "logo": "episodes/2026-12-14-adonis/outlet.png",
+   "image": "episodes/2026-12-14-adonis/image.jpg"
+  },
+  "scenes": [
+   {
+    "kind": "hook",
+    "narration": "Mount Sinai uses Adonis on its claims. In March, Adonis raised forty million dollars. But its founder built tech for insurers.",
+    "audio": "episodes/2026-12-14-adonis/0.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "Mount",
+      "start": 0.0,
+      "end": 0.302
+     },
+     {
+      "text": "Sinai",
+      "start": 0.36,
+      "end": 0.801
+     },
+     {
+      "text": "uses",
+      "start": 0.871,
+      "end": 1.196
+     },
+     {
+      "text": "Adonis",
+      "start": 1.254,
+      "end": 1.672
+     },
+     {
+      "text": "on",
+      "start": 1.788,
+      "end": 1.916
+     },
+     {
+      "text": "its",
+      "start": 1.962,
+      "end": 2.078
+     },
+     {
+      "text": "claims.",
+      "start": 2.125,
+      "end": 2.694
+     },
+     {
+      "text": "In",
+      "start": 2.902,
+      "end": 3.03
+     },
+     {
+      "text": "March,",
+      "start": 3.1,
+      "end": 3.425
+     },
+     {
+      "text": "Adonis",
+      "start": 3.448,
+      "end": 3.82
+     },
+     {
+      "text": "raised",
+      "start": 3.889,
+      "end": 4.133
+     },
+     {
+      "text": "forty",
+      "start": 4.191,
+      "end": 4.528
+     },
+     {
+      "text": "million",
+      "start": 4.586,
+      "end": 4.865
+     },
+     {
+      "text": "dollars.",
+      "start": 4.911,
+      "end": 5.433
+     },
+     {
+      "text": "But",
+      "start": 5.747,
+      "end": 5.909
+     },
+     {
+      "text": "its",
+      "start": 5.956,
+      "end": 6.06
+     },
+     {
+      "text": "founder",
+      "start": 6.118,
+      "end": 6.467
+     },
+     {
+      "text": "built",
+      "start": 6.513,
+      "end": 6.699
+     },
+     {
+      "text": "tech",
+      "start": 6.745,
+      "end": 7.001
+     },
+     {
+      "text": "for",
+      "start": 7.059,
+      "end": 7.175
+     },
+     {
+      "text": "insurers.",
+      "start": 7.221,
+      "end": 8.127
+     }
+    ],
+    "durationSec": 8.277
+   },
+   {
+    "kind": "map",
+    "narration": "Adonis is based in New York. It announced a forty million dollar Series C on March twenty fifth, led by Quadrille Capital. General Catalyst and Bling Capital came back. The new investors pre-empted the round.",
+    "audio": "episodes/2026-12-14-adonis/1.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "Adonis",
+      "start": 0.0,
+      "end": 0.499
+     },
+     {
+      "text": "is",
+      "start": 0.569,
+      "end": 0.65
+     },
+     {
+      "text": "based",
+      "start": 0.708,
+      "end": 0.987
+     },
+     {
+      "text": "in",
+      "start": 1.033,
+      "end": 1.103
+     },
+     {
+      "text": "New",
+      "start": 1.173,
+      "end": 1.289
+     },
+     {
+      "text": "York.",
+      "start": 1.347,
+      "end": 1.73
+     },
+     {
+      "text": "It",
+      "start": 1.939,
+      "end": 2.09
+     },
+     {
+      "text": "announced",
+      "start": 2.136,
+      "end": 2.485
+     },
+     {
+      "text": "a",
+      "start": 2.531,
+      "end": 2.554
+     },
+     {
+      "text": "forty",
+      "start": 2.635,
+      "end": 2.961
+     },
+     {
+      "text": "million",
+      "start": 3.019,
+      "end": 3.309
+     },
+     {
+      "text": "dollar",
+      "start": 3.355,
+      "end": 3.611
+     },
+     {
+      "text": "Series",
+      "start": 3.669,
+      "end": 4.029
+     },
+     {
+      "text": "C",
+      "start": 4.063,
+      "end": 4.18
+     },
+     {
+      "text": "on",
+      "start": 4.354,
+      "end": 4.458
+     },
+     {
+      "text": "March",
+      "start": 4.528,
+      "end": 4.807
+     },
+     {
+      "text": "twenty",
+      "start": 4.841,
+      "end": 5.132
+     },
+     {
+      "text": "fifth,",
+      "start": 5.19,
+      "end": 5.631
+     },
+     {
+      "text": "led",
+      "start": 5.805,
+      "end": 5.979
+     },
+     {
+      "text": "by",
+      "start": 6.026,
+      "end": 6.13
+     },
+     {
+      "text": "Quadrille",
+      "start": 6.2,
+      "end": 6.618
+     },
+     {
+      "text": "Capital.",
+      "start": 6.653,
+      "end": 7.268
+     },
+     {
+      "text": "General",
+      "start": 7.581,
+      "end": 7.895
+     },
+     {
+      "text": "Catalyst",
+      "start": 7.941,
+      "end": 8.429
+     },
+     {
+      "text": "and",
+      "start": 8.475,
+      "end": 8.557
+     },
+     {
+      "text": "Bling",
+      "start": 8.603,
+      "end": 8.824
+     },
+     {
+      "text": "Capital",
+      "start": 8.882,
+      "end": 9.265
+     },
+     {
+      "text": "came",
+      "start": 9.334,
+      "end": 9.567
+     },
+     {
+      "text": "back.",
+      "start": 9.601,
+      "end": 9.996
+     },
+     {
+      "text": "The",
+      "start": 10.275,
+      "end": 10.391
+     },
+     {
+      "text": "new",
+      "start": 10.449,
+      "end": 10.588
+     },
+     {
+      "text": "investors",
+      "start": 10.635,
+      "end": 11.122
+     },
+     {
+      "text": "pre-empted",
+      "start": 11.192,
+      "end": 11.668
+     },
+     {
+      "text": "the",
+      "start": 11.703,
+      "end": 11.773
+     },
+     {
+      "text": "round.",
+      "start": 11.819,
+      "end": 12.492
+     }
+    ],
+    "durationSec": 12.642,
+    "shots": [
+     {
+      "kind": "globe",
+      "from": 0.0,
+      "to": 10.275
+     },
+     {
+      "kind": "image",
+      "from": 10.275,
+      "to": 12.642,
+      "text": "The new investors pre-empted the round.",
+      "s0": 10.275,
+      "s1": 12.492,
+      "label": "Adonis fixing claims to resolution",
+      "icon": "<path fill=\"currentColor\" d=\"M216 56h-40v-8a24 24 0 0 0-24-24h-48a24 24 0 0 0-24 24v8H40a16 16 0 0 0-16 16v128a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V72a16 16 0 0 0-16-16m-64 88h-16v16a8 8 0 0 1-16 0v-16h-16a8 8 0 0 1 0-16h16v-16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16m8-88H96v-8a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8Z\"/>",
+      "image": "episodes/2026-12-14-adonis/broll/c5.jpg",
+      "w": 1600,
+      "h": 931,
+      "credit": "Image: adonis.io"
+     }
+    ]
+   },
+   {
+    "kind": "deal",
+    "narration": "Hospitals still fight denials with legacy systems and overburdened staff. Adonis spots claim problems early, suggests a fix, then moves the claim to resolution itself. Revenue grew more than four times in twenty twenty five.",
+    "audio": "episodes/2026-12-14-adonis/2.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "Hospitals",
+      "start": 0.0,
+      "end": 0.58
+     },
+     {
+      "text": "still",
+      "start": 0.627,
+      "end": 0.871
+     },
+     {
+      "text": "fight",
+      "start": 0.94,
+      "end": 1.173
+     },
+     {
+      "text": "denials",
+      "start": 1.219,
+      "end": 1.614
+     },
+     {
+      "text": "with",
+      "start": 1.649,
+      "end": 1.776
+     },
+     {
+      "text": "legacy",
+      "start": 1.834,
+      "end": 2.183
+     },
+     {
+      "text": "systems",
+      "start": 2.241,
+      "end": 2.752
+     },
+     {
+      "text": "and",
+      "start": 2.961,
+      "end": 3.123
+     },
+     {
+      "text": "overburdened",
+      "start": 3.193,
+      "end": 3.831
+     },
+     {
+      "text": "staff.",
+      "start": 3.866,
+      "end": 4.412
+     },
+     {
+      "text": "Adonis",
+      "start": 4.725,
+      "end": 5.178
+     },
+     {
+      "text": "spots",
+      "start": 5.224,
+      "end": 5.573
+     },
+     {
+      "text": "claim",
+      "start": 5.619,
+      "end": 5.875
+     },
+     {
+      "text": "problems",
+      "start": 5.944,
+      "end": 6.327
+     },
+     {
+      "text": "early,",
+      "start": 6.397,
+      "end": 6.85
+     },
+     {
+      "text": "suggests",
+      "start": 7.024,
+      "end": 7.465
+     },
+     {
+      "text": "a",
+      "start": 7.5,
+      "end": 7.523
+     },
+     {
+      "text": "fix,",
+      "start": 7.593,
+      "end": 8.081
+     },
+     {
+      "text": "then",
+      "start": 8.208,
+      "end": 8.382
+     },
+     {
+      "text": "moves",
+      "start": 8.464,
+      "end": 8.719
+     },
+     {
+      "text": "the",
+      "start": 8.754,
+      "end": 8.824
+     },
+     {
+      "text": "claim",
+      "start": 8.858,
+      "end": 9.125
+     },
+     {
+      "text": "to",
+      "start": 9.195,
+      "end": 9.265
+     },
+     {
+      "text": "resolution",
+      "start": 9.334,
+      "end": 9.81
+     },
+     {
+      "text": "itself.",
+      "start": 9.868,
+      "end": 10.461
+     },
+     {
+      "text": "Revenue",
+      "start": 10.832,
+      "end": 11.238
+     },
+     {
+      "text": "grew",
+      "start": 11.273,
+      "end": 11.482
+     },
+     {
+      "text": "more",
+      "start": 11.552,
+      "end": 11.703
+     },
+     {
+      "text": "than",
+      "start": 11.726,
+      "end": 11.842
+     },
+     {
+      "text": "four",
+      "start": 11.924,
+      "end": 12.144
+     },
+     {
+      "text": "times",
+      "start": 12.202,
+      "end": 12.539
+     },
+     {
+      "text": "in",
+      "start": 12.585,
+      "end": 12.667
+     },
+     {
+      "text": "twenty",
+      "start": 12.713,
+      "end": 13.085
+     },
+     {
+      "text": "twenty",
+      "start": 13.131,
+      "end": 13.444
+     },
+     {
+      "text": "five.",
+      "start": 13.503,
+      "end": 14.304
+     }
+    ],
+    "durationSec": 14.454,
+    "shots": [
+     {
+      "kind": "diagram",
+      "from": 0.0,
+      "to": 4.725,
+      "diagram": {
+       "kind": "compare",
+       "title": "DENIALS OVERWHELM HOSPITALS",
+       "items": [
+        {
+         "icon": "server",
+         "label": "Legacy systems",
+         "value": ""
+        },
+        {
+         "icon": "user",
+         "label": "Overburdened staff",
+         "value": ""
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "Hospitals still fight denials with legacy systems and overburdened staff.",
+      "s0": 0.0,
+      "s1": 4.412
+     },
+     {
+      "kind": "diagram",
+      "from": 4.725,
+      "to": 10.832,
+      "diagram": {
+       "kind": "flow",
+       "title": "CLAIM FIXED EARLY",
+       "items": [
+        {
+         "icon": "alert",
+         "label": "Spot problem",
+         "value": ""
+        },
+        {
+         "icon": "tool",
+         "label": "Suggest fix",
+         "value": ""
+        },
+        {
+         "icon": "check",
+         "label": "Resolve claim",
+         "value": ""
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "Adonis spots claim problems early, suggests a fix, then moves the claim to resolution itself.",
+      "s0": 4.725,
+      "s1": 10.461
+     },
+     {
+      "kind": "diagram",
+      "from": 10.832,
+      "to": 14.454,
+      "diagram": {
+       "kind": "meter",
+       "title": "REVENUE GROWTH",
+       "items": [
+        {
+         "icon": "money",
+         "label": "Revenue growth",
+         "value": "4x"
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "Revenue grew more than four times in twenty twenty five.",
+      "s0": 10.832,
+      "s1": 14.304
+     }
+    ],
+    "cues": [
+     {
+      "at": 0.0,
+      "src": "episodes/2026-12-14-adonis/cues/cue0.wav",
+      "volume": 0.8
+     }
+    ]
+   },
+   {
+    "kind": "chart",
+    "narration": "Seventeen point three million for the Series A. Thirty one for the Series B. Now forty.",
+    "audio": "episodes/2026-12-14-adonis/3.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "Seventeen",
+      "start": 0.0,
+      "end": 0.522
+     },
+     {
+      "text": "point",
+      "start": 0.58,
+      "end": 0.778
+     },
+     {
+      "text": "three",
+      "start": 0.824,
+      "end": 1.057
+     },
+     {
+      "text": "million",
+      "start": 1.103,
+      "end": 1.393
+     },
+     {
+      "text": "for",
+      "start": 1.451,
+      "end": 1.544
+     },
+     {
+      "text": "the",
+      "start": 1.579,
+      "end": 1.649
+     },
+     {
+      "text": "Series",
+      "start": 1.683,
+      "end": 2.043
+     },
+     {
+      "text": "A.",
+      "start": 2.113,
+      "end": 2.403
+     },
+     {
+      "text": "Thirty",
+      "start": 2.717,
+      "end": 3.088
+     },
+     {
+      "text": "one",
+      "start": 3.158,
+      "end": 3.309
+     },
+     {
+      "text": "for",
+      "start": 3.344,
+      "end": 3.437
+     },
+     {
+      "text": "the",
+      "start": 3.471,
+      "end": 3.541
+     },
+     {
+      "text": "Series",
+      "start": 3.576,
+      "end": 3.936
+     },
+     {
+      "text": "B.",
+      "start": 3.982,
+      "end": 4.307
+     },
+     {
+      "text": "Now",
+      "start": 4.621,
+      "end": 4.795
+     },
+     {
+      "text": "forty.",
+      "start": 4.888,
+      "end": 5.666
+     }
+    ],
+    "durationSec": 5.816
+   },
+   {
+    "kind": "take",
+    "narration": "Why would someone who built for insurers switch sides? Because the insurers already had the tools. Billing is now AI against AI. So when the insurer's AI says no, whose AI answers for Mount Sinai?",
+    "audio": "episodes/2026-12-14-adonis/4.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "Why",
+      "start": 0.0,
+      "end": 0.267
+     },
+     {
+      "text": "would",
+      "start": 0.313,
+      "end": 0.488
+     },
+     {
+      "text": "someone",
+      "start": 0.522,
+      "end": 0.813
+     },
+     {
+      "text": "who",
+      "start": 0.836,
+      "end": 0.94
+     },
+     {
+      "text": "built",
+      "start": 0.998,
+      "end": 1.196
+     },
+     {
+      "text": "for",
+      "start": 1.231,
+      "end": 1.335
+     },
+     {
+      "text": "insurers",
+      "start": 1.382,
+      "end": 1.881
+     },
+     {
+      "text": "switch",
+      "start": 1.939,
+      "end": 2.218
+     },
+     {
+      "text": "sides?",
+      "start": 2.264,
+      "end": 2.798
+     },
+     {
+      "text": "Because",
+      "start": 2.972,
+      "end": 3.262
+     },
+     {
+      "text": "the",
+      "start": 3.286,
+      "end": 3.355
+     },
+     {
+      "text": "insurers",
+      "start": 3.402,
+      "end": 3.855
+     },
+     {
+      "text": "already",
+      "start": 3.913,
+      "end": 4.226
+     },
+     {
+      "text": "had",
+      "start": 4.272,
+      "end": 4.423
+     },
+     {
+      "text": "the",
+      "start": 4.47,
+      "end": 4.54
+     },
+     {
+      "text": "tools.",
+      "start": 4.586,
+      "end": 5.085
+     },
+     {
+      "text": "Billing",
+      "start": 5.399,
+      "end": 5.724
+     },
+     {
+      "text": "is",
+      "start": 5.782,
+      "end": 5.851
+     },
+     {
+      "text": "now",
+      "start": 5.921,
+      "end": 6.095
+     },
+     {
+      "text": "AI",
+      "start": 6.188,
+      "end": 6.478
+     },
+     {
+      "text": "against",
+      "start": 6.548,
+      "end": 6.861
+     },
+     {
+      "text": "AI.",
+      "start": 6.943,
+      "end": 7.477
+     },
+     {
+      "text": "So",
+      "start": 7.721,
+      "end": 7.86
+     },
+     {
+      "text": "when",
+      "start": 7.906,
+      "end": 8.046
+     },
+     {
+      "text": "the",
+      "start": 8.081,
+      "end": 8.15
+     },
+     {
+      "text": "insurer's",
+      "start": 8.185,
+      "end": 8.661
+     },
+     {
+      "text": "AI",
+      "start": 8.719,
+      "end": 8.998
+     },
+     {
+      "text": "says",
+      "start": 9.079,
+      "end": 9.288
+     },
+     {
+      "text": "no,",
+      "start": 9.358,
+      "end": 9.752
+     },
+     {
+      "text": "whose",
+      "start": 9.903,
+      "end": 10.205
+     },
+     {
+      "text": "AI",
+      "start": 10.252,
+      "end": 10.553
+     },
+     {
+      "text": "answers",
+      "start": 10.623,
+      "end": 10.983
+     },
+     {
+      "text": "for",
+      "start": 11.018,
+      "end": 11.111
+     },
+     {
+      "text": "Mount",
+      "start": 11.157,
+      "end": 11.343
+     },
+     {
+      "text": "Sinai?",
+      "start": 11.401,
+      "end": 12.26
+     }
+    ],
+    "durationSec": 12.41,
+    "shots": [
+     {
+      "kind": "quote",
+      "from": 0.0,
+      "to": 2.972,
+      "text": "Why would someone who built for insurers switch sides?",
+      "s0": 0.0,
+      "s1": 2.798
+     },
+     {
+      "kind": "quote",
+      "from": 2.972,
+      "to": 5.399,
+      "text": "Because the insurers already had the tools.",
+      "s0": 2.972,
+      "s1": 5.085
+     },
+     {
+      "kind": "diagram",
+      "from": 5.399,
+      "to": 7.721,
+      "diagram": {
+       "kind": "compare",
+       "title": "AI VS AI",
+       "items": [
+        {
+         "icon": "agent",
+         "label": "Insurer AI",
+         "value": ""
+        },
+        {
+         "icon": "agent",
+         "label": "Hospital AI",
+         "value": ""
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "Billing is now AI against AI.",
+      "s0": 5.399,
+      "s1": 7.477
+     },
+     {
+      "kind": "card",
+      "from": 7.721,
+      "to": 12.41
+     }
+    ]
+   }
+  ],
+  "visuals": [
+   {
+    "at_seconds": 0.0,
+    "kind": "callout",
+    "text": "New York",
+    "place": "New York"
+   },
+   {
+    "at_seconds": 2.5,
+    "kind": "count",
+    "text": "$40M",
+    "place": ""
+   },
+   {
+    "at_seconds": 5.0,
+    "kind": "fill",
+    "text": "New York",
+    "place": "New York"
+   },
+   {
+    "at_seconds": 8.0,
+    "kind": "callout",
+    "text": "New York",
+    "place": "New York"
+   },
+   {
+    "at_seconds": 11.0,
+    "kind": "tag",
+    "text": "$40M",
+    "place": "New York"
+   },
+   {
+    "at_seconds": 14.0,
+    "kind": "callout",
+    "text": "Paris",
+    "place": "Paris"
+   },
+   {
+    "at_seconds": 17.0,
+    "kind": "count",
+    "text": "$95M",
+    "place": ""
+   },
+   {
+    "at_seconds": 20.0,
+    "kind": "count",
+    "text": "15%",
+    "place": ""
+   },
+   {
+    "at_seconds": 23.0,
+    "kind": "count",
+    "text": "4x",
+    "place": ""
+   },
+   {
+    "at_seconds": 26.5,
+    "kind": "count",
+    "text": "130%",
+    "place": ""
+   },
+   {
+    "at_seconds": 30.0,
+    "kind": "tag",
+    "text": "4x",
+    "place": ""
+   },
+   {
+    "at_seconds": 32.5,
+    "kind": "count",
+    "text": "$17.3M",
+    "place": ""
+   },
+   {
+    "at_seconds": 34.5,
+    "kind": "count",
+    "text": "$31M",
+    "place": ""
+   },
+   {
+    "at_seconds": 36.5,
+    "kind": "count",
+    "text": "$40M",
+    "place": ""
+   },
+   {
+    "at_seconds": 39.5,
+    "kind": "callout",
+    "text": "New York",
+    "place": "New York"
+   },
+   {
+    "at_seconds": 42.5,
+    "kind": "tag",
+    "text": "$40M",
+    "place": "New York"
+   },
+   {
+    "at_seconds": 45.5,
+    "kind": "fill",
+    "text": "New York",
+    "place": "New York"
+   },
+   {
+    "at_seconds": 48.5,
+    "kind": "callout",
+    "text": "New York",
+    "place": "New York"
+   }
+  ],
+  "hookAngle": "name",
+  "hookVariants": [
+   {
+    "id": "b",
+    "angle": "cause",
+    "narration": "Adonis's cofounder watched insurers automate claim denials. Then he built Adonis for hospitals, which has now raised a forty million dollar Series C.",
+    "hookText": "INSURERS AUTOMATE DENIALS. ADONIS WAS BUILT FOR PROVIDERS."
+   },
+   {
+    "id": "c",
+    "angle": "stake",
+    "narration": "Insurers use AI to deny claims. Adonis raised forty million dollars to help hospitals answer back.",
+    "hookText": "INSURERS DEPLOY AI. PROVIDERS ARE LOSING."
+   }
+  ],
+  "scriptVariant": "control",
+  "testFormat": "deal",
+  "leadFrame": "place",
+  "hookLogo": false,
+  "music": {
+   "src": "episodes/2026-12-14-adonis/music.wav",
+   "volume": 0.3981071705534972
+  },
+  "sfx": {
+   "whoosh": "episodes/2026-12-14-adonis/whoosh.wav",
+   "hit": "episodes/2026-12-14-adonis/hit.wav",
+   "tick": "episodes/2026-12-14-adonis/tick.wav"
+  }
+ },
+ "video": "2026-12-14-adonis.mp4",
+ "first_comment": "Send this to someone who has fought an insurance claim denial.",
+ "check": [],
+ "hooks": [
+  {
+   "id": "b",
+   "angle": "cause",
+   "file": "2026-12-14-adonis-hook-b.mp4",
+   "episode": "2026-12-14-adonis-hook-b"
+  },
+  {
+   "id": "c",
+   "angle": "stake",
+   "file": "2026-12-14-adonis-hook-c.mp4",
+   "episode": "2026-12-14-adonis-hook-c"
+  }
+ ]
+}
