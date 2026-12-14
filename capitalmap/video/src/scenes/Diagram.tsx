@@ -368,7 +368,7 @@ const Compare: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> = 
   const n = items.length;
   const rel = barHeights(items.map((it) => it.value));
   const base = STAGE.height - 150;
-  const maxH = base - 100;
+  const maxH = base - 150;  // room for the figure over the tallest bar, below the caption ("WEEKS" sat on it at -100)
   const colW = Math.min(260, (STAGE.width - 80) / n - 60);
   const slot = STAGE.width / n;
   return (
