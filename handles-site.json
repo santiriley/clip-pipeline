@@ -32,6 +32,14 @@
   },
   "source": "https://isomorphiclabs.com"
  },
+ "ramp.com": {
+  "checked": "2026-12-14T13:26:52+00:00",
+  "handles": {
+   "facebook": "@rampcard",
+   "x": "@tryramp"
+  },
+  "source": "https://ramp.com"
+ },
  "valkai.com": {
   "checked": "2026-12-13T21:03:12+00:00",
   "handles": {

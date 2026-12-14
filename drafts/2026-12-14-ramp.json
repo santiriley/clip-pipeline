@@ -18,7 +18,8 @@
         "lon": -74.006
       },
       "country": "United States",
-      "site": "ramp.com"
+      "site": "ramp.com",
+      "logo": "episodes/2026-12-14-ramp/company.png"
     },
     "deal": {
       "amount": "$750M",
@@ -77,24 +78,1400 @@
     "question": "AI is the new expense line. Uber already set a cap: fifteen hundred dollars per employee.",
     "source": {
       "name": "TechCrunch Venture",
-      "url": "https://techcrunch.com/2026/06/04/ramp-raises-750m-at-44b-valuation-as-investors-hunger-for-fintechs-with-an-ai-story/"
+      "url": "https://techcrunch.com/2026/06/04/ramp-raises-750m-at-44b-valuation-as-investors-hunger-for-fintechs-with-an-ai-story/",
+      "title": "Ramp raises $750M at $44B valuation as investors hunger for fintechs with an AI story",
+      "published": "Jun 4, 2026",
+      "logo": "episodes/2026-12-14-ramp/outlet.png"
     },
     "scenes": [
       {
         "kind": "hook",
-        "narration": "Uber set a cap on AI tools. Ramp, the expense platform Uber uses, raised seven hundred fifty million dollars."
+        "narration": "Uber set a cap on AI tools. Ramp, the expense platform Uber uses, raised seven hundred fifty million dollars.",
+        "audio": "episodes/2026-12-14-ramp/0.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Uber",
+            "start": 0.0,
+            "end": 0.302
+          },
+          {
+            "text": "set",
+            "start": 0.348,
+            "end": 0.511
+          },
+          {
+            "text": "a",
+            "start": 0.557,
+            "end": 0.58
+          },
+          {
+            "text": "cap",
+            "start": 0.639,
+            "end": 0.871
+          },
+          {
+            "text": "on",
+            "start": 0.94,
+            "end": 1.022
+          },
+          {
+            "text": "AI",
+            "start": 1.08,
+            "end": 1.335
+          },
+          {
+            "text": "tools.",
+            "start": 1.393,
+            "end": 1.916
+          },
+          {
+            "text": "Ramp,",
+            "start": 2.31,
+            "end": 2.728
+          },
+          {
+            "text": "the",
+            "start": 2.891,
+            "end": 2.995
+          },
+          {
+            "text": "expense",
+            "start": 3.053,
+            "end": 3.495
+          },
+          {
+            "text": "platform",
+            "start": 3.541,
+            "end": 3.959
+          },
+          {
+            "text": "Uber",
+            "start": 4.04,
+            "end": 4.272
+          },
+          {
+            "text": "uses,",
+            "start": 4.342,
+            "end": 4.865
+          },
+          {
+            "text": "raised",
+            "start": 5.085,
+            "end": 5.375
+          },
+          {
+            "text": "seven",
+            "start": 5.445,
+            "end": 5.724
+          },
+          {
+            "text": "hundred",
+            "start": 5.759,
+            "end": 6.014
+          },
+          {
+            "text": "fifty",
+            "start": 6.072,
+            "end": 6.362
+          },
+          {
+            "text": "million",
+            "start": 6.42,
+            "end": 6.699
+          },
+          {
+            "text": "dollars.",
+            "start": 6.745,
+            "end": 7.663
+          }
+        ],
+        "durationSec": 7.813
       },
       {
         "kind": "map",
-        "narration": "Ramp announced the round in June, at a forty four billion dollar valuation. That's nearly triple its valuation a year earlier. ICONIQ, GIC and Ontario Teachers' Pension Plan led. Goldman Sachs and Morgan Stanley's investment arms joined as new backers."
+        "narration": "Ramp announced the round in June, at a forty four billion dollar valuation. That's nearly triple its valuation a year earlier. ICONIQ, GIC and Ontario Teachers' Pension Plan led. Goldman Sachs and Morgan Stanley's investment arms joined as new backers.",
+        "audio": "episodes/2026-12-14-ramp/1.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Ramp",
+            "start": 0.0,
+            "end": 0.267
+          },
+          {
+            "text": "announced",
+            "start": 0.313,
+            "end": 0.639
+          },
+          {
+            "text": "the",
+            "start": 0.662,
+            "end": 0.731
+          },
+          {
+            "text": "round",
+            "start": 0.778,
+            "end": 0.998
+          },
+          {
+            "text": "in",
+            "start": 1.057,
+            "end": 1.126
+          },
+          {
+            "text": "June,",
+            "start": 1.196,
+            "end": 1.591
+          },
+          {
+            "text": "at",
+            "start": 1.707,
+            "end": 1.834
+          },
+          {
+            "text": "a",
+            "start": 1.881,
+            "end": 1.904
+          },
+          {
+            "text": "forty",
+            "start": 1.974,
+            "end": 2.276
+          },
+          {
+            "text": "four",
+            "start": 2.334,
+            "end": 2.496
+          },
+          {
+            "text": "billion",
+            "start": 2.554,
+            "end": 2.844
+          },
+          {
+            "text": "dollar",
+            "start": 2.891,
+            "end": 3.1
+          },
+          {
+            "text": "valuation.",
+            "start": 3.146,
+            "end": 3.924
+          },
+          {
+            "text": "That's",
+            "start": 4.261,
+            "end": 4.505
+          },
+          {
+            "text": "nearly",
+            "start": 4.551,
+            "end": 4.783
+          },
+          {
+            "text": "triple",
+            "start": 4.83,
+            "end": 5.132
+          },
+          {
+            "text": "its",
+            "start": 5.166,
+            "end": 5.259
+          },
+          {
+            "text": "valuation",
+            "start": 5.306,
+            "end": 5.898
+          },
+          {
+            "text": "a",
+            "start": 5.956,
+            "end": 5.979
+          },
+          {
+            "text": "year",
+            "start": 6.049,
+            "end": 6.223
+          },
+          {
+            "text": "earlier.",
+            "start": 6.281,
+            "end": 6.722
+          },
+          {
+            "text": "ICONIQ,",
+            "start": 7.117,
+            "end": 7.918
+          },
+          {
+            "text": "GIC",
+            "start": 8.104,
+            "end": 8.626
+          },
+          {
+            "text": "and",
+            "start": 8.812,
+            "end": 8.893
+          },
+          {
+            "text": "Ontario",
+            "start": 8.94,
+            "end": 9.485
+          },
+          {
+            "text": "Teachers'",
+            "start": 9.555,
+            "end": 9.927
+          },
+          {
+            "text": "Pension",
+            "start": 9.961,
+            "end": 10.333
+          },
+          {
+            "text": "Plan",
+            "start": 10.391,
+            "end": 10.646
+          },
+          {
+            "text": "led.",
+            "start": 10.728,
+            "end": 11.122
+          },
+          {
+            "text": "Goldman",
+            "start": 11.517,
+            "end": 11.888
+          },
+          {
+            "text": "Sachs",
+            "start": 11.958,
+            "end": 12.33
+          },
+          {
+            "text": "and",
+            "start": 12.376,
+            "end": 12.48
+          },
+          {
+            "text": "Morgan",
+            "start": 12.539,
+            "end": 12.84
+          },
+          {
+            "text": "Stanley's",
+            "start": 12.898,
+            "end": 13.316
+          },
+          {
+            "text": "investment",
+            "start": 13.363,
+            "end": 13.827
+          },
+          {
+            "text": "arms",
+            "start": 13.885,
+            "end": 14.117
+          },
+          {
+            "text": "joined",
+            "start": 14.176,
+            "end": 14.443
+          },
+          {
+            "text": "as",
+            "start": 14.477,
+            "end": 14.547
+          },
+          {
+            "text": "new",
+            "start": 14.605,
+            "end": 14.744
+          },
+          {
+            "text": "backers.",
+            "start": 14.802,
+            "end": 15.789
+          }
+        ],
+        "durationSec": 15.939,
+        "shots": [
+          {
+            "kind": "globe",
+            "from": 0.0,
+            "to": 3.5
+          },
+          {
+            "kind": "image",
+            "from": 3.5,
+            "to": 4.261,
+            "text": "Ramp announced the round in June, at a forty four billion dollar valuation.",
+            "s0": 0.0,
+            "s1": 3.924,
+            "label": "Ramp corporate card dashboard",
+            "icon": "<path fill=\"currentColor\" d=\"M101.85 191.14C97.34 201 82.29 224 40 224a8 8 0 0 1-8-8c0-42.29 23-57.34 32.86-61.85a8 8 0 0 1 6.64 14.56c-6.43 2.93-20.62 12.36-23.12 38.91c26.55-2.5 36-16.69 38.91-23.12a8 8 0 1 1 14.56 6.64m122-144a16 16 0 0 0-15-15c-12.58-.75-44.73.4-71.4 27.07L88 108.7a8 8 0 0 1-11.33-11.31l26.56-26.57a4 4 0 0 0-2.82-6.82H74.35A15.9 15.9 0 0 0 63 68.68L28.7 103a16 16 0 0 0 9.07 27.16l38.47 5.37l44.21 44.21l5.37 38.49a15.94 15.94 0 0 0 10.78 12.92a16.1 16.1 0 0 0 5.1.83a15.9 15.9 0 0 0 11.3-4.68l34.32-34.3a16 16 0 0 0 4.68-11.35v-26.06a4 4 0 0 0-6.83-2.82l-26.57 26.56a8 8 0 0 1-11.71-.42a8.2 8.2 0 0 1 .6-11.1l49.27-49.27c26.69-26.68 27.84-58.83 27.09-71.42Z\"/>",
+            "image": "episodes/2026-12-14-ramp/broll/v0.jpg",
+            "w": 1080,
+            "h": 1080,
+            "credit": "Video: ramp.com",
+            "video": "episodes/2026-12-14-ramp/broll/v0.mp4"
+          },
+          {
+            "kind": "image",
+            "from": 4.261,
+            "to": 7.117,
+            "text": "That's nearly triple its valuation a year earlier.",
+            "s0": 4.261,
+            "s1": 6.722,
+            "label": "Ramp corporate card dashboard",
+            "icon": "<path fill=\"currentColor\" d=\"M101.85 191.14C97.34 201 82.29 224 40 224a8 8 0 0 1-8-8c0-42.29 23-57.34 32.86-61.85a8 8 0 0 1 6.64 14.56c-6.43 2.93-20.62 12.36-23.12 38.91c26.55-2.5 36-16.69 38.91-23.12a8 8 0 1 1 14.56 6.64m122-144a16 16 0 0 0-15-15c-12.58-.75-44.73.4-71.4 27.07L88 108.7a8 8 0 0 1-11.33-11.31l26.56-26.57a4 4 0 0 0-2.82-6.82H74.35A15.9 15.9 0 0 0 63 68.68L28.7 103a16 16 0 0 0 9.07 27.16l38.47 5.37l44.21 44.21l5.37 38.49a15.94 15.94 0 0 0 10.78 12.92a16.1 16.1 0 0 0 5.1.83a15.9 15.9 0 0 0 11.3-4.68l34.32-34.3a16 16 0 0 0 4.68-11.35v-26.06a4 4 0 0 0-6.83-2.82l-26.57 26.56a8 8 0 0 1-11.71-.42a8.2 8.2 0 0 1 .6-11.1l49.27-49.27c26.69-26.68 27.84-58.83 27.09-71.42Z\"/>",
+            "image": "episodes/2026-12-14-ramp/broll/v1.jpg",
+            "w": 1080,
+            "h": 560,
+            "credit": "Video: ramp.com",
+            "video": "episodes/2026-12-14-ramp/broll/v1.mp4"
+          },
+          {
+            "kind": "image",
+            "from": 7.117,
+            "to": 9.317,
+            "text": "ICONIQ, GIC and Ontario Teachers' Pension Plan led.",
+            "s0": 7.117,
+            "s1": 11.122,
+            "icon": "<path fill=\"currentColor\" d=\"M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z\"/>",
+            "image": "episodes/2026-12-14-ramp/broll/v4.jpg",
+            "w": 1080,
+            "h": 608,
+            "credit": "Video: MagicTV / Pixabay",
+            "video": "episodes/2026-12-14-ramp/broll/v4.mp4"
+          },
+          {
+            "kind": "image",
+            "from": 9.317,
+            "to": 11.517,
+            "text": "ICONIQ, GIC and Ontario Teachers' Pension Plan led.",
+            "s0": 7.117,
+            "s1": 11.122,
+            "icon": "<path fill=\"currentColor\" d=\"M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z\"/>",
+            "image": "episodes/2026-12-14-ramp/broll/v3.jpg",
+            "w": 1080,
+            "h": 608,
+            "credit": "Video: olexlia / Pixabay",
+            "video": "episodes/2026-12-14-ramp/broll/v3.mp4"
+          },
+          {
+            "kind": "image",
+            "from": 11.517,
+            "to": 13.728,
+            "text": "Goldman Sachs and Morgan Stanley's investment arms joined as new backers.",
+            "s0": 11.517,
+            "s1": 15.789,
+            "icon": "<path fill=\"currentColor\" d=\"M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z\"/>",
+            "image": "episodes/2026-12-14-ramp/broll/v4.jpg",
+            "w": 1080,
+            "h": 608,
+            "credit": "Video: MagicTV / Pixabay",
+            "video": "episodes/2026-12-14-ramp/broll/v4.mp4"
+          },
+          {
+            "kind": "image",
+            "from": 13.728,
+            "to": 15.939,
+            "text": "Goldman Sachs and Morgan Stanley's investment arms joined as new backers.",
+            "s0": 11.517,
+            "s1": 15.789,
+            "icon": "<path fill=\"currentColor\" d=\"M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z\"/>",
+            "image": "episodes/2026-12-14-ramp/broll/v3.jpg",
+            "w": 1080,
+            "h": 608,
+            "credit": "Video: olexlia / Pixabay",
+            "video": "episodes/2026-12-14-ramp/broll/v3.mp4"
+          }
+        ]
       },
       {
         "kind": "deal",
-        "narration": "Ramp began selling expense tools to startups. Now it covers payments, procurement, fraud detection and accounting, with AI agents across the products. It says annualized revenue passed one billion dollars, with positive free cash flow. Customers grew from fifty thousand last November to over seventy thousand, including Visa, Shopify and Figma."
+        "narration": "Ramp began selling expense tools to startups. Now it covers payments, procurement, fraud detection and accounting, with AI agents across the products. It says annualized revenue passed one billion dollars, with positive free cash flow. Customers grew from fifty thousand last November to over seventy thousand, including Visa, Shopify and Figma.",
+        "audio": "episodes/2026-12-14-ramp/2.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Ramp",
+            "start": 0.0,
+            "end": 0.279
+          },
+          {
+            "text": "began",
+            "start": 0.348,
+            "end": 0.615
+          },
+          {
+            "text": "selling",
+            "start": 0.685,
+            "end": 0.987
+          },
+          {
+            "text": "expense",
+            "start": 1.045,
+            "end": 1.521
+          },
+          {
+            "text": "tools",
+            "start": 1.556,
+            "end": 1.834
+          },
+          {
+            "text": "to",
+            "start": 1.881,
+            "end": 1.95
+          },
+          {
+            "text": "startups.",
+            "start": 2.02,
+            "end": 2.798
+          },
+          {
+            "text": "Now",
+            "start": 3.088,
+            "end": 3.251
+          },
+          {
+            "text": "it",
+            "start": 3.309,
+            "end": 3.379
+          },
+          {
+            "text": "covers",
+            "start": 3.413,
+            "end": 3.68
+          },
+          {
+            "text": "payments,",
+            "start": 3.727,
+            "end": 4.331
+          },
+          {
+            "text": "procurement,",
+            "start": 4.493,
+            "end": 5.283
+          },
+          {
+            "text": "fraud",
+            "start": 5.468,
+            "end": 5.759
+          },
+          {
+            "text": "detection",
+            "start": 5.805,
+            "end": 6.269
+          },
+          {
+            "text": "and",
+            "start": 6.327,
+            "end": 6.409
+          },
+          {
+            "text": "accounting,",
+            "start": 6.455,
+            "end": 7.117
+          },
+          {
+            "text": "with",
+            "start": 7.233,
+            "end": 7.407
+          },
+          {
+            "text": "AI",
+            "start": 7.477,
+            "end": 7.755
+          },
+          {
+            "text": "agents",
+            "start": 7.825,
+            "end": 8.208
+          },
+          {
+            "text": "across",
+            "start": 8.255,
+            "end": 8.557
+          },
+          {
+            "text": "the",
+            "start": 8.58,
+            "end": 8.649
+          },
+          {
+            "text": "products.",
+            "start": 8.684,
+            "end": 9.311
+          },
+          {
+            "text": "It",
+            "start": 9.601,
+            "end": 9.741
+          },
+          {
+            "text": "says",
+            "start": 9.799,
+            "end": 9.996
+          },
+          {
+            "text": "annualized",
+            "start": 10.077,
+            "end": 10.704
+          },
+          {
+            "text": "revenue",
+            "start": 10.751,
+            "end": 11.111
+          },
+          {
+            "text": "passed",
+            "start": 11.146,
+            "end": 11.447
+          },
+          {
+            "text": "one",
+            "start": 11.529,
+            "end": 11.796
+          },
+          {
+            "text": "billion",
+            "start": 11.854,
+            "end": 12.237
+          },
+          {
+            "text": "dollars,",
+            "start": 12.295,
+            "end": 12.829
+          },
+          {
+            "text": "with",
+            "start": 12.945,
+            "end": 13.12
+          },
+          {
+            "text": "positive",
+            "start": 13.189,
+            "end": 13.642
+          },
+          {
+            "text": "free",
+            "start": 13.688,
+            "end": 13.897
+          },
+          {
+            "text": "cash",
+            "start": 13.944,
+            "end": 14.199
+          },
+          {
+            "text": "flow.",
+            "start": 14.234,
+            "end": 14.617
+          },
+          {
+            "text": "Customers",
+            "start": 14.907,
+            "end": 15.407
+          },
+          {
+            "text": "grew",
+            "start": 15.453,
+            "end": 15.651
+          },
+          {
+            "text": "from",
+            "start": 15.697,
+            "end": 15.836
+          },
+          {
+            "text": "fifty",
+            "start": 15.906,
+            "end": 16.196
+          },
+          {
+            "text": "thousand",
+            "start": 16.243,
+            "end": 16.591
+          },
+          {
+            "text": "last",
+            "start": 16.637,
+            "end": 16.823
+          },
+          {
+            "text": "November",
+            "start": 16.881,
+            "end": 17.229
+          },
+          {
+            "text": "to",
+            "start": 17.276,
+            "end": 17.346
+          },
+          {
+            "text": "over",
+            "start": 17.415,
+            "end": 17.578
+          },
+          {
+            "text": "seventy",
+            "start": 17.636,
+            "end": 17.996
+          },
+          {
+            "text": "thousand,",
+            "start": 18.042,
+            "end": 18.646
+          },
+          {
+            "text": "including",
+            "start": 18.832,
+            "end": 19.25
+          },
+          {
+            "text": "Visa,",
+            "start": 19.308,
+            "end": 19.888
+          },
+          {
+            "text": "Shopify",
+            "start": 20.004,
+            "end": 20.573
+          },
+          {
+            "text": "and",
+            "start": 20.643,
+            "end": 20.747
+          },
+          {
+            "text": "Figma.",
+            "start": 20.817,
+            "end": 21.641
+          }
+        ],
+        "durationSec": 21.791,
+        "shots": [
+          {
+            "kind": "diagram",
+            "from": 0.0,
+            "to": 3.088,
+            "diagram": {
+              "kind": "flow",
+              "title": "STARTUP EXPENSES",
+              "items": [
+                {
+                  "icon": "app",
+                  "label": "Startups",
+                  "value": ""
+                },
+                {
+                  "icon": "document",
+                  "label": "Expense tools",
+                  "value": ""
+                },
+                {
+                  "icon": "check",
+                  "label": "Spend tracked",
+                  "value": ""
+                }
+              ],
+              "blocked": -1
+            },
+            "text": "Ramp began selling expense tools to startups.",
+            "s0": 0.0,
+            "s1": 2.798
+          },
+          {
+            "kind": "diagram",
+            "from": 3.088,
+            "to": 9.601,
+            "diagram": {
+              "kind": "checklist",
+              "title": "ONE FINANCE PLATFORM",
+              "items": [
+                {
+                  "icon": "money",
+                  "label": "Payments",
+                  "value": ""
+                },
+                {
+                  "icon": "cart",
+                  "label": "Procurement",
+                  "value": ""
+                },
+                {
+                  "icon": "shield",
+                  "label": "Fraud detection",
+                  "value": ""
+                },
+                {
+                  "icon": "document",
+                  "label": "Accounting",
+                  "value": ""
+                }
+              ],
+              "blocked": -1
+            },
+            "text": "Now it covers payments, procurement, fraud detection and accounting, with AI agents across the products.",
+            "s0": 3.088,
+            "s1": 9.311
+          },
+          {
+            "kind": "diagram",
+            "from": 9.601,
+            "to": 14.907,
+            "diagram": {
+              "kind": "meter",
+              "title": "ANNUALIZED REVENUE",
+              "items": [
+                {
+                  "icon": "money",
+                  "label": "Revenue",
+                  "value": "$1B"
+                }
+              ],
+              "blocked": -1
+            },
+            "text": "It says annualized revenue passed one billion dollars, with positive free cash flow.",
+            "s0": 9.601,
+            "s1": 14.617
+          },
+          {
+            "kind": "diagram",
+            "from": 14.907,
+            "to": 21.791,
+            "diagram": {
+              "kind": "compare",
+              "title": "CUSTOMERS GROWING",
+              "items": [
+                {
+                  "icon": "user",
+                  "label": "Last November",
+                  "value": "50,000"
+                },
+                {
+                  "icon": "user",
+                  "label": "Now",
+                  "value": "70,000"
+                }
+              ],
+              "blocked": -1
+            },
+            "text": "Customers grew from fifty thousand last November to over seventy thousand, including Visa, Shopify and Figma.",
+            "s0": 14.907,
+            "s1": 21.641
+          }
+        ]
       },
       {
         "kind": "take",
-        "narration": "Its closest startup rival, Brex, sits inside Capital One. Ramp stayed independent. CEO Eric Glyman calls intelligence, paid by the token, the third pillar of spend, after people and vendors. So why would an expense company care about Uber's AI bill? Uber spent its entire AI budget for twenty twenty six in four months. Ramp is building tools to track token spend across providers, and says some new growth comes from it. AI is the new expense line. Uber already set a cap: fifteen hundred dollars per employee."
+        "narration": "Its closest startup rival, Brex, sits inside Capital One. Ramp stayed independent. CEO Eric Glyman calls intelligence, paid by the token, the third pillar of spend, after people and vendors. So why would an expense company care about Uber's AI bill? Uber spent its entire AI budget for twenty twenty six in four months. Ramp is building tools to track token spend across providers, and says some new growth comes from it. AI is the new expense line. Uber already set a cap: fifteen hundred dollars per employee.",
+        "audio": "episodes/2026-12-14-ramp/3.mp3",
+        "audioOffsetSec": 0.0,
+        "words": [
+          {
+            "text": "Its",
+            "start": 0.0,
+            "end": 0.209
+          },
+          {
+            "text": "closest",
+            "start": 0.267,
+            "end": 0.708
+          },
+          {
+            "text": "startup",
+            "start": 0.743,
+            "end": 1.126
+          },
+          {
+            "text": "rival,",
+            "start": 1.196,
+            "end": 1.521
+          },
+          {
+            "text": "Brex,",
+            "start": 1.556,
+            "end": 2.09
+          },
+          {
+            "text": "sits",
+            "start": 2.252,
+            "end": 2.508
+          },
+          {
+            "text": "inside",
+            "start": 2.554,
+            "end": 2.891
+          },
+          {
+            "text": "Capital",
+            "start": 2.926,
+            "end": 3.309
+          },
+          {
+            "text": "One.",
+            "start": 3.39,
+            "end": 3.715
+          },
+          {
+            "text": "Ramp",
+            "start": 4.052,
+            "end": 4.307
+          },
+          {
+            "text": "stayed",
+            "start": 4.377,
+            "end": 4.69
+          },
+          {
+            "text": "independent.",
+            "start": 4.748,
+            "end": 5.492
+          },
+          {
+            "text": "CEO",
+            "start": 5.782,
+            "end": 6.42
+          },
+          {
+            "text": "Eric",
+            "start": 6.513,
+            "end": 6.792
+          },
+          {
+            "text": "Glyman",
+            "start": 6.838,
+            "end": 7.221
+          },
+          {
+            "text": "calls",
+            "start": 7.291,
+            "end": 7.535
+          },
+          {
+            "text": "intelligence,",
+            "start": 7.593,
+            "end": 8.336
+          },
+          {
+            "text": "paid",
+            "start": 8.499,
+            "end": 8.719
+          },
+          {
+            "text": "by",
+            "start": 8.754,
+            "end": 8.847
+          },
+          {
+            "text": "the",
+            "start": 8.893,
+            "end": 8.963
+          },
+          {
+            "text": "token,",
+            "start": 9.009,
+            "end": 9.52
+          },
+          {
+            "text": "the",
+            "start": 9.636,
+            "end": 9.741
+          },
+          {
+            "text": "third",
+            "start": 9.81,
+            "end": 10.066
+          },
+          {
+            "text": "pillar",
+            "start": 10.124,
+            "end": 10.356
+          },
+          {
+            "text": "of",
+            "start": 10.391,
+            "end": 10.437
+          },
+          {
+            "text": "spend,",
+            "start": 10.495,
+            "end": 11.006
+          },
+          {
+            "text": "after",
+            "start": 11.134,
+            "end": 11.424
+          },
+          {
+            "text": "people",
+            "start": 11.482,
+            "end": 11.784
+          },
+          {
+            "text": "and",
+            "start": 11.819,
+            "end": 11.889
+          },
+          {
+            "text": "vendors.",
+            "start": 11.947,
+            "end": 12.551
+          },
+          {
+            "text": "So",
+            "start": 12.737,
+            "end": 12.887
+          },
+          {
+            "text": "why",
+            "start": 12.946,
+            "end": 13.096
+          },
+          {
+            "text": "would",
+            "start": 13.143,
+            "end": 13.271
+          },
+          {
+            "text": "an",
+            "start": 13.294,
+            "end": 13.352
+          },
+          {
+            "text": "expense",
+            "start": 13.398,
+            "end": 13.781
+          },
+          {
+            "text": "company",
+            "start": 13.828,
+            "end": 14.141
+          },
+          {
+            "text": "care",
+            "start": 14.199,
+            "end": 14.42
+          },
+          {
+            "text": "about",
+            "start": 14.455,
+            "end": 14.664
+          },
+          {
+            "text": "Uber's",
+            "start": 14.722,
+            "end": 15.024
+          },
+          {
+            "text": "AI",
+            "start": 15.093,
+            "end": 15.36
+          },
+          {
+            "text": "bill?",
+            "start": 15.418,
+            "end": 15.848
+          },
+          {
+            "text": "Uber",
+            "start": 16.103,
+            "end": 16.394
+          },
+          {
+            "text": "spent",
+            "start": 16.429,
+            "end": 16.684
+          },
+          {
+            "text": "its",
+            "start": 16.73,
+            "end": 16.835
+          },
+          {
+            "text": "entire",
+            "start": 16.881,
+            "end": 17.264
+          },
+          {
+            "text": "AI",
+            "start": 17.311,
+            "end": 17.566
+          },
+          {
+            "text": "budget",
+            "start": 17.636,
+            "end": 17.973
+          },
+          {
+            "text": "for",
+            "start": 18.019,
+            "end": 18.124
+          },
+          {
+            "text": "twenty",
+            "start": 18.17,
+            "end": 18.507
+          },
+          {
+            "text": "twenty",
+            "start": 18.542,
+            "end": 18.832
+          },
+          {
+            "text": "six",
+            "start": 18.89,
+            "end": 19.122
+          },
+          {
+            "text": "in",
+            "start": 19.18,
+            "end": 19.25
+          },
+          {
+            "text": "four",
+            "start": 19.331,
+            "end": 19.563
+          },
+          {
+            "text": "months.",
+            "start": 19.61,
+            "end": 20.155
+          },
+          {
+            "text": "Ramp",
+            "start": 20.492,
+            "end": 20.747
+          },
+          {
+            "text": "is",
+            "start": 20.794,
+            "end": 20.864
+          },
+          {
+            "text": "building",
+            "start": 20.922,
+            "end": 21.212
+          },
+          {
+            "text": "tools",
+            "start": 21.27,
+            "end": 21.56
+          },
+          {
+            "text": "to",
+            "start": 21.607,
+            "end": 21.665
+          },
+          {
+            "text": "track",
+            "start": 21.723,
+            "end": 21.943
+          },
+          {
+            "text": "token",
+            "start": 22.013,
+            "end": 22.35
+          },
+          {
+            "text": "spend",
+            "start": 22.408,
+            "end": 22.698
+          },
+          {
+            "text": "across",
+            "start": 22.744,
+            "end": 23.0
+          },
+          {
+            "text": "providers,",
+            "start": 23.058,
+            "end": 23.731
+          },
+          {
+            "text": "and",
+            "start": 23.847,
+            "end": 23.987
+          },
+          {
+            "text": "says",
+            "start": 24.045,
+            "end": 24.242
+          },
+          {
+            "text": "some",
+            "start": 24.3,
+            "end": 24.544
+          },
+          {
+            "text": "new",
+            "start": 24.602,
+            "end": 24.741
+          },
+          {
+            "text": "growth",
+            "start": 24.799,
+            "end": 25.055
+          },
+          {
+            "text": "comes",
+            "start": 25.101,
+            "end": 25.322
+          },
+          {
+            "text": "from",
+            "start": 25.357,
+            "end": 25.508
+          },
+          {
+            "text": "it.",
+            "start": 25.566,
+            "end": 25.833
+          },
+          {
+            "text": "AI",
+            "start": 26.169,
+            "end": 26.553
+          },
+          {
+            "text": "is",
+            "start": 26.599,
+            "end": 26.68
+          },
+          {
+            "text": "the",
+            "start": 26.727,
+            "end": 26.796
+          },
+          {
+            "text": "new",
+            "start": 26.843,
+            "end": 26.97
+          },
+          {
+            "text": "expense",
+            "start": 27.017,
+            "end": 27.435
+          },
+          {
+            "text": "line.",
+            "start": 27.481,
+            "end": 27.818
+          },
+          {
+            "text": "Uber",
+            "start": 28.155,
+            "end": 28.468
+          },
+          {
+            "text": "already",
+            "start": 28.526,
+            "end": 28.851
+          },
+          {
+            "text": "set",
+            "start": 28.898,
+            "end": 29.06
+          },
+          {
+            "text": "a",
+            "start": 29.107,
+            "end": 29.142
+          },
+          {
+            "text": "cap:",
+            "start": 29.176,
+            "end": 29.548
+          },
+          {
+            "text": "fifteen",
+            "start": 29.768,
+            "end": 30.152
+          },
+          {
+            "text": "hundred",
+            "start": 30.186,
+            "end": 30.419
+          },
+          {
+            "text": "dollars",
+            "start": 30.453,
+            "end": 30.72
+          },
+          {
+            "text": "per",
+            "start": 30.767,
+            "end": 30.895
+          },
+          {
+            "text": "employee.",
+            "start": 30.941,
+            "end": 31.719
+          }
+        ],
+        "durationSec": 31.869,
+        "shots": [
+          {
+            "kind": "diagram",
+            "from": 0.0,
+            "to": 4.052,
+            "diagram": {
+              "kind": "flow",
+              "title": "RIVAL ACQUIRED",
+              "items": [
+                {
+                  "icon": "app",
+                  "label": "Brex",
+                  "value": ""
+                },
+                {
+                  "icon": "factory",
+                  "label": "Capital One",
+                  "value": ""
+                }
+              ],
+              "blocked": -1
+            },
+            "text": "Its closest startup rival, Brex, sits inside Capital One.",
+            "s0": 0.0,
+            "s1": 3.715
+          },
+          {
+            "kind": "quote",
+            "from": 4.052,
+            "to": 5.782,
+            "text": "Ramp stayed independent.",
+            "s0": 4.052,
+            "s1": 5.492
+          },
+          {
+            "kind": "diagram",
+            "from": 5.782,
+            "to": 12.737,
+            "diagram": {
+              "kind": "stack",
+              "title": "THREE PILLARS OF SPEND",
+              "items": [
+                {
+                  "icon": "user",
+                  "label": "People",
+                  "value": ""
+                },
+                {
+                  "icon": "cart",
+                  "label": "Vendors",
+                  "value": ""
+                },
+                {
+                  "icon": "chip",
+                  "label": "Intelligence",
+                  "value": ""
+                }
+              ],
+              "blocked": -1
+            },
+            "text": "CEO Eric Glyman calls intelligence, paid by the token, the third pillar of spend, after people and vendors.",
+            "s0": 5.782,
+            "s1": 12.551
+          },
+          {
+            "kind": "quote",
+            "from": 12.737,
+            "to": 16.103,
+            "text": "So why would an expense company care about Uber's AI bill?",
+            "s0": 12.737,
+            "s1": 15.848
+          },
+          {
+            "kind": "diagram",
+            "from": 16.103,
+            "to": 20.492,
+            "diagram": {
+              "kind": "meter",
+              "title": "BUDGET GONE FAST",
+              "items": [
+                {
+                  "icon": "money",
+                  "label": "Budget used",
+                  "value": "4 months"
+                }
+              ],
+              "blocked": -1
+            },
+            "text": "Uber spent its entire AI budget for twenty twenty six in four months.",
+            "s0": 16.103,
+            "s1": 20.155
+          },
+          {
+            "kind": "diagram",
+            "from": 20.492,
+            "to": 26.169,
+            "diagram": {
+              "kind": "flow",
+              "title": "TRACK TOKEN SPEND",
+              "items": [
+                {
+                  "icon": "model",
+                  "label": "AI providers",
+                  "value": ""
+                },
+                {
+                  "icon": "chip",
+                  "label": "Token spend",
+                  "value": ""
+                },
+                {
+                  "icon": "app",
+                  "label": "Ramp",
+                  "value": ""
+                }
+              ],
+              "blocked": -1
+            },
+            "text": "Ramp is building tools to track token spend across providers, and says some new growth comes from it.",
+            "s0": 20.492,
+            "s1": 25.833
+          },
+          {
+            "kind": "diagram",
+            "from": 26.169,
+            "to": 28.155,
+            "diagram": {
+              "kind": "compare",
+              "title": "NEW EXPENSE LINE",
+              "items": [
+                {
+                  "icon": "user",
+                  "label": "People",
+                  "value": ""
+                },
+                {
+                  "icon": "cart",
+                  "label": "Vendors",
+                  "value": ""
+                },
+                {
+                  "icon": "chip",
+                  "label": "AI",
+                  "value": ""
+                }
+              ],
+              "blocked": -1
+            },
+            "text": "AI is the new expense line.",
+            "s0": 26.169,
+            "s1": 27.818
+          },
+          {
+            "kind": "card",
+            "from": 28.155,
+            "to": 31.869
+          }
+        ]
       }
     ],
     "visuals": [
@@ -252,7 +1629,7 @@
     "hookLogo": false
   },
   "review": {
-    "status": "draft",
+    "status": "posted",
     "inbox_id": "e0c0430c314c",
     "pick_reason": "US fintech, big round and a wild valuation jump (nearly tripled to $44B in a year), fresh announcement, AI angle mainstream viewers recognize.",
     "appeal": 8,

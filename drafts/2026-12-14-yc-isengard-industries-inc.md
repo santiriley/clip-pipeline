@@ -1,6 +1,6 @@
 # Isengard Industries:  YC S26
 
-Status: **draft** · 150 words (~54s) · variant control · format yc · [source](https://www.ycombinator.com/companies/isengard-industries-inc) (Y Combinator)
+Status: **held** · 150 words (~55s) · variant control · format yc · [source](https://www.ycombinator.com/companies/isengard-industries-inc) (Y Combinator)
 
 Why this one: Mass-produced AI strike drones and counter-drone systems built by the thousand for allied nations. Military, drones and AI weapons make it bold and controversial, and anyone who follows the news stops for it.
 
