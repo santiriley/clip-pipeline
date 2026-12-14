@@ -41,7 +41,7 @@ MAX_BEAT = 3.0  # seconds on one shot before a cut
 MIN_BEAT = 1.2
 MAP_HOLD = 3.5  # motionmedialabs has its box up within a few seconds
 GENERIC_ORIGINS = ("commons", "stock video", "commons video")  # pictures of a subject, not of the story
-MAX_USES = 2  # times one picture may appear in a video  # the map scene keeps the globe while the investor arcs draw
+MAX_USES = 1  # times one picture may appear in a video (once: the check flags repeats, Isengard Dec 14)  # the map scene keeps the globe while the investor arcs draw
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 # Licences that allow a photo in a monetised video with a credit line: public domain, CC0, CC BY, CC BY-SA, GFDL.
 # Anything else on Commons (and "NC"/"ND" variants that slip in) stays off the paper page.

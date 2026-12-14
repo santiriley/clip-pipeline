@@ -19,5 +19,11 @@ case "$1" in
     git add -A
     if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
     git -c user.name="capmap-bot" -c user.email="capmap-bot@users.noreply.github.com" commit -qm "${2:-update}"
-    git push -q origin capmap-data ;;
+    # two runs can save at once; take the other run's commit and try again
+    for try in 1 2 3; do
+      git push -q origin capmap-data && exit 0
+      echo "data push rejected (try $try), rebasing on the newer capmap-data"
+      git pull -q --rebase origin capmap-data || { git rebase --abort 2>/dev/null; break; }
+    done
+    echo "could not save data to capmap-data"; exit 1 ;;
 esac
