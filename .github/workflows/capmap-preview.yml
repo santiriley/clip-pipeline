@@ -96,6 +96,7 @@ jobs:
           NOTES: ${{ inputs.notes }}
         run: |
           want() { case ",$(printf '%s' "$WHICH" | tr -d ' ')," in *,"$1",*) return 0 ;; *) return 1 ;; esac; }
+          if want breakdown-probe; then pip install -q youtube-transcript-api && python scripts/breakdown_probe.py 2>&1 | tee "$RUNNER_TEMP/probe.log" || true; fi
           if want roundup; then python -m capmap preview-roundup 2>&1 | tee "$RUNNER_TEMP/roundup.log" || true
           else : > "$RUNNER_TEMP/roundup.log"; fi
           if want deal; then
