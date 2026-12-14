@@ -1,5 +1,6 @@
 import React from "react";
 import { Easing, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { barHeights } from "../compare";
 import { hasMedia } from "../media";
 import { FONT, MONO } from "../theme";
 import { Beat, Diagram, DiagramIcon, DiagramItem, Word } from "../types";
@@ -360,22 +361,14 @@ const numberIn = (v?: string): number => {
   return n;
 };
 
-/** Two or three bars on one baseline, the last one green. Heights follow the spoken values (log scale past 8x). */
+/** Two or three bars on one baseline, the last one green. Heights follow the spoken values on one scale (times as
+ * times, so "2-3 days" draws shorter than "weeks"; log scale past 8x); values that aren't figures draw level. */
 const Compare: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> = ({ d, at, f, fps }) => {
   const items = d.items.slice(0, 3);
   const n = items.length;
-  const vals = items.map((it) => numberIn(it.value));
-  const ok = vals.every((v) => Number.isFinite(v) && v > 0);
-  const max = ok ? Math.max(...vals) : 1;
-  const min = ok ? Math.min(...vals) : 1;
-  const logScale = ok && max / min > 8;
-  const rel = items.map((_, i) => {
-    if (!ok) return 0.3 + (0.7 * i) / Math.max(1, n - 1);
-    if (logScale) return 0.1 + (0.9 * Math.log(vals[i] / min + 1)) / Math.log(max / min + 1);
-    return Math.max(0.08, vals[i] / max);
-  });
+  const rel = barHeights(items.map((it) => it.value));
   const base = STAGE.height - 150;
-  const maxH = base - 100;
+  const maxH = base - 150;  // room for the figure over the tallest bar, below the caption ("WEEKS" sat on it at -100)
   const colW = Math.min(260, (STAGE.width - 80) / n - 60);
   const slot = STAGE.width / n;
   return (
