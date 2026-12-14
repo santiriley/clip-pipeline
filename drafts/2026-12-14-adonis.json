@@ -441,7 +441,7 @@
             "s0": 10.275,
             "s1": 12.492,
             "label": "Adonis fixing claims to resolution",
-            "icon": "<path fill=\"currentColor\" d=\"M216 56h-40v-8a24 24 0 0 0-24-24h-48a24 24 0 0 0-24 24v8H40a16 16 0 0 0-16 16v128a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V72a16 16 0 0 0-16-16m-64 88h-16v16a8 8 0 0 1-16 0v-16h-16a8 8 0 0 1 0-16h16v-16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16m8-88H96v-8a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8Z\"/>",
+            "icon": "<path fill=\"currentColor\" d=\"m213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 176H96a8 8 0 0 1 0-16h64a8 8 0 0 1 0 16m0-32H96a8 8 0 0 1 0-16h64a8 8 0 0 1 0 16m-8-56V44l44 44Z\"/>",
             "image": "episodes/2026-12-14-adonis/broll/c5.jpg",
             "w": 1600,
             "h": 931,
@@ -650,11 +650,6 @@
                   "icon": "user",
                   "label": "Overburdened staff",
                   "value": ""
-                },
-                {
-                  "icon": "alert",
-                  "label": "Claim denials",
-                  "value": ""
                 }
               ],
               "blocked": -1
@@ -669,21 +664,21 @@
             "to": 10.832,
             "diagram": {
               "kind": "flow",
-              "title": "CLAIMS FIXED EARLY",
+              "title": "CLAIM FIXED EARLY",
               "items": [
                 {
                   "icon": "alert",
-                  "label": "Spots problems",
+                  "label": "Spot problem",
                   "value": ""
                 },
                 {
                   "icon": "tool",
-                  "label": "Suggests fix",
+                  "label": "Suggest fix",
                   "value": ""
                 },
                 {
                   "icon": "check",
-                  "label": "Resolves claim",
+                  "label": "Resolve claim",
                   "value": ""
                 }
               ],
@@ -712,6 +707,13 @@
             "text": "Revenue grew more than four times in twenty twenty five.",
             "s0": 10.832,
             "s1": 14.304
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.0,
+            "src": "episodes/2026-12-14-adonis/cues/cue0.wav",
+            "volume": 0.8
           }
         ]
       },
@@ -997,9 +999,26 @@
             "s1": 2.798
           },
           {
-            "kind": "quote",
+            "kind": "diagram",
             "from": 2.972,
             "to": 5.399,
+            "diagram": {
+              "kind": "stack",
+              "title": "INSURERS HAD TOOLS",
+              "items": [
+                {
+                  "icon": "shield",
+                  "label": "Insurers",
+                  "value": ""
+                },
+                {
+                  "icon": "tool",
+                  "label": "Their tools",
+                  "value": ""
+                }
+              ],
+              "blocked": -1
+            },
             "text": "Because the insurers already had the tools.",
             "s0": 2.972,
             "s1": 5.085
@@ -1165,10 +1184,19 @@
     "scriptVariant": "control",
     "testFormat": "deal",
     "leadFrame": "place",
-    "hookLogo": false
+    "hookLogo": false,
+    "music": {
+      "src": "episodes/2026-12-14-adonis/music.wav",
+      "volume": 0.3981071705534972
+    },
+    "sfx": {
+      "whoosh": "episodes/2026-12-14-adonis/whoosh.wav",
+      "hit": "episodes/2026-12-14-adonis/hit.wav",
+      "tick": "episodes/2026-12-14-adonis/tick.wav"
+    }
   },
   "review": {
-    "status": "held",
+    "status": "posted",
     "inbox_id": "3cd321070f3d",
     "pick_reason": "Relatable stake: insurers using AI to deny health claims, providers fighting back. The money and pain angle works for a non-investor, though the outlet is tier 2 and the company is B2B.",
     "appeal": 5,
