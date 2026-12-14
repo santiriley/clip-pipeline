@@ -390,48 +390,7 @@
           {
             "kind": "globe",
             "from": 0.0,
-            "to": 3.5
-          },
-          {
-            "kind": "image",
-            "from": 3.5,
-            "to": 5.54,
-            "text": "It announced a forty million dollar Series C on March twenty fifth, led by Quadrille Capital.",
-            "s0": 1.939,
-            "s1": 7.268,
-            "icon": "<path fill=\"currentColor\" d=\"M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z\"/>",
-            "image": "episodes/2026-12-14-adonis/broll/v0.jpg",
-            "w": 1080,
-            "h": 608,
-            "credit": "Video: Coverr-Free-Footage / Pixabay",
-            "video": "episodes/2026-12-14-adonis/broll/v0.mp4"
-          },
-          {
-            "kind": "image",
-            "from": 5.54,
-            "to": 7.581,
-            "text": "It announced a forty million dollar Series C on March twenty fifth, led by Quadrille Capital.",
-            "s0": 1.939,
-            "s1": 7.268,
-            "icon": "<path fill=\"currentColor\" d=\"M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z\"/>",
-            "image": "episodes/2026-12-14-adonis/broll/c9.jpg",
-            "w": 1280,
-            "h": 640,
-            "credit": "Photo: King of Hearts, CC BY-SA 4.0, Wikimedia Commons"
-          },
-          {
-            "kind": "image",
-            "from": 7.581,
-            "to": 10.275,
-            "text": "General Catalyst and Bling Capital came back.",
-            "s0": 7.581,
-            "s1": 9.996,
-            "icon": "<path fill=\"currentColor\" d=\"M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z\"/>",
-            "image": "episodes/2026-12-14-adonis/broll/v0.jpg",
-            "w": 1080,
-            "h": 608,
-            "credit": "Video: Coverr-Free-Footage / Pixabay",
-            "video": "episodes/2026-12-14-adonis/broll/v0.mp4"
+            "to": 10.275
           },
           {
             "kind": "image",
@@ -441,7 +400,7 @@
             "s0": 10.275,
             "s1": 12.492,
             "label": "Adonis fixing claims to resolution",
-            "icon": "<path fill=\"currentColor\" d=\"m213.66 82.34l-56-56A8 8 0 0 0 152 24H56a16 16 0 0 0-16 16v176a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V88a8 8 0 0 0-2.34-5.66M160 176H96a8 8 0 0 1 0-16h64a8 8 0 0 1 0 16m0-32H96a8 8 0 0 1 0-16h64a8 8 0 0 1 0 16m-8-56V44l44 44Z\"/>",
+            "icon": "<path fill=\"currentColor\" d=\"M216 56h-40v-8a24 24 0 0 0-24-24h-48a24 24 0 0 0-24 24v8H40a16 16 0 0 0-16 16v128a16 16 0 0 0 16 16h176a16 16 0 0 0 16-16V72a16 16 0 0 0-16-16m-64 88h-16v16a8 8 0 0 1-16 0v-16h-16a8 8 0 0 1 0-16h16v-16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16m8-88H96v-8a8 8 0 0 1 8-8h48a8 8 0 0 1 8 8Z\"/>",
             "image": "episodes/2026-12-14-adonis/broll/c5.jpg",
             "w": 1600,
             "h": 931,
@@ -999,26 +958,9 @@
             "s1": 2.798
           },
           {
-            "kind": "diagram",
+            "kind": "quote",
             "from": 2.972,
             "to": 5.399,
-            "diagram": {
-              "kind": "stack",
-              "title": "INSURERS HAD TOOLS",
-              "items": [
-                {
-                  "icon": "shield",
-                  "label": "Insurers",
-                  "value": ""
-                },
-                {
-                  "icon": "tool",
-                  "label": "Their tools",
-                  "value": ""
-                }
-              ],
-              "blocked": -1
-            },
             "text": "Because the insurers already had the tools.",
             "s0": 2.972,
             "s1": 5.085
@@ -1029,7 +971,7 @@
             "to": 7.721,
             "diagram": {
               "kind": "compare",
-              "title": "AI AGAINST AI",
+              "title": "AI VS AI",
               "items": [
                 {
                   "icon": "agent",
@@ -1184,16 +1126,7 @@
     "scriptVariant": "control",
     "testFormat": "deal",
     "leadFrame": "place",
-    "hookLogo": false,
-    "music": {
-      "src": "episodes/2026-12-14-adonis/music.wav",
-      "volume": 0.3981071705534972
-    },
-    "sfx": {
-      "whoosh": "episodes/2026-12-14-adonis/whoosh.wav",
-      "hit": "episodes/2026-12-14-adonis/hit.wav",
-      "tick": "episodes/2026-12-14-adonis/tick.wav"
-    }
+    "hookLogo": false
   },
   "review": {
     "status": "posted",
