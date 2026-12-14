@@ -1,0 +1,216 @@
+{
+  "episode": {
+    "id": "2026-12-14-monzo",
+    "date": "Dec 14, 2026",
+    "kicker": "FUNDING ROUND \u00b7 DIGITAL BANK",
+    "headline": "From down round to $9.4B",
+    "hookText": "$500M FUNDING ROUND",
+    "punch": {
+      "word": "$9.4B",
+      "label": "$500M FUNDING ROUND"
+    },
+    "company": {
+      "name": "Monzo",
+      "what": "UK app-only bank: accounts, cards, savings, investments",
+      "city": {
+        "name": "London",
+        "lat": 51.5074,
+        "lon": -0.1278
+      },
+      "country": "United Kingdom",
+      "site": "monzo.com"
+    },
+    "deal": {
+      "amount": "$500M",
+      "amountValue": 500.0,
+      "round": "Funding round",
+      "valuation": "$9.4B"
+    },
+    "investors": [],
+    "take": "Neobanks get boring and profitable at home first. Then they go abroad.",
+    "question": "In 2020, Monzo's value went down. Now it's nine point four billion dollars.",
+    "source": {
+      "name": "Sifted",
+      "url": "https://sifted.eu/articles/monzo-funding-round-500/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Monzo raised $500M in its Funding round."
+      },
+      {
+        "kind": "map",
+        "narration": "Monzo is a digital bank based in London, founded in 2015. Sifted reports the new round at nearly five hundred million dollars, valuing it at nine point four billion. The money goes to European expansion and a bigger share of UK banking."
+      },
+      {
+        "kind": "deal",
+        "narration": "What it sells is simple. It's one of the UK's most popular app-only banks. Current accounts, debit cards, savings and investment pots, all in one app. More than nine million retail customers in the UK, plus four hundred thousand businesses. It turned profitable in 2023, the same year revenue grew eighty eight percent."
+      },
+      {
+        "kind": "take",
+        "narration": "So how does a bank that took a down round, lost its founder, and gave up on a US licence end up here? It stopped chasing everywhere at once. It shut its US team, went back to the UK, and higher interest rates started paying on the cash it held. That's the neobank playbook now: get boring and profitable at home, then go abroad. In 2020, Monzo's value went down. Now it's nine point four billion dollars."
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.0,
+        "kind": "count",
+        "text": "$500M",
+        "place": ""
+      },
+      {
+        "at_seconds": 2.5,
+        "kind": "fill",
+        "text": "United Kingdom",
+        "place": "London"
+      },
+      {
+        "at_seconds": 5.0,
+        "kind": "tag",
+        "text": "2020",
+        "place": ""
+      },
+      {
+        "at_seconds": 7.5,
+        "kind": "callout",
+        "text": "London",
+        "place": "London"
+      },
+      {
+        "at_seconds": 10.0,
+        "kind": "tag",
+        "text": "2015",
+        "place": "London"
+      },
+      {
+        "at_seconds": 13.0,
+        "kind": "count",
+        "text": "$500M",
+        "place": "London"
+      },
+      {
+        "at_seconds": 16.0,
+        "kind": "count",
+        "text": "$9.4B",
+        "place": "London"
+      },
+      {
+        "at_seconds": 19.0,
+        "kind": "fill",
+        "text": "United Kingdom",
+        "place": "London"
+      },
+      {
+        "at_seconds": 22.0,
+        "kind": "callout",
+        "text": "London",
+        "place": "London"
+      },
+      {
+        "at_seconds": 26.0,
+        "kind": "count",
+        "text": "9M",
+        "place": "London"
+      },
+      {
+        "at_seconds": 29.5,
+        "kind": "count",
+        "text": "400,000",
+        "place": "London"
+      },
+      {
+        "at_seconds": 33.0,
+        "kind": "tag",
+        "text": "2023",
+        "place": ""
+      },
+      {
+        "at_seconds": 36.0,
+        "kind": "count",
+        "text": "88%",
+        "place": ""
+      },
+      {
+        "at_seconds": 40.0,
+        "kind": "tag",
+        "text": "2020",
+        "place": ""
+      },
+      {
+        "at_seconds": 43.0,
+        "kind": "tag",
+        "text": "2021",
+        "place": ""
+      },
+      {
+        "at_seconds": 46.0,
+        "kind": "callout",
+        "text": "United States",
+        "place": ""
+      },
+      {
+        "at_seconds": 49.5,
+        "kind": "fill",
+        "text": "United Kingdom",
+        "place": "London"
+      },
+      {
+        "at_seconds": 53.0,
+        "kind": "callout",
+        "text": "London",
+        "place": "London"
+      },
+      {
+        "at_seconds": 57.0,
+        "kind": "tag",
+        "text": "2023",
+        "place": ""
+      },
+      {
+        "at_seconds": 60.5,
+        "kind": "tag",
+        "text": "2020",
+        "place": ""
+      },
+      {
+        "at_seconds": 64.0,
+        "kind": "count",
+        "text": "$9.4B",
+        "place": "London"
+      }
+    ],
+    "hookAngle": "name",
+    "hookVariants": [
+      {
+        "id": "b",
+        "angle": "stake",
+        "narration": "Monzo wants a bigger share of UK banking. It just raised nearly five hundred million dollars to get it.",
+        "hookText": "MONZO WANTS MORE OF UK BANKING."
+      }
+    ],
+    "scriptVariant": "story-shape",
+    "testFormat": "deal",
+    "leadFrame": "place",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "c6732100b450",
+    "pick_reason": "Consumer bank millions use, big round at a headline valuation; known brand, tier 1 source, fresh news. European but clearly the strongest story here.",
+    "appeal": 7,
+    "amount_evidence": "UK digital bank Monzo has announced a nearly $500m funding round at a $9.4bn valuation",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "Sifted (primary, paywalled, body cut off after one sentence) reports 'nearly $500m' at $9.4bn. The other outlets describe a $430M (\u00a3340M) round at about $5B / \u00a33.9B led by CapitalG with details from 2023. These look like an EARLIER, different round, not this one. Confirm before posting.",
+      "No lead or participating investors are given by Sifted for this round. CapitalG, GV, HongShan, Tencent and Passion Capital are named only for the $430M round, so they were left out of the map. Add leads only if confirmed for the $500M round.",
+      "Exact amount: Sifted says 'nearly $500m', not a precise figure. On-screen chip shows $500M; consider '~$500M'.",
+      "Round label (Series or other) is not stated anywhere.",
+      "Customer figures (9M+ UK retail, 400,000 business) and 88% revenue growth come from the older reports and may be out of date by December 2026.",
+      "Profitability timing differs: NBC says first two months of 2023, Yahoo says March 2023. Script and cause hook say only '2023'.",
+      "Down round in 2020, founder leaving, US licence plan abandoned in 2021, US team shut and refocus on UK, interest rates boosting performance: all from Yahoo and NBC New York. Verify wording.",
+      "Use of funds: Sifted says European expansion and UK market share. Older reports stressed a US relaunch. Script follows Sifted.",
+      "Calendar date of the announcement is not stated."
+    ],
+    "first_comment": "Send this to a founder who thinks one down round ends the story."
+  }
+}

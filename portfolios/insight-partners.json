@@ -2,7 +2,7 @@
  "fund": "Insight Partners",
  "url": "https://www.insightpartners.com/wp-json/insight/v1/get-companies?page={page}",
  "region": "US",
- "updated": "2026-12-13T16:44:16.667892+00:00",
+ "updated": "2026-12-14T11:36:44.266153+00:00",
  "companies": {
   "customer-analytics": {
    "name": "Customer Analytics",
@@ -1438,6 +1438,26 @@
    "name": "DocuSign",
    "url": "",
    "first_seen": "2026-12-13T16:44:16.667892+00:00"
+  },
+  "healthcaresource-com": {
+   "name": "Healthcaresource.com",
+   "url": "",
+   "first_seen": "2026-12-14T11:36:44.266153+00:00"
+  },
+  "solarwinds": {
+   "name": "SolarWinds",
+   "url": "",
+   "first_seen": "2026-12-14T11:36:44.266153+00:00"
+  },
+  "ziff-davis-enterprise": {
+   "name": "Ziff Davis Enterprise",
+   "url": "",
+   "first_seen": "2026-12-14T11:36:44.266153+00:00"
+  },
+  "getpaid": {
+   "name": "GetPaid",
+   "url": "",
+   "first_seen": "2026-12-14T11:36:44.266153+00:00"
   }
  }
 }
