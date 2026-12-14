@@ -148,7 +148,7 @@ jobs:
             : > "$RUNNER_TEMP/roundup.log"; : > "$RUNNER_TEMP/yc.log"; exit 0
           fi
           if [ "$WHICH" = "move-posts" ]; then set -o pipefail  # deal_id = story ids (space separated); notes = "dry" for a dry run
-            python -m capmap move-posts $DEAL_ID --start-in "${START_IN:-15}" --gap "${GAP:-180}" --dir data/moved $(case "$NOTES" in *dry*) echo --dry;; esac) $(case "$NOTES" in *swap*) echo --keep-time;; esac) 2>&1 | tee "$RUNNER_TEMP/deal.log"
+            python -m capmap move-posts $DEAL_ID --start-in "${START_IN:-15}" --at "$CAPMAP_POST_AT" --gap "${GAP:-180}" --dir data/moved $(case "$NOTES" in *dry*) echo --dry;; esac) $(case "$NOTES" in *swap*) echo --keep-time;; esac) 2>&1 | tee "$RUNNER_TEMP/deal.log"
             case "$NOTES" in *dry*) ;; *) ci/data.sh save "moved posts ($NOTES): $DEAL_ID";; esac
             : > "$RUNNER_TEMP/roundup.log"; : > "$RUNNER_TEMP/yc.log"; exit 0
           fi

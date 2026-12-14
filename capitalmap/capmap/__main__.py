@@ -263,7 +263,7 @@ def _as_list(v):
 
 
 def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = False, files_dir: str = "data/videos",
-               keep_time: bool = False) -> None:
+               keep_time: bool = False, at: str = "") -> None:
     """Move already scheduled stories to new times, unchanged: same video, caption and settings on every channel.
     Story k goes `start_in` + k*`gap` minutes from now. New posts are made and checked first; only then are the
     old ones deleted, so a failure leaves the old schedule in place and nothing posts twice."""
@@ -285,7 +285,12 @@ def move_posts(cfg, ep_ids: list[str], start_in: int, gap: int, dry: bool = Fals
         old_when = datetime.fromisoformat(row["scheduled_for"])
         if old_when <= now:
             raise SystemExit(f"{ep_id}: its time {old_when} has passed; nothing changed")
-        when = old_when if keep_time else (now + timedelta(minutes=start_in + k * gap)).replace(second=0, microsecond=0)
+        first = datetime.fromisoformat(at) if at else now + timedelta(minutes=start_in)
+        if first.tzinfo is None:
+            first = first.replace(tzinfo=tz)
+        if not keep_time and first <= now + timedelta(minutes=5):
+            raise SystemExit(f"{ep_id}: new time {first} is too soon; nothing changed")
+        when = old_when if keep_time else (first + timedelta(minutes=k * gap)).replace(second=0, microsecond=0)
         plans.append((ep_id, row, [i.strip() for i in row["postiz_post_ids"].split(",")], old_when, when))
     lo = min(p[3] for p in plans) - timedelta(days=1)
     hi = max(p[3] for p in plans) + timedelta(days=1)
@@ -541,6 +546,7 @@ def main() -> None:
     mv = sub.add_parser("move-posts", help="move scheduled stories to new times, same posts (new made before old deleted)")
     mv.add_argument("ids", nargs="+")
     mv.add_argument("--start-in", type=int, default=15, help="minutes from now for the first story")
+    mv.add_argument("--at", default="", help="exact time for the first story (ISO; no zone = the ledger's zone), in place of --start-in")
     mv.add_argument("--gap", type=int, default=180, help="minutes between stories")
     mv.add_argument("--dry", action="store_true")
     mv.add_argument("--dir", default="data/videos", help="the MP4s the posts were made from (an approve run's files)")
@@ -697,7 +703,7 @@ def main() -> None:
     elif args.cmd == "post-remade":
         post_remade(cfg, args.id, args.dir)
     elif args.cmd == "move-posts":
-        move_posts(cfg, args.ids, args.start_in, args.gap, args.dry, args.dir, args.keep_time)
+        move_posts(cfg, args.ids, args.start_in, args.gap, args.dry, args.dir, args.keep_time, args.at)
     elif args.cmd == "probe-shots":
         from .probe_shots import run as probe
         probe(cfg, args.ids, log)
