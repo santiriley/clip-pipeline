@@ -1,0 +1,1235 @@
+{
+ "episode": {
+  "id": "2026-12-14-yc-isengard-industries-inc",
+  "date": "Dec 14, 2026",
+  "kicker": "YC S26 \u00b7 DEFENSE",
+  "headline": "Strike systems allies build at home",
+  "hookText": "YC S26: WEAPONS OF MASS PRODUCTION.",
+  "punch": {
+   "word": "ARMED.",
+   "label": "YC S26"
+  },
+  "company": {
+   "name": "Isengard Industries",
+   "what": "Mass-produced strike and counter-drone systems for allies",
+   "city": {
+    "name": "San Francisco",
+    "lat": 37.7749,
+    "lon": -122.4194
+   },
+   "country": "United States",
+   "site": "isengardindustries.com",
+   "logo": "episodes/2026-12-14-yc-isengard-industries-inc/company.png"
+  },
+  "deal": {
+   "amount": "",
+   "amountValue": 0,
+   "round": "YC S26"
+  },
+  "investors": [
+   {
+    "name": "Y Combinator",
+    "lead": false,
+    "city": {
+     "name": "San Francisco",
+     "lat": 37.7749,
+     "lon": -122.4194
+    }
+   }
+  ],
+  "take": "In a drone war, one factory is a target. Production is the new front line.",
+  "question": "Should every ally build its own arsenal?",
+  "source": {
+   "name": "Y Combinator",
+   "url": "https://www.ycombinator.com/companies/isengard-industries-inc",
+   "title": "Isengard Industries Inc: Mass-produced AI strike systems and Counter-UAS",
+   "logo": "episodes/2026-12-14-yc-isengard-industries-inc/outlet.png"
+  },
+  "scenes": [
+   {
+    "kind": "hook",
+    "narration": "Y Combinator just backed a weapons maker. But not another drone company. It's built so allies can make its strike systems themselves, by the thousand.",
+    "audio": "episodes/2026-12-14-yc-isengard-industries-inc/0.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "Y",
+      "start": 0.0,
+      "end": 0.244
+     },
+     {
+      "text": "Combinator",
+      "start": 0.325,
+      "end": 0.871
+     },
+     {
+      "text": "just",
+      "start": 0.917,
+      "end": 1.068
+     },
+     {
+      "text": "backed",
+      "start": 1.115,
+      "end": 1.347
+     },
+     {
+      "text": "a",
+      "start": 1.382,
+      "end": 1.405
+     },
+     {
+      "text": "weapons",
+      "start": 1.451,
+      "end": 1.8
+     },
+     {
+      "text": "maker.",
+      "start": 1.858,
+      "end": 2.357
+     },
+     {
+      "text": "But",
+      "start": 2.566,
+      "end": 2.728
+     },
+     {
+      "text": "not",
+      "start": 2.786,
+      "end": 2.961
+     },
+     {
+      "text": "another",
+      "start": 3.019,
+      "end": 3.274
+     },
+     {
+      "text": "drone",
+      "start": 3.32,
+      "end": 3.587
+     },
+     {
+      "text": "company.",
+      "start": 3.634,
+      "end": 4.133
+     },
+     {
+      "text": "It's",
+      "start": 4.307,
+      "end": 4.493
+     },
+     {
+      "text": "built",
+      "start": 4.551,
+      "end": 4.807
+     },
+     {
+      "text": "so",
+      "start": 4.876,
+      "end": 5.004
+     },
+     {
+      "text": "allies",
+      "start": 5.085,
+      "end": 5.445
+     },
+     {
+      "text": "can",
+      "start": 5.492,
+      "end": 5.608
+     },
+     {
+      "text": "make",
+      "start": 5.654,
+      "end": 5.828
+     },
+     {
+      "text": "its",
+      "start": 5.863,
+      "end": 5.968
+     },
+     {
+      "text": "strike",
+      "start": 5.991,
+      "end": 6.304
+     },
+     {
+      "text": "systems",
+      "start": 6.339,
+      "end": 6.722
+     },
+     {
+      "text": "themselves,",
+      "start": 6.757,
+      "end": 7.384
+     },
+     {
+      "text": "by",
+      "start": 7.512,
+      "end": 7.663
+     },
+     {
+      "text": "the",
+      "start": 7.721,
+      "end": 7.79
+     },
+     {
+      "text": "thousand.",
+      "start": 7.848,
+      "end": 8.777
+     }
+    ],
+    "durationSec": 8.927
+   },
+   {
+    "kind": "map",
+    "narration": "Isengard Industries is based in San Francisco, part of Y Combinator's Summer 2026 batch. Co-founder Francisco has done this before. He co-founded Terminal Autonomy and scaled it to sixty million dollars in revenue in Ukraine. Weeks ago, Russian ballistic missiles hit its Kyiv factory.",
+    "audio": "episodes/2026-12-14-yc-isengard-industries-inc/1.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "Isengard",
+      "start": 0.0,
+      "end": 0.58
+     },
+     {
+      "text": "Industries",
+      "start": 0.627,
+      "end": 1.103
+     },
+     {
+      "text": "is",
+      "start": 1.161,
+      "end": 1.242
+     },
+     {
+      "text": "based",
+      "start": 1.3,
+      "end": 1.544
+     },
+     {
+      "text": "in",
+      "start": 1.579,
+      "end": 1.649
+     },
+     {
+      "text": "San",
+      "start": 1.718,
+      "end": 1.892
+     },
+     {
+      "text": "Francisco,",
+      "start": 1.939,
+      "end": 2.635
+     },
+     {
+      "text": "part",
+      "start": 2.81,
+      "end": 3.065
+     },
+     {
+      "text": "of",
+      "start": 3.111,
+      "end": 3.17
+     },
+     {
+      "text": "Y",
+      "start": 3.228,
+      "end": 3.39
+     },
+     {
+      "text": "Combinator's",
+      "start": 3.471,
+      "end": 4.063
+     },
+     {
+      "text": "Summer",
+      "start": 4.11,
+      "end": 4.389
+     },
+     {
+      "text": "2026",
+      "start": 4.481,
+      "end": 5.283
+     },
+     {
+      "text": "batch.",
+      "start": 5.364,
+      "end": 5.782
+     },
+     {
+      "text": "Co-founder",
+      "start": 6.095,
+      "end": 6.687
+     },
+     {
+      "text": "Francisco",
+      "start": 6.734,
+      "end": 7.256
+     },
+     {
+      "text": "has",
+      "start": 7.303,
+      "end": 7.396
+     },
+     {
+      "text": "done",
+      "start": 7.43,
+      "end": 7.581
+     },
+     {
+      "text": "this",
+      "start": 7.605,
+      "end": 7.721
+     },
+     {
+      "text": "before.",
+      "start": 7.779,
+      "end": 8.208
+     },
+     {
+      "text": "He",
+      "start": 8.417,
+      "end": 8.522
+     },
+     {
+      "text": "co-founded",
+      "start": 8.591,
+      "end": 9.149
+     },
+     {
+      "text": "Terminal",
+      "start": 9.195,
+      "end": 9.601
+     },
+     {
+      "text": "Autonomy",
+      "start": 9.648,
+      "end": 10.147
+     },
+     {
+      "text": "and",
+      "start": 10.321,
+      "end": 10.495
+     },
+     {
+      "text": "scaled",
+      "start": 10.553,
+      "end": 10.913
+     },
+     {
+      "text": "it",
+      "start": 10.948,
+      "end": 11.018
+     },
+     {
+      "text": "to",
+      "start": 11.053,
+      "end": 11.111
+     },
+     {
+      "text": "sixty",
+      "start": 11.18,
+      "end": 11.54
+     },
+     {
+      "text": "million",
+      "start": 11.598,
+      "end": 11.889
+     },
+     {
+      "text": "dollars",
+      "start": 11.935,
+      "end": 12.214
+     },
+     {
+      "text": "in",
+      "start": 12.26,
+      "end": 12.33
+     },
+     {
+      "text": "revenue",
+      "start": 12.388,
+      "end": 12.725
+     },
+     {
+      "text": "in",
+      "start": 12.748,
+      "end": 12.806
+     },
+     {
+      "text": "Ukraine.",
+      "start": 12.887,
+      "end": 13.386
+     },
+     {
+      "text": "Weeks",
+      "start": 13.7,
+      "end": 13.99
+     },
+     {
+      "text": "ago,",
+      "start": 14.025,
+      "end": 14.42
+     },
+     {
+      "text": "Russian",
+      "start": 14.629,
+      "end": 14.942
+     },
+     {
+      "text": "ballistic",
+      "start": 14.989,
+      "end": 15.36
+     },
+     {
+      "text": "missiles",
+      "start": 15.418,
+      "end": 15.906
+     },
+     {
+      "text": "hit",
+      "start": 16.057,
+      "end": 16.219
+     },
+     {
+      "text": "its",
+      "start": 16.277,
+      "end": 16.382
+     },
+     {
+      "text": "Kyiv",
+      "start": 16.44,
+      "end": 16.718
+     },
+     {
+      "text": "factory.",
+      "start": 16.788,
+      "end": 17.554
+     }
+    ],
+    "durationSec": 17.704,
+    "shots": [
+     {
+      "kind": "globe",
+      "from": 0.0,
+      "to": 3.5
+     },
+     {
+      "kind": "image",
+      "from": 3.5,
+      "to": 6.095,
+      "text": "Isengard Industries is based in San Francisco, part of Y Combinator's Summer 2026 batch.",
+      "s0": 0.0,
+      "s1": 5.782,
+      "icon": "<path fill=\"currentColor\" d=\"M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z\"/>",
+      "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v3.jpg",
+      "w": 1080,
+      "h": 608,
+      "credit": "Video: AndersonCampos / Pixabay",
+      "video": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v3.mp4"
+     },
+     {
+      "kind": "image",
+      "from": 6.095,
+      "to": 8.417,
+      "text": "Co-founder Francisco has done this before.",
+      "s0": 6.095,
+      "s1": 8.208,
+      "label": "Missile strike on Kyiv",
+      "icon": "<path fill=\"currentColor\" d=\"M232 208h-8v-72.98a1 1 0 0 0 0-.15L209 29.74A16.08 16.08 0 0 0 193.06 16h-18.12a16.08 16.08 0 0 0-15.84 13.74l-11.56 80.91L108.8 81.6A8 8 0 0 0 96 88v32L44.8 81.6A8 8 0 0 0 32 88v120h-8a8 8 0 0 0 0 16h208a8 8 0 0 0 0-16m-124-24H80a8 8 0 0 1 0-16h28a8 8 0 0 1 0 16m68 0h-28a8 8 0 0 1 0-16h28a8 8 0 0 1 0 16m-5.33-56l-8.53-6.4l12.8-89.6h18.12l13.72 96Z\"/>",
+      "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v2.jpg",
+      "w": 1080,
+      "h": 608,
+      "credit": "Video: isengardindustries.com",
+      "video": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v2.mp4"
+     },
+     {
+      "kind": "image",
+      "from": 8.417,
+      "to": 11.058,
+      "text": "He co-founded Terminal Autonomy and scaled it to sixty million dollars in revenue in Ukraine.",
+      "s0": 8.417,
+      "s1": 13.386,
+      "label": "What Isengard makes",
+      "icon": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 168a12 12 0 1 1 12-12a12 12 0 0 1-12 12m8-48.72v.72a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8c13.23 0 24-9 24-20s-10.77-20-24-20s-24 9-24 20v4a8 8 0 0 1-16 0v-4c0-19.85 17.94-36 40-36s40 16.15 40 36c0 17.38-13.76 31.93-32 35.28\"/>",
+      "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v0.jpg",
+      "w": 1080,
+      "h": 608,
+      "credit": "Video: isengardindustries.com",
+      "video": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v0.mp4"
+     },
+     {
+      "kind": "image",
+      "from": 11.058,
+      "to": 13.7,
+      "text": "He co-founded Terminal Autonomy and scaled it to sixty million dollars in revenue in Ukraine.",
+      "s0": 8.417,
+      "s1": 13.386,
+      "label": "What Isengard makes",
+      "icon": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 168a12 12 0 1 1 12-12a12 12 0 0 1-12 12m8-48.72v.72a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8c13.23 0 24-9 24-20s-10.77-20-24-20s-24 9-24 20v4a8 8 0 0 1-16 0v-4c0-19.85 17.94-36 40-36s40 16.15 40 36c0 17.38-13.76 31.93-32 35.28\"/>",
+      "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/c14.jpg",
+      "w": 1600,
+      "h": 1067,
+      "credit": "Image: isengardindustries.com"
+     },
+     {
+      "kind": "image",
+      "from": 13.7,
+      "to": 15.702,
+      "text": "Weeks ago, Russian ballistic missiles hit its Kyiv factory.",
+      "s0": 13.7,
+      "s1": 17.554,
+      "icon": "<path fill=\"currentColor\" d=\"M232 208h-8v-72.98a1 1 0 0 0 0-.15L209 29.74A16.08 16.08 0 0 0 193.06 16h-18.12a16.08 16.08 0 0 0-15.84 13.74l-11.56 80.91L108.8 81.6A8 8 0 0 0 96 88v32L44.8 81.6A8 8 0 0 0 32 88v120h-8a8 8 0 0 0 0 16h208a8 8 0 0 0 0-16m-124-24H80a8 8 0 0 1 0-16h28a8 8 0 0 1 0 16m68 0h-28a8 8 0 0 1 0-16h28a8 8 0 0 1 0 16m-5.33-56l-8.53-6.4l12.8-89.6h18.12l13.72 96Z\"/>",
+      "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/c21.jpg",
+      "w": 1280,
+      "h": 853,
+      "credit": "Photo: Main Directorate of the State Emergency , CC BY 4.0, Wikimedia Commons"
+     },
+     {
+      "kind": "image",
+      "from": 15.702,
+      "to": 17.704,
+      "text": "Weeks ago, Russian ballistic missiles hit its Kyiv factory.",
+      "s0": 13.7,
+      "s1": 17.554,
+      "icon": "<path fill=\"currentColor\" d=\"M232 208h-8v-72.98a1 1 0 0 0 0-.15L209 29.74A16.08 16.08 0 0 0 193.06 16h-18.12a16.08 16.08 0 0 0-15.84 13.74l-11.56 80.91L108.8 81.6A8 8 0 0 0 96 88v32L44.8 81.6A8 8 0 0 0 32 88v120h-8a8 8 0 0 0 0 16h208a8 8 0 0 0 0-16m-124-24H80a8 8 0 0 1 0-16h28a8 8 0 0 1 0 16m68 0h-28a8 8 0 0 1 0-16h28a8 8 0 0 1 0 16m-5.33-56l-8.53-6.4l12.8-89.6h18.12l13.72 96Z\"/>",
+      "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/c20.jpg",
+      "w": 1280,
+      "h": 864,
+      "credit": "Photo: \u0412\u0432\u043b\u0430\u0441\u0435\u043d\u043a\u043e, CC BY-SA 4.0, Wikimedia Commons"
+     }
+    ]
+   },
+   {
+    "kind": "deal",
+    "narration": "So what does Isengard make? Precision-strike and counter-drone systems, designed so allied nations can build them on their own soil, across many sites, for a fraction of what the primes charge. It already has ten million dollars in revenue, and a three hundred fifty million dollar pipeline: the US Army, Ukraine and allies.",
+    "audio": "episodes/2026-12-14-yc-isengard-industries-inc/2.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "So",
+      "start": 0.0,
+      "end": 0.174
+     },
+     {
+      "text": "what",
+      "start": 0.232,
+      "end": 0.372
+     },
+     {
+      "text": "does",
+      "start": 0.418,
+      "end": 0.557
+     },
+     {
+      "text": "Isengard",
+      "start": 0.615,
+      "end": 1.126
+     },
+     {
+      "text": "make?",
+      "start": 1.184,
+      "end": 1.544
+     },
+     {
+      "text": "Precision-strike",
+      "start": 1.858,
+      "end": 2.775
+     },
+     {
+      "text": "and",
+      "start": 2.81,
+      "end": 2.914
+     },
+     {
+      "text": "counter-drone",
+      "start": 2.984,
+      "end": 3.599
+     },
+     {
+      "text": "systems,",
+      "start": 3.622,
+      "end": 4.214
+     },
+     {
+      "text": "designed",
+      "start": 4.365,
+      "end": 4.783
+     },
+     {
+      "text": "so",
+      "start": 4.83,
+      "end": 4.969
+     },
+     {
+      "text": "allied",
+      "start": 5.062,
+      "end": 5.445
+     },
+     {
+      "text": "nations",
+      "start": 5.492,
+      "end": 5.968
+     },
+     {
+      "text": "can",
+      "start": 6.211,
+      "end": 6.374
+     },
+     {
+      "text": "build",
+      "start": 6.432,
+      "end": 6.653
+     },
+     {
+      "text": "them",
+      "start": 6.687,
+      "end": 6.792
+     },
+     {
+      "text": "on",
+      "start": 6.838,
+      "end": 6.908
+     },
+     {
+      "text": "their",
+      "start": 6.943,
+      "end": 7.094
+     },
+     {
+      "text": "own",
+      "start": 7.14,
+      "end": 7.256
+     },
+     {
+      "text": "soil,",
+      "start": 7.338,
+      "end": 7.814
+     },
+     {
+      "text": "across",
+      "start": 7.93,
+      "end": 8.278
+     },
+     {
+      "text": "many",
+      "start": 8.348,
+      "end": 8.557
+     },
+     {
+      "text": "sites,",
+      "start": 8.626,
+      "end": 9.16
+     },
+     {
+      "text": "for",
+      "start": 9.276,
+      "end": 9.404
+     },
+     {
+      "text": "a",
+      "start": 9.439,
+      "end": 9.462
+     },
+     {
+      "text": "fraction",
+      "start": 9.52,
+      "end": 9.938
+     },
+     {
+      "text": "of",
+      "start": 9.985,
+      "end": 10.031
+     },
+     {
+      "text": "what",
+      "start": 10.077,
+      "end": 10.217
+     },
+     {
+      "text": "the",
+      "start": 10.252,
+      "end": 10.321
+     },
+     {
+      "text": "primes",
+      "start": 10.356,
+      "end": 10.681
+     },
+     {
+      "text": "charge.",
+      "start": 10.739,
+      "end": 11.285
+     },
+     {
+      "text": "It",
+      "start": 11.598,
+      "end": 11.738
+     },
+     {
+      "text": "already",
+      "start": 11.784,
+      "end": 12.132
+     },
+     {
+      "text": "has",
+      "start": 12.19,
+      "end": 12.318
+     },
+     {
+      "text": "ten",
+      "start": 12.376,
+      "end": 12.597
+     },
+     {
+      "text": "million",
+      "start": 12.666,
+      "end": 12.957
+     },
+     {
+      "text": "dollars",
+      "start": 13.003,
+      "end": 13.305
+     },
+     {
+      "text": "in",
+      "start": 13.351,
+      "end": 13.409
+     },
+     {
+      "text": "revenue,",
+      "start": 13.467,
+      "end": 13.955
+     },
+     {
+      "text": "and",
+      "start": 14.071,
+      "end": 14.222
+     },
+     {
+      "text": "a",
+      "start": 14.268,
+      "end": 14.292
+     },
+     {
+      "text": "three",
+      "start": 14.361,
+      "end": 14.605
+     },
+     {
+      "text": "hundred",
+      "start": 14.652,
+      "end": 14.919
+     },
+     {
+      "text": "fifty",
+      "start": 15.035,
+      "end": 15.337
+     },
+     {
+      "text": "million",
+      "start": 15.395,
+      "end": 15.662
+     },
+     {
+      "text": "dollar",
+      "start": 15.708,
+      "end": 15.929
+     },
+     {
+      "text": "pipeline:",
+      "start": 15.975,
+      "end": 16.59
+     },
+     {
+      "text": "the",
+      "start": 16.707,
+      "end": 16.799
+     },
+     {
+      "text": "US",
+      "start": 16.869,
+      "end": 17.136
+     },
+     {
+      "text": "Army,",
+      "start": 17.217,
+      "end": 17.659
+     },
+     {
+      "text": "Ukraine",
+      "start": 17.775,
+      "end": 18.227
+     },
+     {
+      "text": "and",
+      "start": 18.274,
+      "end": 18.367
+     },
+     {
+      "text": "allies.",
+      "start": 18.425,
+      "end": 19.272
+     }
+    ],
+    "durationSec": 19.422,
+    "shots": [
+     {
+      "kind": "image",
+      "from": 0.0,
+      "to": 1.858,
+      "text": "So what does Isengard make?",
+      "s0": 0.0,
+      "s1": 1.544,
+      "label": "Strike and counter-drone systems built locally",
+      "icon": "<path fill=\"currentColor\" d=\"M101.85 191.14C97.34 201 82.29 224 40 224a8 8 0 0 1-8-8c0-42.29 23-57.34 32.86-61.85a8 8 0 0 1 6.64 14.56c-6.43 2.93-20.62 12.36-23.12 38.91c26.55-2.5 36-16.69 38.91-23.12a8 8 0 1 1 14.56 6.64m122-144a16 16 0 0 0-15-15c-12.58-.75-44.73.4-71.4 27.07L88 108.7a8 8 0 0 1-11.33-11.31l26.56-26.57a4 4 0 0 0-2.82-6.82H74.35A15.9 15.9 0 0 0 63 68.68L28.7 103a16 16 0 0 0 9.07 27.16l38.47 5.37l44.21 44.21l5.37 38.49a15.94 15.94 0 0 0 10.78 12.92a16.1 16.1 0 0 0 5.1.83a15.9 15.9 0 0 0 11.3-4.68l34.32-34.3a16 16 0 0 0 4.68-11.35v-26.06a4 4 0 0 0-6.83-2.82l-26.57 26.56a8 8 0 0 1-11.71-.42a8.2 8.2 0 0 1 .6-11.1l49.27-49.27c26.69-26.68 27.84-58.83 27.09-71.42Z\"/>",
+      "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/c13.jpg",
+      "w": 1600,
+      "h": 900,
+      "credit": "Image: isengardindustries.com"
+     },
+     {
+      "kind": "diagram",
+      "from": 1.858,
+      "to": 11.598,
+      "diagram": {
+       "kind": "flow",
+       "title": "BUILT BY ALLIES",
+       "items": [
+        {
+         "icon": "factory",
+         "label": "Many sites",
+         "value": ""
+        },
+        {
+         "icon": "rocket",
+         "label": "Strike systems",
+         "value": ""
+        },
+        {
+         "icon": "shield",
+         "label": "Counter-drone",
+         "value": ""
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "Precision-strike and counter-drone systems, designed so allied nations can build them on their own soil, across many sites, for a fraction of what the primes charge.",
+      "s0": 1.858,
+      "s1": 11.285
+     },
+     {
+      "kind": "diagram",
+      "from": 11.598,
+      "to": 19.422,
+      "diagram": {
+       "kind": "compare",
+       "title": "REVENUE VS PIPELINE",
+       "items": [
+        {
+         "icon": "money",
+         "label": "Revenue",
+         "value": "$10M"
+        },
+        {
+         "icon": "globe",
+         "label": "Pipeline",
+         "value": "$350M"
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "It already has ten million dollars in revenue, and a three hundred fifty million dollar pipeline: the US Army, Ukraine and allies.",
+      "s0": 11.598,
+      "s1": 19.272
+     }
+    ],
+    "cues": [
+     {
+      "at": 0.0,
+      "src": "episodes/2026-12-14-yc-isengard-industries-inc/cues/cue0.wav",
+      "volume": 0.8
+     }
+    ]
+   },
+   {
+    "kind": "take",
+    "narration": "Why build weapons by the thousand? In a drone war, one factory is a target. Production is the new front line. Should every ally build its own arsenal?",
+    "audio": "episodes/2026-12-14-yc-isengard-industries-inc/3.mp3",
+    "audioOffsetSec": 0.0,
+    "words": [
+     {
+      "text": "Why",
+      "start": 0.0,
+      "end": 0.244
+     },
+     {
+      "text": "build",
+      "start": 0.302,
+      "end": 0.511
+     },
+     {
+      "text": "weapons",
+      "start": 0.557,
+      "end": 0.894
+     },
+     {
+      "text": "by",
+      "start": 0.952,
+      "end": 1.08
+     },
+     {
+      "text": "the",
+      "start": 1.138,
+      "end": 1.207
+     },
+     {
+      "text": "thousand?",
+      "start": 1.265,
+      "end": 1.858
+     },
+     {
+      "text": "In",
+      "start": 2.229,
+      "end": 2.368
+     },
+     {
+      "text": "a",
+      "start": 2.415,
+      "end": 2.438
+     },
+     {
+      "text": "drone",
+      "start": 2.485,
+      "end": 2.775
+     },
+     {
+      "text": "war,",
+      "start": 2.81,
+      "end": 3.042
+     },
+     {
+      "text": "one",
+      "start": 3.088,
+      "end": 3.251
+     },
+     {
+      "text": "factory",
+      "start": 3.297,
+      "end": 3.657
+     },
+     {
+      "text": "is",
+      "start": 3.692,
+      "end": 3.762
+     },
+     {
+      "text": "a",
+      "start": 3.796,
+      "end": 3.831
+     },
+     {
+      "text": "target.",
+      "start": 3.878,
+      "end": 4.458
+     },
+     {
+      "text": "Production",
+      "start": 4.702,
+      "end": 5.201
+     },
+     {
+      "text": "is",
+      "start": 5.259,
+      "end": 5.329
+     },
+     {
+      "text": "the",
+      "start": 5.364,
+      "end": 5.433
+     },
+     {
+      "text": "new",
+      "start": 5.492,
+      "end": 5.619
+     },
+     {
+      "text": "front",
+      "start": 5.677,
+      "end": 5.886
+     },
+     {
+      "text": "line.",
+      "start": 5.944,
+      "end": 6.339
+     },
+     {
+      "text": "Should",
+      "start": 6.583,
+      "end": 6.815
+     },
+     {
+      "text": "every",
+      "start": 6.873,
+      "end": 7.117
+     },
+     {
+      "text": "ally",
+      "start": 7.175,
+      "end": 7.43
+     },
+     {
+      "text": "build",
+      "start": 7.512,
+      "end": 7.732
+     },
+     {
+      "text": "its",
+      "start": 7.779,
+      "end": 7.895
+     },
+     {
+      "text": "own",
+      "start": 7.93,
+      "end": 8.069
+     },
+     {
+      "text": "arsenal?",
+      "start": 8.115,
+      "end": 8.87
+     }
+    ],
+    "durationSec": 9.02,
+    "shots": [
+     {
+      "kind": "quote",
+      "from": 0.0,
+      "to": 2.229,
+      "text": "Why build weapons by the thousand?",
+      "s0": 0.0,
+      "s1": 1.858
+     },
+     {
+      "kind": "diagram",
+      "from": 2.229,
+      "to": 4.702,
+      "diagram": {
+       "kind": "flow",
+       "title": "ONE FACTORY, ONE TARGET",
+       "items": [
+        {
+         "icon": "factory",
+         "label": "One factory",
+         "value": ""
+        },
+        {
+         "icon": "alert",
+         "label": "Drone strike",
+         "value": ""
+        }
+       ],
+       "blocked": 0
+      },
+      "text": "In a drone war, one factory is a target.",
+      "s0": 2.229,
+      "s1": 4.458
+     },
+     {
+      "kind": "diagram",
+      "from": 4.702,
+      "to": 6.583,
+      "diagram": {
+       "kind": "checklist",
+       "title": "NEW FRONT LINE",
+       "items": [
+        {
+         "icon": "factory",
+         "label": "Production",
+         "value": ""
+        },
+        {
+         "icon": "shield",
+         "label": "Many sites",
+         "value": ""
+        }
+       ],
+       "blocked": -1
+      },
+      "text": "Production is the new front line.",
+      "s0": 4.702,
+      "s1": 6.339
+     },
+     {
+      "kind": "card",
+      "from": 6.583,
+      "to": 9.02
+     }
+    ],
+    "sounds": [
+     {
+      "at": 2.229,
+      "want": "distant explosion"
+     }
+    ],
+    "cues": [
+     {
+      "at": 2.229,
+      "src": "episodes/2026-12-14-yc-isengard-industries-inc/cues/cue1.wav",
+      "volume": 0.8
+     }
+    ]
+   }
+  ],
+  "visuals": [
+   {
+    "at_seconds": 0.5,
+    "kind": "fill",
+    "text": "United States",
+    "place": "San Francisco"
+   },
+   {
+    "at_seconds": 3.0,
+    "kind": "callout",
+    "text": "San Francisco",
+    "place": "San Francisco"
+   },
+   {
+    "at_seconds": 6.0,
+    "kind": "tag",
+    "text": "YC S26",
+    "place": "San Francisco"
+   },
+   {
+    "at_seconds": 9.0,
+    "kind": "callout",
+    "text": "San Francisco",
+    "place": "San Francisco"
+   },
+   {
+    "at_seconds": 12.0,
+    "kind": "fill",
+    "text": "Ukraine",
+    "place": "Kyiv"
+   },
+   {
+    "at_seconds": 15.0,
+    "kind": "count",
+    "text": "$60M",
+    "place": "Kyiv"
+   },
+   {
+    "at_seconds": 19.0,
+    "kind": "callout",
+    "text": "Kyiv",
+    "place": "Kyiv"
+   },
+   {
+    "at_seconds": 22.5,
+    "kind": "callout",
+    "text": "Kyiv",
+    "place": "Kyiv"
+   },
+   {
+    "at_seconds": 25.5,
+    "kind": "fill",
+    "text": "United States",
+    "place": "San Francisco"
+   },
+   {
+    "at_seconds": 29.0,
+    "kind": "callout",
+    "text": "San Francisco",
+    "place": "San Francisco"
+   },
+   {
+    "at_seconds": 32.5,
+    "kind": "count",
+    "text": "$10M",
+    "place": ""
+   },
+   {
+    "at_seconds": 36.0,
+    "kind": "count",
+    "text": "$350M",
+    "place": ""
+   },
+   {
+    "at_seconds": 39.0,
+    "kind": "tag",
+    "text": "US Army",
+    "place": ""
+   },
+   {
+    "at_seconds": 42.0,
+    "kind": "fill",
+    "text": "Ukraine",
+    "place": "Kyiv"
+   },
+   {
+    "at_seconds": 45.0,
+    "kind": "callout",
+    "text": "Kyiv",
+    "place": "Kyiv"
+   },
+   {
+    "at_seconds": 48.5,
+    "kind": "callout",
+    "text": "San Francisco",
+    "place": "San Francisco"
+   },
+   {
+    "at_seconds": 51.5,
+    "kind": "fill",
+    "text": "United States",
+    "place": "San Francisco"
+   }
+  ],
+  "hookAngle": "stake",
+  "hookVariants": [
+   {
+    "id": "b",
+    "angle": "cause",
+    "narration": "Y Combinator's new weapons founder? Russian missiles hit his old company's Kyiv factory. Now he designs weapons allies can build themselves.",
+    "hookText": "RUSSIAN MISSILES HIT HIS OLD COMPANY'S KYIV FACTORY."
+   },
+   {
+    "id": "c",
+    "angle": "name",
+    "narration": "Y Combinator's new startup is pitching the US Army. Its pipeline: three hundred fifty million dollars. Ukraine is in it too.",
+    "hookText": "YC S26. $350M PIPELINE. US ARMY, UKRAINE."
+   }
+  ],
+  "format": "yc",
+  "series": "EXPLAINING THIS YC STARTUP",
+  "scriptVariant": "control",
+  "testFormat": "yc",
+  "leadFrame": "place",
+  "hookLogo": false,
+  "music": {
+   "src": "episodes/2026-12-14-yc-isengard-industries-inc/music.wav",
+   "volume": 0.3981071705534972
+  },
+  "sfx": {
+   "whoosh": "episodes/2026-12-14-yc-isengard-industries-inc/whoosh.wav",
+   "hit": "episodes/2026-12-14-yc-isengard-industries-inc/hit.wav",
+   "tick": "episodes/2026-12-14-yc-isengard-industries-inc/tick.wav"
+  }
+ },
+ "video": "2026-12-14-yc-isengard-industries-inc.mp4",
+ "first_comment": "Send this to someone who thinks defense tech is just drones.",
+ "check": [],
+ "hooks": [
+  {
+   "id": "b",
+   "angle": "cause",
+   "file": "2026-12-14-yc-isengard-industries-inc-hook-b.mp4",
+   "episode": "2026-12-14-yc-isengard-industries-inc-hook-b"
+  },
+  {
+   "id": "c",
+   "angle": "name",
+   "file": "2026-12-14-yc-isengard-industries-inc-hook-c.mp4",
+   "episode": "2026-12-14-yc-isengard-industries-inc-hook-c"
+  }
+ ]
+}
