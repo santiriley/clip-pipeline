@@ -435,12 +435,13 @@
             "text": "Co-founder Francisco has done this before.",
             "s0": 6.095,
             "s1": 8.208,
-            "icon": "<path fill=\"currentColor\" d=\"M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z\"/>",
-            "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v4.jpg",
+            "label": "Missile strike on Kyiv",
+            "icon": "<path fill=\"currentColor\" d=\"M232 208h-8v-72.98a1 1 0 0 0 0-.15L209 29.74A16.08 16.08 0 0 0 193.06 16h-18.12a16.08 16.08 0 0 0-15.84 13.74l-11.56 80.91L108.8 81.6A8 8 0 0 0 96 88v32L44.8 81.6A8 8 0 0 0 32 88v120h-8a8 8 0 0 0 0 16h208a8 8 0 0 0 0-16m-124-24H80a8 8 0 0 1 0-16h28a8 8 0 0 1 0 16m68 0h-28a8 8 0 0 1 0-16h28a8 8 0 0 1 0 16m-5.33-56l-8.53-6.4l12.8-89.6h18.12l13.72 96Z\"/>",
+            "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v2.jpg",
             "w": 1080,
             "h": 608,
-            "credit": "Video: BAYHINDTHESCENES / Pixabay",
-            "video": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v4.mp4"
+            "credit": "Video: isengardindustries.com",
+            "video": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v2.mp4"
           },
           {
             "kind": "image",
@@ -449,13 +450,13 @@
             "text": "He co-founded Terminal Autonomy and scaled it to sixty million dollars in revenue in Ukraine.",
             "s0": 8.417,
             "s1": 13.386,
-            "label": "Kyiv missile strike aftermath",
-            "icon": "<path fill=\"currentColor\" d=\"M236.8 188.09L149.35 36.22a24.76 24.76 0 0 0-42.7 0L19.2 188.09a23.51 23.51 0 0 0 0 23.72A24.35 24.35 0 0 0 40.55 224h174.9a24.35 24.35 0 0 0 21.33-12.19a23.51 23.51 0 0 0 .02-23.72M120 104a8 8 0 0 1 16 0v40a8 8 0 0 1-16 0Zm8 88a12 12 0 1 1 12-12a12 12 0 0 1-12 12\"/>",
-            "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v2.jpg",
+            "label": "What Isengard makes",
+            "icon": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 168a12 12 0 1 1 12-12a12 12 0 0 1-12 12m8-48.72v.72a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8c13.23 0 24-9 24-20s-10.77-20-24-20s-24 9-24 20v4a8 8 0 0 1-16 0v-4c0-19.85 17.94-36 40-36s40 16.15 40 36c0 17.38-13.76 31.93-32 35.28\"/>",
+            "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v0.jpg",
             "w": 1080,
             "h": 608,
             "credit": "Video: isengardindustries.com",
-            "video": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v2.mp4"
+            "video": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v0.mp4"
           },
           {
             "kind": "image",
@@ -464,12 +465,12 @@
             "text": "He co-founded Terminal Autonomy and scaled it to sixty million dollars in revenue in Ukraine.",
             "s0": 8.417,
             "s1": 13.386,
-            "icon": "<path fill=\"currentColor\" d=\"M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z\"/>",
-            "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v3.jpg",
-            "w": 1080,
-            "h": 608,
-            "credit": "Video: AndersonCampos / Pixabay",
-            "video": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v3.mp4"
+            "label": "What Isengard makes",
+            "icon": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 168a12 12 0 1 1 12-12a12 12 0 0 1-12 12m8-48.72v.72a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8c13.23 0 24-9 24-20s-10.77-20-24-20s-24 9-24 20v4a8 8 0 0 1-16 0v-4c0-19.85 17.94-36 40-36s40 16.15 40 36c0 17.38-13.76 31.93-32 35.28\"/>",
+            "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/c14.jpg",
+            "w": 1600,
+            "h": 1067,
+            "credit": "Image: isengardindustries.com"
           },
           {
             "kind": "image",
@@ -478,13 +479,11 @@
             "text": "Weeks ago, Russian ballistic missiles hit its Kyiv factory.",
             "s0": 13.7,
             "s1": 17.554,
-            "label": "Kyiv missile strike aftermath",
-            "icon": "<path fill=\"currentColor\" d=\"M236.8 188.09L149.35 36.22a24.76 24.76 0 0 0-42.7 0L19.2 188.09a23.51 23.51 0 0 0 0 23.72A24.35 24.35 0 0 0 40.55 224h174.9a24.35 24.35 0 0 0 21.33-12.19a23.51 23.51 0 0 0 .02-23.72M120 104a8 8 0 0 1 16 0v40a8 8 0 0 1-16 0Zm8 88a12 12 0 1 1 12-12a12 12 0 0 1-12 12\"/>",
-            "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v2.jpg",
-            "w": 1080,
-            "h": 608,
-            "credit": "Video: isengardindustries.com",
-            "video": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v2.mp4"
+            "icon": "<path fill=\"currentColor\" d=\"M232 208h-8v-72.98a1 1 0 0 0 0-.15L209 29.74A16.08 16.08 0 0 0 193.06 16h-18.12a16.08 16.08 0 0 0-15.84 13.74l-11.56 80.91L108.8 81.6A8 8 0 0 0 96 88v32L44.8 81.6A8 8 0 0 0 32 88v120h-8a8 8 0 0 0 0 16h208a8 8 0 0 0 0-16m-124-24H80a8 8 0 0 1 0-16h28a8 8 0 0 1 0 16m68 0h-28a8 8 0 0 1 0-16h28a8 8 0 0 1 0 16m-5.33-56l-8.53-6.4l12.8-89.6h18.12l13.72 96Z\"/>",
+            "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/c21.jpg",
+            "w": 1280,
+            "h": 853,
+            "credit": "Photo: Main Directorate of the State Emergency , CC BY 4.0, Wikimedia Commons"
           },
           {
             "kind": "image",
@@ -493,13 +492,11 @@
             "text": "Weeks ago, Russian ballistic missiles hit its Kyiv factory.",
             "s0": 13.7,
             "s1": 17.554,
-            "label": "What Isengard makes",
-            "icon": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 168a12 12 0 1 1 12-12a12 12 0 0 1-12 12m8-48.72v.72a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8c13.23 0 24-9 24-20s-10.77-20-24-20s-24 9-24 20v4a8 8 0 0 1-16 0v-4c0-19.85 17.94-36 40-36s40 16.15 40 36c0 17.38-13.76 31.93-32 35.28\"/>",
-            "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v0.jpg",
-            "w": 1080,
-            "h": 608,
-            "credit": "Video: isengardindustries.com",
-            "video": "episodes/2026-12-14-yc-isengard-industries-inc/broll/v0.mp4"
+            "icon": "<path fill=\"currentColor\" d=\"M232 208h-8v-72.98a1 1 0 0 0 0-.15L209 29.74A16.08 16.08 0 0 0 193.06 16h-18.12a16.08 16.08 0 0 0-15.84 13.74l-11.56 80.91L108.8 81.6A8 8 0 0 0 96 88v32L44.8 81.6A8 8 0 0 0 32 88v120h-8a8 8 0 0 0 0 16h208a8 8 0 0 0 0-16m-124-24H80a8 8 0 0 1 0-16h28a8 8 0 0 1 0 16m68 0h-28a8 8 0 0 1 0-16h28a8 8 0 0 1 0 16m-5.33-56l-8.53-6.4l12.8-89.6h18.12l13.72 96Z\"/>",
+            "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/c20.jpg",
+            "w": 1280,
+            "h": 864,
+            "credit": "Photo: \u0412\u0432\u043b\u0430\u0441\u0435\u043d\u043a\u043e, CC BY-SA 4.0, Wikimedia Commons"
           }
         ]
       },
@@ -784,11 +781,11 @@
             "text": "So what does Isengard make?",
             "s0": 0.0,
             "s1": 1.544,
-            "label": "What Isengard makes",
-            "icon": "<path fill=\"currentColor\" d=\"M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 168a12 12 0 1 1 12-12a12 12 0 0 1-12 12m8-48.72v.72a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8c13.23 0 24-9 24-20s-10.77-20-24-20s-24 9-24 20v4a8 8 0 0 1-16 0v-4c0-19.85 17.94-36 40-36s40 16.15 40 36c0 17.38-13.76 31.93-32 35.28\"/>",
+            "label": "Strike and counter-drone systems built locally",
+            "icon": "<path fill=\"currentColor\" d=\"M101.85 191.14C97.34 201 82.29 224 40 224a8 8 0 0 1-8-8c0-42.29 23-57.34 32.86-61.85a8 8 0 0 1 6.64 14.56c-6.43 2.93-20.62 12.36-23.12 38.91c26.55-2.5 36-16.69 38.91-23.12a8 8 0 1 1 14.56 6.64m122-144a16 16 0 0 0-15-15c-12.58-.75-44.73.4-71.4 27.07L88 108.7a8 8 0 0 1-11.33-11.31l26.56-26.57a4 4 0 0 0-2.82-6.82H74.35A15.9 15.9 0 0 0 63 68.68L28.7 103a16 16 0 0 0 9.07 27.16l38.47 5.37l44.21 44.21l5.37 38.49a15.94 15.94 0 0 0 10.78 12.92a16.1 16.1 0 0 0 5.1.83a15.9 15.9 0 0 0 11.3-4.68l34.32-34.3a16 16 0 0 0 4.68-11.35v-26.06a4 4 0 0 0-6.83-2.82l-26.57 26.56a8 8 0 0 1-11.71-.42a8.2 8.2 0 0 1 .6-11.1l49.27-49.27c26.69-26.68 27.84-58.83 27.09-71.42Z\"/>",
             "image": "episodes/2026-12-14-yc-isengard-industries-inc/broll/c13.jpg",
             "w": 1600,
-            "h": 1067,
+            "h": 900,
             "credit": "Image: isengardindustries.com"
           },
           {
@@ -796,27 +793,22 @@
             "from": 1.858,
             "to": 11.598,
             "diagram": {
-              "kind": "checklist",
+              "kind": "flow",
               "title": "BUILT BY ALLIES",
               "items": [
-                {
-                  "icon": "rocket",
-                  "label": "Precision strike",
-                  "value": ""
-                },
-                {
-                  "icon": "shield",
-                  "label": "Counter-drone",
-                  "value": ""
-                },
                 {
                   "icon": "factory",
                   "label": "Many sites",
                   "value": ""
                 },
                 {
-                  "icon": "money",
-                  "label": "Lower cost",
+                  "icon": "rocket",
+                  "label": "Strike systems",
+                  "value": ""
+                },
+                {
+                  "icon": "shield",
+                  "label": "Counter-drone",
                   "value": ""
                 }
               ],
@@ -840,7 +832,7 @@
                   "value": "$10M"
                 },
                 {
-                  "icon": "rocket",
+                  "icon": "globe",
                   "label": "Pipeline",
                   "value": "$350M"
                 }
@@ -1032,16 +1024,11 @@
                 },
                 {
                   "icon": "alert",
-                  "label": "Drone war",
-                  "value": ""
-                },
-                {
-                  "icon": "bolt",
-                  "label": "Destroyed",
+                  "label": "Drone strike",
                   "value": ""
                 }
               ],
-              "blocked": -1
+              "blocked": 0
             },
             "text": "In a drone war, one factory is a target.",
             "s0": 2.229,
@@ -1052,8 +1039,8 @@
             "from": 4.702,
             "to": 6.583,
             "diagram": {
-              "kind": "stack",
-              "title": "PRODUCTION FRONT LINE",
+              "kind": "checklist",
+              "title": "NEW FRONT LINE",
               "items": [
                 {
                   "icon": "factory",
@@ -1062,7 +1049,7 @@
                 },
                 {
                   "icon": "shield",
-                  "label": "Front line",
+                  "label": "Many sites",
                   "value": ""
                 }
               ],
@@ -1076,6 +1063,12 @@
             "kind": "card",
             "from": 6.583,
             "to": 9.02
+          }
+        ],
+        "sounds": [
+          {
+            "at": 2.229,
+            "want": "distant explosion"
           }
         ]
       }
@@ -1204,16 +1197,7 @@
     "scriptVariant": "control",
     "testFormat": "yc",
     "leadFrame": "place",
-    "hookLogo": false,
-    "music": {
-      "src": "episodes/2026-12-14-yc-isengard-industries-inc/music.wav",
-      "volume": 0.3981071705534972
-    },
-    "sfx": {
-      "whoosh": "episodes/2026-12-14-yc-isengard-industries-inc/whoosh.wav",
-      "hit": "episodes/2026-12-14-yc-isengard-industries-inc/hit.wav",
-      "tick": "episodes/2026-12-14-yc-isengard-industries-inc/tick.wav"
-    }
+    "hookLogo": false
   },
   "review": {
     "status": "posted",
