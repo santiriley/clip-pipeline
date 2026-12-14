@@ -851,6 +851,13 @@
             "s0": 11.598,
             "s1": 19.272
           }
+        ],
+        "cues": [
+          {
+            "at": 0.0,
+            "src": "episodes/2026-12-14-yc-isengard-industries-inc/cues/cue0.wav",
+            "volume": 0.8
+          }
         ]
       },
       {
@@ -1197,10 +1204,19 @@
     "scriptVariant": "control",
     "testFormat": "yc",
     "leadFrame": "place",
-    "hookLogo": false
+    "hookLogo": false,
+    "music": {
+      "src": "episodes/2026-12-14-yc-isengard-industries-inc/music.wav",
+      "volume": 0.3981071705534972
+    },
+    "sfx": {
+      "whoosh": "episodes/2026-12-14-yc-isengard-industries-inc/whoosh.wav",
+      "hit": "episodes/2026-12-14-yc-isengard-industries-inc/hit.wav",
+      "tick": "episodes/2026-12-14-yc-isengard-industries-inc/tick.wav"
+    }
   },
   "review": {
-    "status": "held",
+    "status": "posted",
     "inbox_id": "yc-isengard-industries-inc",
     "pick_reason": "Mass-produced AI strike drones and counter-drone systems built by the thousand for allied nations. Military, drones and AI weapons make it bold and controversial, and anyone who follows the news stops for it.",
     "appeal": 8,
