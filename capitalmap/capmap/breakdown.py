@@ -58,15 +58,17 @@ This is "The Breakdown": one new talk or interview from a venture channel, expla
 without watching the full video. There is NO funding round in this episode. Ignore every rule above about the
 round's amount: amount_usd_millions 0, amount_display "", amount_evidence "", valuation_display "", no amount chip.
 Same voice and accuracy rules as the deal videos. Facts come only from the TRANSCRIPT, the VIDEO PAGE text and the
-BACKGROUND articles below. 170 to 200 words of narration.
+BACKGROUND texts below. 140 to 160 words of narration (about 60 seconds); cut words, not insights.
 - hook: the talk's single most surprising or useful claim, said as the speaker's claim, with the speaker (or the
   channel, if the speaker is not famous) named in the first sentence. e.g. "Y Combinator's CEO says most founders
   quit one month too early." No "in this video", no "today we're breaking down". hook_text: that claim in capitals.
 - map: who the speaker is and where they are based, then their journey in two or three short sentences (what they
-  built, a turn in the road, why people listen to them), only from the texts. The video draws an arc from the
+  built, a turn in the road, why people listen to them), only from the texts. The journey is required: use the
+  BIO and BACKGROUND texts for it, and say it in the speaker's story order (started, turned, now). The video draws an arc from the
   channel's home to the speaker's company, so name the channel's firm once.
 - deal: the talk's three best insights, in the order they matter, each as "One...", "Two...", "Three...". Each
-  insight is a concrete claim, rule, number or story from the transcript, not a vague theme. You may quote the
+  insight is a concrete claim, rule, number or story from the transcript, not a vague theme, and each gets its
+  own full sentence with the reason or example the speaker gave. Never end on "he also gets into..." filler. You may quote the
   speaker word for word for at most one short line (under 15 words, exact words from the transcript, said as
   "In his words" / "As she put it"). Everything else is your own paraphrase.
 - take: what this means for founders or investors, as our stance, then the closing line that echoes the hook. No
@@ -315,6 +317,25 @@ def background(cfg, s: Subject, log=print) -> list[dict]:
     return out
 
 
+def wiki_bio(name: str, log=print) -> dict | None:
+    """The speaker's Wikipedia article (intro and early sections, plain text), for the journey part, or None."""
+    if not name:
+        return None
+    try:
+        r = requests.get("https://en.wikipedia.org/w/api.php", timeout=20, headers={"User-Agent": "capmap/1.0"},
+                         params={"action": "query", "format": "json", "redirects": 1, "prop": "extracts|info",
+                                 "inprop": "url", "explaintext": 1, "titles": name})
+        page = next(iter(r.json().get("query", {}).get("pages", {}).values()), {})
+    except Exception as e:  # noqa: BLE001
+        log(f"  bio: wikipedia failed ({type(e).__name__})")
+        return None
+    text = (page.get("extract") or "").strip()
+    last = name.split()[-1].lower()
+    if len(text) < 500 or last not in text[:400].lower() or "may refer to" in text[:300]:
+        return None
+    return {"source": "Wikipedia", "url": page.get("fullurl", ""), "text": text[:9000]}
+
+
 def draft(cfg, want: str = "auto", log=print, notes: str = "") -> dict | None:
     """One breakdown episode for a video (id, URL or 'auto'), saved as a draft, or None."""
     v = find_video(cfg, want, log)
@@ -335,10 +356,14 @@ def draft(cfg, want: str = "auto", log=print, notes: str = "") -> dict | None:
         return None
     log(f"  speaker: {s.speaker or '?'} ({s.speaker_company or 'no company'})")
     extra = background(cfg, s, log)
+    bio = wiki_bio(s.speaker, log)
+    if bio:
+        extra = [bio] + extra
     log(f"  background: {[e['source'] for e in extra]}")
     ch = v["channel"]
     page = f"CHANNEL: {ch['name']}\nTITLE: {v['title']}\nPUBLISHED: {v['published'][:10]}\nDESCRIPTION:\n{v['description']}"
-    others = "".join(f"\n\nBACKGROUND: {e['source']} ({e['url']}):\n{e['text']}" for e in extra)
+    others = "".join(f"\n\n{'BIO' if e['source'] == 'Wikipedia' else 'BACKGROUND'}: {e['source']} ({e['url']}):"
+                     f"\n{e['text']}" for e in extra)
     messages = [{"role": "user", "content": (
         f"Write a Capital Map breakdown of this {ch['name']} video.\n\nVIDEO PAGE:\n{page}\n\n"
         f"CHANNEL'S FIRM: {ch['firm']}, based in {ch['city']}, {ch['country']} (well-known HQ: flag it)\n\n"
@@ -364,14 +389,19 @@ def draft(cfg, want: str = "auto", log=print, notes: str = "") -> dict | None:
                                     "machine-written: " + " | ".join(bad) + ". Rewrite without them."}]
             continue
         from .write import reviewed
+        label = d.round
         d = reviewed(cfg, d, [(f"{ch['name']} video page", page), (f"{ch['name']} transcript", words)]
-                     + [(e["source"], e["text"]) for e in extra], "", notes, [], [], log)
+                     + [(e["source"], e["text"]) for e in extra], "", notes, [], [], log,
+                     source_chars=MAX_TRANSCRIPT)
+        # The checker treats `round` as a funding round and writes "NO ROUND" over it; here it is the format label.
+        d.round = label or f"{ch['firm'].upper()} TALK"
         item = {"id": f"breakdown-{v['id']}", "source": f"{ch['name']} · YouTube", "url": v["url"],
                 "title": v["title"], "summary": v["description"][:500], "pick_reason": f"{v['views']:,} views"}
         ep = assemble(cfg, item, d, log, extra={
             "id": f"{datetime.now():%Y-%m-%d}-breakdown-{_slug(d.company_name)}", "format": "breakdown",
             "series": SERIES, "deal": {"round": d.round, "amount": "", "amountValue": 0},
-            "breakdown": {"video": v["id"], "channel": ch["name"], "title": v["title"], "transcript": how}})
+            "breakdown": {"video": v["id"], "channel": ch["name"], "title": v["title"], "transcript": how,
+                          "published": v["published"][:10]}})
         if ep:
             log(f"  breakdown drafted: {d.company_name}")
         return ep

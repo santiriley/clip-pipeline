@@ -637,13 +637,14 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
 
 
 def reviewed(cfg, d: Draft, texts: list[tuple[str, str]], pack: str, notes: str, sources: list[str],
-             entities: list[str], log=print) -> Draft:
+             entities: list[str], log=print, source_chars: int = 0) -> Draft:
     """The script after the fact-checker and editor (crew/reviewer.py), or unchanged when it is off, fails, or its
     fix would break the writer's own checks (meta lines, hook names)."""
     if not cfg.get("crew", {}).get("reviewer", True):
         return d
     from .crew.reviewer import review, sources_text
-    new, issues = review(_client().messages, d, sources_text(texts, pack), notes, log)
+    st = sources_text(texts, pack, source_chars) if source_chars else sources_text(texts, pack)
+    new, issues = review(_client().messages, d, st, notes, log)
     if new is d:
         return d
     hook_narration = next((s.narration for s in new.scenes if s.kind == "hook"), "")
