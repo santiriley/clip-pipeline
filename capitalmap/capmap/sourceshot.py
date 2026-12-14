@@ -146,6 +146,11 @@ def attach(cfg, ep: dict, log=print) -> dict:
     if (p := download(cfg, meta.get("icon", ""), folder / "outlet")):
         src["logo"] = rel(p)
     image = meta.get("image", "")
+    if ep.get("format") == "breakdown" and image:
+        # The breakdown's source is a YouTube video: its thumbnail is the channel's artwork, so the card shows the
+        # credited title only, never a picture taken from the video.
+        log("  breakdown: no inset from the source video")
+        image = ""
     if STOCK.search(image):
         log(f"  skipped stock photo for the inset: {image}")
         image = ""

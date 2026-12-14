@@ -421,6 +421,7 @@ def main() -> None:
     pv.add_argument("--yc", action="store_true")
     pv.add_argument("--yc-company", default="", help="with --yc: this company (name or YC slug) instead of a fresh pick")
     pv.add_argument("--notes", default="", help="editor notes the writer and the reviewer must follow for this story")
+    pv.add_argument("--breakdown", default="", help="test the breakdown format on this video (id, URL, or 'auto')")
     r = sub.add_parser("render")
     r.add_argument("id")
     r.add_argument("--silent", action="store_true", help="skip narration; captions use estimated timing")
@@ -559,7 +560,7 @@ def main() -> None:
         made = [i for i in ids if i not in held]
         log(f"made: {', '.join(made) or 'nothing (skipped)'}" + (f"; held by the check: {', '.join(held)}" if held else ""))
     elif args.cmd == "preview":
-        preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company, args.notes)
+        preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company, args.notes, args.breakdown)
     elif args.cmd == "preview-roundup":
         preview_roundup(cfg, args.id)
     elif args.cmd == "customer":
@@ -573,7 +574,7 @@ def main() -> None:
             log(f"{i.get('providerIdentifier', i.get('identifier', '?')):<22} {i.get('id')}  {i.get('name', '')}")
 
 
-def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", notes: str = "") -> None:
+def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", notes: str = "", breakdown: str = "") -> None:
     """A full test of today's writer and template on real material: rewrite (or draft), narrate, render, then upload
     the MP4 to Postiz media for a tappable link. Nothing is scheduled; run without saving the data branch.
     With no id, the newest unposted draft of that kind is used (a fresh YC candidate if none is unposted)."""
@@ -581,7 +582,10 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", not
     from .render import render
     from .sourceshot import attach
     from .tts import narrate
-    if yc_episode:
+    if breakdown:
+        from . import breakdown as bd
+        ep = bd.draft(cfg, breakdown, log, notes=notes)
+    elif yc_episode:
         from . import yc
         if not yc_company:
             picked = newest_unposted(cfg, "yc")
@@ -627,7 +631,7 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", not
     if cfg["posting"].get("api_key"):
         from .postiz import Postiz
         m = Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).upload(video)
-        log(f"preview {ep['company']['name']}{' (YC explainer)' if yc_episode else ''}: {m.get('path')}")
+        log(f"preview {ep['company']['name']}{' (YC explainer)' if yc_episode else ' (breakdown)' if breakdown else ''}: {m.get('path')}")
     else:
         log(f"preview saved: {video}")
 

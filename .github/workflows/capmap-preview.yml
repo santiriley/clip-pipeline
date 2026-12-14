@@ -35,6 +35,10 @@ on:
         description: "test (Sonnet, cheap) or production (Opus at production effort, as the daily run writes)"
         required: false
         default: "test"
+      video:
+        description: "With which=breakdown: YouTube video id or URL from a tracked channel, or auto"
+        required: false
+        default: "auto"
 
 permissions:
   contents: write
@@ -94,8 +98,12 @@ jobs:
           DEAL_ID: ${{ inputs.deal_id }}
           YC_COMPANY: ${{ inputs.yc_company }}
           NOTES: ${{ inputs.notes }}
+          VIDEO: ${{ inputs.video }}
         run: |
           want() { case ",$(printf '%s' "$WHICH" | tr -d ' ')," in *,"$1",*) return 0 ;; *) return 1 ;; esac; }
+          if want breakdown-transcript; then python scripts/breakdown_transcript.py "$VIDEO" 2>&1 | tee "$RUNNER_TEMP/probe.log" || true; fi
+          if want breakdown; then python -m capmap preview --breakdown "$VIDEO" --notes "$NOTES" 2>&1 | tee "$RUNNER_TEMP/breakdown.log" || true
+          else : > "$RUNNER_TEMP/breakdown.log"; fi
           if want breakdown-probe; then pip install -q youtube-transcript-api && python scripts/breakdown_probe.py 2>&1 | tee "$RUNNER_TEMP/probe.log" || true; fi
           if want roundup; then python -m capmap preview-roundup 2>&1 | tee "$RUNNER_TEMP/roundup.log" || true
           else : > "$RUNNER_TEMP/roundup.log"; fi
@@ -141,7 +149,7 @@ jobs:
         run: |
           {
             echo "**Test renders** (not posted). Log: ${RUN_URL}"
-            for f in roundup deal yc; do
+            for f in roundup deal yc breakdown; do
               echo
               grep -oE "^preview [^:]+: https?://[^ ]+" "$RUNNER_TEMP/$f.log" | sed -E 's/^preview ([^:]+): (.*)$/- ▶️ [\1](\2)/' || echo "- $f: no video (see log)"
               echo
