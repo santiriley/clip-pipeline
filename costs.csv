@@ -98,3 +98,8 @@ time,workflow,model,effort,kind,purpose,stop_reason,input_tokens,output_tokens,c
 2026-12-14T13:27:11+00:00,Capital Map approve,claude-sonnet-5-5,medium,helper,,end_turn,2853,950,0,0.0152
 2026-12-14T13:28:06+00:00,Capital Map approve,claude-sonnet-5-5,medium,helper,,end_turn,7753,185,0,0.0174
 2026-12-14T13:33:47+00:00,Capital Map approve,claude-opus-5-5,high,helper,visual-check,end_turn,3807,1726,0,0.0497
+2026-12-14T13:38:29+00:00,Capital Map preview,claude-sonnet-5-5,medium,helper,,end_turn,2794,908,0,0.0147
+2026-12-14T13:39:04+00:00,Capital Map preview,claude-sonnet-5-5,medium,helper,,end_turn,5061,170,0,0.0118
+2026-12-14T13:44:41+00:00,Capital Map preview,claude-sonnet-5-5,high,helper,visual-check,end_turn,3820,2422,0,0.0319
+2026-12-14T13:44:43+00:00,Capital Map preview,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,149,,0
+2026-12-14T13:49:34+00:00,Capital Map preview,elevenlabs eleven_multilingual_v2,,voice,Dr0mp2pZ,,,98,,0

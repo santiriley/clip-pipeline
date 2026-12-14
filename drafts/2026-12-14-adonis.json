@@ -414,11 +414,10 @@
             "s0": 1.939,
             "s1": 7.268,
             "icon": "<path fill=\"currentColor\" d=\"M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z\"/>",
-            "image": "episodes/2026-12-14-adonis/broll/v1.jpg",
-            "w": 1080,
-            "h": 608,
-            "credit": "Video: TungArt7 / Pixabay",
-            "video": "episodes/2026-12-14-adonis/broll/v1.mp4"
+            "image": "episodes/2026-12-14-adonis/broll/c9.jpg",
+            "w": 1280,
+            "h": 640,
+            "credit": "Photo: King of Hearts, CC BY-SA 4.0, Wikimedia Commons"
           },
           {
             "kind": "image",
@@ -640,7 +639,7 @@
             "to": 4.725,
             "diagram": {
               "kind": "compare",
-              "title": "HOSPITALS VS DENIALS",
+              "title": "DENIALS OVERWHELM HOSPITALS",
               "items": [
                 {
                   "icon": "server",
@@ -650,6 +649,11 @@
                 {
                   "icon": "user",
                   "label": "Overburdened staff",
+                  "value": ""
+                },
+                {
+                  "icon": "alert",
+                  "label": "Claim denials",
                   "value": ""
                 }
               ],
@@ -665,21 +669,21 @@
             "to": 10.832,
             "diagram": {
               "kind": "flow",
-              "title": "CLAIM FIXED EARLY",
+              "title": "CLAIMS FIXED EARLY",
               "items": [
                 {
                   "icon": "alert",
-                  "label": "Spot problem",
+                  "label": "Spots problems",
                   "value": ""
                 },
                 {
                   "icon": "tool",
-                  "label": "Suggest fix",
+                  "label": "Suggests fix",
                   "value": ""
                 },
                 {
                   "icon": "check",
-                  "label": "Resolve claim",
+                  "label": "Resolves claim",
                   "value": ""
                 }
               ],
@@ -1006,7 +1010,7 @@
             "to": 7.721,
             "diagram": {
               "kind": "compare",
-              "title": "AI VS AI",
+              "title": "AI AGAINST AI",
               "items": [
                 {
                   "icon": "agent",
