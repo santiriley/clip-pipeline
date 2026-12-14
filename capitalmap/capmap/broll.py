@@ -40,6 +40,7 @@ from .longform import UA, _wm
 MAX_BEAT = 3.0  # seconds on one shot before a cut
 MIN_BEAT = 1.2
 MAP_HOLD = 3.5  # motionmedialabs has its box up within a few seconds
+GENERIC_ORIGINS = ("commons", "stock video", "commons video")  # pictures of a subject, not of the story
 MAX_USES = 2  # times one picture may appear in a video  # the map scene keeps the globe while the investor arcs draw
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 # Licences that allow a photo in a monetised video with a credit line: public domain, CC0, CC BY, CC BY-SA, GFDL.
@@ -665,7 +666,12 @@ def _beats_for(scene: dict, sents: list[dict], picks: dict[int, list[int]], firs
             continue
         # This sentence's own picks first; then its neighbours' (the box stays up, like motionmedialabs', instead of
         # dropping back to an empty map whenever one sentence has no exact match).
-        near = [i for g in (gi - 1, gi + 1, gi - 2, gi + 2) for i in picks.get(g, [])]
+        # Only the story's own pictures (the company's, the articles') carry over to a neighbour. A stock clip or
+        # Commons photo fits only the sentence it was picked for: a New York skyline picked for "based in New York"
+        # ran under "led by Quadrille", a Paris firm (Adonis, Dec 14), and a San Francisco clip came back under
+        # "in Ukraine" (Isengard, Dec 14).
+        near = [i for g in (gi - 1, gi + 1, gi - 2, gi + 2) for i in picks.get(g, [])
+                if i < len(cands) and cands[i].get("origin") not in GENERIC_ORIGINS]
         pool = [i for i in list(dict.fromkeys(picks.get(gi, []) + near)) if i < len(cands) and used_last.count(i) < MAX_USES]
         if kind == "deal" and stat_done and not [i for i in pool if not used_last or i != used_last[-1]]:
             # Nothing drawn and no picture: the line in ink on the page, not the bare receipt. A deal page with
