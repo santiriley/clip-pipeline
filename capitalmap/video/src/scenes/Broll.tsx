@@ -98,6 +98,10 @@ export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Be
   const st = outletStyle(source.name);
   const label = (beat.label || "").toUpperCase();
   const credit = (beat.credit || "").replace(/^(Photo|Image|Video): /, "");
+  // A picture credited to a bare web address ("ADONIS.IO") is a shot of a web page, full of its own text: the
+  // callout tag would print over the page's headings (it covered Adonis's "Actions" panel), and the bar above
+  // already names the site, so a page shot gets no callout.
+  const pageShot = /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(credit.trim());
 
   return (
     <div style={{ position: "absolute", left: UNIT.left, top: UNIT.top, width: UNIT.width }}>
@@ -117,7 +121,7 @@ export const Broll: React.FC<{ beat: Beat; index: number; prev?: Beat; next?: Be
             <Media beat={beat} index={index} t={t} />
           </div>
           <FootageChyron label="" progress={t} />
-            <Callout label={label} f={f} w={UNIT.width - 16} h={UNIT.media} />
+            <Callout label={pageShot ? "" : label} f={f} w={UNIT.width - 16} h={UNIT.media} />
         </div>
       </div>
       </div>

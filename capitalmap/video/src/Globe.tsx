@@ -94,6 +94,25 @@ const Tag: React.FC<{ x: number; y: number; name: string; place: string; accent:
   );
 };
 
+type Box = { x: number; y: number; w: number; h: number };
+
+/** Where a stamp or number lands: the first spot from a fixed list whose box (w by h, plus a margin) clears every
+ * busy box, between the title area (y 380) and the captions (y 1440). Spots are the box's top-left corner, given as
+ * [x, y] of the old fixed anchor (box at x + 16, y - 70). Falls back to the first spot when none is free. */
+export const stampSpot = (width: number, xMax: number, w: number, h: number, busy: Box[]): [number, number] => {
+  const mid = width / 2 - 100;
+  const right = Math.max(16, Math.min(xMax, width) - 16 - w) - 16;
+  const spots: [number, number][] = [
+    [mid, 640], [mid, 480], [mid, 1240], [mid, 1000], [mid, 820], [60, 640], [right, 640], [60, 1100], [right, 1100],
+  ];
+  const m = 18;
+  const free = ([sx, sy]: [number, number]) => {
+    const a = { x: sx + 16 - m, y: sy - 70 - m, w: w + 2 * m, h: h + 2 * m };
+    return !busy.some((b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h);
+  };
+  return spots.find(free) ?? spots[0];
+};
+
 /** Map pin: a white teardrop with a coloured core, point at (x, y). */
 const Pin: React.FC<{ x: number; y: number; color: string; s?: number }> = ({ x, y, color, s = 1 }) => (
   <g transform={`translate(${x},${y}) scale(${s})`}>
@@ -170,7 +189,6 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
       const q = ap(ll(g.city)) ?? [cx, cam.cy];
       return [q[0] + 10000 * (k + 1), q[1]] as [number, number];
     });
-    type Box = { x: number; y: number; w: number; h: number };
     const hit = (a: Box, b: Box) => a.x < b.x + b.w + 10 && b.x < a.x + a.w + 10 && a.y < b.y + b.h + 8 && b.y < a.y + a.h + 8;
     // Pins (and their flags) are obstacles too.
     const taken: Box[] = pts.map((p) => ({ x: p[0] - 32, y: p[1] - 116, w: 64, h: 116 }));
@@ -206,6 +224,38 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
     }
     return res;
   }, [groups, cx, xMax, layoutCam?.R, layoutCam?.cy, layoutCam?.center[0], layoutCam?.center[1]]);
+
+  // Boxes that pin tags, pins and landing tags take at time t (seconds), for placing the stamp clear of them.
+  const pinTagBoxes = (withPins = true): Box[] => {
+    const out: Box[] = [];
+    if (labels > 0.3) {
+      groups.forEach((g, gi) => {
+        if (!visible(g.city)) return;
+        if (!g.company && investorLabels <= 0.3) return;
+        const p = proj(ll(g.city));
+        if (!p) return;
+        const off = offsets[gi];
+        const tx = Math.max(16, Math.min(xMax - 16 - g.w, p[0] + off.dx));
+        out.push({ x: tx, y: p[1] + off.dy, w: g.w, h: g.h });
+        if (withPins) out.push({ x: p[0] - 32, y: p[1] - 116, w: 64, h: 116 });
+      });
+    }
+    return out;
+  };
+  const occupied = (t: number): Box[] => {
+    const out = pinTagBoxes();
+    landings.forEach((L) => {
+      const age = t - L.at;
+      if (age < -2.6 || age > 2.4 || !visible(L.city)) return;
+      const p = proj(ll(L.city));
+      if (!p) return;
+      const lw = tagSize(shortName(L.text), L.place).w;
+      const lx = Math.max(16, Math.min(xMax - 16 - lw, p[0] + 18));
+      out.push({ x: lx, y: p[1] - 78, w: lw, h: tagSize("", "").h });
+      out.push({ x: p[0] - 32, y: p[1] - 60, w: 64, h: 60 });
+    });
+    return out;
+  };
 
   const arcPaths = investors.map((inv, i) => {
     if (!company) return null;
@@ -369,14 +419,24 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           // The tag is kept inside the frame (a three-investor landing near the edge ran off it).
           const lname = shortName(L.text);
           const lw = tagSize(lname, L.place).w;
-          const lx = Math.max(16, Math.min(xMax - 16 - lw, p[0] + 18));
+          // It also steps clear of the pin tags (Isengard's YC landing tag printed over the ISENGARD tag in San
+          // Francisco): right of the pin, then left, then below, then above, first one free.
+          const lh = tagSize(lname, L.place).h;
+          const tags = pinTagBoxes(false);
+          const clampL = (x: number) => Math.max(16, Math.min(xMax - 16 - lw, x));
+          const lcands: [number, number][] = [
+            [clampL(p[0] + 18), p[1] - 78], [clampL(p[0] - 18 - lw), p[1] - 78],
+            [clampL(p[0] - lw / 2), p[1] + 18], [clampL(p[0] - lw / 2), p[1] - 130 - lh],
+          ];
+          const lfree = ([x, y]: [number, number]) => !tags.some((b) => x < b.x + b.w + 10 && b.x < x + lw + 10 && y < b.y + b.h + 8 && b.y < y + lh + 8);
+          const [lx, ly] = lcands.find(lfree) ?? lcands[0];
           return (
             <g key={`land${i}`} opacity={fade}>
               <g transform={`translate(${p[0]},${p[1]}) scale(${0.7 + 0.3 * popIn})`}>
                 <Pin x={0} y={0} color={C.money} s={1.35} />
               </g>
               {!dup && (
-                <g transform={`translate(${lx},${p[1] - 78}) scale(${0.85 + 0.15 * popIn})`}>
+                <g transform={`translate(${lx},${ly}) scale(${0.85 + 0.15 * popIn})`}>
                   <Tag x={0} y={0} name={lname} place={L.place} accent={C.money} />
                 </g>
               )}
@@ -394,7 +454,13 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           // Numbers and stamps belong to the deal, not a pin, and the camera can have the pin out of frame when the
           // word lands (Blue Origin's $140B+ stamp fell while the camera swung east of Kent): they land in one fixed
           // spot, high in the middle of the frame, so they never jump or fall off the edge.
-          const spot = [width / 2 - 100, 640];
+          // That spot is moved when a pin tag, pin or landing tag already sits there (Adonis's $40M SERIES C stamp
+          // landed on the BLING CAPITAL tag over New York): the first free spot from a fixed list wins, so it
+          // still never jumps while it shows.
+          const bw = beat.kind === "tag" ? Math.max(130, beat.text.length * 19 + 34) + 14 : Math.max(120, beat.text.length * 16 + 24);
+          const bh = beat.kind === "tag" ? 72 + bw * 0.14 : 48;
+          const busy = occupied(beat.at);
+          const spot = stampSpot(width, xMax, bw, bh, busy);
           const feature = city ? countryOf(city) : undefined;
           const count = beat.kind === "count" && beat.value
             ? Math.round(Math.min(1, age / 0.8) * beat.value)
