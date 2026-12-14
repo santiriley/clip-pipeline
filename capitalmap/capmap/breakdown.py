@@ -58,10 +58,11 @@ This is "The Breakdown": one new talk or interview from a venture channel, expla
 without watching the full video. There is NO funding round in this episode. Ignore every rule above about the
 round's amount: amount_usd_millions 0, amount_display "", amount_evidence "", valuation_display "", no amount chip.
 Same voice and accuracy rules as the deal videos. Facts come only from the TRANSCRIPT, the VIDEO PAGE text and the
-BACKGROUND texts below. 140 to 160 words of narration (about 60 seconds); cut words, not insights.
+BACKGROUND texts below. 130 to 145 words of narration (about 52 seconds, never over 58); cut words, not insights.
 - hook: the talk's single most surprising or useful claim, said as the speaker's claim, with the speaker (or the
   channel, if the speaker is not famous) named in the first sentence. e.g. "Y Combinator's CEO says most founders
-  quit one month too early." No "in this video", no "today we're breaking down". hook_text: that claim in capitals.
+  quit one month too early." No "in this video", no "today we're breaking down". hook_text: that claim in capitals as a plain sentence with
+  its verb and the speaker's name, e.g. "SAM ALTMAN WANTS A CAP ON AI" (no colons, no "CEO: ..." headline style).
 - map: who the speaker is and where they are based, then their journey in two or three short sentences (what they
   built, a turn in the road, why people listen to them), only from the texts. The journey is required: use the
   BIO and BACKGROUND texts for it, and say it in the speaker's story order (started, turned, now). The video draws an arc from the
