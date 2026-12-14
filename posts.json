@@ -1859,10 +1859,10 @@
   "platform": "TT",
   "publishDate": "2026-12-13T13:30:00.000Z",
   "script_variant": "control",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "test_format": "deal",
   "title": "Blue Origin's $10B Series A.",
-  "url": ""
+  "url": "https://www.tiktok.com/@capitalmapdaily"
  },
  "cmxkhq1hx173vqr06uoow07ho": {
   "cta": "3: Save this. The last line answers the first",
@@ -1874,10 +1874,10 @@
   "platform": "YT",
   "publishDate": "2026-12-13T13:30:00.000Z",
   "script_variant": "control",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "test_format": "deal",
   "title": "Jeff Bezos mostly funded Blue Origin himself. But this week, outsiders put in ten billion ",
-  "url": ""
+  "url": "https://www.youtube.com/watch?v=BtQgFVydH5s"
  },
  "cmxkhq1ic173wqr069u5fpjax": {
   "cta": "3: Save this. The last line answers the first",
@@ -1889,10 +1889,10 @@
   "platform": "IG",
   "publishDate": "2026-12-13T13:30:00.000Z",
   "script_variant": "control",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "test_format": "deal",
   "title": "Blue Origin's $10B Series A.",
-  "url": ""
+  "url": "https://www.instagram.com/reel/Dg4_XZtQRLm/"
  },
  "cmxkhq1it173xqr063f8iaaxz": {
   "cta": "3: Save this. The last line answers the first",
@@ -1904,10 +1904,10 @@
   "platform": "X",
   "publishDate": "2026-12-13T13:30:00.000Z",
   "script_variant": "control",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "test_format": "deal",
   "title": "Blue Origin's $10B Series A.",
-  "url": ""
+  "url": "https://twitter.com/capitalmapdaily/status/2132106123217973456"
  },
  "cmxkhq1ja173yqr06cg3bzkjm": {
   "cta": "3: Save this. The last line answers the first",
@@ -1919,10 +1919,10 @@
   "platform": "FB",
   "publishDate": "2026-12-13T13:30:00.000Z",
   "script_variant": "control",
-  "state": "QUEUE",
+  "state": "PUBLISHED",
   "test_format": "deal",
   "title": "Blue Origin's $10B Series A.",
-  "url": ""
+  "url": "https://www.facebook.com/reel/1701855418333768"
  },
  "cmxki2lxs195jmx07dgnc42vq": {
   "checked": "2026-12-13T06:04:43.522114+00:00",
@@ -2066,5 +2066,419 @@
   "title": "Long-range drone submarines.",
   "url": "https://www.facebook.com/reel/1680150996821784",
   "views": 128
+ },
+ "cmxmbadgj0m1ile07bg7o6p1i": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "0: Send this to a founder who is raising",
+  "deleted": false,
+  "episode": "2026-12-13-isomorphic-labs",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 203
+  },
+  "hook": "",
+  "kind": "deal",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 1,
+   "Shares": 0,
+   "Views": 203
+  },
+  "platform": "TT",
+  "publishDate": "2026-12-13T20:58:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Hassabis's drug lab raised $5B.",
+  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "views": 203
+ },
+ "cmxmbadgz0m1jle07coj0m9kl": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "0: Send this to a founder who is raising",
+  "deleted": false,
+  "episode": "2026-12-13-isomorphic-labs",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 19
+  },
+  "hook": "",
+  "kind": "deal",
+  "metrics": {
+   "Comments": 0,
+   "Favorites": 0,
+   "Likes": 1,
+   "Views": 19
+  },
+  "platform": "YT",
+  "publishDate": "2026-12-13T20:58:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Demis Hassabis's drug lab raised five billion dollars. Yet none of its drugs has reached a",
+  "url": "https://www.youtube.com/watch?v=-THT94S2JNs",
+  "views": 19
+ },
+ "cmxmbadhc0m1kle07ttaz5i4i": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "0: Send this to a founder who is raising",
+  "deleted": false,
+  "episode": "2026-12-13-isomorphic-labs",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 929
+  },
+  "hook": "",
+  "kind": "deal",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 11,
+   "Reach": 669,
+   "Saves": 11,
+   "Shares": 2,
+   "Views": 929
+  },
+  "platform": "IG",
+  "publishDate": "2026-12-13T20:58:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Hassabis's drug lab raised $5B.",
+  "url": "https://www.instagram.com/reel/Dg5yp3wx9PV/",
+  "views": 929
+ },
+ "cmxmbadhv0m1lle072fuvxkbq": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "",
+  "deleted": false,
+  "episode": "2026-12-13-isomorphic-labs",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 5
+  },
+  "hook": "",
+  "kind": "deal",
+  "metrics": {
+   "Bookmarks": 0,
+   "Impressions": 5,
+   "Likes": 0,
+   "Quotes": 0,
+   "Replies": 0,
+   "Retweets": 0
+  },
+  "platform": "X",
+  "publishDate": "2026-12-13T20:58:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Hassabis's drug lab raised $5B.",
+  "url": "https://twitter.com/capitalmapdaily/status/2132218702045073751",
+  "views": 5
+ },
+ "cmxmbadia0m1mle0761n1kr4s": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "0: Send this to a founder who is raising",
+  "deleted": false,
+  "episode": "2026-12-13-isomorphic-labs",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 129
+  },
+  "hook": "",
+  "kind": "deal",
+  "metrics": {
+   "Engagement": 0,
+   "Plays": 129,
+   "Reactions": 0
+  },
+  "platform": "FB",
+  "publishDate": "2026-12-13T20:58:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Hassabis's drug lab raised $5B.",
+  "url": "https://www.facebook.com/reel/3029095567454264",
+  "views": 129
+ },
+ "cmxmem01i08rbmk06wmv2yvcj": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "1: Save this for the next round you watch",
+  "deleted": false,
+  "episode": "2026-12-13-yc-edgerun",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 131
+  },
+  "hook": "a:contrast",
+  "kind": "yc",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 1,
+   "Reach": 107,
+   "Saves": 0,
+   "Shares": 0,
+   "Views": 131
+  },
+  "platform": "IG",
+  "publishDate": "2026-12-13T23:58:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "Powered legs for soldiers.",
+  "url": "https://www.instagram.com/reel/Dg6HMa_hozG/",
+  "views": 131
+ },
+ "cmxmem02408rcmk060iyqq48g": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "1: Save this for the next round you watch",
+  "deleted": false,
+  "episode": "2026-12-13-yc-edgerun",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 13
+  },
+  "hook": "b:cause",
+  "kind": "yc",
+  "metrics": {
+   "Comments": 0,
+   "Favorites": 0,
+   "Likes": 0,
+   "Views": 13
+  },
+  "platform": "YT",
+  "publishDate": "2026-12-13T23:58:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "Y Combinator backed powered legs for soldiers. About five million dollars raised in pre-se",
+  "url": "https://www.youtube.com/watch?v=2q4wcdwWgM0",
+  "views": 13
+ },
+ "cmxmem02o08rdmk06qkdtqxer": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "1: Save this for the next round you watch",
+  "deleted": false,
+  "episode": "2026-12-13-yc-edgerun",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 1
+  },
+  "hook": "b:cause",
+  "kind": "yc",
+  "metrics": {
+   "Bookmarks": 0,
+   "Impressions": 1,
+   "Likes": 0,
+   "Quotes": 0,
+   "Replies": 0,
+   "Retweets": 0
+  },
+  "platform": "X",
+  "publishDate": "2026-12-13T23:58:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "Powered legs for soldiers.",
+  "url": "https://twitter.com/capitalmapdaily/status/2132263985571364916",
+  "views": 1
+ },
+ "cmxmem03c08remk06vjs9hmyd": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "1: Save this for the next round you watch",
+  "deleted": false,
+  "episode": "2026-12-13-yc-edgerun",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 93
+  },
+  "hook": "b:cause",
+  "kind": "yc",
+  "metrics": {
+   "Engagement": 0,
+   "Plays": 93,
+   "Reactions": 0
+  },
+  "platform": "FB",
+  "publishDate": "2026-12-13T23:58:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "Powered legs for soldiers.",
+  "url": "https://www.facebook.com/reel/1639948157343943",
+  "views": 93
+ },
+ "cmxmem03v08rfmk06dts6t1sa": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "1: Save this for the next round you watch",
+  "deleted": false,
+  "episode": "2026-12-13-yc-edgerun",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 395
+  },
+  "hook": "c:stake",
+  "kind": "yc",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 2,
+   "Shares": 0,
+   "Views": 395
+  },
+  "platform": "TT",
+  "publishDate": "2026-12-13T23:58:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "Powered legs for soldiers.",
+  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "views": 395
+ },
+ "cmxmf60c9093kmk066hqoedqg": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "2: Send this to someone who follows the checks",
+  "deleted": false,
+  "episode": "2026-12-13-valkai",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 18
+  },
+  "hook": "a:name",
+  "kind": "deal",
+  "metrics": {
+   "Comments": 0,
+   "Favorites": 0,
+   "Likes": 0,
+   "Views": 18
+  },
+  "platform": "YT",
+  "publishDate": "2026-12-14T03:00:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "famous-stake",
+  "title": "Sequoia, a16z and Index back Valkai. Valuation: one and a half billion dollars. Yet it's n",
+  "url": "https://www.youtube.com/watch?v=JrW0C6ybiIM",
+  "views": 18
+ },
+ "cmxmf60cr093lmk06dvos7hzk": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "2: Send this to someone who follows the checks",
+  "deleted": false,
+  "episode": "2026-12-13-valkai",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 526
+  },
+  "hook": "a:name",
+  "kind": "deal",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 6,
+   "Reach": 439,
+   "Saves": 8,
+   "Shares": 2,
+   "Views": 526
+  },
+  "platform": "IG",
+  "publishDate": "2026-12-14T03:00:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "famous-stake",
+  "title": "$1.5B valuation, nearly two years in.",
+  "url": "https://www.instagram.com/reel/Dg6cGczByS3/",
+  "views": 526
+ },
+ "cmxmf60dg093mmk06wx0v2anm": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "",
+  "deleted": false,
+  "episode": "2026-12-13-valkai",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 0
+  },
+  "hook": "a:name",
+  "kind": "deal",
+  "metrics": {
+   "Bookmarks": 0,
+   "Impressions": 0,
+   "Likes": 0,
+   "Quotes": 0,
+   "Replies": 0,
+   "Retweets": 0
+  },
+  "platform": "X",
+  "publishDate": "2026-12-14T03:00:00.000Z",
+  "script_variant": "",
+  "state": "PUBLISHED",
+  "test_format": "",
+  "title": "$1.5B valuation, nearly two years in.",
+  "url": "https://twitter.com/capitalmapdaily/status/2132310009383948613",
+  "views": 0
+ },
+ "cmxmf60dy093nmk06prq5hywd": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "2: Send this to someone who follows the checks",
+  "deleted": false,
+  "episode": "2026-12-13-valkai",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 9
+  },
+  "hook": "a:name",
+  "kind": "deal",
+  "metrics": {
+   "Engagement": 0,
+   "Plays": 9,
+   "Reactions": 0
+  },
+  "platform": "FB",
+  "publishDate": "2026-12-14T03:00:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "famous-stake",
+  "title": "$1.5B valuation, nearly two years in.",
+  "url": "https://www.facebook.com/reel/1183439464548863",
+  "views": 9
+ },
+ "cmxmf60ef093omk06pzje4ody": {
+  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "cta": "2: Send this to someone who follows the checks",
+  "deleted": false,
+  "episode": "2026-12-13-valkai",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-14": 66
+  },
+  "hook": "b:cause",
+  "kind": "deal",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 1,
+   "Shares": 0,
+   "Views": 66
+  },
+  "platform": "TT",
+  "publishDate": "2026-12-14T03:00:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "famous-stake",
+  "title": "$1.5B valuation, nearly two years in.",
+  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "views": 66
  }
 }
