@@ -195,7 +195,12 @@ def podcast_episode(v: dict, log=print) -> dict | None:
     f = feedparser.parse(requests.get(hit["feedUrl"], headers=UA, timeout=60).content)
     up = datetime.fromisoformat(v["published"])
     want = _norm_title(v["title"])
-    best, best_score = None, 0.0
+    long_words = [w for w in want.split() if len(w) > 3]
+    # Names in the video's title and description (a16z retitles its podcast: "OpenAI CEO..." on YouTube is
+    # "Sam Altman..." in the feed), matched against the episode's title and notes.
+    names = {w.lower() for w in re.findall(r"\b[A-Z][a-zA-Z]{2,}\b", f"{v['title']} {v['description'][:600]}")}
+    names -= {"the", "this", "how", "why", "what", "and", "for", "with", "from", "subscribe", "follow", "chapters"}
+    scored = []
     for e in f.entries[:60]:
         audio = next((l["href"] for l in e.get("links", []) if l.get("type", "").startswith("audio")), "")
         if not audio:
@@ -206,11 +211,15 @@ def podcast_episode(v: dict, log=print) -> dict | None:
             continue
         got = _norm_title(e.get("title", ""))
         score = difflib.SequenceMatcher(None, want, got).ratio()
-        words = set(want.split()) & set(got.split())
-        score = max(score, len([w for w in words if len(w) > 3]) / max(len([w for w in want.split() if len(w) > 3]), 1))
-        if score > best_score:
-            best, best_score = {"title": e.get("title", ""), "audio": audio, "date": when, "feed": hit["collectionName"]}, score
-    log(f"  podcast {hit['collectionName']}: best match {best_score:.2f} {best['title'][:80] if best else '-'}")
+        score = max(score, len(set(long_words) & set(got.split())) / max(len(long_words), 1))
+        if names and when and abs((when - up).days) <= 4:
+            notes = set(_norm_title(f"{e.get('title', '')} {e.get('summary', '')[:2000]}").split())
+            score = max(score, 0.8 * len(names & notes) / min(len(names), 6))
+        scored.append((score, {"title": e.get("title", ""), "audio": audio, "date": when, "feed": hit["collectionName"]}))
+    scored.sort(key=lambda x: -x[0])
+    for sc, ep in scored[:3]:
+        log(f"  podcast {hit['collectionName']}: {sc:.2f} {ep['title'][:80]}")
+    best_score, best = scored[0] if scored else (0.0, None)
     return best if best and best_score >= 0.5 else None
 
 
@@ -227,10 +236,12 @@ def whisper_transcript(audio_url: str, log=print, model: str = "base.en") -> str
                 for chunk in r.iter_content(1 << 20):
                     fh.write(chunk)
         t0 = time.time()
-        segs, info = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4) \
-            .transcribe(str(mp3), language="en", beam_size=1, vad_filter=True)
+        from .crew.gate import _pcm16k  # faster-whisper's own PyAV decoder breaks on PyAV 19
+        pcm = _pcm16k(mp3)
+        segs, _ = WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4) \
+            .transcribe(pcm, language="en", beam_size=1, vad_filter=True)
         text = " ".join(s.text.strip() for s in segs)
-        log(f"  whisper {model}: {info.duration / 60:.0f} min of audio in {(time.time() - t0) / 60:.1f} min")
+        log(f"  whisper {model}: {len(pcm) / 16000 / 60:.0f} min of audio in {(time.time() - t0) / 60:.1f} min")
         return text
 
 
