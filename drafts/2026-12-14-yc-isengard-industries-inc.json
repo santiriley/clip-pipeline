@@ -1,0 +1,209 @@
+{
+  "episode": {
+    "id": "2026-12-14-yc-isengard-industries-inc",
+    "date": "Dec 14, 2026",
+    "kicker": "YC S26 \u00b7 DEFENSE",
+    "headline": "Strike systems allies build at home",
+    "hookText": "YC S26: WEAPONS OF MASS PRODUCTION.",
+    "punch": {
+      "word": "ARMED.",
+      "label": "YC S26"
+    },
+    "company": {
+      "name": "Isengard Industries",
+      "what": "Mass-produced strike and counter-drone systems for allies",
+      "city": {
+        "name": "San Francisco",
+        "lat": 37.7749,
+        "lon": -122.4194
+      },
+      "country": "United States",
+      "site": "isengardindustries.com"
+    },
+    "deal": {
+      "amount": "",
+      "amountValue": 0,
+      "round": "YC S26"
+    },
+    "investors": [
+      {
+        "name": "Y Combinator",
+        "lead": false,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      }
+    ],
+    "take": "In a drone war, one factory is a target. Production is the new front line.",
+    "question": "Should every ally build its own arsenal?",
+    "source": {
+      "name": "Y Combinator",
+      "url": "https://www.ycombinator.com/companies/isengard-industries-inc"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Y Combinator just backed a weapons maker. But not another drone company. It's built so allies can make its strike systems themselves, by the thousand."
+      },
+      {
+        "kind": "map",
+        "narration": "Isengard Industries is based in San Francisco, part of Y Combinator's Summer 2026 batch. Co-founder Francisco has done this before. He co-founded Terminal Autonomy and scaled it to sixty million dollars in revenue in Ukraine. Weeks ago, Russian ballistic missiles hit its Kyiv factory."
+      },
+      {
+        "kind": "deal",
+        "narration": "So what does Isengard make? Precision-strike and counter-drone systems, designed so allied nations can build them on their own soil, across many sites, for a fraction of what the primes charge. It already has ten million dollars in revenue, and a three hundred fifty million dollar pipeline: the US Army, Ukraine and allies."
+      },
+      {
+        "kind": "take",
+        "narration": "Why build weapons by the thousand? In a drone war, one factory is a target. Production is the new front line. Should every ally build its own arsenal?"
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.5,
+        "kind": "fill",
+        "text": "United States",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 3.0,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 6.0,
+        "kind": "tag",
+        "text": "YC S26",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 9.0,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 12.0,
+        "kind": "fill",
+        "text": "Ukraine",
+        "place": "Kyiv"
+      },
+      {
+        "at_seconds": 15.0,
+        "kind": "count",
+        "text": "$60M",
+        "place": "Kyiv"
+      },
+      {
+        "at_seconds": 19.0,
+        "kind": "callout",
+        "text": "Kyiv",
+        "place": "Kyiv"
+      },
+      {
+        "at_seconds": 22.5,
+        "kind": "callout",
+        "text": "Kyiv",
+        "place": "Kyiv"
+      },
+      {
+        "at_seconds": 25.5,
+        "kind": "fill",
+        "text": "United States",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 29.0,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 32.5,
+        "kind": "count",
+        "text": "$10M",
+        "place": ""
+      },
+      {
+        "at_seconds": 36.0,
+        "kind": "count",
+        "text": "$350M",
+        "place": ""
+      },
+      {
+        "at_seconds": 39.0,
+        "kind": "tag",
+        "text": "US Army",
+        "place": ""
+      },
+      {
+        "at_seconds": 42.0,
+        "kind": "fill",
+        "text": "Ukraine",
+        "place": "Kyiv"
+      },
+      {
+        "at_seconds": 45.0,
+        "kind": "callout",
+        "text": "Kyiv",
+        "place": "Kyiv"
+      },
+      {
+        "at_seconds": 48.5,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 51.5,
+        "kind": "fill",
+        "text": "United States",
+        "place": "San Francisco"
+      }
+    ],
+    "hookAngle": "stake",
+    "hookVariants": [
+      {
+        "id": "b",
+        "angle": "cause",
+        "narration": "Y Combinator's new weapons founder? Russian missiles hit his old company's Kyiv factory. Now he designs weapons allies can build themselves.",
+        "hookText": "RUSSIAN MISSILES HIT HIS OLD COMPANY'S KYIV FACTORY."
+      },
+      {
+        "id": "c",
+        "angle": "name",
+        "narration": "Y Combinator's new startup is pitching the US Army. Its pipeline: three hundred fifty million dollars. Ukraine is in it too.",
+        "hookText": "YC S26. $350M PIPELINE. US ARMY, UKRAINE."
+      }
+    ],
+    "format": "yc",
+    "series": "EXPLAINING THIS YC STARTUP",
+    "scriptVariant": "control",
+    "testFormat": "yc",
+    "leadFrame": "place",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "yc-isengard-industries-inc",
+    "pick_reason": "Mass-produced AI strike drones and counter-drone systems built by the thousand for allied nations. Military, drones and AI weapons make it bold and controversial, and anyone who follows the news stops for it.",
+    "appeal": 8,
+    "amount_evidence": "We invest $500,000, and our investment gives YC 7% of your company plus an incremental equity amount that will be fixed when you raise money from other investors.",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "Amount is Y Combinator's standard deal ($500,000) from the YC deal page, not a disclosed Isengard round; confirm no later round has been announced.",
+      "Y Combinator's San Francisco HQ is from general knowledge, not the source texts.",
+      "$10M revenue and $350M pipeline (US Army, Ukraine, allies) are the company's own claims on its YC launch post.",
+      "Co-founder named only as 'Francisco' in the source; confirm full name before any on-screen use.",
+      "Terminal Autonomy's $60M revenue in Ukraine and the Russian ballistic missile strike on its Kyiv factory come from the founder's post citing The Guardian; verify the Guardian report and timing.",
+      "The cause hook links the factory strike to Isengard's distributed-production design based on the founder's 'resilient defense manufacturing is personal' framing; it does not claim YC backed the company after the strike.",
+      "Confirm the S26 (Summer 2026) batch label and San Francisco location.",
+      "Defense/weapons content may face platform restrictions; review before posting.",
+      "Y Combinator HQ (San Francisco) is from the model's knowledge, not the article"
+    ],
+    "first_comment": "Send this to someone who thinks defense tech is just drones."
+  }
+}

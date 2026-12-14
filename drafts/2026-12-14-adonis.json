@@ -1,0 +1,265 @@
+{
+  "episode": {
+    "id": "2026-12-14-adonis",
+    "date": "Dec 14, 2026",
+    "kicker": "SERIES C \u00b7 HEALTH TECH",
+    "headline": "Claims AI used by Mount Sinai raises $40M",
+    "hookText": "MOUNT SINAI USING ADONIS. FOUNDER BUILT TECH FOR INSURERS.",
+    "punch": {
+      "word": "ARMED.",
+      "label": "$40M SERIES C"
+    },
+    "company": {
+      "name": "Adonis",
+      "what": "AI that fixes hospital insurance claim problems",
+      "city": {
+        "name": "New York",
+        "lat": 40.7128,
+        "lon": -74.006
+      },
+      "country": "United States",
+      "site": "adonis.io"
+    },
+    "deal": {
+      "amount": "$40M",
+      "amountValue": 40.0,
+      "round": "Series C"
+    },
+    "investors": [
+      {
+        "name": "Quadrille Capital",
+        "lead": true,
+        "city": {
+          "name": "Paris",
+          "lat": 48.8566,
+          "lon": 2.3522
+        }
+      },
+      {
+        "name": "General Catalyst",
+        "lead": false,
+        "city": {
+          "name": "Cambridge, MA",
+          "lat": 42.3736,
+          "lon": -71.1097
+        }
+      },
+      {
+        "name": "Bling Capital",
+        "lead": false,
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      }
+    ],
+    "chart": {
+      "title": "Adonis rounds, by series",
+      "footnote": "Series A about mid-2023, Series B June 2024, Series C announced March 25, 2026. Total raised over $95M since 2022.",
+      "points": [
+        {
+          "label": "SERIES A",
+          "value": 17.3,
+          "display": "$17.3M",
+          "highlight": false
+        },
+        {
+          "label": "SERIES B",
+          "value": 31.0,
+          "display": "$31M",
+          "highlight": false
+        },
+        {
+          "label": "SERIES C",
+          "value": 40.0,
+          "display": "$40M",
+          "highlight": true
+        }
+      ]
+    },
+    "take": "Hospital billing is now AI against AI.",
+    "question": "So when the insurer's AI says no, whose AI answers for Mount Sinai?",
+    "source": {
+      "name": "AlleyWatch (NYC daily funding report)",
+      "url": "https://www.alleywatch.com/2026/03/adonis-ai-healthcare-payments-revenue-cycle-orchestration-platform-akash-magoon/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Mount Sinai uses Adonis on its claims. In March, Adonis raised forty million dollars. But its founder built tech for insurers."
+      },
+      {
+        "kind": "map",
+        "narration": "Adonis is based in New York. It announced a forty million dollar Series C on March twenty fifth, led by Quadrille Capital. General Catalyst and Bling Capital came back. The new investors pre-empted the round."
+      },
+      {
+        "kind": "deal",
+        "narration": "Hospitals still fight denials with legacy systems and overburdened staff. Adonis spots claim problems early, suggests a fix, then moves the claim to resolution itself. Revenue grew more than four times in twenty twenty five."
+      },
+      {
+        "kind": "chart",
+        "narration": "Seventeen point three million for the Series A. Thirty one for the Series B. Now forty."
+      },
+      {
+        "kind": "take",
+        "narration": "Why would someone who built for insurers switch sides? Because the insurers already had the tools. Billing is now AI against AI. So when the insurer's AI says no, whose AI answers for Mount Sinai?"
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.0,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 2.5,
+        "kind": "count",
+        "text": "$40M",
+        "place": ""
+      },
+      {
+        "at_seconds": 5.0,
+        "kind": "fill",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 8.0,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 11.0,
+        "kind": "tag",
+        "text": "$40M",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 14.0,
+        "kind": "callout",
+        "text": "Paris",
+        "place": "Paris"
+      },
+      {
+        "at_seconds": 17.0,
+        "kind": "count",
+        "text": "$95M",
+        "place": ""
+      },
+      {
+        "at_seconds": 20.0,
+        "kind": "count",
+        "text": "15%",
+        "place": ""
+      },
+      {
+        "at_seconds": 23.0,
+        "kind": "count",
+        "text": "4x",
+        "place": ""
+      },
+      {
+        "at_seconds": 26.5,
+        "kind": "count",
+        "text": "130%",
+        "place": ""
+      },
+      {
+        "at_seconds": 30.0,
+        "kind": "tag",
+        "text": "4x",
+        "place": ""
+      },
+      {
+        "at_seconds": 32.5,
+        "kind": "count",
+        "text": "$17.3M",
+        "place": ""
+      },
+      {
+        "at_seconds": 34.5,
+        "kind": "count",
+        "text": "$31M",
+        "place": ""
+      },
+      {
+        "at_seconds": 36.5,
+        "kind": "count",
+        "text": "$40M",
+        "place": ""
+      },
+      {
+        "at_seconds": 39.5,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 42.5,
+        "kind": "tag",
+        "text": "$40M",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 45.5,
+        "kind": "fill",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 48.5,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      }
+    ],
+    "hookAngle": "name",
+    "hookVariants": [
+      {
+        "id": "b",
+        "angle": "cause",
+        "narration": "Adonis's cofounder watched insurers automate claim denials. Then he built Adonis for hospitals, which has now raised a forty million dollar Series C.",
+        "hookText": "INSURERS AUTOMATE DENIALS. ADONIS WAS BUILT FOR PROVIDERS."
+      },
+      {
+        "id": "c",
+        "angle": "stake",
+        "narration": "Insurers use AI to deny claims. Adonis raised forty million dollars to help hospitals answer back.",
+        "hookText": "INSURERS DEPLOY AI. PROVIDERS ARE LOSING."
+      }
+    ],
+    "scriptVariant": "control",
+    "testFormat": "deal",
+    "leadFrame": "place",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "3cd321070f3d",
+    "pick_reason": "Relatable stake: insurers using AI to deny health claims, providers fighting back. The money and pain angle works for a non-investor, though the outlet is tier 2 and the company is B2B.",
+    "appeal": 5,
+    "amount_evidence": "Adonis raised $40M in a Series C funding round led by Quadrille Capital , with continued participation from existing investors General Catalyst and Bling Capital .",
+    "chart_evidence": [
+      "a $17.3 million Series A round, led by General Catalyst only 12 months ago",
+      "it has raised $31 million in Series B financing led by Point72 Private Investments",
+      "today announced it has raised $40 million in Series C funding led by Quadrille Capital"
+    ],
+    "facts_to_check": [
+      "Round was announced March 25, 2026; the script says 'In March', never today's news.",
+      "Investor HQ cities are from general knowledge: Quadrille Capital (Paris; source lists offices in Paris, New York, San Francisco), General Catalyst (Cambridge, MA), Bling Capital (New York).",
+      "Hook says 'its founder built tech for insurers': AlleyWatch describes the 'founder's journey from building tech for insurers' and the CEO says he cofounded a company backed by major health insurers.",
+      "'Mount Sinai uses Adonis on its claims': Mount Sinai says it reimagined revenue cycle operations with Adonis's platform. Confirm the framing is fair.",
+      "Series A date is inferred: the June 2024 release says the $17.3M Series A was 'only 12 months ago'.",
+      "AlleyWatch says 'new investors' (plural) pre-empted the round; only Quadrille Capital is named as new.",
+      "Prior funding wording differs: 2026 releases say 'Point72 Ventures', the 2024 release names 'Point72 Private Investments' as Series B lead (not used in narration).",
+      "Claims volume differs: AlleyWatch says tens of millions monthly, releases say millions (not used in narration).",
+      "Quadrille Capital HQ (Paris) is from the model's knowledge, not the article",
+      "General Catalyst HQ (Cambridge, MA) is from the model's knowledge, not the article",
+      "Bling Capital HQ (New York) is from the model's knowledge, not the article"
+    ],
+    "first_comment": "Send this to someone who has fought an insurance claim denial."
+  }
+}

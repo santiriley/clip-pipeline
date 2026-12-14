@@ -1,0 +1,283 @@
+{
+  "episode": {
+    "id": "2026-12-14-ramp",
+    "date": "Dec 14, 2026",
+    "kicker": "SERIES F \u00b7 FINTECH",
+    "headline": "Ramp's AI bet: $750M at $44B",
+    "hookText": "UBER SET AN AI CAP. RAMP RAISED.",
+    "punch": {
+      "word": "TOKENS.",
+      "label": "$750M SERIES F"
+    },
+    "company": {
+      "name": "Ramp",
+      "what": "Expense, payments and finance software with built-in AI agents",
+      "city": {
+        "name": "New York",
+        "lat": 40.7128,
+        "lon": -74.006
+      },
+      "country": "United States",
+      "site": "ramp.com"
+    },
+    "deal": {
+      "amount": "$750M",
+      "amountValue": 750.0,
+      "round": "Series F",
+      "valuation": "$44B"
+    },
+    "investors": [
+      {
+        "name": "ICONIQ",
+        "lead": true,
+        "city": {
+          "name": "San Francisco",
+          "lat": 37.7749,
+          "lon": -122.4194
+        }
+      },
+      {
+        "name": "GIC",
+        "lead": true,
+        "city": {
+          "name": "Singapore",
+          "lat": 1.3521,
+          "lon": 103.8198
+        }
+      },
+      {
+        "name": "Ontario Teachers' Pension Plan",
+        "lead": true,
+        "city": {
+          "name": "Toronto",
+          "lat": 43.6532,
+          "lon": -79.3832
+        }
+      },
+      {
+        "name": "Goldman Sachs Alternatives",
+        "lead": false,
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      },
+      {
+        "name": "Morgan Stanley Investment Management",
+        "lead": false,
+        "city": {
+          "name": "New York",
+          "lat": 40.7128,
+          "lon": -74.006
+        }
+      }
+    ],
+    "take": "AI tokens are the new expense line. Spend software is following them.",
+    "question": "AI is the new expense line. Uber already set a cap: fifteen hundred dollars per employee.",
+    "source": {
+      "name": "TechCrunch Venture",
+      "url": "https://techcrunch.com/2026/06/04/ramp-raises-750m-at-44b-valuation-as-investors-hunger-for-fintechs-with-an-ai-story/"
+    },
+    "scenes": [
+      {
+        "kind": "hook",
+        "narration": "Uber set a cap on AI tools. Ramp, the expense platform Uber uses, raised seven hundred fifty million dollars."
+      },
+      {
+        "kind": "map",
+        "narration": "Ramp announced the round in June, at a forty four billion dollar valuation. That's nearly triple its valuation a year earlier. ICONIQ, GIC and Ontario Teachers' Pension Plan led. Goldman Sachs and Morgan Stanley's investment arms joined as new backers."
+      },
+      {
+        "kind": "deal",
+        "narration": "Ramp began selling expense tools to startups. Now it covers payments, procurement, fraud detection and accounting, with AI agents across the products. It says annualized revenue passed one billion dollars, with positive free cash flow. Customers grew from fifty thousand last November to over seventy thousand, including Visa, Shopify and Figma."
+      },
+      {
+        "kind": "take",
+        "narration": "Its closest startup rival, Brex, sits inside Capital One. Ramp stayed independent. CEO Eric Glyman calls intelligence, paid by the token, the third pillar of spend, after people and vendors. So why would an expense company care about Uber's AI bill? Uber spent its entire AI budget for twenty twenty six in four months. Ramp is building tools to track token spend across providers, and says some new growth comes from it. AI is the new expense line. Uber already set a cap: fifteen hundred dollars per employee."
+      }
+    ],
+    "visuals": [
+      {
+        "at_seconds": 0.5,
+        "kind": "fill",
+        "text": "United States",
+        "place": ""
+      },
+      {
+        "at_seconds": 3.0,
+        "kind": "tag",
+        "text": "$1,500",
+        "place": ""
+      },
+      {
+        "at_seconds": 5.5,
+        "kind": "count",
+        "text": "$750M",
+        "place": ""
+      },
+      {
+        "at_seconds": 8.5,
+        "kind": "tag",
+        "text": "$44B",
+        "place": ""
+      },
+      {
+        "at_seconds": 11.5,
+        "kind": "count",
+        "text": "NEARLY 3X",
+        "place": ""
+      },
+      {
+        "at_seconds": 14.0,
+        "kind": "callout",
+        "text": "San Francisco",
+        "place": "San Francisco"
+      },
+      {
+        "at_seconds": 16.0,
+        "kind": "callout",
+        "text": "Singapore",
+        "place": "Singapore"
+      },
+      {
+        "at_seconds": 18.0,
+        "kind": "callout",
+        "text": "Toronto",
+        "place": "Toronto"
+      },
+      {
+        "at_seconds": 20.5,
+        "kind": "callout",
+        "text": "New York",
+        "place": "New York"
+      },
+      {
+        "at_seconds": 23.5,
+        "kind": "tag",
+        "text": "$3B+ RAISED",
+        "place": ""
+      },
+      {
+        "at_seconds": 27.0,
+        "kind": "count",
+        "text": "$1B+",
+        "place": ""
+      },
+      {
+        "at_seconds": 30.5,
+        "kind": "count",
+        "text": "50,000",
+        "place": ""
+      },
+      {
+        "at_seconds": 33.5,
+        "kind": "count",
+        "text": "70,000+",
+        "place": ""
+      },
+      {
+        "at_seconds": 37.0,
+        "kind": "count",
+        "text": "$200B",
+        "place": ""
+      },
+      {
+        "at_seconds": 40.5,
+        "kind": "tag",
+        "text": "$5.15B",
+        "place": ""
+      },
+      {
+        "at_seconds": 44.0,
+        "kind": "count",
+        "text": "70+ PRODUCTS",
+        "place": ""
+      },
+      {
+        "at_seconds": 48.0,
+        "kind": "count",
+        "text": "170%",
+        "place": ""
+      },
+      {
+        "at_seconds": 52.0,
+        "kind": "count",
+        "text": "2026",
+        "place": ""
+      },
+      {
+        "at_seconds": 55.5,
+        "kind": "count",
+        "text": "4 MONTHS",
+        "place": ""
+      },
+      {
+        "at_seconds": 59.0,
+        "kind": "count",
+        "text": "$200B",
+        "place": ""
+      },
+      {
+        "at_seconds": 63.0,
+        "kind": "tag",
+        "text": "$750M",
+        "place": ""
+      },
+      {
+        "at_seconds": 67.0,
+        "kind": "tag",
+        "text": "$1,500",
+        "place": ""
+      }
+    ],
+    "hookAngle": "name",
+    "hookVariants": [
+      {
+        "id": "b",
+        "angle": "cause",
+        "narration": "First Capital One acquired Brex, Ramp's startup rival. Months later, Ramp raised seven hundred fifty million dollars.",
+        "hookText": "CAPITAL ONE ACQUIRED BREX. THEN RAMP RAISED."
+      },
+      {
+        "id": "c",
+        "angle": "contrast",
+        "narration": "Ramp started with startups. Yet Goldman Sachs and Morgan Stanley backed its seven hundred fifty million dollar round.",
+        "hookText": "BUILT FOR STARTUPS. NOW BACKED BY GOLDMAN SACHS."
+      }
+    ],
+    "scriptVariant": "story-shape",
+    "testFormat": "deal",
+    "leadFrame": "place",
+    "hookLogo": false
+  },
+  "review": {
+    "status": "draft",
+    "inbox_id": "e0c0430c314c",
+    "pick_reason": "US fintech, big round and a wild valuation jump (nearly tripled to $44B in a year), fresh announcement, AI angle mainstream viewers recognize.",
+    "appeal": 8,
+    "amount_evidence": "Corporate expense management platform Ramp on Thursday said it has raised $750 million at a valuation of $44 billion",
+    "chart_evidence": [],
+    "facts_to_check": [
+      "Ramp's New York headquarters is not stated in any source (only 'US-based'); narration avoids the city but the map pins New York.",
+      "Only Pulse 2 calls the round a Series F; TechCrunch does not name the series.",
+      "Announcement date: TechCrunch says 'on Thursday' with a June 4, 2026 URL date; confirm June 4.",
+      "Whether $44B is pre-money or post-money is not stated.",
+      "Investor HQ cities (ICONIQ San Francisco, GIC Singapore, Ontario Teachers' Toronto, Goldman Sachs Alternatives and Morgan Stanley Investment Management New York) are from general knowledge; narration says 'Singapore's GIC'.",
+      "The Paypers reports a later round: $1.85B at about $60B pre-money led by Dragoneer and Thrive Capital, with Founders Fund. If public at posting time, this video may read as outdated.",
+      "Uber's $1,500 per employee cap on AI tools and its 2026 AI budget spent in four months come from TechCrunch context, not from Ramp; confirm wording.",
+      "Hook says Uber uses Ramp: TechCrunch lists Uber among Ramp's customers.",
+      "Cause hook order: Capital One's Brex deal was announced January 2026 and closed April 7, 2026 (Ramp blog); Ramp's round came in June.",
+      "'Closest startup rival' for Brex comes from The Paypers.",
+      "Customer count: 70,000+ (TechCrunch, Pulse 2) vs 85,000+ on Ramp's undated blog; video uses 70,000.",
+      "Revenue: Ramp says over $1B annualized; Bloomberg reports over $1.5B run-rate. Video uses Ramp's figure.",
+      "Glyman's 'third pillar' quote comes from Pulse 2's coverage of Ramp's announcement.",
+      "ICONIQ HQ (San Francisco) is from the model's knowledge, not the article",
+      "GIC HQ (Singapore) is from the model's knowledge, not the article",
+      "Ontario Teachers' Pension Plan HQ (Toronto) is from the model's knowledge, not the article",
+      "Goldman Sachs Alternatives HQ (New York) is from the model's knowledge, not the article",
+      "Morgan Stanley Investment Management HQ (New York) is from the model's knowledge, not the article"
+    ],
+    "first_comment": "Send this to the person who signs off on your team's AI tool budget."
+  }
+}

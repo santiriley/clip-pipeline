@@ -2,7 +2,7 @@
  "fund": "Y Combinator",
  "url": "https://yc-oss.github.io/api/companies/all.json",
  "region": "US",
- "updated": "2026-12-14T11:36:44.266153+00:00",
+ "updated": "2026-12-14T12:38:33.747523+00:00",
  "companies": {
   "circuithub": {
    "name": "CircuitHub",
@@ -37887,6 +37887,12 @@
    "url": "https://before.co",
    "batch": "Winter 2027",
    "first_seen": "2026-12-13T11:36:07.724180+00:00"
+  },
+  "sculpta": {
+   "name": "Sculpta",
+   "url": "https://sculpta.bio/",
+   "batch": "Winter 2027",
+   "first_seen": "2026-12-14T12:38:33.747523+00:00"
   }
  }
 }
