@@ -604,19 +604,17 @@ def main() -> None:
                 log(f"  portfolio tracking failed: {e}")
         eps = write.draft_day(cfg, log)
         if args.cmd == "daily":
-            # The Breakdown takes the YC explainer's candidate spot on its days (2 deals + 1 explainer = 3 picks); if
-            # no new talk works out, the YC explainer runs as usual.
+            # The Breakdown is its own weekly episode (deal, investor map, breakdown, YC explainer), drafted on
+            # writer.breakdown.days next to whatever else that day builds.
             from . import breakdown
-            took_slot = False
             if breakdown.due(cfg):
-                try:  # extra format; never let it stop the deal drafts
+                try:  # its own episode; never let it stop the deal drafts
                     if breakdown.daily(cfg, log):
                         log("breakdown drafted")
-                        took_slot = True
                 except Exception as e:
                     skipped(f"breakdown ({e})", log)
             from . import yc
-            if yc.due(cfg) and not took_slot:
+            if yc.due(cfg):
                 try:  # the weekly YC explainer is extra; never let it stop the deal drafts
                     if yc.draft(cfg, log):
                         log("YC explainer drafted")
