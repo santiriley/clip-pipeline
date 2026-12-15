@@ -815,11 +815,11 @@ def load_draft(cfg, ep_id: str) -> dict:
     return json.loads(j.read_text())
 
 
-def draft_day(cfg, log=print) -> list[dict]:
+def draft_day(cfg, log=print, target: int | None = None) -> list[dict]:
     """Always aim for the day's best `target_drafts` deals (one per posting slot). Candidates are tried best first;
     if too few pass the full-article and script checks, the lookback widens. Quality bars never drop."""
     w = cfg.get("writer", {})
-    target = w.get("target_drafts", 2)
+    target = w.get("target_drafts", 2) if target is None else target
     n0 = story.ab_index(cfg)
     base = w.get("lookback_hours", 30)
     windows = w.get("widen_lookback_hours", [base, 54, 78])

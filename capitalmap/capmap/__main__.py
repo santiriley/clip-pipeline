@@ -52,11 +52,11 @@ LEDGER_FIELDS = ["logged_at", "episode", "video", "scheduled_for", "postiz_post_
                  "hook_variants"]
 
 # Videos that count toward posting.max_videos_per_day. Ids ending in -carousel are old slide posts, not a video slot.
-VIDEO_KINDS = {"deal", "yc", "roundup", "investor-map", "origin"}
+VIDEO_KINDS = {"deal", "yc", "roundup", "investor-map", "origin", "breakdown"}
 
 
 def kind_of(ep_id: str) -> str:
-    """deal / yc / roundup / origin / investor-map / carousel, from the episode id."""
+    """deal / yc / breakdown / roundup / origin / investor-map / carousel, from the episode id."""
     if ep_id.endswith("-carousel"):
         return "carousel"
     if "-origin-" in ep_id:
@@ -65,6 +65,8 @@ def kind_of(ep_id: str) -> str:
         return "investor-map"
     if re.search(r"(^|-)roundup$", ep_id) or "-roundup-" in ep_id:
         return "roundup"
+    if re.match(r"\d{4}-\d{2}-\d{2}-breakdown-", ep_id):
+        return "breakdown"
     if re.match(r"\d{4}-\d{2}-\d{2}-yc-", ep_id):
         return "yc"
     return "deal"
@@ -281,6 +283,10 @@ def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "", hook_videos: l
         if ep.get("format") == "yc":
             title = f"Explaining this YC startup: {ep['company']['name']} ({ep['deal']['round']})"
             slots, label = posting.get("yc_slots", ["10:30"]), ep["company"]["name"]
+        elif ep.get("format") == "breakdown":
+            title = f"The Breakdown: {ep['headline']} ({ep['deal']['round']})"
+            slots = posting.get("breakdown_slots") or posting.get("yc_slots", ["10:30"])
+            label = ep["company"]["name"]
         else:
             title = post_title(ep)
             if ep.get("format") == "origin":
@@ -291,7 +297,7 @@ def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "", hook_videos: l
             youtube_description(ep) + "\n\n" + " ".join(topic_hashtags(ep) or hashtags_for(ep, posting)),
             marker_lines(ep),
         )
-        if ep.get("format") not in ("yc", "origin"):
+        if ep.get("format") not in ("yc", "origin", "breakdown"):
             slots, label = posting.get("slots", ["19:30"]), ep["company"]["name"]
     from . import captions as cta
     caption, variant = cta.apply(posting, caption, len(_live(cfg)))
@@ -456,7 +462,17 @@ def main() -> None:
                 portfolio.leads(cfg, portfolio.snapshot(cfg, log), log)
             except Exception as e:
                 log(f"  portfolio tracking failed: {e}")
-        eps = write.draft_day(cfg, log)
+        target = None
+        if args.cmd == "daily":
+            from . import breakdown
+            if breakdown.due(cfg):
+                try:  # The Breakdown takes one of the day's candidate spots; a failure leaves the deals as they were
+                    if breakdown.daily(cfg, log):
+                        log("breakdown drafted")
+                        target = max(1, int(cfg.get("writer", {}).get("target_drafts", 2)) - 1)
+                except Exception as e:
+                    skipped(f"breakdown ({e})", log)
+        eps = write.draft_day(cfg, log, target=target)
         if args.cmd == "daily":
             from . import yc
             if yc.due(cfg):

@@ -111,9 +111,55 @@ def feed(channel_id: str) -> list[dict]:
     return out
 
 
+def _settings(cfg) -> dict:
+    return (cfg.get("writer", {}) or {}).get("breakdown", {}) or {}
+
+
+def channels(cfg) -> list[dict]:
+    """The tracked channels: writer.breakdown.channels names them (e.g. [Y Combinator, a16z]); by default every
+    channel with a podcast feed, since that is where the transcript comes from (Stanford GSB has none yet)."""
+    names = [str(n).lower() for n in (_settings(cfg).get("channels") or [])]
+    if names:
+        return [c for c in CHANNELS if c["name"].lower() in names or c["firm"].lower() in names]
+    return [c for c in CHANNELS if c["podcast"]]
+
+
+def due(cfg, today: datetime | None = None) -> bool:
+    """True on the days in writer.breakdown.days ([] or missing = off)."""
+    return (today or datetime.now()).strftime("%a") in (_settings(cfg).get("days") or [])
+
+
+def done_ids(cfg) -> set[str]:
+    """Video ids that already have a breakdown draft, posted or not, so the daily pick never repeats a talk."""
+    out = set()
+    for path in (Path(cfg["work_dir"]) / "drafts").glob("*.json"):
+        try:
+            vid = (json.loads(path.read_text()).get("episode") or {}).get("breakdown", {}).get("video")
+        except (OSError, ValueError, AttributeError):
+            continue
+        if vid:
+            out.add(vid)
+    return out
+
+
+def daily(cfg, log=print) -> dict | None:
+    """The day's breakdown candidate: the best new upload that has no breakdown yet, trying up to `tries` videos
+    (a talk with no podcast episode or no usable transcript is skipped for the next)."""
+    st = _settings(cfg)
+    done = done_ids(cfg)
+    fresh = [v for v in uploads(cfg, days=int(st.get("lookback_days", 7)), log=log) if v["id"] not in done]
+    fresh = [v for v in fresh if v["views"] >= int(st.get("min_views", 0))]
+    for v in fresh[: int(st.get("tries", 3))]:
+        ep = draft(cfg, v["id"], log)
+        if ep:
+            return ep
+    log("  breakdown: no new talk worth a breakdown today")
+    return None
+
+
 def uploads(cfg, days: int = 3, log=print) -> list[dict]:
     """New long uploads (not Shorts) across the tracked channels from the last `days`, best views-per-hour first."""
-    chans = (cfg.get("writer", {}).get("breakdown", {}) or {}).get("channels") or CHANNELS
+    chans = channels(cfg)
     now = datetime.now(timezone.utc)
     out = []
     for ch in chans:
@@ -133,7 +179,7 @@ def uploads(cfg, days: int = 3, log=print) -> list[dict]:
 
 def find_video(cfg, want: str, log=print) -> dict | None:
     """A video id or URL from a tracked channel (searched in the feeds), or 'auto' for the best new upload."""
-    chans = (cfg.get("writer", {}).get("breakdown", {}) or {}).get("channels") or CHANNELS
+    chans = CHANNELS
     if want in ("", "auto"):
         new = uploads(cfg, days=7, log=log)
         return new[0] if new else None
