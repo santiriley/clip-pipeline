@@ -2091,7 +2091,7 @@
   "state": "PUBLISHED",
   "test_format": "deal",
   "title": "Hassabis's drug lab raised $5B.",
-  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "url": "https://www.tiktok.com/@capitalmapdaily/video/7718895799777692936",
   "views": 203
  },
  "cmxmbadgz0m1jle07coj0m9kl": {
@@ -2340,7 +2340,7 @@
   "state": "PUBLISHED",
   "test_format": "yc",
   "title": "Powered legs for soldiers.",
-  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "url": "https://www.tiktok.com/@capitalmapdaily/video/7718942179258912020",
   "views": 395
  },
  "cmxmf60c9093kmk066hqoedqg": {
@@ -2478,7 +2478,421 @@
   "state": "PUBLISHED",
   "test_format": "famous-stake",
   "title": "$1.5B valuation, nearly two years in.",
-  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "url": "https://www.tiktok.com/@capitalmapdaily/video/7718989107967364370",
   "views": 66
+ },
+ "cmxncsn4u0bdko906ae1m0qnp": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "3: Save this. The last line answers the first",
+  "deleted": false,
+  "episode": "2026-12-14-ramp",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 354
+  },
+  "hook": "a:name",
+  "kind": "deal",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 0,
+   "Shares": 0,
+   "Views": 354
+  },
+  "platform": "TT",
+  "publishDate": "2026-12-14T15:30:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Ramp's AI bet: $750M at $44B.",
+  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "views": 354
+ },
+ "cmxncsn5f0bdlo906ry90ly0b": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "3: Save this. The last line answers the first",
+  "deleted": false,
+  "episode": "2026-12-14-ramp",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 111
+  },
+  "hook": "b:cause",
+  "kind": "deal",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 3,
+   "Reach": 88,
+   "Saves": 1,
+   "Shares": 0,
+   "Views": 111
+  },
+  "platform": "IG",
+  "publishDate": "2026-12-14T15:30:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Ramp's AI bet: $750M at $44B.",
+  "url": "https://www.instagram.com/reel/Dg7x8BZhf44/",
+  "views": 111
+ },
+ "cmxncsn5v0bdmo906wn1u2st0": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "3: Save this. The last line answers the first",
+  "deleted": false,
+  "episode": "2026-12-14-ramp",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 7
+  },
+  "hook": "c:contrast",
+  "kind": "deal",
+  "metrics": {
+   "Comments": 0,
+   "Favorites": 0,
+   "Likes": 0,
+   "Views": 7
+  },
+  "platform": "YT",
+  "publishDate": "2026-12-14T15:30:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Uber set a cap on AI tools. Ramp, the expense platform Uber uses, raised seven hundred fif",
+  "url": "https://www.youtube.com/watch?v=qY4D5nRv61s",
+  "views": 7
+ },
+ "cmxncsn6n0bdno906jpuegcji": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "",
+  "deleted": false,
+  "episode": "2026-12-14-ramp",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 2
+  },
+  "hook": "c:contrast",
+  "kind": "deal",
+  "metrics": {
+   "Bookmarks": 0,
+   "Impressions": 2,
+   "Likes": 0,
+   "Quotes": 0,
+   "Replies": 0,
+   "Retweets": 0
+  },
+  "platform": "X",
+  "publishDate": "2026-12-14T15:30:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Ramp's AI bet: $750M at $44B.",
+  "url": "https://twitter.com/capitalmapdaily/status/2132498761687449643",
+  "views": 2
+ },
+ "cmxncsn740bdoo906avw8e40g": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "3: Save this. The last line answers the first",
+  "deleted": false,
+  "episode": "2026-12-14-ramp",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 1
+  },
+  "hook": "c:contrast",
+  "kind": "deal",
+  "metrics": {
+   "Engagement": 0,
+   "Plays": 1,
+   "Reactions": 0
+  },
+  "platform": "FB",
+  "publishDate": "2026-12-14T15:30:00.000Z",
+  "script_variant": "story-shape",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Ramp's AI bet: $750M at $44B.",
+  "url": "https://www.facebook.com/reel/3127421584267761",
+  "views": 1
+ },
+ "cmxngl3p20eqio906fu6l51yb": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "4: Send this to a founder in the same sector",
+  "deleted": false,
+  "episode": "2026-12-14-adonis",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 86
+  },
+  "hook": "a:name",
+  "kind": "deal",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 2,
+   "Reach": 69,
+   "Saves": 1,
+   "Shares": 0,
+   "Views": 86
+  },
+  "platform": "IG",
+  "publishDate": "2026-12-14T18:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Claims AI used by Mount Sinai raises $40M.",
+  "url": "https://www.instagram.com/reel/Dg8Gd5OhG7R/",
+  "views": 86
+ },
+ "cmxngl3q90eqjo9061fj3jes9": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "4: Send this to a founder in the same sector",
+  "deleted": false,
+  "episode": "2026-12-14-adonis",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 9
+  },
+  "hook": "b:cause",
+  "kind": "deal",
+  "metrics": {
+   "Comments": 0,
+   "Favorites": 0,
+   "Likes": 0,
+   "Views": 9
+  },
+  "platform": "YT",
+  "publishDate": "2026-12-14T18:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Mount Sinai uses Adonis on its claims. In March, Adonis raised forty million dollars. But ",
+  "url": "https://www.youtube.com/watch?v=ArXwomljtYM",
+  "views": 9
+ },
+ "cmxngl3r30eqko906tjns9ts7": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "",
+  "deleted": false,
+  "episode": "2026-12-14-adonis",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 0
+  },
+  "hook": "b:cause",
+  "kind": "deal",
+  "metrics": {
+   "Bookmarks": 0,
+   "Impressions": 0,
+   "Likes": 0,
+   "Quotes": 0,
+   "Replies": 0,
+   "Retweets": 0
+  },
+  "platform": "X",
+  "publishDate": "2026-12-14T18:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Claims AI used by Mount Sinai raises $40M.",
+  "url": "https://twitter.com/capitalmapdaily/status/2132543981888188620",
+  "views": 0
+ },
+ "cmxngl3rr0eqlo906dd2u4uqa": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "4: Send this to a founder in the same sector",
+  "deleted": false,
+  "episode": "2026-12-14-adonis",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 9
+  },
+  "hook": "b:cause",
+  "kind": "deal",
+  "metrics": {
+   "Engagement": 0,
+   "Plays": 9,
+   "Reactions": 0
+  },
+  "platform": "FB",
+  "publishDate": "2026-12-14T18:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Claims AI used by Mount Sinai raises $40M.",
+  "url": "https://www.facebook.com/reel/1780858142981457",
+  "views": 9
+ },
+ "cmxngl3sy0eqmo906mrnzu0wt": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "4: Send this to a founder in the same sector",
+  "deleted": false,
+  "episode": "2026-12-14-adonis",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 436
+  },
+  "hook": "c:stake",
+  "kind": "deal",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 0,
+   "Shares": 0,
+   "Views": 436
+  },
+  "platform": "TT",
+  "publishDate": "2026-12-14T18:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "deal",
+  "title": "Claims AI used by Mount Sinai raises $40M.",
+  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "views": 436
+ },
+ "cmxnibylz0fw2o906p40lqdr5": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "0: Send this to a founder who is raising",
+  "deleted": false,
+  "episode": "2026-12-14-yc-isengard-industries-inc",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 95
+  },
+  "hook": "a:stake",
+  "kind": "yc",
+  "metrics": {
+   "Comments": 0,
+   "Favorites": 0,
+   "Likes": 0,
+   "Views": 95
+  },
+  "platform": "YT",
+  "publishDate": "2026-12-14T21:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "Y Combinator just backed a weapons maker. But not another drone company. It's built so all",
+  "url": "https://www.youtube.com/watch?v=17PV-B9SyWY",
+  "views": 95
+ },
+ "cmxnibymz0fw3o9063ibj53d1": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "0: Send this to a founder who is raising",
+  "deleted": false,
+  "episode": "2026-12-14-yc-isengard-industries-inc",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 0
+  },
+  "hook": "a:stake",
+  "kind": "yc",
+  "metrics": {
+   "Bookmarks": 0,
+   "Impressions": 0,
+   "Likes": 0,
+   "Quotes": 0,
+   "Replies": 0,
+   "Retweets": 0
+  },
+  "platform": "X",
+  "publishDate": "2026-12-14T21:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "Strike systems allies build at home.",
+  "url": "https://twitter.com/capitalmapdaily/status/2132589242819735761",
+  "views": 0
+ },
+ "cmxnibyni0fw4o906nijj02vh": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "0: Send this to a founder who is raising",
+  "deleted": false,
+  "episode": "2026-12-14-yc-isengard-industries-inc",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 0
+  },
+  "hook": "a:stake",
+  "kind": "yc",
+  "metrics": {
+   "Engagement": 0,
+   "Plays": 0,
+   "Reactions": 0
+  },
+  "platform": "FB",
+  "publishDate": "2026-12-14T21:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "Strike systems allies build at home.",
+  "url": "https://www.facebook.com/reel/29827999730171218",
+  "views": 0
+ },
+ "cmxnibyo00fw5o9061pa1z0b6": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "0: Send this to a founder who is raising",
+  "deleted": false,
+  "episode": "2026-12-14-yc-isengard-industries-inc",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 422
+  },
+  "hook": "b:cause",
+  "kind": "yc",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 1,
+   "Shares": 0,
+   "Views": 422
+  },
+  "platform": "TT",
+  "publishDate": "2026-12-14T21:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "Strike systems allies build at home.",
+  "url": "https://www.tiktok.com/@capitalmapdaily",
+  "views": 422
+ },
+ "cmxnibyoi0fw6o906ekeixbf7": {
+  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "cta": "0: Send this to a founder who is raising",
+  "deleted": false,
+  "episode": "2026-12-14-yc-isengard-industries-inc",
+  "error": "",
+  "format": "",
+  "history": {
+   "2026-12-15": 141
+  },
+  "hook": "c:name",
+  "kind": "yc",
+  "metrics": {
+   "Comments": 0,
+   "Likes": 4,
+   "Reach": 120,
+   "Saves": 3,
+   "Shares": 0,
+   "Views": 141
+  },
+  "platform": "IG",
+  "publishDate": "2026-12-14T21:30:00.000Z",
+  "script_variant": "control",
+  "state": "PUBLISHED",
+  "test_format": "yc",
+  "title": "Strike systems allies build at home.",
+  "url": "https://www.instagram.com/reel/Dg8bK1wwDp-/",
+  "views": 141
  }
 }
