@@ -1,5 +1,7 @@
-# Every morning: pull the feeds, have Claude draft the day's best deals, and open an issue to review them.
-# Reply on the issue with `approve 1 3` (or `skip`); capmap-approve.yml does the rest.
+# Twice a week from Jan 4, 2027 (Santi, Dec 14: pause until January, then this rhythm): Monday and Thursday mornings
+# Claude drafts 3 candidates and opens an issue to review them. Reply `approve 1 3` (or `skip`); capmap-approve.yml
+# does the rest. Monday's two post Tue + Wed, Thursday's two post Fri + Sun. The other mornings only pull the feeds
+# (no Claude, free), so a draft day sees everything since the last one. Before Jan 4 every timed run stops at the guard.
 name: Capital Map daily drafts
 
 on:
@@ -29,6 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       skip: ${{ steps.check.outputs.skip }}
+      mode: ${{ steps.check.outputs.mode }}
     steps:
       - id: check
         env:
@@ -36,16 +39,22 @@ jobs:
           GH_REPO: ${{ github.repository }}
           EVENT: ${{ github.event_name }}
           SOURCE: ${{ inputs.source }}
+          START: "2027-01-04"        # first draft day of the twice-a-week rhythm
+          DRAFT_DAYS: "Mon Thu"      # Costa Rica weekdays that draft; other mornings only fetch
         run: |
           # A run started by hand always goes ahead (it replaces any open issue for the day).
-          if [ "$EVENT" = "workflow_dispatch" ] && [ "$SOURCE" != "timer" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$SOURCE" != "timer" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; echo "mode=draft" >> "$GITHUB_OUTPUT"; exit 0; fi
           # GitHub sometimes fires a schedule hours late. A late one after midnight UTC would draft "tomorrow" the
           # evening before (Dec 8's issue was opened at 6:50 PM CR on Dec 7), so scheduled runs only count 11:00-15:59 UTC.
           h=$(date -u +%H)
           if [ "$h" -lt 11 ] || [ "$h" -gt 15 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Outside the morning window ($h UTC)."; exit 0; fi
+          # Production paused until the January rhythm starts (Santi, Dec 14). Costa Rica date and weekday.
+          today=$(TZ=America/Costa_Rica date +%F); dow=$(TZ=America/Costa_Rica date +%a)
+          if [[ "$today" < "$START" ]]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Paused until $START."; exit 0; fi
           n=$(gh issue list --state all --search "in:title \"Capital Map drafts $(date -u +%F)\"" --json number --jq length)
-          echo "skip=$([ "$n" != "0" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
-          [ "$n" != "0" ] && echo "Today's issue already exists; nothing to do." || true
+          if [ "$n" != "0" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Today's run already happened; nothing to do."; exit 0; fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          case " $DRAFT_DAYS " in *" $dow "*) echo "mode=draft" >> "$GITHUB_OUTPUT" ;; *) echo "mode=fetch" >> "$GITHUB_OUTPUT"; echo "$dow: feeds only, no drafts." ;; esac
 
   draft:
     needs: guard
@@ -67,7 +76,13 @@ jobs:
         run: pip install playwright && python -m playwright install --with-deps chromium
       - run: ci/data.sh restore
       - run: cp config.example.yaml config.yaml
+      - name: Fetch only (not a draft day)
+        if: needs.guard.outputs.mode == 'fetch'
+        env:
+          CONTACT_EMAIL: ${{ secrets.CONTACT_EMAIL }}
+        run: python -m capmap fetch
       - name: Fetch and draft
+        if: needs.guard.outputs.mode != 'fetch'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CAPMAP_SCRIPT_EFFORT: ${{ vars.CAPMAP_SCRIPT_EFFORT }}
@@ -81,8 +96,9 @@ jobs:
           # https://raw.githubusercontent.com/santiriley/clip-pipeline/capmap-data/picks/latest.md
           mkdir -p data/picks
           { cat "$RUNNER_TEMP/digest.md"; grep -oE "skipped:.*" "$RUNNER_TEMP/daily.log" | sed 's/^/\n> /' || true; } > data/picks/latest.md
-      - run: ci/data.sh save "drafts $(date -u +%F)"
+      - run: ci/data.sh save "${{ needs.guard.outputs.mode == 'fetch' && 'feeds' || 'drafts' }} $(date -u +%F)"
       - name: Open the review issue
+        if: needs.guard.outputs.mode != 'fetch'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
