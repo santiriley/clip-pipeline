@@ -456,7 +456,7 @@ def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slot
     from .investor_map import slot_budget
     per_day, day_counts = slot_budget(posting, kind, _per_day(cfg, kind, tz), _videos_per_day(cfg, tz))
     when = next_slot(slots, tz, _taken(cfg), rotation, per_day=per_day, day_counts=day_counts,
-                     min_gap_minutes=posting.get("min_gap_minutes", 0))
+                     min_gap_minutes=posting.get("min_gap_minutes", 0), post_days=posting.get("post_days"))
     if os.getenv("CAPMAP_POST_AT"):  # a time Santi picked for this one post (ISO with offset); overrides the slot plan
         when, lists = datetime.fromisoformat(os.environ["CAPMAP_POST_AT"]), {}
     names = [n for n, p in posting.get("platforms", {}).items() if p.get("integration_id")
@@ -612,10 +612,12 @@ def main() -> None:
                 except Exception as e:
                     skipped(f"origin story ({e})", log)
             from . import roundup
-            try:  # the 24h reel is extra; never let it stop the deal drafts
-                roundup.draft(cfg, log)
-            except Exception as e:
-                skipped(f"roundup ({e})", log)
+            rdays = cfg.get("writer", {}).get("roundup_days", ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
+            if datetime.now().strftime("%a") in rdays:
+                try:  # the 24h reel is extra; never let it stop the deal drafts
+                    roundup.draft(cfg, log)
+                except Exception as e:
+                    skipped(f"roundup ({e})", log)
             from . import investor_map
             if investor_map.due(cfg):
                 try:  # the sector map is extra; never let it stop the deal drafts

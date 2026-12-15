@@ -51,7 +51,7 @@ permissions:
 
 # Queue paid runs. A newer run waits; it does not cancel one that is already buying audio.
 concurrency:
-  group: capmap-preview${{ (inputs.which == 'move-posts' || inputs.which == 'probe-shots') && '-light' || '' }}  # moving posts renders nothing, so it need not wait
+  group: capmap-preview${{ (inputs.which == 'move-posts' || inputs.which == 'probe-shots' || inputs.which == 'queue') && '-light' || '' }}  # moving posts renders nothing, so it need not wait
   cancel-in-progress: false
 
 jobs:
@@ -75,13 +75,13 @@ jobs:
           cache-dependency-path: capitalmap/video/package-lock.json
       - run: pip install -r requirements.txt
       - run: npm ci --no-fund --no-audit && npx remotion browser ensure
-        if: inputs.which != 'move-posts' && inputs.which != 'probe-shots'
+        if: inputs.which != 'move-posts' && inputs.which != 'probe-shots' && inputs.which != 'queue'
         working-directory: capitalmap/video
       - run: ci/data.sh restore
       # Raw mp3 + alignment. A new key each run so the saved cache includes this run's misses;
       # restore-keys loads the newest previous cache. The data branch copy (ci/data.sh save on daily/approve) is kept too.
       - name: TTS audio cache
-        if: inputs.which != 'move-posts' && inputs.which != 'probe-shots'
+        if: inputs.which != 'move-posts' && inputs.which != 'probe-shots' && inputs.which != 'queue'
         uses: actions/cache@v4
         with:
           path: capitalmap/data/tts-cache
@@ -136,8 +136,31 @@ jobs:
           DEAL_ID: ${{ inputs.deal_id }}
           YC_COMPANY: ${{ inputs.yc_company }}
           NOTES: ${{ inputs.notes }}
+          FIX_BUDGET: ${{ vars.CAPMAP_FIX_BUDGET || '1.00' }}  # dollars of Claude a week for re-renders
         run: |
           if [ "$WHICH" = "remake" ]; then set -o pipefail  # re-render one approved/held story; nothing is scheduled
+            # Fix budget (Jan 2027 rhythm): about $1 a week of Claude on re-renders, so one bad video can't eat the month.
+            # Counts this Costa Rica week's (Mon-Sun) logged Claude spend in this workflow; notes "over-budget" overrides.
+            spent=$(python - <<'PY'
+          import csv, os
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+          cr = ZoneInfo("America/Costa_Rica")
+          now = datetime.now(cr)
+          start = (now - timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+          total = 0.0
+          if os.path.exists("data/costs.csv"):
+              for r in csv.DictReader(open("data/costs.csv")):
+                  if r.get("workflow") == "Capital Map preview" and r.get("model", "").startswith("claude") \
+                          and datetime.fromisoformat(r["time"]).astimezone(cr) >= start:
+                      total += float(r.get("usd") or 0)
+          print(f"{total:.2f}")
+          PY
+            )
+            echo "re-render spend this week: \$$spent of \$${FIX_BUDGET}"
+            if awk "BEGIN{exit !($spent >= $FIX_BUDGET)}" && [[ "$NOTES" != *over-budget* ]]; then
+              echo "fix budget used up for this week; run again with notes containing over-budget to go past it"; exit 1
+            fi
             python -m capmap remake "$DEAL_ID" 2>&1 | tee "$RUNNER_TEMP/deal.log"
             ci/data.sh save "remake $DEAL_ID"
             : > "$RUNNER_TEMP/roundup.log"; : > "$RUNNER_TEMP/yc.log"; exit 0
@@ -150,6 +173,22 @@ jobs:
           if [ "$WHICH" = "move-posts" ]; then set -o pipefail  # deal_id = story ids (space separated); notes = "dry" for a dry run
             python -m capmap move-posts $DEAL_ID --start-in "${START_IN:-15}" --at "$CAPMAP_POST_AT" --gap "${GAP:-180}" --dir data/moved $(case "$NOTES" in *dry*) echo --dry;; esac) $(case "$NOTES" in *swap*) echo --keep-time;; esac) 2>&1 | tee "$RUNNER_TEMP/deal.log"
             case "$NOTES" in *dry*) ;; *) ci/data.sh save "moved posts ($NOTES): $DEAL_ID";; esac
+            : > "$RUNNER_TEMP/roundup.log"; : > "$RUNNER_TEMP/yc.log"; exit 0
+          fi
+          if [ "$WHICH" = "queue" ]; then  # read-only: list every Postiz post from now on (no changes, no data save)
+            python - <<'PY' 2>&1 | tee "$RUNNER_TEMP/deal.log"
+          from datetime import datetime, timedelta, timezone
+          from capmap.stats import Api
+          t = datetime.now(timezone.utc)
+          got = Api().get("/posts", startDate=t.strftime("%Y-%m-%dT%H:%M:%S.000Z"),
+                          endDate=(t + timedelta(days=120)).strftime("%Y-%m-%dT%H:%M:%S.000Z"))
+          rows = got.get("posts", got if isinstance(got, list) else [])
+          live = [p for p in rows if not p.get("deletedAt")]
+          print(f"posts from now to +120 days: {len(live)}")
+          for p in sorted(live, key=lambda p: p.get("publishDate") or ""):
+              integ = (p.get("integration") or {}).get("providerIdentifier", "?")
+              print(p.get("publishDate"), integ, p.get("state"), p.get("id"), (p.get("content") or "")[:60].replace("\n", " "))
+          PY
             : > "$RUNNER_TEMP/roundup.log"; : > "$RUNNER_TEMP/yc.log"; exit 0
           fi
           if [ "$WHICH" = "probe-shots" ]; then  # read-only: deal_id = draft ids; no render, no data save

@@ -171,3 +171,18 @@ def test_schedule_respects_deals_per_day(tmp_path, monkeypatch):
     # never more than 2 deals on one day, and the days run in order.
     from collections import Counter
     assert max(Counter(days).values()) <= 2 and days == sorted(days)
+
+
+def test_post_days_keep_two_picks_a_week_on_their_days():
+    # Jan 2027 rhythm: Monday's two picks go out Tue and Wed, Thursday's go Fri and Sun (never Sat or Mon/Thu)
+    days = ["Tue", "Wed", "Fri", "Sun"]
+    mon = datetime(2027, 1, 4, 8, 0, tzinfo=Z)
+    first = next_slot(["07:30"], CR, set(), now=mon, per_day=1, post_days=days)
+    assert first == datetime(2027, 1, 5, 7, 30, tzinfo=Z)
+    second = next_slot(["07:30"], CR, set(), now=mon, per_day=1, post_days=days,
+                       day_counts={first.date(): 1})
+    assert second == datetime(2027, 1, 6, 7, 30, tzinfo=Z)
+    thu = datetime(2027, 1, 7, 8, 0, tzinfo=Z)
+    third = next_slot(["07:30"], CR, set(), now=thu, per_day=1, post_days=days)
+    fourth = next_slot(["07:30"], CR, set(), now=thu, per_day=1, post_days=days, day_counts={third.date(): 1})
+    assert (third.strftime("%a"), fourth.strftime("%a")) == ("Fri", "Sun")

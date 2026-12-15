@@ -59,7 +59,7 @@ def rotate(seq: list, k: int) -> list:
 
 def next_slot(slots: list[str], tz: str, taken: set[str], rotation: int | None = None,
               now: datetime | None = None, per_day: int | None = None, day_counts: dict | None = None,
-              min_gap_minutes: int = 0) -> datetime:
+              min_gap_minutes: int = 0, post_days: list[str] | None = None) -> datetime:
     """First configured HH:MM slot in the future that isn't already used.
 
     rotation=None keeps the old order (earliest free slot of the day). With a number (the posting-time test), each
@@ -77,6 +77,8 @@ def next_slot(slots: list[str], tz: str, taken: set[str], rotation: int | None =
     for day in range(0, 60):
         d = (now + timedelta(days=day)).date()
         if per_day is not None and counts.get(d, 0) >= per_day:
+            continue
+        if post_days and d.strftime("%a") not in post_days:  # Jan 2027 rhythm: Tue, Wed, Fri, Sun only
             continue
         for s in order:
             h, m = map(int, s.split(":"))

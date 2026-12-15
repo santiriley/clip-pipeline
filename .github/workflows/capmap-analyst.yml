@@ -1,11 +1,12 @@
 # Weekly analyst (capitalmap/capmap/crew/analyst.py): one Sonnet pass over the last four weeks of views and scripts.
-# Writes lessons/latest.md and a dated copy on capmap-data. Mondays 4:10 AM Costa Rica, an hour before the daily drafts, so the two never push to capmap-data at once.
+# Writes lessons/latest.md and a dated copy on capmap-data. Sundays 4:10 AM Costa Rica from Jan 3, 2027, ahead of the
+# Monday drafts (Jan 2027 rhythm: drafts Mon + Thu). Paused before then.
 # About $0.10-0.20 a run. The writer reads its notes only when crew.lessons is on in the config.
 name: Capital Map analyst
 
 on:
   schedule:
-    - cron: "10 10 * * 1"
+    - cron: "10 10 * * 0"
   workflow_dispatch:
 
 permissions:
@@ -15,7 +16,22 @@ permissions:
 concurrency: capmap-analyst
 
 jobs:
+  guard:  # paused until the January rhythm (Santi, Dec 14); a run started by hand always goes ahead
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "schedule" ] && [[ "$(TZ=America/Costa_Rica date +%F)" < "2027-01-03" ]]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Paused until Jan 3, 2027."
+          else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+
   analyst:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
