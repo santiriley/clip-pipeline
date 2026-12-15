@@ -130,11 +130,14 @@ def due(cfg, today: datetime | None = None) -> bool:
 
 
 def done_ids(cfg) -> set[str]:
-    """Video ids that already have a breakdown draft, posted or not, so the daily pick never repeats a talk."""
+    """Video ids that already have a breakdown draft or pitch, posted or not, so no talk is offered twice."""
     out = set()
     for path in (Path(cfg["work_dir"]) / "drafts").glob("*.json"):
         try:
-            vid = (json.loads(path.read_text()).get("episode") or {}).get("breakdown", {}).get("video")
+            ep = json.loads(path.read_text()).get("episode") or {}
+            vid = (ep.get("breakdown") or {}).get("video")
+            if not vid and ep.get("format") == "pitch" and ep.get("pitchKind") == "breakdown":
+                vid = ((ep.get("payload") or {}).get("video") or {}).get("id")
         except (OSError, ValueError, AttributeError):
             continue
         if vid:
@@ -383,13 +386,8 @@ def wiki_bio(name: str, log=print) -> dict | None:
     return {"source": "Wikipedia", "url": page.get("fullurl", ""), "text": text[:9000]}
 
 
-def draft(cfg, want: str = "auto", log=print, notes: str = "") -> dict | None:
-    """One breakdown episode for a video (id, URL or 'auto'), saved as a draft, or None."""
-    v = find_video(cfg, want, log)
-    if not v:
-        skipped("breakdown: no video", log)
-        return None
-    log(f"  breakdown video: {v['channel']['name']}: {v['title']} ({v['views']:,} views) {v['url']}")
+def _prepare(cfg, v: dict, log=print) -> dict | None:
+    """Transcript and speaker for a video: {words, how, cut, subject}, or None when it can't carry a breakdown."""
     words, how = transcript(v, log)
     if len(words.split()) < 400:
         skipped(f"breakdown {v['id']}: no usable transcript ({how})", log)
@@ -401,6 +399,23 @@ def draft(cfg, want: str = "auto", log=print, notes: str = "") -> dict | None:
     if not s or not s.worth_it:
         skipped(f"breakdown {v['id']}: {s.reason if s else 'no subject'}", log)
         return None
+    return {"words": words, "how": how, "cut": cut, "subject": s}
+
+
+def draft(cfg, want: str = "auto", log=print, notes: str = "") -> dict | None:
+    """One breakdown episode for a video (id, URL or 'auto'), saved as a draft, or None."""
+    v = find_video(cfg, want, log)
+    if not v:
+        skipped("breakdown: no video", log)
+        return None
+    log(f"  breakdown video: {v['channel']['name']}: {v['title']} ({v['views']:,} views) {v['url']}")
+    prep = _prepare(cfg, v, log)
+    return _write(cfg, v, prep, log, notes) if prep else None
+
+
+def _write(cfg, v: dict, prep: dict, log=print, notes: str = "") -> dict | None:
+    """The full breakdown script (writer, reviewer) for a prepared video, saved as a draft, or None."""
+    words, how, cut, s = prep["words"], prep["how"], prep["cut"], prep["subject"]
     log(f"  speaker: {s.speaker or '?'} ({s.speaker_company or 'no company'})")
     extra = background(cfg, s, log)
     bio = wiki_bio(s.speaker, log)
@@ -454,3 +469,118 @@ def draft(cfg, want: str = "auto", log=print, notes: str = "") -> dict | None:
         return ep
     skipped(f"breakdown {v['id']}: no usable script", log)
     return None
+
+
+# ---- Two-stage episodes (January 2027 rhythm, capmap/pitch.py): a text pitch on the draft day, the full script only
+# once Santi picks it. The pitch reads the same transcript the script will, so what it promises is in the talk.
+
+class BreakdownPitch(BaseModel):
+    usable: bool = Field(description="False when the talk can't carry a 45-60 second breakdown")
+    skip_reason: str = ""
+    angle: str = Field(description="one sentence: the story this breakdown tells, not a summary of the talk")
+    hook: str = Field(description="the first spoken line, under 20 words: the talk's sharpest claim, said as the "
+                                  "speaker's claim, with the speaker named")
+    key_facts: list[str] = Field(description="the three insights the script would use, each one concrete sentence "
+                                             "from the transcript, plus one line on the speaker's path")
+    why_it_travels: str = Field(description="one sentence: why someone outside venture would watch to the end")
+    appeal: int = Field(description="1-10: how likely this is to be the best breakdown of the week")
+
+
+PITCH_RULES = (
+    "You are pitching one Capital Map breakdown to the editor, who picks the strongest pitch of the week. Do not "
+    "write the script. Every claim must come from the transcript or the video page. The angle is the story (a "
+    "reversal, a rule that cuts against habit, a number that surprises), never 'X talks about Y'. Be honest in "
+    "appeal: a generic advice talk is a 4. Set usable to false for a trailer, a clip, a panel with no main speaker "
+    "or a talk with no concrete insight."
+)
+
+
+def pitch_fields(v: dict, s: Subject, p: BreakdownPitch) -> dict:
+    """The pitch dict pitch.py shows on the drafts issue (company, angle, hook, key_facts, why_it_travels, appeal)."""
+    who = s.speaker or s.speaker_company or v["channel"]["name"]
+    return {"company": f"{who} ({s.speaker_company})" if s.speaker and s.speaker_company else who,
+            "amount": "", "round": f"{v['channel']['name']} talk", "lead_investor": "",
+            "angle": p.angle, "hook": p.hook, "key_facts": list(p.key_facts),
+            "why_it_travels": p.why_it_travels, "appeal": p.appeal}
+
+
+def pitch_one(cfg, v: dict, log=print) -> dict | None:
+    """One text-only pitch for a video, saved as a pitch draft (no script, no voice), or None."""
+    from . import pitch, write
+    log(f"  breakdown video: {v['channel']['name']}: {v['title']} ({v['views']:,} views) {v['url']}")
+    prep = _prepare(cfg, v, log)
+    if not prep:
+        return None
+    s = prep["subject"]
+    w = cfg.get("writer", {})
+    msg = _client().messages.parse(
+        model=w.get("pick_model") or w.get("model", "claude-opus-5-5"), max_tokens=2000,
+        output_config={"effort": "low"}, purpose="pitch breakdown", system=PITCH_RULES,
+        messages=[{"role": "user", "content": (
+            f"CHANNEL: {v['channel']['name']}\nTITLE: {v['title']}\nPUBLISHED: {v['published'][:10]}\n"
+            f"VIEWS: {v['views']:,}\nSPEAKER: {s.speaker or '?'} ({s.speaker_company or 'no company'})\n"
+            f"DESCRIPTION:\n{v['description'][:1500]}\n\nTRANSCRIPT ({'cut' if prep['cut'] else 'full'}):\n"
+            f"{prep['words']}")}],
+        output_format=BreakdownPitch)
+    p = msg.parsed_output
+    if msg.stop_reason == "refusal" or not p:
+        skipped(f"breakdown {v['id']}: pitch declined (stop: {msg.stop_reason})", log)
+        return None
+    if not p.usable:
+        skipped(f"breakdown {v['id']}: {p.skip_reason}", log)
+        return None
+    fields = pitch_fields(v, s, p)
+    # The transcript rides along so the picked pitch is scripted from the same text without transcribing again.
+    payload = {"video": {k: v[k] for k in ("id", "title", "url", "published", "views", "description")},
+               "channel": v["channel"]["channel_id"], "transcript": prep["words"], "how": prep["how"],
+               "cut": prep["cut"], "subject": s.model_dump()}
+    ep = pitch._episode("breakdown", f"{datetime.now():%Y-%m-%d}-pitch-breakdown-{_slug(fields['company'])}",
+                        v["title"], v["url"], f"{v['channel']['name']} · YouTube", fields, payload)
+    write.save_draft(cfg, ep, {"status": "draft", "pick_reason": p.why_it_travels})
+    log(f"  breakdown pitched: {fields['company']}, appeal {p.appeal}")
+    return ep
+
+
+def pitches(cfg, log=print, n: int = 1) -> list[dict]:
+    """Up to n breakdown pitches from the newest talks with no breakdown or pitch yet, best views per hour first.
+    A talk with no usable transcript is skipped for the next, trying at most n + `tries` talks."""
+    st = _settings(cfg)
+    done = done_ids(cfg)
+    fresh = [v for v in uploads(cfg, days=int(st.get("lookback_days", 7)), log=log) if v["id"] not in done]
+    fresh = [v for v in fresh if v["views"] >= int(st.get("min_views", 0))]
+    out: list[dict] = []
+    for v in fresh[: n + int(st.get("tries", 3))]:
+        if len(out) >= n:
+            break
+        try:
+            ep = pitch_one(cfg, v, log)
+        except Exception as e:  # noqa: BLE001  one bad talk never stops the others
+            skipped(f"breakdown {v['id']}: pitch failed ({type(e).__name__})", log)
+            continue
+        if ep:
+            out.append(ep)
+    if len(out) < n:
+        log(f"  breakdown: {len(out)} of {n} pitches (not enough new talks with a usable transcript)")
+    return out
+
+
+def script_from_pitch(cfg, d: dict, log=print) -> dict | None:
+    """The full breakdown draft for a picked pitch (d = the loaded pitch draft), or None. Returns the new episode."""
+    ep = d["episode"]
+    payload, p = ep.get("payload") or {}, ep.get("pitch") or {}
+    ch = next((c for c in CHANNELS if c["channel_id"] == payload.get("channel")), None)
+    if not ch or not payload.get("video"):
+        skipped(f"{ep.get('id')}: pitch has no video or channel", log)
+        return None
+    v = {**payload["video"], "channel": ch}
+    if payload.get("transcript"):
+        prep = {"words": payload["transcript"], "how": payload.get("how", "pitch"), "cut": bool(payload.get("cut")),
+                "subject": Subject(**payload["subject"])}
+    else:
+        prep = _prepare(cfg, v, log)
+        if not prep:
+            return None
+    notes = ("THE EDITOR PICKED THIS PITCH. Build the breakdown on its angle and open close to its hook, as far "
+             f"as the transcript allows.\nAngle: {p.get('angle', '')}\nHook idea: {p.get('hook', '')}\n"
+             "Insights the pitch promised:\n" + "\n".join(f"- {f}" for f in p.get("key_facts", [])))
+    return _write(cfg, v, prep, log, notes)
