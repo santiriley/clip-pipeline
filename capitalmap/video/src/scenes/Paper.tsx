@@ -117,7 +117,14 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
   const out = settled || continues ? 1 : interpolate(fr, [durationInFrames - 8, durationInFrames], [1, 0], clamp);
   const enter = pop(0);
 
-  const lines: { label: string; value: string; strong?: boolean }[] = [
+  // The Breakdown (a talk, not a round): the page is the talk's card. Header, big line and stamp name the format,
+  // never "NO ROUND" or "LED BY" (the channel is the source, not an investor).
+  const isBreakdown = ep.format === "breakdown";
+  const breakdownLines: { label: string; value: string; strong?: boolean }[] = [
+    { label: "FROM", value: ep.deal.round },
+    { label: "SPEAKER", value: ep.company.name },
+  ];
+  const lines: { label: string; value: string; strong?: boolean }[] = isBreakdown ? breakdownLines : [
     { label: "ROUND", value: ep.deal.round },
     ...(noAmount ? [] : [{ label: "RAISED", value: ep.deal.amount, strong: true }]),
     ...(ep.deal.valuation ? [{ label: "VALUED AT", value: ep.deal.valuation }] : []),
@@ -127,7 +134,7 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
   const short = (n: string) => (n.replace(/ \(.*\)$/, "").length > 14 ? n.split(" ")[0] : n.replace(/ \(.*\)$/, ""));
   // No lead: the round is already printed beside the amount, so a stamp would only repeat it on top of that label
   // (Edgerun, Dec 13: "PRE-SEED TOTAL" stamped over "MILLION / PRE-SEED TOTAL"). With no amount it stamps the round.
-  const stampLines = leads.length ? [leads.length > 1 ? "CO-LED BY" : "LED BY", short(leads[0])] : noAmount ? [ep.deal.round] : [];
+  const stampLines = isBreakdown ? ["THE", "BREAKDOWN"] : leads.length ? [leads.length > 1 ? "CO-LED BY" : "LED BY", short(leads[0])] : noAmount ? [ep.deal.round] : [];
   const stage = shots.filter((b) => b.kind === "diagram" || (b.kind === "quote" && b.text) || (b.kind === "image" && (b.image || b.video)));
   const firstStage = stage.length ? Math.round(stage[0].from * fps) : 1e6; // interpolate refuses Infinity
   // Receipt lines fill the stage until the first diagram, and for the whole scene when there is none.
@@ -139,7 +146,7 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 3, color: FADED }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <div style={{ width: 12, height: 12, borderRadius: 6, background: C.money }} />
-            DEAL RECEIPT
+            {isBreakdown ? "TALK NOTES" : "DEAL RECEIPT"}
           </div>
           <div>{displayDate(ep.source.published) || ep.date}</div>
         </div>
@@ -160,7 +167,7 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
         </div>
 
         {noAmount ? (
-          <div style={{ marginTop: 26, fontFamily: FONT, fontWeight: 900, fontSize: 110, lineHeight: 1, letterSpacing: -4 }}>{ep.deal.round}</div>
+          <div style={{ marginTop: 26, fontFamily: FONT, fontWeight: 900, fontSize: isBreakdown ? 104 : 110, lineHeight: 1, letterSpacing: -4, whiteSpace: "nowrap" }}>{isBreakdown ? "3 TAKEAWAYS" : ep.deal.round}</div>
         ) : (
           <div style={{ marginTop: 18, display: "flex", alignItems: "flex-end", gap: 20 }}>
             <div style={{ display: "flex", alignItems: "flex-start", transform: `scale(${1.06 - 0.06 * numPop})`, transformOrigin: "left bottom" }}>

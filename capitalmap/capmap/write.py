@@ -637,13 +637,14 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
 
 
 def reviewed(cfg, d: Draft, texts: list[tuple[str, str]], pack: str, notes: str, sources: list[str],
-             entities: list[str], log=print) -> Draft:
+             entities: list[str], log=print, source_chars: int = 0) -> Draft:
     """The script after the fact-checker and editor (crew/reviewer.py), or unchanged when it is off, fails, or its
     fix would break the writer's own checks (meta lines, hook names)."""
     if not cfg.get("crew", {}).get("reviewer", True):
         return d
     from .crew.reviewer import review, sources_text
-    new, issues = review(_client().messages, d, sources_text(texts, pack), notes, log)
+    st = sources_text(texts, pack, source_chars) if source_chars else sources_text(texts, pack)
+    new, issues = review(_client().messages, d, st, notes, log)
     if new is d:
         return d
     hook_narration = next((s.narration for s in new.scenes if s.kind == "hook"), "")
@@ -818,11 +819,11 @@ def load_draft(cfg, ep_id: str) -> dict:
     return json.loads(j.read_text())
 
 
-def draft_day(cfg, log=print) -> list[dict]:
+def draft_day(cfg, log=print, target: int | None = None) -> list[dict]:
     """Always aim for the day's best `target_drafts` deals (one per posting slot). Candidates are tried best first;
     if too few pass the full-article and script checks, the lookback widens. Quality bars never drop."""
     w = cfg.get("writer", {})
-    target = w.get("target_drafts", 2)
+    target = w.get("target_drafts", 2) if target is None else target
     n0 = story.ab_index(cfg)
     base = w.get("lookback_hours", 30)
     windows = w.get("widen_lookback_hours", [base, 54, 78])

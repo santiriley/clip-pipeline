@@ -437,14 +437,15 @@ const Meter: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> = ({
   // No count: a paused frame mid count read "UNDER 89 MS" (same fault Santi saw on the amount). The bar fills instead.
   void target;
   const shown = value;
-  const size = shown.length > 10 ? 104 : shown.length > 6 ? 136 : 180;
+  // Fit the figure beside its 190px icon: "THOUSANDS" at 136px ran off the right edge (breakdown test, Dec 14).
+  const size = Math.min(180, Math.floor((STAGE.width - 190 - 34 - 10) / Math.max(1, shown.length * 0.64)));
   return (
     <>
       <div style={{ position: "absolute", left: 0, right: 0, top: 70, display: "flex", alignItems: "center", gap: 34, opacity: pop(f, at[0], fps) }}>
         <div style={{ width: 190, height: 190, flexShrink: 0, background: CARD, border: `4px solid ${INK}`, borderRadius: 26, boxShadow: `8px 8px 0 ${INK}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
           <Icon name={it.icon} size={130} p={drawP(f, at[0] + 2, 16)} />
         </div>
-        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 0.92, letterSpacing: -size * 0.04, color: INK, fontVariantNumeric: "tabular-nums" }}>{shown}</div>
+        <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 0.92, letterSpacing: -size * 0.04, color: INK, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{shown}</div>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 310, fontFamily: FONT, fontWeight: 900, fontSize: 44, lineHeight: 1.05, color: INK, opacity: pop(f, at[0] + 6, fps) }}>{it.label.toUpperCase()}</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 410, height: 44, border: `4px solid ${INK}`, borderRadius: 10, background: CARD, overflow: "hidden" }}>

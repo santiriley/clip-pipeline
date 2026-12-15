@@ -294,7 +294,8 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
     : [
         { text: ep.company.name, place: ep.company.city.name, city: ep.company.city, at: 3.2 },
         ...pins.map((p, i) => ({ text: p.name, place: p.city.name, city: p.city, at: 3.2 + (i + 1) * 4 })),
-        { text: `${ep.deal.amount} ${ep.deal.round}`.trim(), place: ep.company.city.name, city: ep.company.city, at: 3.2 + (pins.length + 1) * 4 },
+        // A breakdown has no round: its format label ("A16Z PODCAST") is not a place event and sat on the channel's tag.
+        ...(ep.format === "breakdown" ? [] : [{ text: `${ep.deal.amount} ${ep.deal.round}`.trim(), place: ep.company.city.name, city: ep.company.city, at: 3.2 + (pins.length + 1) * 4 }]),
       ];
 
   return (

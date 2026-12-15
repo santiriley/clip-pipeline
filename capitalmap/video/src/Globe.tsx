@@ -226,12 +226,15 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
   }, [groups, cx, xMax, layoutCam?.R, layoutCam?.cy, layoutCam?.center[0], layoutCam?.center[1]]);
 
   // Boxes that pin tags, pins and landing tags take at time t (seconds), for placing the stamp clear of them.
-  const pinTagBoxes = (withPins = true): Box[] => {
+  // `all`: every pin tag that will show, even one still fading in. A stamp picks its spot once on its word and
+  // holds it for 2.6 s, so a tag that pops in later landed under it (breakdown test, Dec 14: "1,000 YEARS IN A
+  // YEAR" jammed against the ANDREESSEN HOROWITZ tag).
+  const pinTagBoxes = (withPins = true, all = false): Box[] => {
     const out: Box[] = [];
-    if (labels > 0.3) {
+    if (all || labels > 0.3) {
       groups.forEach((g, gi) => {
         if (!visible(g.city)) return;
-        if (!g.company && investorLabels <= 0.3) return;
+        if (!all && !g.company && investorLabels <= 0.3) return;
         const p = proj(ll(g.city));
         if (!p) return;
         const off = offsets[gi];
@@ -243,7 +246,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
     return out;
   };
   const occupied = (t: number): Box[] => {
-    const out = pinTagBoxes();
+    const out = pinTagBoxes(true, true);
     landings.forEach((L) => {
       const age = t - L.at;
       if (age < -2.6 || age > 2.4 || !visible(L.city)) return;

@@ -42,7 +42,8 @@ def _music(cfg, ep: dict) -> None:
 
 
 def loudnorm(path: Path) -> None:
-    """Two-pass EBU R128: -14 LUFS integrated, -1 dB true peak."""
+    """Two-pass EBU R128: -14 LUFS integrated, aimed at -2 dB true peak so the AAC encode's overshoot stays under the
+    check's -1 dBTP (breakdown test, Dec 14: aimed at -1, measured -0.5 after the encode)."""
     ff = shutil.which("ffmpeg")
     if not ff:
         # GitHub's runners have no ffmpeg on the PATH, so this step was skipped there without a word and the videos
@@ -53,7 +54,7 @@ def loudnorm(path: Path) -> None:
         except Exception:
             return
     probe = subprocess.run(
-        [ff, "-hide_banner", "-i", str(path), "-af", "loudnorm=I=-14:TP=-1:LRA=11:print_format=json", "-f", "null", "-"],
+        [ff, "-hide_banner", "-i", str(path), "-af", "loudnorm=I=-14:TP=-2:LRA=11:print_format=json", "-f", "null", "-"],
         capture_output=True, text=True,
     )
     raw = probe.stderr
@@ -62,7 +63,7 @@ def loudnorm(path: Path) -> None:
         return
     measured = json.loads(raw[start:end + 1])
     af = (
-        "loudnorm=I=-14:TP=-1:LRA=11:"
+        "loudnorm=I=-14:TP=-2:LRA=11:"
         f"measured_I={measured['input_i']}:measured_TP={measured['input_tp']}:"
         f"measured_LRA={measured['input_lra']}:measured_thresh={measured['input_thresh']}:"
         f"offset={measured['target_offset']}:linear=true"
@@ -98,5 +99,5 @@ def render(cfg, ep: dict, log=print) -> Path:
     _run(cfg, vd, cmd)
     if cfg.get("render", {}).get("loudnorm", True) and comp != "Carousel":
         loudnorm(out)
-        log(f"  loudnorm: -14 LUFS, -1 dBTP")
+        log(f"  loudnorm: -14 LUFS, -2 dBTP target")
     return out

@@ -26,6 +26,7 @@ const DARK_SANS: OutletStyle = { bg: "#11151C", ink: "#F2F6FB", serif: false, hi
 export const outletStyle = (name: string): OutletStyle => {
   const n = name.toLowerCase();
   if (/financial times|\bft\b/.test(n)) return { bg: "#FFF1E5", ink: "#33302E", serif: true, hi: C.hi, foot: "#8C7E72" };
+  if (/youtube/.test(n)) return { ...DARK_SANS, bg: "#0F0F0F" };
   if (/bloomberg/.test(n)) return { ...DARK_SANS, bg: "#000000" };
   if (/cnbc/.test(n)) return { ...DARK_SANS, bg: "#0B1D3A" };
   if (/sifted|pitchbook|crunchbase|the information|axios pro|venturebeat/.test(n)) return DARK_SANS;

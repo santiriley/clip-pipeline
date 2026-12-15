@@ -33,7 +33,9 @@ export const IconBadge: React.FC<{ svg?: string; prev?: string; size?: number }>
   if (!svg) return null;
   const s = svg === prev ? 1 : spring({ frame: f - 4, fps, config: { damping: 11, stiffness: 190 } });
   return (
-    <div style={{ position: "absolute", left: -size * 0.32, top: -size * 0.42, width: size, height: size, borderRadius: size, background: "#FFFFFF", boxShadow: "0 10px 30px rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${s}) rotate(${(1 - s) * -25}deg)`, zIndex: 5 }}>
+    // It sat 0.42 of its size above the picture and covered the last line of a two-line headline above it (breakdown
+    // test, Dec 14: "...Takes Us Next"); now it pokes only into the 14px gap.
+    <div style={{ position: "absolute", left: -size * 0.32, top: -size * 0.1, width: size, height: size, borderRadius: size, background: "#FFFFFF", boxShadow: "0 10px 30px rgba(0,0,0,0.55)", display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${s}) rotate(${(1 - s) * -25}deg)`, zIndex: 5 }}>
       <svg viewBox="0 0 256 256" width={size * 0.6} height={size * 0.6} style={{ color: "#0A0A0A" }} dangerouslySetInnerHTML={{ __html: svg }} />
     </div>
   );

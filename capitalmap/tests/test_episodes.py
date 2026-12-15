@@ -93,3 +93,21 @@ def test_each_episode_lands_on_its_own_weekday(tmp_path):
     assert got == {"deal": "Tue", "yc": "Wed", "investor-map": "Thu", "breakdown": "Fri"}
     thursday = monday.replace(day=7)
     assert next_slot(["10:30"], "America/New_York", set(), now=thursday, post_days=days["deal"]).strftime("%a") == "Sun"
+
+
+def test_thursday_asks_the_breakdown_module_for_pitches(tmp_path, monkeypatch):
+    from capmap import breakdown
+    cfg = _cfg(tmp_path)
+    monkeypatch.setattr(pitch, "week_plan", lambda cfg: ["breakdown"])
+    asked = []
+    monkeypatch.setattr(breakdown, "pitches", lambda cfg, log, n=1: asked.append(n) or [{"id": "p"}])
+    assert cli.episode_day(cfg) == [{"id": "p"}]
+    assert asked == [3]
+
+
+def test_a_failing_episode_kind_does_not_stop_the_others(tmp_path, monkeypatch):
+    cfg = _cfg(tmp_path)
+    monkeypatch.setattr(pitch, "week_plan", lambda cfg: ["deal", "yc"])
+    monkeypatch.setattr(pitch, "deal_pitches", lambda cfg, log, target=None: 1 / 0)
+    monkeypatch.setattr(pitch, "yc_pitches", lambda cfg, log, n=3: [{"id": "yc"}])
+    assert cli.episode_day(cfg) == [{"id": "yc"}]

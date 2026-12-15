@@ -47,6 +47,31 @@ def _pace(cfg) -> str:
             "extra approvals roll to the next day.")
 
 
+def _breakdown_lines(n: int, ep: dict, rv: dict) -> list[str]:
+    """A Breakdown draft in the issue: the talk it explains (no amount, no lead), its hook, take and script."""
+    bd = ep.get("breakdown") or {}
+    words = sum(len(s["narration"].split()) for s in ep["scenes"])
+    out = [
+        f"## {n}. The Breakdown: {ep['company']['name']} ({ep['deal']['round']})",
+        f"Talk: [{bd.get('title') or ep['source']['name']}]({ep['source']['url']}) · {bd.get('channel', '')}"
+        f" · transcript via {bd.get('transcript', '?')} · {words} words (~{round(words / 2.8)}s)",
+        "",
+        *([f"> **On screen:** {ep['hookText']}"] if ep.get("hookText") else []),
+        f"> **Hook:** {ep['scenes'][0]['narration']}",
+        *[f"> **Hook {v['id']} ({v['angle']}):** {v['narration']}" for v in ep.get("hookVariants") or []],
+        f"> **Take:** {ep['take']}",
+        *([f"> **Question:** {ep['question']}"] if ep.get("question") else []),
+        *([f"> **Your first comment:** {rv['first_comment']}"] if rv.get("first_comment") else []),
+        "",
+        *(["**Check:** " + "; ".join(rv["facts_to_check"])] if rv.get("facts_to_check") else []),
+        "",
+        "<details><summary>Full script</summary>",
+        "",
+    ]
+    out += [f"**{s['kind'].upper()}:** {s['narration']}  " for s in ep["scenes"]]
+    return out + ["", "</details>", ""]
+
+
 def build(cfg, day: str | None = None) -> tuple[str, dict]:
     """Markdown for every still-unreviewed draft from `day` (default today), numbered from 1; the day's
     "Last 24 hours" reel, if there is one, takes the last number."""
@@ -80,6 +105,9 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
         if ep.get("format") == "pitch":  # Jan 2027: a text pitch; the script and render come after `approve`
             from .pitch import digest_lines as pitch_lines
             out += pitch_lines(n, ep)
+            continue
+        if ep.get("format") == "breakdown":
+            out += _breakdown_lines(n, ep, rv)
             continue
         words = sum(len(s["narration"].split()) for s in ep["scenes"])
         dl = ep["deal"]

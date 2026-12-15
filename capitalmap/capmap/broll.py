@@ -541,7 +541,11 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
         pages += [(base, f"Image: {urlparse(base).netloc}", "company")]
         pages += [(urljoin(base, p), f"Image: {urlparse(base).netloc}", "company") for p in ("/about", "/product", "/press")]
     src = ep["source"]["url"]
-    pages.append((src, f"Image: {urlparse(src).netloc.replace('www.', '')}", "article"))
+    # A breakdown's source is someone else's YouTube video: never take its frames or sound (Content ID, and the
+    # format's promise is our own graphics), so neither the video page nor any YouTube search is used.
+    no_youtube = ep.get("format") == "breakdown"
+    if not no_youtube:
+        pages.append((src, f"Image: {urlparse(src).netloc.replace('www.', '')}", "article"))
     # News about the company, not a namesake (an "Icarus" search returns video games): the headline must name the
     # company and share a word with what it does.
     name = ep["company"]["name"].lower()
@@ -559,11 +563,14 @@ def candidates(cfg, ep: dict, queries: list[str], folder: Path, log=print) -> li
     for page, credit, origin in pages:
         vids += [(u, credit.replace("Image", "Video"), f"{origin} video", 0) for u in _site_videos(cfg, page)]
     what_short = " ".join((ep["company"].get("what") or "").split()[:3])
-    vids += [(u, credit, "youtube video about the company", d) for u, credit, d in _youtube_search(ep["company"]["name"], what_short)]
+    if not no_youtube:
+        vids += [(u, credit, "youtube video about the company", d) for u, credit, d in _youtube_search(ep["company"]["name"], what_short)]
     for q in queries:
         vids += [(v["url"], v["credit"], "stock video", v["duration"]) for v in _stock(q)]
     for q in queries:
         vids += [(v["url"], "Video: " + v["credit"], "commons video", v["duration"]) for v in _commons_video(cfg, q)]
+    if no_youtube:  # also the YouTube players embedded on the company's or the articles' pages
+        vids = [v for v in vids if "youtu" not in v[0]]
     vids = list({v[0]: v for v in vids}.values())
     log(f"    video sources: {len(vids)} ({', '.join(sorted({v[2] for v in vids}))})")
     _throttled[0] = 0

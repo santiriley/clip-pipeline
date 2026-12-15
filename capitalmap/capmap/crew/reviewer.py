@@ -81,12 +81,13 @@ def _script(d) -> str:
     return "\n".join(out)
 
 
-def sources_text(texts: list[tuple[str, str]], pack: str = "") -> str:
-    """[(name, body)] as SOURCE blocks, plus the researcher's fact pack when there is one."""
+def sources_text(texts: list[tuple[str, str]], pack: str = "", limit: int = SOURCE_CHARS) -> str:
+    """[(name, body)] as SOURCE blocks, plus the researcher's fact pack when there is one. `limit` is per source
+    (a breakdown passes the whole transcript, or the checker calls true claims from minute 40 unsourced)."""
     out = []
     for name, body in texts:
         if (body or "").strip():
-            out += [f"SOURCE: {name}", body.strip()[:SOURCE_CHARS], ""]
+            out += [f"SOURCE: {name}", body.strip()[:limit], ""]
     if pack:
         out += [pack]
     return "\n".join(out)

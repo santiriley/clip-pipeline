@@ -52,11 +52,11 @@ LEDGER_FIELDS = ["logged_at", "episode", "video", "scheduled_for", "postiz_post_
                  "hook_variants"]
 
 # Videos that count toward posting.max_videos_per_day. Ids ending in -carousel are old slide posts, not a video slot.
-VIDEO_KINDS = {"deal", "yc", "roundup", "investor-map", "origin"}
+VIDEO_KINDS = {"deal", "yc", "roundup", "investor-map", "origin", "breakdown"}
 
 
 def kind_of(ep_id: str) -> str:
-    """deal / yc / roundup / origin / investor-map / carousel, from the episode id."""
+    """deal / yc / breakdown / roundup / origin / investor-map / carousel, from the episode id."""
     if ep_id.endswith("-carousel"):
         return "carousel"
     if "-origin-" in ep_id:
@@ -65,6 +65,8 @@ def kind_of(ep_id: str) -> str:
         return "investor-map"
     if re.search(r"(^|-)roundup$", ep_id) or "-roundup-" in ep_id:
         return "roundup"
+    if re.match(r"\d{4}-\d{2}-\d{2}-breakdown-", ep_id):
+        return "breakdown"
     if re.match(r"\d{4}-\d{2}-\d{2}-yc-", ep_id):
         return "yc"
     return "deal"
@@ -401,6 +403,10 @@ def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "", hook_videos: l
         if ep.get("format") == "yc":
             title = f"Explaining this YC startup: {ep['company']['name']} ({ep['deal']['round']})"
             slots, label = posting.get("yc_slots", ["10:30"]), ep["company"]["name"]
+        elif ep.get("format") == "breakdown":
+            title = f"The Breakdown: {ep['headline']} ({ep['deal']['round']})"
+            slots = posting.get("breakdown_slots") or posting.get("yc_slots", ["10:30"])
+            label = ep["company"]["name"]
         else:
             title = post_title(ep)
             if ep.get("format") == "origin":
@@ -411,7 +417,7 @@ def cmd_post(cfg, ep: dict, video: Path, first_comment: str = "", hook_videos: l
             youtube_description(ep) + "\n\n" + " ".join(topic_hashtags(ep) or hashtags_for(ep, posting)),
             marker_lines(ep),
         )
-        if ep.get("format") not in ("yc", "origin"):
+        if ep.get("format") not in ("yc", "origin", "breakdown"):
             slots, label = posting.get("slots", ["19:30"]), ep["company"]["name"]
     from . import captions as cta
     caption, variant = cta.apply(posting, caption, len(_live(cfg)))
@@ -562,6 +568,7 @@ def main() -> None:
     pv.add_argument("--yc", action="store_true")
     pv.add_argument("--yc-company", default="", help="with --yc: this company (name or YC slug) instead of a fresh pick")
     pv.add_argument("--notes", default="", help="editor notes the writer and the reviewer must follow for this story")
+    pv.add_argument("--breakdown", default="", help="test the breakdown format on this video (id, URL, or 'auto')")
     r = sub.add_parser("render")
     r.add_argument("id")
     r.add_argument("--silent", action="store_true", help="skip narration; captions use estimated timing")
@@ -596,11 +603,22 @@ def main() -> None:
                 portfolio.leads(cfg, portfolio.snapshot(cfg, log), log)
             except Exception as e:
                 log(f"  portfolio tracking failed: {e}")
-        if args.cmd == "daily" and (cfg.get("writer", {}).get("episodes") or {}):
+        episodes_on = bool(cfg.get("writer", {}).get("episodes") or {})
+        if args.cmd == "daily" and episodes_on:
             eps = episode_day(cfg)  # Jan 2027: text pitches per episode kind; scripts only for the picks
         else:
             eps = write.draft_day(cfg, log)
-        if args.cmd == "daily" and not (cfg.get("writer", {}).get("episodes") or {}):
+        if args.cmd == "daily" and not episodes_on:
+            # Without the episode plan, the Breakdown drafts on writer.breakdown.days next to whatever else that day
+            # builds. With writer.episodes set, episode_day pitches it instead.
+            from . import breakdown
+            if breakdown.due(cfg):
+                try:  # its own episode; never let it stop the deal drafts
+                    if breakdown.daily(cfg, log):
+                        log("breakdown drafted")
+                except Exception as e:
+                    skipped(f"breakdown ({e})", log)
+        if args.cmd == "daily" and not episodes_on:
             from . import yc
             if yc.due(cfg):
                 try:  # the weekly YC explainer is extra; never let it stop the deal drafts
@@ -716,7 +734,7 @@ def main() -> None:
     elif args.cmd == "redraft":
         redraft(cfg, args.id, args.notes)
     elif args.cmd == "preview":
-        preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company, args.notes)
+        preview(cfg, args.id, args.yc or bool(args.yc_company), args.yc_company, args.notes, args.breakdown)
     elif args.cmd == "preview-roundup":
         preview_roundup(cfg, args.id)
     elif args.cmd == "customer":
@@ -730,7 +748,7 @@ def main() -> None:
             log(f"{i.get('providerIdentifier', i.get('identifier', '?')):<22} {i.get('id')}  {i.get('name', '')}")
 
 
-def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", notes: str = "") -> None:
+def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", notes: str = "", breakdown: str = "") -> None:
     """A full test of today's writer and template on real material: rewrite (or draft), narrate, render, then upload
     the MP4 to Postiz media for a tappable link. Nothing is scheduled; run without saving the data branch.
     With no id, the newest unposted draft of that kind is used (a fresh YC candidate if none is unposted)."""
@@ -738,7 +756,10 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", not
     from .render import render
     from .sourceshot import attach
     from .tts import narrate
-    if yc_episode:
+    if breakdown:
+        from . import breakdown as bd
+        ep = bd.draft(cfg, breakdown, log, notes=notes)
+    elif yc_episode:
         from . import yc
         if not yc_company:
             picked = newest_unposted(cfg, "yc")
@@ -784,7 +805,7 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", not
     if cfg["posting"].get("api_key"):
         from .postiz import Postiz
         m = Postiz(cfg["posting"]["api_url"], cfg["posting"]["api_key"]).upload(video)
-        log(f"preview {ep['company']['name']}{' (YC explainer)' if yc_episode else ''}: {m.get('path')}")
+        log(f"preview {ep['company']['name']}{' (YC explainer)' if yc_episode else ' (breakdown)' if breakdown else ''}: {m.get('path')}")
     else:
         log(f"preview saved: {video}")
 
