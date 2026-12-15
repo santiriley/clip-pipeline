@@ -456,7 +456,8 @@ def _schedule(cfg, ep_id: str, files: list[Path], caption: str, title: str, slot
     from .investor_map import slot_budget
     per_day, day_counts = slot_budget(posting, kind, _per_day(cfg, kind, tz), _videos_per_day(cfg, tz))
     when = next_slot(slots, tz, _taken(cfg), rotation, per_day=per_day, day_counts=day_counts,
-                     min_gap_minutes=posting.get("min_gap_minutes", 0), post_days=posting.get("post_days"))
+                     min_gap_minutes=posting.get("min_gap_minutes", 0),
+                     post_days=(posting.get("episode_days") or {}).get(kind) or posting.get("post_days"))
     if os.getenv("CAPMAP_POST_AT"):  # a time Santi picked for this one post (ISO with offset); overrides the slot plan
         when, lists = datetime.fromisoformat(os.environ["CAPMAP_POST_AT"]), {}
     names = [n for n, p in posting.get("platforms", {}).items() if p.get("integration_id")
@@ -595,8 +596,11 @@ def main() -> None:
                 portfolio.leads(cfg, portfolio.snapshot(cfg, log), log)
             except Exception as e:
                 log(f"  portfolio tracking failed: {e}")
-        eps = write.draft_day(cfg, log)
-        if args.cmd == "daily":
+        if args.cmd == "daily" and (cfg.get("writer", {}).get("episodes") or {}):
+            eps = episode_day(cfg)  # Jan 2027: text pitches per episode kind; scripts only for the picks
+        else:
+            eps = write.draft_day(cfg, log)
+        if args.cmd == "daily" and not (cfg.get("writer", {}).get("episodes") or {}):
             from . import yc
             if yc.due(cfg):
                 try:  # the weekly YC explainer is extra; never let it stop the deal drafts
@@ -910,11 +914,50 @@ def _checked(cfg, ep: dict, video, label: str, force: bool) -> bool:
     return result["ok"]
 
 
+def episode_day(cfg) -> list[dict]:
+    """A draft day in the episode rhythm: pitches (text only) for each kind due today, per writer.episodes.
+    Kinds: deal and yc pitch here; investor-map is built by code (no Claude); breakdown pitches come from its module."""
+    from . import pitch
+    eps_cfg = cfg["writer"]["episodes"]
+    kinds = pitch.week_plan(cfg)
+    log(f"episode kinds today: {', '.join(kinds) or 'none'}")
+    out: list[dict] = []
+    for kind in kinds:
+        n = (eps_cfg.get(kind) or {}).get("candidates", 3)
+        try:  # one kind failing must never stop the others
+            if kind == "deal":
+                out += pitch.deal_pitches(cfg, log, target=n)
+            elif kind == "yc":
+                out += pitch.yc_pitches(cfg, log, n=n)
+            elif kind == "investor-map":
+                from . import investor_map
+                ep = investor_map.draft(cfg, log, scheduled=True)
+                out += [ep] if ep else []
+            elif kind == "breakdown":
+                from . import breakdown
+                out += breakdown.pitches(cfg, log, n=n) or []
+            else:
+                skipped(f"unknown episode kind {kind}", log)
+        except Exception as e:
+            skipped(f"{kind} pitches ({type(e).__name__}: {e})", log)
+    return out
+
+
 def make(cfg, ep_id: str, force: bool = False) -> bool:
     from .render import render
     from .sourceshot import attach
     from .tts import narrate
     d = write.load_draft(cfg, ep_id)
+    if d["episode"].get("format") == "pitch":  # stage two: script the picked pitch, then make it like any draft
+        from . import pitch
+        new_id = pitch.script(cfg, d, log)
+        if not new_id:
+            skipped(f"{ep_id}: the picked pitch could not be scripted; nothing rendered", log)
+            _set_status(cfg, ep_id, "held")
+            return False
+        _set_status(cfg, ep_id, "scripted")
+        _set_status(cfg, new_id, "approved")
+        return make(cfg, new_id, force=force)
     if d["episode"].get("format") == "investor-map":
         if d["review"]["status"] != "approved":
             raise SystemExit(f"{ep_id} is '{d['review']['status']}'. Approve it first: python -m capmap approve {ep_id}")

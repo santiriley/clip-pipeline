@@ -20,6 +20,14 @@ writer:
     min_firms: 3              # fewer sourced firms than this, and that day's video is skipped
     max_firms: 5
     deals_per_firm: 2
+  # Weekly episodes (Santi, Dec 15): deal stories, an investor map, a breakdown, "Explaining this YC startup".
+  # When this block is set, a draft day posts text pitches only (angle, hook, facts, sources). `approve N` then
+  # scripts, checks, renders and schedules just the picks. target_drafts, yc.days and investor_map.days are not used.
+  episodes:
+    deal:         {draft_days: [Mon, Thu], candidates: 3}   # pick the best one each day (2 a week)
+    yc:           {draft_days: [Mon], candidates: 3}
+    investor-map: {draft_days: [Mon], candidates: 1}        # built by code, no Claude until it is picked
+    breakdown:    {draft_days: [Thu], candidates: 3}        # YC / a16z breakdown (needs the breakdown module from PR 84)
   max_tier: 2                 # only outlets of this tier or better are drafted and shown as the source (see sources.yaml)
   # A/B script. control is today's 130-150 words / 45-55s. story-shape is 170-200 words / 65-80s.
   # ab alternates deal drafts (even = control, odd = story-shape). Missing this block stays on control.
@@ -96,6 +104,11 @@ posting:
   deals_per_day: 2            # most deal videos per day; approving more rolls the extras to the next day
   max_videos_per_day: 1       # one video a day in the January rhythm (was 4). 0 turns it off.
   post_days: [Tue, Wed, Fri, Sat, Sun]  # up to 5 a week: Monday's picks post Tue + Wed (a 3rd rolls to Fri), Thursday's Fri, Sat, Sun
+  episode_days:               # the weekday each episode posts; a kind not listed uses post_days
+    deal: [Tue, Sun]
+    yc: [Wed]
+    investor-map: [Thu]
+    breakdown: [Fri]
   min_gap_minutes: 90         # no two videos (deal, YC explainer, reel, investor map) within this many minutes of each other
   investor_map_slots: ["14:00"]  # ET, used only when time_test is off
   roundup_slots: ["17:30"]    # ET: the daily reel (24 hours; Sun = last 7 days, Wed = themed special), same time every day

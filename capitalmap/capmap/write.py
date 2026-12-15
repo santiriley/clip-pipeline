@@ -772,6 +772,10 @@ def draft_paths(cfg, ep_id: str):
 def save_draft(cfg, ep: dict, review: dict) -> None:
     j, md = draft_paths(cfg, ep["id"])
     j.write_text(json.dumps({"episode": ep, "review": review}, indent=2))
+    if ep.get("format") == "pitch":  # a text pitch (capmap/pitch.py): no script yet
+        from .pitch import digest_lines
+        md.write_text(f"Status: **{review['status']}**\n\n" + "\n".join(digest_lines(1, ep)[1:]) + "\n")
+        return
     words = sum(len(s["narration"].split()) for s in ep["scenes"])
     secs = sum(s.get("durationSec") or 0 for s in ep["scenes"]) or words / 2.8
     limit = 80 if ep.get("scriptVariant") == "story-shape" else 58

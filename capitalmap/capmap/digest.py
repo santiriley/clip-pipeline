@@ -64,13 +64,22 @@ def build(cfg, day: str | None = None) -> tuple[str, dict]:
         return f"No usable deals for {day}.", mapping
 
     every = " ".join(mapping)
-    out = [f"Capital Map drafts for **{day}**. Reply `approve {every}` to render and schedule all of them, list only the "
-           f"numbers you want, or `skip`.{_pace(cfg)}", ""]
+    if any(d["episode"].get("format") == "pitch" for d in drafts):
+        out = [f"Capital Map pitches for **{day}**. These are text only: nothing is scripted or rendered yet. Pick the "
+               "strongest of each kind with `approve` and its numbers (for example `approve 2 5`), or `skip`. Each pick "
+               "is then scripted, checked, rendered and scheduled on its episode day.", ""]
+    else:
+        out = [f"Capital Map drafts for **{day}**. Reply `approve {every}` to render and schedule all of them, list only the "
+               f"numbers you want, or `skip`.{_pace(cfg)}", ""]
     for n, d in enumerate(drafts, 1):
         ep, rv = d["episode"], d["review"]
         if ep.get("format") == "investor-map":
             from .investor_map import digest_lines
             out += digest_lines(n, ep, rv)
+            continue
+        if ep.get("format") == "pitch":  # Jan 2027: a text pitch; the script and render come after `approve`
+            from .pitch import digest_lines as pitch_lines
+            out += pitch_lines(n, ep)
             continue
         words = sum(len(s["narration"].split()) for s in ep["scenes"])
         dl = ep["deal"]
