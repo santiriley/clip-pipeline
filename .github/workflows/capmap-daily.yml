@@ -1,6 +1,6 @@
 # Twice a week from Jan 4, 2027 (Santi, Dec 14: pause until January, then this rhythm): Monday and Thursday mornings
-# Claude drafts 3 candidates and opens an issue to review them. Reply `approve 1 3` (or `skip`); capmap-approve.yml
-# does the rest. Monday's two post Tue + Wed, Thursday's two post Fri + Sun. The other mornings only pull the feeds
+# Claude drafts 4 candidates and opens an issue to review them. Reply `approve 1 3` (or `skip`); capmap-approve.yml
+# does the rest. Monday's picks post Tue + Wed, Thursday's Fri, Sat + Sun (4-5 a week). The other mornings only pull the feeds
 # (no Claude, free), so a draft day sees everything since the last one. Before Jan 4 every timed run stops at the guard.
 name: Capital Map daily drafts
 
