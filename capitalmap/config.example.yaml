@@ -3,17 +3,19 @@ work_dir: ./data
 
 writer:
   model: claude-opus-5-5        # script writing at high effort; previews and CAPMAP_RUN=test use claude-sonnet-5-5 (capmap/write.py)
-  target_drafts: 3            # single-deal drafts in the morning issue, so there are 2-3 to pick from (was 1 until the Dec 2026
-                              # growth push; each extra draft is one more Claude writer call, only approved ones cost narration)
-  lookback_hours: 30          # first window; widens to the values below if fewer than target_drafts pass
-  widen_lookback_hours: [30, 54, 78]
+  target_drafts: 2            # single-deal drafts per draft day; with the YC explainer that is 3 candidates, Santi picks 2
+                              # (Jan 2027 rhythm: drafts Mon + Thu only, ~$25-28/month of Claude; see .github/workflows/capmap-daily.yml)
+  pick_model: claude-sonnet-5-5  # ranks the headlines and the YC batch; Opus stays on the writer and the reviews
+  lookback_hours: 100         # a draft day covers everything since the last one (Thu-Sun before Monday, Mon-Wed before Thu)
+  widen_lookback_hours: [100, 124]
+  roundup_days: []            # the 24-hour reel; [] = off in the twice-a-week rhythm (it was daily until Dec 2026)
   regions: [US, EU]
   yc:                         # "Explaining this YC startup": one company from a YC batch of the last `months`
-    days: [Mon, Tue, Wed, Thu, Fri, Sat, Sun]   # added to the morning issue on these days; [] turns it off
+    days: [Mon, Thu]          # added to the morning issue on these days; [] turns it off. A breakdown can take this slot
     months: 24
   investor_map:               # "Who writes the first checks in [sector]". On by default. [] turns the days off.
     enabled: true
-    days: [Tue, Thu, Sat]
+    days: []                  # off in the twice-a-week rhythm; was [Tue, Thu, Sat]
     lookback_days: 45
     min_firms: 3              # fewer sourced firms than this, and that day's video is skipped
     max_firms: 5
@@ -92,7 +94,8 @@ posting:
   timezone: America/New_York
   slots: ["08:30", "12:30", "17:00"]   # ET: fixed deal slots when time_test is off (US morning, lunch, after work)
   deals_per_day: 2            # most deal videos per day; approving more rolls the extras to the next day
-  max_videos_per_day: 4       # deal + YC + reel + investor-map. The owner cap. 0 turns it off.
+  max_videos_per_day: 1       # one video a day in the twice-a-week rhythm (was 4). 0 turns it off.
+  post_days: [Tue, Wed, Fri, Sun]  # Costa Rica days a video may go out: Monday's 2 picks post Tue + Wed, Thursday's Fri + Sun
   min_gap_minutes: 90         # no two videos (deal, YC explainer, reel, investor map) within this many minutes of each other
   investor_map_slots: ["14:00"]  # ET, used only when time_test is off
   roundup_slots: ["17:30"]    # ET: the daily reel (24 hours; Sun = last 7 days, Wed = themed special), same time every day

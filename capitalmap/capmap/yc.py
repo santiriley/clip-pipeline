@@ -139,7 +139,7 @@ def pick(cfg, pool: list[dict], n: int = 3, log=print) -> list[tuple[dict, YCPic
         f"{c['slug']} | {c['name']} | {c.get('batch', '')} | {c['region']} | team {c.get('team_size') or '?'} | "
         f"{c.get('one_liner', '')} | {(c.get('long_description') or '')[:220]}" for c in pool)
     msg = _client().messages.parse(
-        model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
+        model=cfg.get("writer", {}).get("pick_model") or cfg.get("writer", {}).get("model", "claude-opus-5-5"),
         max_tokens=3000,
         output_config={"effort": "low"},
         system=STYLE,

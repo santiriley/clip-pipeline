@@ -408,7 +408,7 @@ def pick(cfg, log=print, n=None, lookback=None, leads=False) -> list[dict]:
     listing = "\n".join(f"{i['id']} | {i['source']} (tier {i.get('tier', 3)}, {i['region']}) | {i['title']} | {i['summary'][:200]}" for i in pool)
     n = n or w.get("stories_per_day", 3)
     msg = _client().messages.parse(
-        model=w.get("model", "claude-opus-5-5"),
+        model=w.get("pick_model") or w.get("model", "claude-opus-5-5"),  # Sonnet in the Jan 2027 config
         max_tokens=4000,
         output_config={"effort": "low"},
         system=STYLE,
