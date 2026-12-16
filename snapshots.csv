@@ -96,3 +96,18 @@ checked_at,age_hours,episode,platform,post_id,published_at,views,likes,comments,
 2026-12-16T03:55:20Z,36.42,2026-12-14-ramp,YT,cmxncsn5v0bdmo906wn1u2st0,2026-12-14T15:30:00.000Z,7,0,0,,,,"{""Comments"": 0, ""Favorites"": 0, ""Likes"": 0, ""Views"": 7}",c:contrast
 2026-12-16T03:55:20Z,36.42,2026-12-14-ramp,X,cmxncsn6n0bdno906jpuegcji,2026-12-14T15:30:00.000Z,7,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 7, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",c:contrast
 2026-12-16T03:55:20Z,36.42,2026-12-14-ramp,FB,cmxncsn740bdoo906avw8e40g,2026-12-14T15:30:00.000Z,1,0,,,,,"{""Engagement"": 0, ""Plays"": 1, ""Reactions"": 0}",c:contrast
+2026-12-16T15:36:46Z,42.11,2026-12-14-yc-isengard-industries-inc,YT,cmxnibylz0fw2o906p40lqdr5,2026-12-14T21:30:00.000Z,99,0,0,,,,"{""Comments"": 0, ""Favorites"": 0, ""Likes"": 0, ""Views"": 99}",a:stake
+2026-12-16T15:36:46Z,42.11,2026-12-14-yc-isengard-industries-inc,X,cmxnibymz0fw3o9063ibj53d1,2026-12-14T21:30:00.000Z,0,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 0, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",a:stake
+2026-12-16T15:36:46Z,42.11,2026-12-14-yc-isengard-industries-inc,FB,cmxnibyni0fw4o906nijj02vh,2026-12-14T21:30:00.000Z,0,0,,,,,"{""Engagement"": 0, ""Plays"": 0, ""Reactions"": 0}",a:stake
+2026-12-16T15:36:46Z,42.11,2026-12-14-yc-isengard-industries-inc,TT,cmxnibyo00fw5o9061pa1z0b6,2026-12-14T21:30:00.000Z,423,1,0,0,,,"{""Comments"": 0, ""Likes"": 1, ""Shares"": 0, ""Views"": 423}",b:cause
+2026-12-16T15:36:46Z,42.11,2026-12-14-yc-isengard-industries-inc,IG,cmxnibyoi0fw6o906ekeixbf7,2026-12-14T21:30:00.000Z,152,4,0,0,3,129,"{""Comments"": 0, ""Likes"": 4, ""Reach"": 129, ""Saves"": 3, ""Shares"": 0, ""Views"": 152}",c:name
+2026-12-16T15:36:46Z,45.11,2026-12-14-adonis,IG,cmxngl3p20eqio906fu6l51yb,2026-12-14T18:30:00.000Z,115,3,0,0,1,95,"{""Comments"": 0, ""Likes"": 3, ""Reach"": 95, ""Saves"": 1, ""Shares"": 0, ""Views"": 115}",a:name
+2026-12-16T15:36:46Z,45.11,2026-12-14-adonis,YT,cmxngl3q90eqjo9061fj3jes9,2026-12-14T18:30:00.000Z,8,0,0,,,,"{""Comments"": 0, ""Favorites"": 0, ""Likes"": 0, ""Views"": 8}",b:cause
+2026-12-16T15:36:46Z,45.11,2026-12-14-adonis,X,cmxngl3r30eqko906tjns9ts7,2026-12-14T18:30:00.000Z,3,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 3, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",b:cause
+2026-12-16T15:36:46Z,45.11,2026-12-14-adonis,FB,cmxngl3rr0eqlo906dd2u4uqa,2026-12-14T18:30:00.000Z,9,0,,,,,"{""Engagement"": 0, ""Plays"": 9, ""Reactions"": 0}",b:cause
+2026-12-16T15:36:46Z,45.11,2026-12-14-adonis,TT,cmxngl3sy0eqmo906mrnzu0wt,2026-12-14T18:30:00.000Z,437,0,0,0,,,"{""Comments"": 0, ""Likes"": 0, ""Shares"": 0, ""Views"": 437}",c:stake
+2026-12-16T15:36:46Z,74.11,2026-12-12-blue-origin,TT,cmxkhq1hc173uqr06t33kyo46,2026-12-13T13:30:00.000Z,523,5,0,0,,,"{""Comments"": 0, ""Likes"": 5, ""Shares"": 0, ""Views"": 523}",
+2026-12-16T15:36:46Z,74.11,2026-12-12-blue-origin,YT,cmxkhq1hx173vqr06uoow07ho,2026-12-13T13:30:00.000Z,88,3,0,,,,"{""Comments"": 0, ""Favorites"": 0, ""Likes"": 3, ""Views"": 88}",
+2026-12-16T15:36:46Z,74.11,2026-12-12-blue-origin,IG,cmxkhq1ic173wqr069u5fpjax,2026-12-13T13:30:00.000Z,687,8,0,4,2,601,"{""Comments"": 0, ""Likes"": 8, ""Reach"": 601, ""Saves"": 2, ""Shares"": 4, ""Views"": 687}",
+2026-12-16T15:36:46Z,74.11,2026-12-12-blue-origin,X,cmxkhq1it173xqr063f8iaaxz,2026-12-13T13:30:00.000Z,4,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 4, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",
+2026-12-16T15:36:46Z,74.11,2026-12-12-blue-origin,FB,cmxkhq1ja173yqr06cg3bzkjm,2026-12-13T13:30:00.000Z,0,0,,,,,"{""Engagement"": 0, ""Plays"": 0, ""Reactions"": 0}",
