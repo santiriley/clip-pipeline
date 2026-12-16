@@ -2482,14 +2482,15 @@
   "views": 66
  },
  "cmxncsn4u0bdko906ae1m0qnp": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "3: Save this. The last line answers the first",
   "deleted": false,
   "episode": "2026-12-14-ramp",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 354
+   "2026-12-15": 354,
+   "2026-12-16": 417
   },
   "hook": "a:name",
   "kind": "deal",
@@ -2497,7 +2498,7 @@
    "Comments": 0,
    "Likes": 0,
    "Shares": 0,
-   "Views": 354
+   "Views": 417
   },
   "platform": "TT",
   "publishDate": "2026-12-14T15:30:00.000Z",
@@ -2505,28 +2506,29 @@
   "state": "PUBLISHED",
   "test_format": "deal",
   "title": "Ramp's AI bet: $750M at $44B.",
-  "url": "https://www.tiktok.com/@capitalmapdaily",
-  "views": 354
+  "url": "https://www.tiktok.com/@capitalmapdaily/video/7719182407861112082",
+  "views": 417
  },
  "cmxncsn5f0bdlo906ry90ly0b": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "3: Save this. The last line answers the first",
   "deleted": false,
   "episode": "2026-12-14-ramp",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 111
+   "2026-12-15": 111,
+   "2026-12-16": 124
   },
   "hook": "b:cause",
   "kind": "deal",
   "metrics": {
    "Comments": 0,
    "Likes": 3,
-   "Reach": 88,
+   "Reach": 99,
    "Saves": 1,
    "Shares": 0,
-   "Views": 111
+   "Views": 124
   },
   "platform": "IG",
   "publishDate": "2026-12-14T15:30:00.000Z",
@@ -2535,17 +2537,18 @@
   "test_format": "deal",
   "title": "Ramp's AI bet: $750M at $44B.",
   "url": "https://www.instagram.com/reel/Dg7x8BZhf44/",
-  "views": 111
+  "views": 124
  },
  "cmxncsn5v0bdmo906wn1u2st0": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "3: Save this. The last line answers the first",
   "deleted": false,
   "episode": "2026-12-14-ramp",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 7
+   "2026-12-15": 7,
+   "2026-12-16": 7
   },
   "hook": "c:contrast",
   "kind": "deal",
@@ -2565,20 +2568,21 @@
   "views": 7
  },
  "cmxncsn6n0bdno906jpuegcji": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-14-ramp",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 2
+   "2026-12-15": 2,
+   "2026-12-16": 7
   },
   "hook": "c:contrast",
   "kind": "deal",
   "metrics": {
    "Bookmarks": 0,
-   "Impressions": 2,
+   "Impressions": 7,
    "Likes": 0,
    "Quotes": 0,
    "Replies": 0,
@@ -2591,17 +2595,18 @@
   "test_format": "deal",
   "title": "Ramp's AI bet: $750M at $44B.",
   "url": "https://twitter.com/capitalmapdaily/status/2132498761687449643",
-  "views": 2
+  "views": 7
  },
  "cmxncsn740bdoo906avw8e40g": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "3: Save this. The last line answers the first",
   "deleted": false,
   "episode": "2026-12-14-ramp",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 1
+   "2026-12-15": 1,
+   "2026-12-16": 1
   },
   "hook": "c:contrast",
   "kind": "deal",
@@ -2620,24 +2625,25 @@
   "views": 1
  },
  "cmxngl3p20eqio906fu6l51yb": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 86
+   "2026-12-15": 86,
+   "2026-12-16": 115
   },
   "hook": "a:name",
   "kind": "deal",
   "metrics": {
    "Comments": 0,
-   "Likes": 2,
-   "Reach": 69,
+   "Likes": 3,
+   "Reach": 95,
    "Saves": 1,
    "Shares": 0,
-   "Views": 86
+   "Views": 115
   },
   "platform": "IG",
   "publishDate": "2026-12-14T18:30:00.000Z",
@@ -2646,17 +2652,18 @@
   "test_format": "deal",
   "title": "Claims AI used by Mount Sinai raises $40M.",
   "url": "https://www.instagram.com/reel/Dg8Gd5OhG7R/",
-  "views": 86
+  "views": 115
  },
  "cmxngl3q90eqjo9061fj3jes9": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 9
+   "2026-12-15": 9,
+   "2026-12-16": 8
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2664,7 +2671,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 9
+   "Views": 8
   },
   "platform": "YT",
   "publishDate": "2026-12-14T18:30:00.000Z",
@@ -2673,17 +2680,18 @@
   "test_format": "deal",
   "title": "Mount Sinai uses Adonis on its claims. In March, Adonis raised forty million dollars. But ",
   "url": "https://www.youtube.com/watch?v=ArXwomljtYM",
-  "views": 9
+  "views": 8
  },
  "cmxngl3r30eqko906tjns9ts7": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-14-adonis",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 0
+   "2026-12-15": 0,
+   "2026-12-16": 0
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2705,14 +2713,15 @@
   "views": 0
  },
  "cmxngl3rr0eqlo906dd2u4uqa": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 9
+   "2026-12-15": 9,
+   "2026-12-16": 9
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2731,14 +2740,15 @@
   "views": 9
  },
  "cmxngl3sy0eqmo906mrnzu0wt": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 436
+   "2026-12-15": 436,
+   "2026-12-16": 437
   },
   "hook": "c:stake",
   "kind": "deal",
@@ -2746,7 +2756,7 @@
    "Comments": 0,
    "Likes": 0,
    "Shares": 0,
-   "Views": 436
+   "Views": 437
   },
   "platform": "TT",
   "publishDate": "2026-12-14T18:30:00.000Z",
@@ -2754,18 +2764,19 @@
   "state": "PUBLISHED",
   "test_format": "deal",
   "title": "Claims AI used by Mount Sinai raises $40M.",
-  "url": "https://www.tiktok.com/@capitalmapdaily",
-  "views": 436
+  "url": "https://www.tiktok.com/@capitalmapdaily/video/7719228808733134101",
+  "views": 437
  },
  "cmxnibylz0fw2o906p40lqdr5": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 95
+   "2026-12-15": 95,
+   "2026-12-16": 98
   },
   "hook": "a:stake",
   "kind": "yc",
@@ -2773,7 +2784,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 95
+   "Views": 98
   },
   "platform": "YT",
   "publishDate": "2026-12-14T21:30:00.000Z",
@@ -2782,17 +2793,18 @@
   "test_format": "yc",
   "title": "Y Combinator just backed a weapons maker. But not another drone company. It's built so all",
   "url": "https://www.youtube.com/watch?v=17PV-B9SyWY",
-  "views": 95
+  "views": 98
  },
  "cmxnibymz0fw3o9063ibj53d1": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 0
+   "2026-12-15": 0,
+   "2026-12-16": 0
   },
   "hook": "a:stake",
   "kind": "yc",
@@ -2814,14 +2826,15 @@
   "views": 0
  },
  "cmxnibyni0fw4o906nijj02vh": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 0
+   "2026-12-15": 0,
+   "2026-12-16": 0
   },
   "hook": "a:stake",
   "kind": "yc",
@@ -2840,14 +2853,15 @@
   "views": 0
  },
  "cmxnibyo00fw5o9061pa1z0b6": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 422
+   "2026-12-15": 422,
+   "2026-12-16": 423
   },
   "hook": "b:cause",
   "kind": "yc",
@@ -2855,7 +2869,7 @@
    "Comments": 0,
    "Likes": 1,
    "Shares": 0,
-   "Views": 422
+   "Views": 423
   },
   "platform": "TT",
   "publishDate": "2026-12-14T21:30:00.000Z",
@@ -2863,28 +2877,29 @@
   "state": "PUBLISHED",
   "test_format": "yc",
   "title": "Strike systems allies build at home.",
-  "url": "https://www.tiktok.com/@capitalmapdaily",
-  "views": 422
+  "url": "https://www.tiktok.com/@capitalmapdaily/video/7719275158711602484",
+  "views": 423
  },
  "cmxnibyoi0fw6o906ekeixbf7": {
-  "checked": "2026-12-15T07:56:34.166903+00:00",
+  "checked": "2026-12-16T03:55:20.825231+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-15": 141
+   "2026-12-15": 141,
+   "2026-12-16": 152
   },
   "hook": "c:name",
   "kind": "yc",
   "metrics": {
    "Comments": 0,
    "Likes": 4,
-   "Reach": 120,
+   "Reach": 129,
    "Saves": 3,
    "Shares": 0,
-   "Views": 141
+   "Views": 152
   },
   "platform": "IG",
   "publishDate": "2026-12-14T21:30:00.000Z",
@@ -2893,6 +2908,6 @@
   "test_format": "yc",
   "title": "Strike systems allies build at home.",
   "url": "https://www.instagram.com/reel/Dg8bK1wwDp-/",
-  "views": 141
+  "views": 152
  }
 }
