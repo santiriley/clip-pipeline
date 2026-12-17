@@ -1706,7 +1706,7 @@
   "views": 41
  },
  "cmxj0di1809rmmx07ttmsw1x7": {
-  "checked": "2026-12-13T06:04:43.522114+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-11-roundup",
@@ -1714,7 +1714,8 @@
   "format": "",
   "history": {
    "2026-12-12": 106,
-   "2026-12-13": 152
+   "2026-12-13": 152,
+   "2026-12-17": 152
   },
   "hook": "",
   "kind": "roundup",
@@ -1734,7 +1735,7 @@
   "views": 152
  },
  "cmxj0di1n09rnmx07nsgw6wo0": {
-  "checked": "2026-12-13T06:04:43.522114+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-11-roundup",
@@ -1742,7 +1743,8 @@
   "format": "",
   "history": {
    "2026-12-12": 9,
-   "2026-12-13": 16
+   "2026-12-13": 16,
+   "2026-12-17": 35
   },
   "hook": "",
   "kind": "roundup",
@@ -1750,7 +1752,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 16
+   "Views": 35
   },
   "platform": "YT",
   "publishDate": "2026-12-11T22:30:00.000Z",
@@ -1759,10 +1761,10 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
   "url": "https://www.youtube.com/watch?v=EV01P-vI4iA",
-  "views": 16
+  "views": 35
  },
  "cmxj0di1y09romx07v2l48yd4": {
-  "checked": "2026-12-13T06:04:43.522114+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-11-roundup",
@@ -1770,7 +1772,8 @@
   "format": "",
   "history": {
    "2026-12-12": 127,
-   "2026-12-13": 136
+   "2026-12-13": 136,
+   "2026-12-17": 136
   },
   "hook": "",
   "kind": "roundup",
@@ -1792,7 +1795,7 @@
   "views": 136
  },
  "cmxj0di2k09rpmx07xcmdnkjt": {
-  "checked": "2026-12-13T06:04:43.522114+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-11-roundup",
@@ -1800,13 +1803,14 @@
   "format": "",
   "history": {
    "2026-12-12": 5,
-   "2026-12-13": 10
+   "2026-12-13": 10,
+   "2026-12-17": 11
   },
   "hook": "",
   "kind": "roundup",
   "metrics": {
    "Bookmarks": 0,
-   "Impressions": 10,
+   "Impressions": 11,
    "Likes": 0,
    "Quotes": 0,
    "Replies": 0,
@@ -1819,10 +1823,10 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
   "url": "https://twitter.com/capitalmapdaily/status/2131517280680890379",
-  "views": 10
+  "views": 11
  },
  "cmxj0di2v09rqmx07vjtpm37m": {
-  "checked": "2026-12-13T06:04:43.522114+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-11-roundup",
@@ -1830,13 +1834,14 @@
   "format": "",
   "history": {
    "2026-12-12": 36,
-   "2026-12-13": 37
+   "2026-12-13": 37,
+   "2026-12-17": 38
   },
   "hook": "",
   "kind": "roundup",
   "metrics": {
    "Engagement": 0,
-   "Plays": 37,
+   "Plays": 38,
    "Reactions": 0
   },
   "platform": "FB",
@@ -1846,7 +1851,7 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
   "url": "https://www.facebook.com/reel/2999010363817298",
-  "views": 37
+  "views": 38
  },
  "cmxkhq1hc173uqr06t33kyo46": {
   "checked": "2026-12-16T15:36:46.933981+00:00",
@@ -1987,7 +1992,7 @@
   "views": 0
  },
  "cmxki2lxs195jmx07dgnc42vq": {
-  "checked": "2026-12-13T06:04:43.522114+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
@@ -1995,7 +2000,8 @@
   "format": "",
   "history": {
    "2026-12-12": 6,
-   "2026-12-13": 454
+   "2026-12-13": 454,
+   "2026-12-17": 455
   },
   "hook": "",
   "kind": "yc",
@@ -2003,7 +2009,7 @@
    "Comments": 0,
    "Likes": 1,
    "Shares": 0,
-   "Views": 454
+   "Views": 455
   },
   "platform": "TT",
   "publishDate": "2026-12-12T15:30:00.000Z",
@@ -2012,10 +2018,10 @@
   "test_format": "yc",
   "title": "Long-range drone submarines.",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7718440287755898133",
-  "views": 454
+  "views": 455
  },
  "cmxki2ly1195kmx07yis6orqz": {
-  "checked": "2026-12-13T06:04:43.522114+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
@@ -2023,7 +2029,8 @@
   "format": "",
   "history": {
    "2026-12-12": 0,
-   "2026-12-13": 13
+   "2026-12-13": 13,
+   "2026-12-17": 13
   },
   "hook": "",
   "kind": "yc",
@@ -2043,7 +2050,7 @@
   "views": 13
  },
  "cmxki2lya195lmx076uv1g8zd": {
-  "checked": "2026-12-13T06:04:43.522114+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
@@ -2051,17 +2058,18 @@
   "format": "",
   "history": {
    "2026-12-12": 0,
-   "2026-12-13": 83
+   "2026-12-13": 83,
+   "2026-12-17": 100
   },
   "hook": "",
   "kind": "yc",
   "metrics": {
    "Comments": 0,
    "Likes": 0,
-   "Reach": 74,
+   "Reach": 91,
    "Saves": 0,
    "Shares": 0,
-   "Views": 83
+   "Views": 100
   },
   "platform": "IG",
   "publishDate": "2026-12-12T15:30:00.000Z",
@@ -2070,10 +2078,10 @@
   "test_format": "yc",
   "title": "Long-range drone submarines.",
   "url": "https://www.instagram.com/reel/Dg2oUhHqIbM/",
-  "views": 83
+  "views": 100
  },
  "cmxki2lyp195mmx07qltzo528": {
-  "checked": "2026-12-13T06:04:43.522114+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
@@ -2081,7 +2089,8 @@
   "format": "",
   "history": {
    "2026-12-12": 0,
-   "2026-12-13": 5
+   "2026-12-13": 5,
+   "2026-12-17": 5
   },
   "hook": "",
   "kind": "yc",
@@ -2103,7 +2112,7 @@
   "views": 5
  },
  "cmxki2lz2195nmx077tdpc2j9": {
-  "checked": "2026-12-13T06:04:43.522114+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
@@ -2111,13 +2120,14 @@
   "format": "",
   "history": {
    "2026-12-12": 0,
-   "2026-12-13": 128
+   "2026-12-13": 128,
+   "2026-12-17": 130
   },
   "hook": "",
   "kind": "yc",
   "metrics": {
    "Engagement": 0,
-   "Plays": 128,
+   "Plays": 130,
    "Reactions": 0
   },
   "platform": "FB",
@@ -2127,17 +2137,18 @@
   "test_format": "yc",
   "title": "Long-range drone submarines.",
   "url": "https://www.facebook.com/reel/1680150996821784",
-  "views": 128
+  "views": 130
  },
  "cmxmbadgj0m1ile07bg7o6p1i": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 203
+   "2026-12-14": 203,
+   "2026-12-17": 386
   },
   "hook": "",
   "kind": "deal",
@@ -2145,7 +2156,7 @@
    "Comments": 0,
    "Likes": 1,
    "Shares": 0,
-   "Views": 203
+   "Views": 386
   },
   "platform": "TT",
   "publishDate": "2026-12-13T20:58:00.000Z",
@@ -2154,17 +2165,18 @@
   "test_format": "deal",
   "title": "Hassabis's drug lab raised $5B.",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7718895799777692936",
-  "views": 203
+  "views": 386
  },
  "cmxmbadgz0m1jle07coj0m9kl": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 19
+   "2026-12-14": 19,
+   "2026-12-17": 29
   },
   "hook": "",
   "kind": "deal",
@@ -2172,7 +2184,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 1,
-   "Views": 19
+   "Views": 29
   },
   "platform": "YT",
   "publishDate": "2026-12-13T20:58:00.000Z",
@@ -2181,27 +2193,28 @@
   "test_format": "deal",
   "title": "Demis Hassabis's drug lab raised five billion dollars. Yet none of its drugs has reached a",
   "url": "https://www.youtube.com/watch?v=-THT94S2JNs",
-  "views": 19
+  "views": 29
  },
  "cmxmbadhc0m1kle07ttaz5i4i": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 929
+   "2026-12-14": 929,
+   "2026-12-17": 1182
   },
   "hook": "",
   "kind": "deal",
   "metrics": {
    "Comments": 0,
-   "Likes": 11,
-   "Reach": 669,
+   "Likes": 14,
+   "Reach": 1000,
    "Saves": 11,
-   "Shares": 2,
-   "Views": 929
+   "Shares": 5,
+   "Views": 1182
   },
   "platform": "IG",
   "publishDate": "2026-12-13T20:58:00.000Z",
@@ -2210,23 +2223,24 @@
   "test_format": "deal",
   "title": "Hassabis's drug lab raised $5B.",
   "url": "https://www.instagram.com/reel/Dg5yp3wx9PV/",
-  "views": 929
+  "views": 1182
  },
  "cmxmbadhv0m1lle072fuvxkbq": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 5
+   "2026-12-14": 5,
+   "2026-12-17": 8
   },
   "hook": "",
   "kind": "deal",
   "metrics": {
    "Bookmarks": 0,
-   "Impressions": 5,
+   "Impressions": 8,
    "Likes": 0,
    "Quotes": 0,
    "Replies": 0,
@@ -2239,17 +2253,18 @@
   "test_format": "deal",
   "title": "Hassabis's drug lab raised $5B.",
   "url": "https://twitter.com/capitalmapdaily/status/2132218702045073751",
-  "views": 5
+  "views": 8
  },
  "cmxmbadia0m1mle0761n1kr4s": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-17T21:29:06.438179+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 129
+   "2026-12-14": 129,
+   "2026-12-17": 129
   },
   "hook": "",
   "kind": "deal",
