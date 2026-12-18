@@ -2283,24 +2283,25 @@
   "views": 129
  },
  "cmxmem01i08rbmk06wmv2yvcj": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-13-yc-edgerun",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 131
+   "2026-12-14": 131,
+   "2026-12-18": 144
   },
   "hook": "a:contrast",
   "kind": "yc",
   "metrics": {
    "Comments": 0,
-   "Likes": 1,
-   "Reach": 107,
+   "Likes": 2,
+   "Reach": 119,
    "Saves": 0,
    "Shares": 0,
-   "Views": 131
+   "Views": 144
   },
   "platform": "IG",
   "publishDate": "2026-12-13T23:58:00.000Z",
@@ -2309,25 +2310,26 @@
   "test_format": "yc",
   "title": "Powered legs for soldiers.",
   "url": "https://www.instagram.com/reel/Dg6HMa_hozG/",
-  "views": 131
+  "views": 144
  },
  "cmxmem02408rcmk060iyqq48g": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-13-yc-edgerun",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 13
+   "2026-12-14": 13,
+   "2026-12-18": 17
   },
   "hook": "b:cause",
   "kind": "yc",
   "metrics": {
    "Comments": 0,
    "Favorites": 0,
-   "Likes": 0,
-   "Views": 13
+   "Likes": 1,
+   "Views": 17
   },
   "platform": "YT",
   "publishDate": "2026-12-13T23:58:00.000Z",
@@ -2336,17 +2338,18 @@
   "test_format": "yc",
   "title": "Y Combinator backed powered legs for soldiers. About five million dollars raised in pre-se",
   "url": "https://www.youtube.com/watch?v=2q4wcdwWgM0",
-  "views": 13
+  "views": 17
  },
  "cmxmem02o08rdmk06qkdtqxer": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-13-yc-edgerun",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 1
+   "2026-12-14": 1,
+   "2026-12-18": 1
   },
   "hook": "b:cause",
   "kind": "yc",
@@ -2368,20 +2371,21 @@
   "views": 1
  },
  "cmxmem03c08remk06vjs9hmyd": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-13-yc-edgerun",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 93
+   "2026-12-14": 93,
+   "2026-12-18": 95
   },
   "hook": "b:cause",
   "kind": "yc",
   "metrics": {
    "Engagement": 0,
-   "Plays": 93,
+   "Plays": 95,
    "Reactions": 0
   },
   "platform": "FB",
@@ -2391,17 +2395,18 @@
   "test_format": "yc",
   "title": "Powered legs for soldiers.",
   "url": "https://www.facebook.com/reel/1639948157343943",
-  "views": 93
+  "views": 95
  },
  "cmxmem03v08rfmk06dts6t1sa": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-13-yc-edgerun",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 395
+   "2026-12-14": 395,
+   "2026-12-18": 448
   },
   "hook": "c:stake",
   "kind": "yc",
@@ -2409,7 +2414,7 @@
    "Comments": 0,
    "Likes": 2,
    "Shares": 0,
-   "Views": 395
+   "Views": 448
   },
   "platform": "TT",
   "publishDate": "2026-12-13T23:58:00.000Z",
@@ -2418,17 +2423,18 @@
   "test_format": "yc",
   "title": "Powered legs for soldiers.",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7718942179258912020",
-  "views": 395
+  "views": 448
  },
  "cmxmf60c9093kmk066hqoedqg": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-13-valkai",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 18
+   "2026-12-14": 18,
+   "2026-12-18": 31
   },
   "hook": "a:name",
   "kind": "deal",
@@ -2436,7 +2442,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 18
+   "Views": 31
   },
   "platform": "YT",
   "publishDate": "2026-12-14T03:00:00.000Z",
@@ -2445,27 +2451,28 @@
   "test_format": "famous-stake",
   "title": "Sequoia, a16z and Index back Valkai. Valuation: one and a half billion dollars. Yet it's n",
   "url": "https://www.youtube.com/watch?v=JrW0C6ybiIM",
-  "views": 18
+  "views": 31
  },
  "cmxmf60cr093lmk06dvos7hzk": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-13-valkai",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 526
+   "2026-12-14": 526,
+   "2026-12-18": 713
   },
   "hook": "a:name",
   "kind": "deal",
   "metrics": {
    "Comments": 0,
-   "Likes": 6,
-   "Reach": 439,
+   "Likes": 8,
+   "Reach": 613,
    "Saves": 8,
-   "Shares": 2,
-   "Views": 526
+   "Shares": 5,
+   "Views": 713
   },
   "platform": "IG",
   "publishDate": "2026-12-14T03:00:00.000Z",
@@ -2474,23 +2481,24 @@
   "test_format": "famous-stake",
   "title": "$1.5B valuation, nearly two years in.",
   "url": "https://www.instagram.com/reel/Dg6cGczByS3/",
-  "views": 526
+  "views": 713
  },
  "cmxmf60dg093mmk06wx0v2anm": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-13-valkai",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 0
+   "2026-12-14": 0,
+   "2026-12-18": 1
   },
   "hook": "a:name",
   "kind": "deal",
   "metrics": {
    "Bookmarks": 0,
-   "Impressions": 0,
+   "Impressions": 1,
    "Likes": 0,
    "Quotes": 0,
    "Replies": 0,
@@ -2503,17 +2511,18 @@
   "test_format": "",
   "title": "$1.5B valuation, nearly two years in.",
   "url": "https://twitter.com/capitalmapdaily/status/2132310009383948613",
-  "views": 0
+  "views": 1
  },
  "cmxmf60dy093nmk06prq5hywd": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-13-valkai",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 9
+   "2026-12-14": 9,
+   "2026-12-18": 9
   },
   "hook": "a:name",
   "kind": "deal",
@@ -2532,14 +2541,15 @@
   "views": 9
  },
  "cmxmf60ef093omk06pzje4ody": {
-  "checked": "2026-12-14T10:11:35.261494+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-13-valkai",
   "error": "",
   "format": "",
   "history": {
-   "2026-12-14": 66
+   "2026-12-14": 66,
+   "2026-12-18": 302
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2547,7 +2557,7 @@
    "Comments": 0,
    "Likes": 1,
    "Shares": 0,
-   "Views": 66
+   "Views": 302
   },
   "platform": "TT",
   "publishDate": "2026-12-14T03:00:00.000Z",
@@ -2556,10 +2566,10 @@
   "test_format": "famous-stake",
   "title": "$1.5B valuation, nearly two years in.",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7718989107967364370",
-  "views": 66
+  "views": 302
  },
  "cmxncsn4u0bdko906ae1m0qnp": {
-  "checked": "2026-12-16T03:55:20.825231+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "3: Save this. The last line answers the first",
   "deleted": false,
   "episode": "2026-12-14-ramp",
@@ -2567,7 +2577,8 @@
   "format": "",
   "history": {
    "2026-12-15": 354,
-   "2026-12-16": 417
+   "2026-12-16": 417,
+   "2026-12-18": 426
   },
   "hook": "a:name",
   "kind": "deal",
@@ -2575,7 +2586,7 @@
    "Comments": 0,
    "Likes": 0,
    "Shares": 0,
-   "Views": 417
+   "Views": 426
   },
   "platform": "TT",
   "publishDate": "2026-12-14T15:30:00.000Z",
@@ -2584,10 +2595,10 @@
   "test_format": "deal",
   "title": "Ramp's AI bet: $750M at $44B.",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7719182407861112082",
-  "views": 417
+  "views": 426
  },
  "cmxncsn5f0bdlo906ry90ly0b": {
-  "checked": "2026-12-16T03:55:20.825231+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "3: Save this. The last line answers the first",
   "deleted": false,
   "episode": "2026-12-14-ramp",
@@ -2595,7 +2606,8 @@
   "format": "",
   "history": {
    "2026-12-15": 111,
-   "2026-12-16": 124
+   "2026-12-16": 124,
+   "2026-12-18": 124
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2617,7 +2629,7 @@
   "views": 124
  },
  "cmxncsn5v0bdmo906wn1u2st0": {
-  "checked": "2026-12-16T03:55:20.825231+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "3: Save this. The last line answers the first",
   "deleted": false,
   "episode": "2026-12-14-ramp",
@@ -2625,7 +2637,8 @@
   "format": "",
   "history": {
    "2026-12-15": 7,
-   "2026-12-16": 7
+   "2026-12-16": 7,
+   "2026-12-18": 7
   },
   "hook": "c:contrast",
   "kind": "deal",
@@ -2645,7 +2658,7 @@
   "views": 7
  },
  "cmxncsn6n0bdno906jpuegcji": {
-  "checked": "2026-12-16T03:55:20.825231+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-14-ramp",
@@ -2653,7 +2666,8 @@
   "format": "",
   "history": {
    "2026-12-15": 2,
-   "2026-12-16": 7
+   "2026-12-16": 7,
+   "2026-12-18": 7
   },
   "hook": "c:contrast",
   "kind": "deal",
@@ -2675,7 +2689,7 @@
   "views": 7
  },
  "cmxncsn740bdoo906avw8e40g": {
-  "checked": "2026-12-16T03:55:20.825231+00:00",
+  "checked": "2026-12-18T00:58:14.816411+00:00",
   "cta": "3: Save this. The last line answers the first",
   "deleted": false,
   "episode": "2026-12-14-ramp",
@@ -2683,7 +2697,8 @@
   "format": "",
   "history": {
    "2026-12-15": 1,
-   "2026-12-16": 1
+   "2026-12-16": 1,
+   "2026-12-18": 1
   },
   "hook": "c:contrast",
   "kind": "deal",
