@@ -17,11 +17,24 @@ def test_compare_finds_a_stumble_and_ignores_case_and_punctuation():
 
 def test_speech_fails_when_most_of_the_script_is_lost(monkeypatch):
     ep = {"scenes": [{"narration": "Acme raised forty million dollars from Index to build farm drones."}]}
-    monkeypatch.setattr(gate, "transcribe", lambda video, model: "acme music music music")
+    monkeypatch.setattr(gate, "transcribe", lambda video, model, language="en": "acme music music music")
     fails, _ = gate.speech(ep, "v.mp4", gate.settings({}))
     assert fails and "music over the voice" in fails[0]
-    monkeypatch.setattr(gate, "transcribe", lambda video, model: (_ for _ in ()).throw(ImportError()))
+    monkeypatch.setattr(gate, "transcribe", lambda video, model, language="en": (_ for _ in ()).throw(ImportError()))
     assert gate.speech(ep, "v.mp4", gate.settings({})) == ([], ["speech not transcribed (ImportError)"])
+
+
+def test_a_spanish_channel_is_heard_in_spanish(monkeypatch):
+    s = gate.settings({"channel": {"language": "es"}})
+    assert s["language"] == "es" and s["whisper_model"] == "base"  # base.en only hears English
+    assert gate.settings({})["whisper_model"] == "base.en" and gate.settings({})["language"] == "en"
+    assert gate.settings({"channel": {"language": "es"}, "gate": {"whisper_model": "small"}})["whisper_model"] == "small"
+    heard = {}
+    monkeypatch.setattr(gate, "transcribe", lambda video, model, language="en": heard.update(model=model, language=language)
+                        or "el año pasado recaudó trescientos millones de dólares")
+    ep = {"scenes": [{"narration": "El año pasado recaudó trescientos millones de dólares."}]}
+    assert gate.speech(ep, "v.mp4", s) == ([], []) and heard == {"model": "base", "language": "es"}
+    assert gate._words("Dólares del año") == ["dólares", "del", "año"]  # accented words stay whole
 
 
 def test_captions_must_cover_each_narrated_scene():
