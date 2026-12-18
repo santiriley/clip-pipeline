@@ -780,10 +780,11 @@ def collect(cfg, log=print) -> list[dict]:
     return items
 
 
-def draft(cfg, log=print, today: date | None = None, items: list[dict] | None = None):
-    """Write today's investor-map draft, or None when it is not a scheduled day or the data is too thin."""
+def draft(cfg, log=print, today: date | None = None, items: list[dict] | None = None, scheduled: bool = False):
+    """Write today's investor-map draft, or None when it is not a scheduled day or the data is too thin.
+    scheduled=True: the episode plan (writer.episodes) already decided today is its day."""
     today = today or date.today()
-    if not due(cfg, today):
+    if not scheduled and not due(cfg, today):
         log(f"  investor map: {today:%A} is not a scheduled day")
         return None
     from . import write

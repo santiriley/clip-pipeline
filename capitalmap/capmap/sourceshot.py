@@ -135,17 +135,31 @@ def attach(cfg, ep: dict, log=print) -> dict:
     src = ep["source"]
     src.pop("shot", None)
 
-    meta = metadata(cfg, src["url"])
+    if ep.get("format") == "breakdown":
+        # A YouTube watch page gives "- YouTube" as its title and a blank icon; the card uses the feed's own title
+        # and the channel's initials, and nothing is taken from the video.
+        bd = ep.get("breakdown", {})
+        src["title"] = bd.get("title") or src.get("title", "")
+        if bd.get("published"):
+            src.setdefault("published", bd["published"])
+        meta = {}
+    else:
+        meta = metadata(cfg, src["url"])
     if meta.get("title"):
         src["title"] = meta["title"]  # exactly as published
     if meta.get("published"):
         src.setdefault("published", meta["published"])
-    if not meta:
+    if not meta and ep.get("format") != "breakdown":
         log("  source page unreachable; the card uses the stored title")
 
     if (p := download(cfg, meta.get("icon", ""), folder / "outlet")):
         src["logo"] = rel(p)
     image = meta.get("image", "")
+    if ep.get("format") == "breakdown" and image:
+        # The breakdown's source is a YouTube video: its thumbnail is the channel's artwork, so the card shows the
+        # credited title only, never a picture taken from the video.
+        log("  breakdown: no inset from the source video")
+        image = ""
     if STOCK.search(image):
         log(f"  skipped stock photo for the inset: {image}")
         image = ""
