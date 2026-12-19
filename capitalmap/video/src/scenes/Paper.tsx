@@ -55,10 +55,13 @@ export const Stamp: React.FC<{ lines: string[]; at: number; angle?: number; colo
   const size = longest > 16 ? 52 : longest > 11 ? 62 : 72;
   return (
     <div style={{ transform: `rotate(${angle}deg) scale(${s})`, opacity: o, transformOrigin: "50% 50%" }}>
-      <InkFilter id="capmap-ink" seed={11} />
-      <div style={{ filter: "url(#capmap-ink)", background: L.darkPage ? L.cardBg : undefined, border: `8px solid ${color}`, outline: `3px solid ${color}`, outlineOffset: 8, borderRadius: 10, padding: "14px 30px", color, fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.04, letterSpacing: 2, textAlign: "center", textTransform: "uppercase" }}>
+      {L.darkPage ? null : <InkFilter id="capmap-ink" seed={11} />}
+      {/* Pastel: a flat clay sticker with a hard shadow; the ink texture reads as noise on the dark page. */}
+      <div style={L.darkPage
+        ? { background: color, boxShadow: L.cardShadow, borderRadius: 14, padding: "14px 30px", color: L.cardBg, fontFamily: FONT, fontWeight: 900, fontSize: size * 0.82, lineHeight: 1.04, letterSpacing: 2, textAlign: "center", textTransform: "uppercase" }
+        : { filter: "url(#capmap-ink)", border: `8px solid ${color}`, outline: `3px solid ${color}`, outlineOffset: 8, borderRadius: 10, padding: "14px 30px", color, fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.04, letterSpacing: 2, textAlign: "center", textTransform: "uppercase" }}>
         {lines.map((l, i) => (
-          <div key={i} style={{ fontSize: i === 0 && lines.length > 1 ? size * 0.52 : size, letterSpacing: i === 0 && lines.length > 1 ? 8 : 2 }}>{l}</div>
+          <div key={i} style={{ fontSize: (i === 0 && lines.length > 1 ? size * 0.52 : size) * (L.darkPage ? 0.82 : 1), letterSpacing: i === 0 && lines.length > 1 ? 8 : 2 }}>{l}</div>
         ))}
       </div>
     </div>
