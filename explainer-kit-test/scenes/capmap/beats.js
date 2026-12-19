@@ -79,11 +79,11 @@ export function render(t, st, K) {
     K.headline(st, "THE TIMING", "Seven days", aW, 300);
     const s10 = S(10).start;
     const sweep = easeInOut(prog(t, s10 + 1.0, 4.4)) * 7;
-    K.timeline(st, 560, aW, sweep);
-    K.event(st, dayX(0), 560, "MoD contract", "announced", "red", "up", aW * back(prog(t, s10 + .6, .45)));
-    K.event(st, dayX(7), 560, "$30M Series A", "led by HV Capital", "green", "down", aW * back(prog(t, s10 + 5.4, .45)));
-    K.bigNumber(st, "7 DAYS", 540, 1130, 130, "ink", aW * easeOut(prog(t, s10 + 2.0, .6)));
-    K.source(st, "Source: Sifted", 540, 1320, aW * easeOut(prog(t, s10 + .4, .5)));
+    K.timeline(st, 720, aW, sweep);
+    K.event(st, dayX(0), 720, "MoD contract", "announced", "red", "up", aW * back(prog(t, s10 + .6, .45)));
+    K.event(st, dayX(7), 720, "$30M Series A", "led by HV Capital", "green", "down", aW * back(prog(t, s10 + 5.4, .45)));
+    K.bigNumber(st, "7 DAYS", 540, 1240, 130, "ink", aW * easeOut(prog(t, s10 + 2.0, .6)));
+    K.source(st, "Source: Sifted", 540, 1400, aW * easeOut(prog(t, s10 + .4, .5)));
   }
 
   // 5. Contracts, plural, product unknown (s11 to s12)
