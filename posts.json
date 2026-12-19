@@ -2036,7 +2036,7 @@
   "views": 0
  },
  "cmxki2lxs195jmx07dgnc42vq": {
-  "checked": "2026-12-18T19:14:12.579443+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
@@ -2046,7 +2046,8 @@
    "2026-12-12": 6,
    "2026-12-13": 454,
    "2026-12-17": 455,
-   "2026-12-18": 455
+   "2026-12-18": 455,
+   "2026-12-19": 455
   },
   "hook": "",
   "kind": "yc",
@@ -2066,7 +2067,7 @@
   "views": 455
  },
  "cmxki2ly1195kmx07yis6orqz": {
-  "checked": "2026-12-18T19:14:12.579443+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
@@ -2076,7 +2077,8 @@
    "2026-12-12": 0,
    "2026-12-13": 13,
    "2026-12-17": 13,
-   "2026-12-18": 13
+   "2026-12-18": 13,
+   "2026-12-19": 14
   },
   "hook": "",
   "kind": "yc",
@@ -2084,7 +2086,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 13
+   "Views": 14
   },
   "platform": "YT",
   "publishDate": "2026-12-12T15:30:00.000Z",
@@ -2093,10 +2095,10 @@
   "test_format": "yc",
   "title": "Y Combinator backed drone submarines. Then a six and a half million dollar seed. Why?",
   "url": "https://www.youtube.com/watch?v=UhJJzcbcFSs",
-  "views": 13
+  "views": 14
  },
  "cmxki2lya195lmx076uv1g8zd": {
-  "checked": "2026-12-18T19:14:12.579443+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
@@ -2106,7 +2108,8 @@
    "2026-12-12": 0,
    "2026-12-13": 83,
    "2026-12-17": 100,
-   "2026-12-18": 100
+   "2026-12-18": 100,
+   "2026-12-19": 100
   },
   "hook": "",
   "kind": "yc",
@@ -2128,7 +2131,7 @@
   "views": 100
  },
  "cmxki2lyp195mmx07qltzo528": {
-  "checked": "2026-12-18T19:14:12.579443+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
@@ -2138,7 +2141,8 @@
    "2026-12-12": 0,
    "2026-12-13": 5,
    "2026-12-17": 5,
-   "2026-12-18": 7
+   "2026-12-18": 7,
+   "2026-12-19": 7
   },
   "hook": "",
   "kind": "yc",
@@ -2160,7 +2164,7 @@
   "views": 7
  },
  "cmxki2lz2195nmx077tdpc2j9": {
-  "checked": "2026-12-18T19:14:12.579443+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-12-yc-albacore-inc",
@@ -2170,7 +2174,8 @@
    "2026-12-12": 0,
    "2026-12-13": 128,
    "2026-12-17": 130,
-   "2026-12-18": 130
+   "2026-12-18": 130,
+   "2026-12-19": 130
   },
   "hook": "",
   "kind": "yc",
@@ -2189,7 +2194,7 @@
   "views": 130
  },
  "cmxmbadgj0m1ile07bg7o6p1i": {
-  "checked": "2026-12-18T19:14:12.579443+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
@@ -2198,7 +2203,8 @@
   "history": {
    "2026-12-14": 203,
    "2026-12-17": 386,
-   "2026-12-18": 386
+   "2026-12-18": 386,
+   "2026-12-19": 386
   },
   "hook": "",
   "kind": "deal",
@@ -2218,7 +2224,7 @@
   "views": 386
  },
  "cmxmbadgz0m1jle07coj0m9kl": {
-  "checked": "2026-12-18T19:14:12.579443+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
@@ -2227,7 +2233,8 @@
   "history": {
    "2026-12-14": 19,
    "2026-12-17": 29,
-   "2026-12-18": 29
+   "2026-12-18": 29,
+   "2026-12-19": 31
   },
   "hook": "",
   "kind": "deal",
@@ -2235,7 +2242,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 1,
-   "Views": 29
+   "Views": 31
   },
   "platform": "YT",
   "publishDate": "2026-12-13T20:58:00.000Z",
@@ -2244,10 +2251,10 @@
   "test_format": "deal",
   "title": "Demis Hassabis's drug lab raised five billion dollars. Yet none of its drugs has reached a",
   "url": "https://www.youtube.com/watch?v=-THT94S2JNs",
-  "views": 29
+  "views": 31
  },
  "cmxmbadhc0m1kle07ttaz5i4i": {
-  "checked": "2026-12-18T19:14:12.579443+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
@@ -2256,7 +2263,8 @@
   "history": {
    "2026-12-14": 929,
    "2026-12-17": 1182,
-   "2026-12-18": 1182
+   "2026-12-18": 1182,
+   "2026-12-19": 1182
   },
   "hook": "",
   "kind": "deal",
@@ -2278,7 +2286,7 @@
   "views": 1182
  },
  "cmxmbadhv0m1lle072fuvxkbq": {
-  "checked": "2026-12-18T19:14:12.579443+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
@@ -2287,13 +2295,14 @@
   "history": {
    "2026-12-14": 5,
    "2026-12-17": 8,
-   "2026-12-18": 8
+   "2026-12-18": 8,
+   "2026-12-19": 9
   },
   "hook": "",
   "kind": "deal",
   "metrics": {
    "Bookmarks": 0,
-   "Impressions": 8,
+   "Impressions": 9,
    "Likes": 0,
    "Quotes": 0,
    "Replies": 0,
@@ -2306,10 +2315,10 @@
   "test_format": "deal",
   "title": "Hassabis's drug lab raised $5B.",
   "url": "https://twitter.com/capitalmapdaily/status/2132218702045073751",
-  "views": 8
+  "views": 9
  },
  "cmxmbadia0m1mle0761n1kr4s": {
-  "checked": "2026-12-18T19:14:12.579443+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
@@ -2318,7 +2327,8 @@
   "history": {
    "2026-12-14": 129,
    "2026-12-17": 129,
-   "2026-12-18": 129
+   "2026-12-18": 129,
+   "2026-12-19": 129
   },
   "hook": "",
   "kind": "deal",
@@ -2337,7 +2347,7 @@
   "views": 129
  },
  "cmxmem01i08rbmk06wmv2yvcj": {
-  "checked": "2026-12-18T23:02:41.283941+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-13-yc-edgerun",
@@ -2345,7 +2355,8 @@
   "format": "",
   "history": {
    "2026-12-14": 131,
-   "2026-12-18": 144
+   "2026-12-18": 144,
+   "2026-12-19": 144
   },
   "hook": "a:contrast",
   "kind": "yc",
@@ -2367,7 +2378,7 @@
   "views": 144
  },
  "cmxmem02408rcmk060iyqq48g": {
-  "checked": "2026-12-18T23:02:41.283941+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-13-yc-edgerun",
@@ -2375,7 +2386,8 @@
   "format": "",
   "history": {
    "2026-12-14": 13,
-   "2026-12-18": 17
+   "2026-12-18": 17,
+   "2026-12-19": 17
   },
   "hook": "b:cause",
   "kind": "yc",
@@ -2395,7 +2407,7 @@
   "views": 17
  },
  "cmxmem02o08rdmk06qkdtqxer": {
-  "checked": "2026-12-18T23:02:41.283941+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-13-yc-edgerun",
@@ -2403,7 +2415,8 @@
   "format": "",
   "history": {
    "2026-12-14": 1,
-   "2026-12-18": 1
+   "2026-12-18": 1,
+   "2026-12-19": 1
   },
   "hook": "b:cause",
   "kind": "yc",
@@ -2425,7 +2438,7 @@
   "views": 1
  },
  "cmxmem03c08remk06vjs9hmyd": {
-  "checked": "2026-12-18T23:02:41.283941+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-13-yc-edgerun",
@@ -2433,7 +2446,8 @@
   "format": "",
   "history": {
    "2026-12-14": 93,
-   "2026-12-18": 95
+   "2026-12-18": 95,
+   "2026-12-19": 95
   },
   "hook": "b:cause",
   "kind": "yc",
@@ -2452,7 +2466,7 @@
   "views": 95
  },
  "cmxmem03v08rfmk06dts6t1sa": {
-  "checked": "2026-12-18T23:02:41.283941+00:00",
+  "checked": "2026-12-19T22:30:25.738411+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-13-yc-edgerun",
@@ -2460,7 +2474,8 @@
   "format": "",
   "history": {
    "2026-12-14": 395,
-   "2026-12-18": 449
+   "2026-12-18": 449,
+   "2026-12-19": 450
   },
   "hook": "c:stake",
   "kind": "yc",
@@ -2468,7 +2483,7 @@
    "Comments": 0,
    "Likes": 2,
    "Shares": 0,
-   "Views": 449
+   "Views": 450
   },
   "platform": "TT",
   "publishDate": "2026-12-13T23:58:00.000Z",
@@ -2477,7 +2492,7 @@
   "test_format": "yc",
   "title": "Powered legs for soldiers.",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7718942179258912020",
-  "views": 449
+  "views": 450
  },
  "cmxmf60c9093kmk066hqoedqg": {
   "checked": "2026-12-18T23:02:41.283941+00:00",
