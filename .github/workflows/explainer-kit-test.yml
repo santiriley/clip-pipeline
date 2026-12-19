@@ -16,9 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation fonts-dejavu-core
-      - run: pip install numpy scipy
+      - run: pip install numpy scipy pillow
       - run: bash explainer-kit-test/render.sh
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with: { name: arondite-kit-test, path: explainer-kit-test/out }
       - name: Push renders back to this branch
         run: |

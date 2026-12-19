@@ -12,7 +12,7 @@ if [ ! -d "$KIT" ]; then
 fi
 rm -rf "$KIT/capmap" && cp -r "$HERE/scenes/capmap" "$KIT/capmap"
 for s in pastel-vector data-poster atlas-print; do
-  (cd "$KIT" && node core/render/readcheck.mjs "capmap/$s/index.html" --aspect 9:16) > "$OUT/$s-readcheck.txt" 2>&1 || echo "$s: readcheck flagged issues (see $s-readcheck.txt)"
+  (cd "$KIT" && node core/render/readcheck.mjs "capmap/$s/index.html" --aspect 9:16) > "$OUT/$s-readcheck.txt" 2>&1 || { echo "$s: readcheck flagged issues:"; tail -c 3000 "$OUT/$s-readcheck.txt"; }
   start=$(date +%s)
   (cd "$KIT" && node core/build-film.mjs "capmap/$s/index.html" --aspect 9:16 --fps 30 --no-voice --bgm none --skip-qa \
      --out "$OUT/$s-silent.mp4" --poster "$OUT/$s-poster.webp")
