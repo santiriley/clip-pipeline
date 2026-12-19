@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Arondite · pastel vector test</title></head>
+<body><script type="module">
+// Look adapted from the kit's "vector economics" demo: dark relief green,
+// cream cards, navy ink, teal/clay/gold marks, heavy type with mono legends.
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { meta } from "/capmap/common.js";
+import { makeSkin, mix } from "/capmap/skin-base.js";
+import { render } from "/capmap/beats.js";
+const heavy = '"Arial Black","DejaVu Sans","Helvetica Neue",Arial,sans-serif';
+const P = {
+  bg: "#191F18", title: "#F0F7EF", accent: "#64C66A", subInk: "#B9C7B4",
+  cardFill: "#F9F4E8", cardShadow: "#0C110B", shadowOff: 12, radius: 22, cardInk: "#192D49", cardFaded: "#7D8A92",
+  boxFill: "#F9F4E8", boxLine: "#192D49",
+  red: "#D56242", green: "#64C66A", gold: "#FFCB49", faded: "#7D8A92", ink: "#192D49",
+  water: "#141A13", land: "#2C3B2C", landHi1: "#64AEA5", landHi2: "#FFCB49", border: "#0E140D",
+  arc: "#FFCB49", pin: "#D56242", pinRing: "#F9F4E8", leader: "#F0F7EF",
+  tagFill: "#F9F4E8", tagInk: "#192D49", tagSub: "#4C5D6E", chipInk: "#192D49",
+  bannerFill: "#192D49", bannerInk: "#F9F4E8", axis: "#45573F", track: "#2C3B2C",
+  heavy, sans: '"Helvetica Neue","DejaVu Sans",Arial,sans-serif', mono: 'Menlo,"DejaVu Sans Mono",Consolas,monospace',
+  capOn: "#FFCB49", capOff: "#F0F7EF",
+};
+const K = makeSkin(P, {
+  background(st, t) {
+    const c = st.ctx, g = c.createRadialGradient(540, 820, 80, 540, 960, 1250);
+    g.addColorStop(0, "#22301F"); g.addColorStop(1, "#121711"); c.fillStyle = g; c.fillRect(0, 0, st.W, st.H);
+    // faint contour lines drifting slowly: the relief-map texture of this look
+    c.save(); c.strokeStyle = "rgba(240,247,239,0.05)"; c.lineWidth = 2;
+    for (let i = 0; i < 14; i++) { c.beginPath(); for (let x = -20; x <= 1100; x += 40) { const y = 120 + i * 130 + 30 * Math.sin(x / 170 + i * .7 + t * .15); x < 0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
+    c.restore();
+  },
+});
+const film = new ExplainerStage({ ...meta("capmap-arondite-pastel-vector", "Arondite · pastel vector", K), aspect: "9:16" });
+film.start((t, st) => render(t, st, K));
+</script></body></html>

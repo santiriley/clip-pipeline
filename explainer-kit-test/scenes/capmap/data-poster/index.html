@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Arondite · data poster test</title></head>
+<body><script type="module">
+// Look adapted from the kit's "kinetic data poster" demo: speckled violet sky,
+// white condensed headline over a gold subject, black takeaway strip, hard ink shadows.
+import { ExplainerStage } from "/core/runtime/stage.js";
+import { meta, clamp } from "/capmap/common.js";
+import { makeSkin } from "/capmap/skin-base.js";
+import { render } from "/capmap/beats.js";
+const cond = 'Impact,"Liberation Sans Narrow","Arial Narrow","DejaVu Sans Condensed",sans-serif';
+const P = {
+  bg: "#2A1D55", title: "#FFFFFF", accent: "#F5B82E", subInk: "#CFC6F0",
+  cardFill: "#FFFFFF", cardShadow: "#0B0718", shadowOff: 14, radius: 4, cardLine: "#0B0718", cardLineW: 5, cardInk: "#0B0718", cardFaded: "#6F6790",
+  boxFill: "#FFFFFF", boxLine: "#0B0718",
+  red: "#E2483D", green: "#3DD68C", gold: "#F5B82E", faded: "#8D84B3", ink: "#0B0718",
+  water: "#21174A", land: "#4B3C8C", landHi1: "#F5B82E", landHi2: "#E2483D", border: "#1A1240",
+  arc: "#FFFFFF", arcDash: [2, 22], pin: "#F5B82E", pinRing: "#0B0718", leader: "#FFFFFF",
+  tagFill: "#FFFFFF", tagInk: "#0B0718", tagSub: "#4A4270", chipInk: "#0B0718",
+  bannerFill: "#0B0718", bannerInk: "#F5B82E", axis: "#5B4C9E", track: "#3E3078",
+  heavy: cond, sans: '"Helvetica Neue","DejaVu Sans",Arial,sans-serif', mono: 'Menlo,"DejaVu Sans Mono",monospace',
+  capOn: "#F5B82E", capOff: "#FFFFFF", capPlate: "#0B0718",
+};
+// deterministic speckles
+const SPECK = Array.from({ length: 420 }, (_, i) => { const r = n => { const x = Math.sin(i * 127.1 + n * 311.7) * 43758.5453; return x - Math.floor(x); }; return [r(1) * 1080, r(2) * 1920, .6 + r(3) * 2.2, r(4)]; });
+const K = makeSkin(P, {
+  captionSize: 58,
+  background(st, t) {
+    const c = st.ctx, g = c.createLinearGradient(0, 0, 0, 1920);
+    g.addColorStop(0, "#3B2B6B"); g.addColorStop(1, "#160F33"); c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
+    c.save(); for (const [x, y, r, a] of SPECK) { c.globalAlpha = .25 + .5 * a; c.fillStyle = a > .8 ? "#F5B82E" : "#FFFFFF"; c.fillRect(x, (y + t * 6 * a) % 1920, r, r); } c.restore();
+  },
+  // poster hierarchy: kicker in a black strip, white condensed headline, gold rule
+  headline(st, kicker, title, a, y) {
+    if (a <= 0) return; const c = st.ctx;
+    c.save(); c.globalAlpha = a; c.fillStyle = "#0B0718"; c.fillRect(72, y - 150, 936, 76); c.fillStyle = "#F5B82E"; c.fillRect(72, y + 82, 936 * a, 10); c.restore();
+    st.drawText(kicker, 540, y - 112, { align: "center", baseline: "middle", size: 38, weight: 700, family: P.mono, color: "#F5B82E", alpha: a, letterSpacing: 6 });
+    st.drawText(title.toUpperCase(), 540, y + 20, { align: "center", baseline: "middle", size: 84, weight: 400, family: cond, color: "#FFFFFF", alpha: a, maxWidth: 936 });
+  },
+  bigNumber(st, s, x, y, size, t, a) {
+    if (a <= 0) return; const col = { green: P.green, red: P.red }[t] || P.gold;
+    st.drawText(s, x + 10, y + 10, { align: "center", baseline: "middle", size: size * 1.25, weight: 400, family: cond, color: "#0B0718", alpha: clamp(a), decorative: true });
+    st.drawText(s, x, y, { align: "center", baseline: "middle", size: size * 1.25, weight: 400, family: cond, color: col, alpha: clamp(a) });
+  },
+});
+const film = new ExplainerStage({ ...meta("capmap-arondite-data-poster", "Arondite · data poster", K), aspect: "9:16" });
+film.start((t, st) => render(t, st, K));
+</script></body></html>
