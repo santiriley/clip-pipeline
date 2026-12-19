@@ -6,7 +6,7 @@
       "passed": true,
       "duration": 62.88,
       "minPixelStd": 30.64,
-      "maxMotionDiff": 41.01,
+      "maxMotionDiff": 40.88,
       "issues": []
     }
   }

@@ -5,8 +5,8 @@
     "9:16": {
       "passed": true,
       "duration": 62.88,
-      "minPixelStd": 39.25,
-      "maxMotionDiff": 53.91,
+      "minPixelStd": 39.26,
+      "maxMotionDiff": 53.95,
       "issues": []
     }
   }
