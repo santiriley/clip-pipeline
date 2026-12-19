@@ -1,0 +1,13 @@
+{
+  "target": "capmap/atlas-print/index.html",
+  "passed": true,
+  "aspects": {
+    "9:16": {
+      "passed": true,
+      "duration": 62.88,
+      "minPixelStd": 30.64,
+      "maxMotionDiff": 41.01,
+      "issues": []
+    }
+  }
+}

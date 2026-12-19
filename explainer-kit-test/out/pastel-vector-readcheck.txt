@@ -1,0 +1,13 @@
+{
+  "target": "capmap/pastel-vector/index.html",
+  "passed": true,
+  "aspects": {
+    "9:16": {
+      "passed": true,
+      "duration": 62.88,
+      "minPixelStd": 39.25,
+      "maxMotionDiff": 53.91,
+      "issues": []
+    }
+  }
+}
