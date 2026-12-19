@@ -17,6 +17,7 @@ import { edgeVolume } from "./seam";
 import { hookCardAt, layout, sceneWords } from "./timing";
 import { cueVisuals, WriterBeat } from "./cues";
 import { Beat, City, Episode, Landing, Scene, SceneKind, VisualBeat, Word } from "./types";
+import { LookProvider, useLook } from "./look";
 
 /** Drawings and quotes that go on the paper page (deal and take scenes). */
 const paperBeats = (scene: Scene): Beat[] => (scene.shots || []).filter((b) => b.kind === "diagram" || (b.kind === "quote" && !!b.text));
@@ -83,20 +84,26 @@ const ease = Easing.inOut(Easing.cubic);
 // colour instead of a bright blue-and-green globe competing with them.
 const GRADE = { sat: 0.72, gain: 0.6 };
 
-/** Over the map, under every card: a black fade at the top and bottom, a vignette, and a fine moving grain. */
-const Grade: React.FC<{ frame: number }> = ({ frame }) => (
-  <>
-    <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 11%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 64%, rgba(0,0,0,0.72) 100%)" }} />
-    <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 80% 58% at 50% 42%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.6) 100%)" }} />
-    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: 0.07, mixBlendMode: "overlay" }}>
-      <filter id="grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={frame % 8} stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#grain)" />
-    </svg>
-  </>
-);
+/** Over the map, under every card: a dark fade at the top and bottom, a vignette, and a fine moving grain. The pastel
+ * look uses its own deep green for the fades and a lighter hand, since its flat map is already dark. */
+const Grade: React.FC<{ frame: number }> = ({ frame }) => {
+  const L = useLook();
+  const soft = L.name === "pastel";
+  const rgb = soft ? "12,17,11" : "0,0,0";
+  return (
+    <>
+      <div style={{ position: "absolute", inset: 0, background: `linear-gradient(180deg, rgba(${rgb},${soft ? 0.7 : 0.82}) 0%, rgba(${rgb},${soft ? 0.25 : 0.35}) 11%, rgba(${rgb},0) 22%, rgba(${rgb},0) 64%, rgba(${rgb},${soft ? 0.6 : 0.72}) 100%)` }} />
+      <div style={{ position: "absolute", inset: 0, background: `radial-gradient(ellipse 80% 58% at 50% 42%, rgba(${rgb},0) 52%, rgba(${rgb},${soft ? 0.45 : 0.6}) 100%)` }} />
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: soft ? 0.05 : 0.07, mixBlendMode: "overlay" }}>
+        <filter id="grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={frame % 8} stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#grain)" />
+      </svg>
+    </>
+  );
+};
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 // The first frames are the grid cover on Instagram/TikTok: show the hook once the headline card is in (frozen,
@@ -108,16 +115,23 @@ export const CapitalMap: React.FC<Episode> = (ep) => {
   const frame = useCurrentFrame();
   if (frame < COVER_FRAMES) {
     return (
-      <Freeze frame={COVER_AT}>
-        <Body ep={ep} silent />
-      </Freeze>
+      <LookProvider name={ep.look}>
+        <Freeze frame={COVER_AT}>
+          <Body ep={ep} silent />
+        </Freeze>
+      </LookProvider>
     );
   }
-  return <Body ep={ep} />;
+  return (
+    <LookProvider name={ep.look}>
+      <Body ep={ep} />
+    </LookProvider>
+  );
 };
 
 const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   const frame = useCurrentFrame();
+  const look = useLook();
   const { timed, total } = layout(ep);
   const route = ep.route && ep.route.length > 0 ? ep.route : null;
   const pins = route
@@ -301,7 +315,7 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
   return (
     <Frame ep={ep}>
       <Music music={ep.music} />
-      <Globe center={center} R={R} cy={cy} company={ep.company} investors={pins} arcs={arcs} chain={!!route} labels={labels} investorLabels={investorLabels} layoutCam={{ center: region.center, R: hookR, cy: hookCy }} pulse={frame} dim={dim} landings={landings} beats={visualBeats(ep, timed)} grade={GRADE} dimColor="#04070C" raised />
+      <Globe center={center} R={R} cy={cy} company={ep.company} investors={pins} arcs={arcs} chain={!!route} labels={labels} investorLabels={investorLabels} layoutCam={{ center: region.center, R: hookR, cy: hookCy }} pulse={frame} dim={dim} landings={landings} beats={visualBeats(ep, timed)} grade={GRADE} dimColor={look.dim} raised />
       <Grade frame={frame} />
       {timed.map(({ scene, from, frames, index }) => {
         const O = OVERLAY[scene.kind];

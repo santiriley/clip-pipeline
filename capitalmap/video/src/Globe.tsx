@@ -7,6 +7,7 @@ import { BORDERS, LAND, US_STATES, countryOf, ll } from "./geo";
 import ISO2 from "./iso2.json";
 import { C, FPS, MONO, W } from "./theme";
 import { City, Investor, Landing, VisualBeat } from "./types";
+import { useLook } from "./look";
 
 type Props = {
   center: [number, number];
@@ -76,18 +77,19 @@ const tagSize = (name: string, place: string) => {
 
 /** Black name tag over a white place tag, monospace caps, left edges aligned at x. */
 const Tag: React.FC<{ x: number; y: number; name: string; place: string; accent: string }> = ({ x, y, name, place, accent }) => {
+  const L = useLook();
   const fs1 = FS1;
   const fs2 = FS2;
   const { w1, w2 } = tagSize(name, place);
   const left = (_w: number) => x;
   return (
     <g fontFamily={MONO} fontWeight={800}>
-      <rect x={left(w1)} y={y} width={Math.max(w1, w2)} height={fs1 + 16 + fs2 + 12} rx={6} fill="#07090D" fillOpacity={0.92} stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={1.5} />
+      <rect x={left(w1)} y={y} width={Math.max(w1, w2)} height={fs1 + 16 + fs2 + 12} rx={6} fill={L.tagBg} fillOpacity={0.94} stroke={L.tagEdge} strokeWidth={1.5} />
       <rect x={left(w1)} y={y} width={6} height={fs1 + 16 + fs2 + 12} rx={2} fill={accent} />
-      <text x={left(w1) + 18} y={y + fs1 + 3} fontSize={fs1} fill="#FFFFFF" letterSpacing={1}>
+      <text x={left(w1) + 18} y={y + fs1 + 3} fontSize={fs1} fill={L.tagInk} letterSpacing={1}>
         {name.toUpperCase()}
       </text>
-      <text x={left(w1) + 18} y={y + fs1 + 16 + fs2 + 1} fontSize={fs2} fill={accent} fillOpacity={0.9} letterSpacing={1.5}>
+      <text x={left(w1) + 18} y={y + fs1 + 16 + fs2 + 1} fontSize={fs2} fill={L.tagSub ?? accent} fillOpacity={0.9} letterSpacing={1.5}>
         {place.toUpperCase()}
       </text>
     </g>
@@ -114,12 +116,15 @@ export const stampSpot = (width: number, xMax: number, w: number, h: number, bus
 };
 
 /** Map pin: a white teardrop with a coloured core, point at (x, y). */
-const Pin: React.FC<{ x: number; y: number; color: string; s?: number }> = ({ x, y, color, s = 1 }) => (
-  <g transform={`translate(${x},${y}) scale(${s})`}>
-    <path d="M0,0 C-6,-12 -16,-20 -16,-32 A16,16 0 1 1 16,-32 C16,-20 6,-12 0,0 Z" fill="#FFFFFF" stroke="#0A0A0A" strokeWidth={2} />
-    <circle cx={0} cy={-32} r={7} fill={color} />
-  </g>
-);
+const Pin: React.FC<{ x: number; y: number; color: string; s?: number }> = ({ x, y, color, s = 1 }) => {
+  const L = useLook();
+  return (
+    <g transform={`translate(${x},${y}) scale(${s})`}>
+      <path d="M0,0 C-6,-12 -16,-20 -16,-32 A16,16 0 1 1 16,-32 C16,-20 6,-12 0,0 Z" fill={L.pinBody} stroke={L.pinEdge} strokeWidth={2} />
+      <circle cx={0} cy={-32} r={7} fill={color} />
+    </g>
+  );
+};
 
 const flagColor = (place: string) => {
   const k = place.toLowerCase();
@@ -135,8 +140,13 @@ const popScale = (age: number) => (age < 0.1 ? 1.45 - (age / 0.1) * 0.53 : age <
 const stampScale = (age: number) => (age < 0.16 ? 2.2 - (age / 0.16) * 1.24 : age < 0.3 ? 0.96 + ((age - 0.16) / 0.14) * 0.04 : 1);
 
 export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors = [], arcs = [], labels = 1, investorLabels = 1, callout = 0, pulse = 0, dim = 0, layoutCam, outward = false, chain = false, width = W, cx: cxProp, tagMax, flags = true, groupRad = 0.002, vector = 0, tint = 0.16, landings = [], beats = [], grade, dimColor = C.bg0, raised = false }) => {
+  const L = useLook();
+  const look = L; // `L` is also each landing's name in the loop below
   const cx = cxProp ?? width / 2;
   const xMax = tagMax ?? width;
+  // A flat map has no satellite texture to carry the frame, so it draws its own water and land (pastel look).
+  const flat = !L.satellite;
+  const showFlags = flags && L.flags;
   const proj = useMemo(
     () => geoOrthographic().scale(R).translate([cx, cy]).rotate([-center[0], -center[1]]).clipAngle(90).precision(0.3),
     [R, cx, cy, center[0], center[1]],
@@ -151,14 +161,14 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
     const seen = new Map<string, { f: any; color: string }>();
     if (company) {
       const f = countryOf(company.city);
-      if (f) seen.set(String(f.id), { f, color: C.money });
+      if (f) seen.set(String(f.id), { f, color: L.companyLand });
     }
     investors.forEach((inv) => {
       const f = countryOf(inv.city);
-      if (f && !seen.has(String(f.id))) seen.set(String(f.id), { f, color: inv.lead ? C.lead : C.other });
+      if (f && !seen.has(String(f.id))) seen.set(String(f.id), { f, color: inv.lead ? L.leadLand : L.otherLand });
     });
     return [...seen.values()];
-  }, [company, investors]);
+  }, [company, investors, L]);
 
   // Tags: investors in the same city share one tag ("NVIDIA + AMD VENTURES"). Placement is solved once, at the
   // most crowded camera (layoutCam), so tags never jump between sides while the camera moves.
@@ -167,12 +177,12 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
     investors.forEach((inv) => {
       const g = out.find((o) => !o.company && geoDistance(ll(o.city), ll(inv.city)) < groupRad);
       if (g) g.name = `${g.name} + ${inv.name}`;
-      else out.push({ city: inv.city, name: inv.name, color: inv.lead ? C.lead : C.other, company: false, w: 0, h: 0 });
+      else out.push({ city: inv.city, name: inv.name, color: inv.lead ? L.lead : L.other, company: false, w: 0, h: 0 });
     });
-    if (company) out.push({ city: company.city, name: company.name, color: C.money, company: true, w: 0, h: 0 });
+    if (company) out.push({ city: company.city, name: company.name, color: L.money, company: true, w: 0, h: 0 });
     out.forEach((g) => Object.assign(g, tagSize(shortName(g.name), g.city.name)));
     return out;
-  }, [company, investors, groupRad]);
+  }, [company, investors, groupRad, L]);
 
   const offsets = useMemo(() => {
     const cam = layoutCam ?? { center, R, cy };
@@ -282,7 +292,11 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
 
   return (
     <>
-      <Earth center={center} R={R} cy={cy} height={H} width={width} cx={cx} sat={grade?.sat} gain={grade?.gain} />
+      {flat ? (
+        <div style={{ position: "absolute", left: 0, top: 0, width, height: H, background: L.water }} />
+      ) : (
+        <Earth center={center} R={R} cy={cy} height={H} width={width} cx={cx} sat={grade?.sat} gain={grade?.gain} />
+      )}
       <svg width={width} height={H} style={{ position: "absolute", inset: 0 }}>
         <defs>
           <radialGradient id="atmo" cx="50%" cy="50%" r="50%">
@@ -303,18 +317,18 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
             <feDropShadow dx="0" dy="6" stdDeviation="8" floodColor="#000" floodOpacity="0.6" />
           </filter>
         </defs>
-        <circle cx={cx} cy={cy} r={R * 1.04} fill="url(#atmo)" />
-        {vector > 0 && (
-          <g opacity={vector}>
-            <path d={path({ type: "Sphere" }) ?? ""} fill="#0D3A66" />
-            <path d={path(LAND) ?? ""} fill="#2A3D52" />
+        {!flat && <circle cx={cx} cy={cy} r={R * 1.04} fill="url(#atmo)" />}
+        {(flat || vector > 0) && (
+          <g opacity={flat ? 1 : vector}>
+            <path d={path({ type: "Sphere" }) ?? ""} fill={L.water} />
+            <path d={path(LAND) ?? ""} fill={L.land} />
           </g>
         )}
         {!raised && fills.map(({ f, color }, i) => {
           // motionmedialabs fills the countries in the story with their flags: the company's strongly, investors' lighter.
           const code = (ISO2 as Record<string, string>)[String(f.id)];
           const d = path(f) ?? "";
-          if (!code || !flags || !d) return <path key={i} d={d} fill={color} fillOpacity={tint} stroke={color} strokeOpacity={0.9} strokeWidth={stroke * 1.6} />;
+          if (!code || !showFlags || !d) return <path key={i} d={d} fill={color} fillOpacity={tint} stroke={color} strokeOpacity={0.9} strokeWidth={stroke * 1.6} />;
           // Size the flag to the mainland (the biggest polygon), so Alaska or overseas islands don't stretch it.
           const main = f.geometry?.type === "MultiPolygon"
             ? f.geometry.coordinates.map((c: any) => ({ type: "Polygon", coordinates: c })).reduce((a: any, b: any) => (geoArea(b) > geoArea(a) ? b : a))
@@ -332,15 +346,24 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
             </g>
           );
         })}
-        <path d={path(BORDERS) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.35} strokeWidth={stroke} />
-        {showStates && <path d={path(US_STATES) ?? ""} fill="none" stroke="#FFFFFF" strokeOpacity={0.18} strokeWidth={stroke * 0.7} />}
+        <path d={path(BORDERS) ?? ""} fill="none" stroke={L.border} strokeOpacity={L.borderOpacity} strokeWidth={flat ? stroke * 1.3 : stroke} />
+        {showStates && <path d={path(US_STATES) ?? ""} fill="none" stroke={L.border} strokeOpacity={flat ? 0.6 : 0.18} strokeWidth={stroke * 0.7} />}
         {raised && fills.map(({ f, color }, i) => {
           const d = path(f);
           if (!d) return null;
           // Only the company's country is the hero: investors' countries get a quiet outline, so a huge investor
           // country (the US, most days) never outshouts a company from somewhere else.
-          if (i > 0 || color !== C.money) {
-            return <path key={`r${i}`} d={d} fill={color} fillOpacity={0.1} stroke="#FFFFFF" strokeOpacity={0.55} strokeWidth={Math.max(1.5, stroke * 1.2)} />;
+          if (i > 0 || color !== L.companyLand) {
+            return <path key={`r${i}`} d={d} fill={color} fillOpacity={flat ? 0.78 : 0.1} stroke={L.landEdge} strokeOpacity={flat ? 0.7 : 0.55} strokeWidth={Math.max(1.5, stroke * 1.2)} />;
+          }
+          if (flat) {
+            // Pastel: the company's country is a flat raised shape, a hard offset shadow under it, no flag.
+            return (
+              <g key={`r${i}`}>
+                <path d={d} fill={L.shade} fillOpacity={0.85} transform="translate(8,10)" />
+                <path d={d} fill={color} stroke={L.landEdge} strokeWidth={Math.max(2.5, stroke * 2)} strokeLinejoin="round" transform="translate(0,-3)" />
+              </g>
+            );
           }
           const id = String(f.id);
           const [[x0, y0], [x1, y1]] = path.bounds(f);
@@ -370,7 +393,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
 
         {arcPaths.map((d, i) =>
           d ? (
-            <path key={i} d={d} fill="none" stroke={investors[i].lead ? C.lead : C.other} strokeWidth={investors[i].lead ? 7 : 4} strokeLinecap="round" filter="url(#glow)" />
+            <path key={i} d={d} fill="none" stroke={investors[i].lead ? L.arcLead : L.arcOther} strokeWidth={investors[i].lead ? 7 : 4} strokeLinecap="round" strokeDasharray={flat ? "2 14" : undefined} filter={flat ? undefined : "url(#glow)"} />
           ) : null,
         )}
 
@@ -378,8 +401,8 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           const ring = (pulse % 45) / 45;
           return (
             <g>
-              <circle cx={cp[0]} cy={cp[1]} r={14 + ring * 50} fill="none" stroke={C.money} strokeOpacity={1 - ring} strokeWidth={4} />
-              <circle cx={cp[0]} cy={cp[1]} r={12} fill={C.money} filter="url(#glow)" />
+              <circle cx={cp[0]} cy={cp[1]} r={14 + ring * 50} fill="none" stroke={L.pulse} strokeOpacity={1 - ring} strokeWidth={4} />
+              <circle cx={cp[0]} cy={cp[1]} r={12} fill={L.pulse} stroke={flat ? L.pinBody : undefined} strokeWidth={flat ? 4 : undefined} filter={flat ? undefined : "url(#glow)"} />
             </g>
           );
         })()}
@@ -395,7 +418,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
               const fl = flagFor(g.city);
               const tx = Math.max(16, Math.min(xMax - 16 - g.w, p[0] + off.dx));
               // Flags sit above the pin; skip them where the caption line runs, or where the tag itself sits.
-              const showFlag = flags && fl && off.side !== "above" && p[1] - 112 > 340 && !g.hideFlag;
+              const showFlag = showFlags && fl && off.side !== "above" && p[1] - 112 > 340 && !g.hideFlag;
               return (
                 <g key={`g${gi}`} filter="url(#shadow)" opacity={gOp}>
                   {showFlag && <Flag id={fl!} x={p[0] - 30} y={p[1] - 112} />}
@@ -436,11 +459,11 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
           return (
             <g key={`land${i}`} opacity={fade}>
               <g transform={`translate(${p[0]},${p[1]}) scale(${0.7 + 0.3 * popIn})`}>
-                <Pin x={0} y={0} color={C.money} s={1.35} />
+                <Pin x={0} y={0} color={look.pulse} s={1.35} />
               </g>
               {!dup && (
                 <g transform={`translate(${lx},${ly}) scale(${0.85 + 0.15 * popIn})`}>
-                  <Tag x={0} y={0} name={lname} place={L.place} accent={C.money} />
+                  <Tag x={0} y={0} name={lname} place={L.place} accent={look.money} />
                 </g>
               )}
             </g>
@@ -470,15 +493,15 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
             : null;
           return (
             <g>
-              {beat.kind === "fill" && feature ? <path d={path(feature) ?? ""} fill={flagColor(beat.place || beat.text)} fillOpacity={0.5} /> : null}
+              {beat.kind === "fill" && feature ? <path d={path(feature) ?? ""} fill={flat ? L.stamp : flagColor(beat.place || beat.text)} fillOpacity={0.5} /> : null}
               {p && beat.kind === "callout" ? (
-                <circle cx={p[0]} cy={p[1]} r={36 + (age % 0.8) * 28} fill="none" stroke={flagColor(beat.place || "")} strokeWidth={4} strokeDasharray="10 7" />
+                <circle cx={p[0]} cy={p[1]} r={36 + (age % 0.8) * 28} fill="none" stroke={flat ? L.stamp : flagColor(beat.place || "")} strokeWidth={4} strokeDasharray="10 7" />
               ) : null}
               {beat.kind === "count" ? (
                 // A number pops in on its word: in large, overshoots, settles (no count-up, which reads wrong when paused).
                 <g transform={`translate(${spot[0] + 16},${spot[1] - 64}) scale(${popScale(age)})`} opacity={Math.min(1, age / 0.06)}>
-                  <rect x={0} y={0} width={Math.max(120, beat.text.length * 16 + 24)} height={48} rx={8} fill="#FFFFFF" />
-                  <text x={12} y={32} fontFamily={MONO} fontWeight={800} fontSize={26} fill="#111111">
+                  <rect x={0} y={0} width={Math.max(120, beat.text.length * 16 + 24)} height={48} rx={8} fill={L.countBg} />
+                  <text x={12} y={32} fontFamily={MONO} fontWeight={800} fontSize={26} fill={L.countInk}>
                     {count !== null ? `${count}` : beat.text}
                   </text>
                 </g>
@@ -486,9 +509,9 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
               {beat.kind === "tag" ? (
                 // A red rubber stamp that slams down on its word.
                 <g transform={`translate(${spot[0] + 16},${spot[1] - 70}) rotate(-8) scale(${stampScale(age)})`} opacity={Math.min(1, age / 0.05)}>
-                  <rect x={0} y={0} width={Math.max(130, beat.text.length * 19 + 34)} height={58} rx={6} fill="rgba(255,255,255,0.08)" stroke="#E23B2F" strokeWidth={5} />
-                  <rect x={-7} y={-7} width={Math.max(130, beat.text.length * 19 + 34) + 14} height={72} rx={9} fill="none" stroke="#E23B2F" strokeWidth={2} />
-                  <text x={17} y={41} fontFamily={MONO} fontWeight={900} fontSize={31} letterSpacing={1.5} fill="#E23B2F">
+                  <rect x={0} y={0} width={Math.max(130, beat.text.length * 19 + 34)} height={58} rx={6} fill={flat ? L.tagBg : "rgba(255,255,255,0.08)"} stroke={L.stamp} strokeWidth={5} />
+                  <rect x={-7} y={-7} width={Math.max(130, beat.text.length * 19 + 34) + 14} height={72} rx={9} fill="none" stroke={L.stamp} strokeWidth={2} />
+                  <text x={17} y={41} fontFamily={MONO} fontWeight={900} fontSize={31} letterSpacing={1.5} fill={L.stamp}>
                     {beat.text.toUpperCase()}
                   </text>
                 </g>
@@ -509,7 +532,7 @@ export const Globe: React.FC<Props> = ({ center, R, cy = 780, company, investors
             <g opacity={callout} transform={`translate(0, ${(1 - callout) * 30})`} filter="url(#shadow)">
               <rect x={x - 6} y={y - 6} width={size + 12} height={size + 12} fill="#FFFFFF" />
               <image href={staticFile(company.logo)} x={x + 12} y={y + 12} width={size - 24} height={size - 24} preserveAspectRatio="xMidYMid meet" />
-              <Tag x={x - 6} y={y + size + 12} name={company.name} place={company.city.name} accent={C.money} />
+              <Tag x={x - 6} y={y + size + 12} name={company.name} place={company.city.name} accent={L.money} />
             </g>
           );
         })()}

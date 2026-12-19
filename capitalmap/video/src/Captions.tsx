@@ -1,7 +1,8 @@
 import React from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
-import { C, FONT, FPS } from "./theme";
+import { FONT, FPS } from "./theme";
 import { Word } from "./types";
+import { useLook } from "./look";
 
 const MAX_WORDS = 4;
 const MAX_CHARS = 18;
@@ -71,7 +72,10 @@ const Line: React.FC<{
   opacity: number;
   slide: boolean;
   paper?: boolean;
-}> = ({ group, words, cur, keys, opacity, slide, paper }) => {
+}> = ({ group, words, cur, keys, opacity, slide, paper: onPaper }) => {
+  const L = useLook();
+  // The pastel look's page is dark, so its captions keep the light map colours there.
+  const paper = onPaper && !L.darkPage;
   const { boxes, total } = layout(group, words);
   const n = Math.max(0, group.indexOf(cur));
   const t = useCurrentFrame() / FPS;
@@ -94,7 +98,7 @@ const Line: React.FC<{
             width: width + 20,
             top: 2,
             height: FONT_SIZE * 1.22,
-            background: C.hi,
+            background: L.hi,
             borderRadius: 10,
             transform: `scale(${pop})`,
             transformOrigin: "center center",
@@ -111,7 +115,7 @@ const Line: React.FC<{
               textAlign: "center",
               // Karaoke: the spoken word sits in the pill, said key words stay green, words still to come wait dimmed.
               // On the white paper scenes the same words go to dark ink so they stay readable.
-              color: i === cur ? "#08301F" : i < cur && isKey(words[i].text, keys) ? (paper ? "#0E9F63" : C.key) : i > cur ? (paper ? "rgba(18,18,18,0.38)" : "rgba(255,255,255,0.5)") : paper ? "#121212" : "#FFFFFF",
+              color: i === cur ? L.hiInk : i < cur && isKey(words[i].text, keys) ? (paper ? "#0E9F63" : L.key) : i > cur ? (paper ? "rgba(18,18,18,0.38)" : "rgba(255,255,255,0.5)") : paper ? "#121212" : L.name === "pastel" ? L.text : "#FFFFFF",
               fontFamily: FONT,
               fontWeight: 800,
               fontSize: FONT_SIZE,

@@ -4,6 +4,7 @@ import { C, FONT, FPS, MONO } from "../theme";
 import { hookCardAt } from "../timing";
 import { Episode, Word } from "../types";
 import { HeadlineCard, MediaInset } from "./SourceCard";
+import { useLook } from "../look";
 
 const pop = (frame: number, fps: number, delay = 0) =>
   spring({ frame: frame - delay, fps, config: { damping: 14, stiffness: 140 } });
@@ -47,9 +48,10 @@ export const stakeText = (ep: Episode, hookText: string): string => {
 
 /** The chip itself (inside the hook banner's column, or on its own when an episode has no hook line). */
 const Stake: React.FC<{ text: string; opacity: number }> = ({ text, opacity }) => {
+  const L = useLook();
   const [amt, ...rest] = text.split(" · ");
   return (
-    <div style={{ marginTop: 18, opacity, background: C.money, color: "#05080D", fontFamily: FONT, fontWeight: 900, borderRadius: 14,
+    <div style={{ marginTop: 18, opacity, background: L.money, color: L.chipInk, fontFamily: FONT, fontWeight: 900, borderRadius: 14,
       padding: "6px 26px 8px", display: "flex", alignItems: "baseline", gap: 18, boxShadow: "0 10px 40px rgba(0,0,0,0.55)" }}>
       <span style={{ fontSize: 84, letterSpacing: -3, lineHeight: 1 }}>{amt}</span>
       {rest.length > 0 && <span style={{ fontFamily: MONO, fontWeight: 800, fontSize: 40, letterSpacing: 2 }}>{rest.join(" · ")}</span>}
@@ -83,10 +85,11 @@ const HookLogo: React.FC<{ src: string; cardAt: number }> = ({ src, cardAt }) =>
 /** Series label ("EXPLAINING THIS YC STARTUP") in the brand green, above the hook line until the proof comes in. */
 const SeriesTag: React.FC<{ text: string; cardAt: number }> = ({ text, cardAt }) => {
   const f = useCurrentFrame();
+  const L = useLook();
   const o = interpolate(f, [cardAt - 6, cardAt + 4], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: 1040, display: "flex", justifyContent: "center", opacity: o }}>
-      <div style={{ background: C.money, color: "#05080D", fontFamily: MONO, fontWeight: 800, fontSize: 34, letterSpacing: 3, padding: "8px 20px", borderRadius: 10 }}>
+      <div style={{ background: L.money, color: L.chipInk, fontFamily: MONO, fontWeight: 800, fontSize: 34, letterSpacing: 3, padding: "8px 20px", borderRadius: 10 }}>
         {text}
       </div>
     </div>
@@ -111,6 +114,8 @@ export const hookLines = (text: string): string[] =>
  */
 const HookBanner: React.FC<{ text: string; cardAt: number; stake?: string }> = ({ text, cardAt, stake }) => {
   const f = useCurrentFrame();
+  const L = useLook();
+  const flat = L.name === "pastel";
   const { fps, durationInFrames } = useVideoConfig();
   const clampX = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   const out = interpolate(f, [durationInFrames - 8, durationInFrames], [1, 0], clampX);
@@ -125,10 +130,10 @@ const HookBanner: React.FC<{ text: string; cardAt: number; stake?: string }> = (
   const enter = spring({ frame: f, fps, config: { damping: 16, stiffness: 180 } });
   const number = stake || "";
   const box = (i: number): React.CSSProperties => ({
-    background: i === 1 && shrink < 0.5 ? C.money : "#FFFFFF", color: "#05080D", fontFamily: FONT, fontWeight: 900,
+    background: i === 1 && shrink < 0.5 ? L.money : L.boxBg, color: L.chipInk, fontFamily: FONT, fontWeight: 900,
     fontSize: size, lineHeight: 1.02, letterSpacing: interpolate(shrink, [0, 1], [-3, -1]),
     padding: `${interpolate(shrink, [0, 1], [14, 10])}px ${interpolate(shrink, [0, 1], [26, 18])}px`, borderRadius: 12,
-    boxShadow: "0 10px 28px rgba(0,0,0,0.45)", alignSelf: shrink < 0.5 ? "center" : "flex-start", maxWidth: 960,
+    boxShadow: flat ? `10px 10px 0 ${L.shade}` : "0 10px 28px rgba(0,0,0,0.45)", alignSelf: shrink < 0.5 ? "center" : "flex-start", maxWidth: 960,
     textAlign: "center",
   });
   return (
@@ -136,7 +141,7 @@ const HookBanner: React.FC<{ text: string; cardAt: number; stake?: string }> = (
       transform: `scale(${0.9 + 0.1 * enter})`, transformOrigin: "top center" }}>
       {/* The lines leave before the number arrives, in the same spot, so two stamps never stack. */}
       {(!number || swap < 0.5) && lines.map((line, i) => <div key={i} style={{ ...box(i), opacity: number ? 1 - swap * 2 : 1 }}>{line}</div>)}
-      {number && swap >= 0.5 ? <div style={{ ...box(0), opacity: (swap - 0.5) * 2, background: C.money, fontSize: 64, letterSpacing: -2, transform: `scale(${0.92 + 0.08 * (swap - 0.5) * 2})`, transformOrigin: "left center" }}>{number}</div> : null}
+      {number && swap >= 0.5 ? <div style={{ ...box(0), opacity: (swap - 0.5) * 2, background: L.money, fontSize: 64, letterSpacing: -2, transform: `scale(${0.92 + 0.08 * (swap - 0.5) * 2})`, transformOrigin: "left center" }}>{number}</div> : null}
     </div>
   );
 };
@@ -319,13 +324,14 @@ export const Take: React.FC<{ ep: Episode }> = ({ ep }) => {
   const { fps } = useVideoConfig();
   const s = pop(f, fps);
   const q = pop(f, fps, 0.8 * fps);
+  const C = useLook();
   return (
     <div style={{ position: "absolute", left: 70, right: 70, top: 380, fontFamily: FONT, color: C.text, opacity: s, transform: `translateY(${(1 - s) * 40}px)` }}>
       <div style={{ fontFamily: MONO, fontSize: 30, letterSpacing: 4, color: C.money }}>THE TAKE</div>
       <div style={{ marginTop: 24, fontWeight: 900, fontSize: ep.question ? 66 : 78, lineHeight: 1.08, letterSpacing: -1 }}>{ep.take}</div>
       {ep.question ? (
         <div style={{ marginTop: 48, opacity: q, transform: `scale(${0.92 + 0.08 * q})`, transformOrigin: "left center" }}>
-          <div style={{ display: "inline-block", background: C.money, color: "#05080D", fontWeight: 900, fontSize: 52, lineHeight: 1.1, padding: "14px 26px 18px", borderRadius: 14 }}>
+          <div style={{ display: "inline-block", background: C.money, color: C.chipInk, fontWeight: 900, fontSize: 52, lineHeight: 1.1, padding: "14px 26px 18px", borderRadius: 14 }}>
             {ep.question}
           </div>
           <div style={{ marginTop: 18, fontFamily: MONO, fontWeight: 800, fontSize: 34, letterSpacing: 4, color: C.text }}>ANSWER IN THE COMMENTS</div>

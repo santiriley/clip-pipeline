@@ -112,6 +112,8 @@ export type Episode = {
   punch?: { word: string; label?: string; cutout?: string; credit?: string };
   /** Series label for non-deal episodes, e.g. "EXPLAINING THIS YC STARTUP". Drawn above the hook line. */
   series?: string;
+  /** The video's look (look.tsx): "classic" (satellite globe, beige page) by default, or "pastel" (flat vector). */
+  look?: "classic" | "pastel";
   /** Optional bed. When set, it loops under the narration at `volume`. */
   music?: MusicBed;
   /** Optional landings. When omitted, the template spaces the company and investors every 4 seconds. */

@@ -1,22 +1,15 @@
 import React from "react";
 import { Easing, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { displayDate } from "../dates";
-import { C, FONT, MONO, SERIF } from "../theme";
+import { FONT, MONO, SERIF } from "../theme";
 import { Beat, Episode, Word } from "../types";
+import { CLASSIC, useLook } from "../look";
 import { STAGE, StageShot } from "./Diagram";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const INK = "#121212";
-const FADED = "#6E6A62";
-const STAMP = "#C8102E";
-
-/** The paper backdrop: warm off-white with a faint blueprint grid and darker edges (Scaled Thinking's white scenes). */
-export const paperBackdrop: React.CSSProperties = {
-  background: "#F2EFE7",
-  backgroundImage:
-    "radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(60,50,30,0.16) 100%), linear-gradient(rgba(30,50,90,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(30,50,90,0.06) 1px, transparent 1px)",
-  backgroundSize: "100% 100%, 72px 72px, 72px 72px",
-};
+/** The paper backdrop: warm off-white with a faint blueprint grid and darker edges (Scaled Thinking's white scenes).
+ * The look picks it (look.tsx); the pastel look's page is its dark green field. */
+export const paperBackdrop: React.CSSProperties = CLASSIC.page;
 
 const toMillions = (text: string): number => {
   const n = parseFloat(text.replace(/,/g, "").replace(/[^0-9.]/g, ""));
@@ -49,8 +42,10 @@ export const stampKick = (f: number, at: number) => {
   return Math.exp(-(d - 6) / 3) * Math.cos((d - 6) * 2.2);
 };
 
-export const Stamp: React.FC<{ lines: string[]; at: number; angle?: number; color?: string }> = ({ lines, at, angle = -9, color = STAMP }) => {
+export const Stamp: React.FC<{ lines: string[]; at: number; angle?: number; color?: string }> = ({ lines, at, angle = -9, color: colorProp }) => {
   const f = useCurrentFrame();
+  const L = useLook();
+  const color = colorProp ?? L.red;
   if (f < at) return null;
   const drop = interpolate(f, [at, at + 6], [2.4, 0.97], { ...clamp, easing: Easing.in(Easing.quad) });
   const settle = interpolate(f, [at + 6, at + 10], [0.97, 1], clamp);
@@ -61,7 +56,7 @@ export const Stamp: React.FC<{ lines: string[]; at: number; angle?: number; colo
   return (
     <div style={{ transform: `rotate(${angle}deg) scale(${s})`, opacity: o, transformOrigin: "50% 50%" }}>
       <InkFilter id="capmap-ink" seed={11} />
-      <div style={{ filter: "url(#capmap-ink)", border: `8px solid ${color}`, outline: `3px solid ${color}`, outlineOffset: 8, borderRadius: 10, padding: "14px 30px", color, fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.04, letterSpacing: 2, textAlign: "center", textTransform: "uppercase" }}>
+      <div style={{ filter: "url(#capmap-ink)", background: L.darkPage ? L.cardBg : undefined, border: `8px solid ${color}`, outline: `3px solid ${color}`, outlineOffset: 8, borderRadius: 10, padding: "14px 30px", color, fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.04, letterSpacing: 2, textAlign: "center", textTransform: "uppercase" }}>
         {lines.map((l, i) => (
           <div key={i} style={{ fontSize: i === 0 && lines.length > 1 ? size * 0.52 : size, letterSpacing: i === 0 && lines.length > 1 ? 8 : 2 }}>{l}</div>
         ))}
@@ -71,13 +66,16 @@ export const Stamp: React.FC<{ lines: string[]; at: number; angle?: number; colo
 };
 
 /** One receipt line: label, dotted leader, value. */
-const Line: React.FC<{ label: string; value: string; s: number; strong?: boolean }> = ({ label, value, s, strong }) => (
-  <div style={{ opacity: s, transform: `translateX(${(1 - s) * -30}px)`, display: "flex", alignItems: "baseline", gap: 14, fontFamily: MONO, fontSize: 30, color: INK, marginTop: 18 }}>
-    <div style={{ fontWeight: 700, letterSpacing: 2, color: FADED, flexShrink: 0 }}>{label}</div>
-    <div style={{ flex: 1, borderBottom: `3px dotted rgba(18,18,18,0.35)`, transform: "translateY(-6px)", minWidth: 30 }} />
+const Line: React.FC<{ label: string; value: string; s: number; strong?: boolean }> = ({ label, value, s, strong }) => {
+  const L = useLook();
+  return (
+  <div style={{ opacity: s, transform: `translateX(${(1 - s) * -30}px)`, display: "flex", alignItems: "baseline", gap: 14, fontFamily: MONO, fontSize: 30, color: L.ink, marginTop: 18 }}>
+    <div style={{ fontWeight: 700, letterSpacing: 2, color: L.faded, flexShrink: 0 }}>{label}</div>
+    <div style={{ flex: 1, borderBottom: `3px dotted ${L.rule}`, transform: "translateY(-6px)", minWidth: 30 }} />
     <div style={{ fontFamily: FONT, fontWeight: strong ? 900 : 800, fontSize: value.length > 30 ? 30 : value.length > 20 ? 36 : 42, maxWidth: 660, textAlign: "right", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{value}</div>
   </div>
-);
+  );
+};
 
 /**
  * The deal scene, all on paper (Santi, Dec 11: the beige is the stage for what the company does, and it stays up).
@@ -91,6 +89,9 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
   // settled: the same page carried on into the take, so the receipt is already down (no pop, no stamp, no lines).
   // continues: the page goes on into the next scene, so it neither fades nor leaves its last drawing to fade.
   const fr = useCurrentFrame();
+  const L = useLook();
+  const INK = L.ink;
+  const FADED = L.faded;
   const f = settled ? fr + 30 * 30 : fr;
   const { fps, durationInFrames } = useVideoConfig();
   const cur = /^[€£]/.test(ep.deal.amount) ? ep.deal.amount[0] : "$";
@@ -145,7 +146,7 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
       <div style={{ position: "absolute", left: 70, right: 70, top: 150, opacity: enter, transform: `translateY(${(1 - enter) * 60}px)`, color: INK }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 3, color: FADED }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <div style={{ width: 12, height: 12, borderRadius: 6, background: C.money }} />
+            <div style={{ width: 12, height: 12, borderRadius: 6, background: L.money }} />
             {isBreakdown ? "TALK NOTES" : "DEAL RECEIPT"}
           </div>
           <div>{displayDate(ep.source.published) || ep.date}</div>
@@ -153,7 +154,7 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
         <div style={{ marginTop: 12, height: 4, background: INK }} />
 
         <div style={{ marginTop: 24, display: "flex", alignItems: "center", gap: 24 }}>
-          <div style={{ width: 104, height: 104, borderRadius: 22, background: "#FFFFFF", border: `3px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, overflow: "hidden", boxShadow: "7px 7px 0 rgba(18,18,18,0.9)" }}>
+          <div style={{ width: 104, height: 104, borderRadius: 22, background: L.darkPage ? L.cardBg : "#FFFFFF", color: L.cardInk, border: L.darkPage ? "none" : `3px solid ${INK}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, overflow: "hidden", boxShadow: L.darkPage ? L.cardShadow : "7px 7px 0 rgba(18,18,18,0.9)" }}>
             {ep.company.logo ? (
               <Img src={staticFile(ep.company.logo)} style={{ width: 80, height: 80, objectFit: "contain" }} onError={(e) => { (e.currentTarget as HTMLImageElement).style.visibility = "hidden"; }} />
             ) : (
@@ -176,7 +177,7 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
             </div>
             <div style={{ paddingBottom: numSize * 0.08 }}>
               <div style={{ fontFamily: MONO, fontWeight: 800, fontSize: 32, letterSpacing: 4 }}>{billions ? "BILLION" : "MILLION"}</div>
-              <div style={{ marginTop: 8, display: "inline-block", fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 2, color: "#FFFFFF", background: INK, borderRadius: 6, padding: "4px 12px" }}>{ep.deal.round.toUpperCase()}</div>
+              <div style={{ marginTop: 8, display: "inline-block", fontFamily: MONO, fontWeight: 800, fontSize: 22, letterSpacing: 2, color: L.darkPage ? L.cardInk : "#FFFFFF", background: L.darkPage ? L.lead : INK, borderRadius: 6, padding: "4px 12px" }}>{ep.deal.round.toUpperCase()}</div>
             </div>
           </div>
         )}
@@ -185,12 +186,12 @@ export const DealPaper: React.FC<{ ep: Episode; words?: Word[]; shots?: Beat[]; 
           <div style={{ marginTop: 22, opacity: interpolate(f, [0.4 * fps, 0.4 * fps + 6], [0, 1], clamp) }}>
             <div style={{ position: "relative", height: 40 }}>
               {Array.from({ length: 41 }, (_, k) => (
-                <div key={k} style={{ position: "absolute", left: `${(k / 40) * 100}%`, bottom: 0, width: 3, height: k % 10 === 0 ? 30 : k % 5 === 0 ? 20 : 12, background: k / 40 <= fill * grow ? "#0E9F63" : "rgba(18,18,18,0.5)" }} />
+                <div key={k} style={{ position: "absolute", left: `${(k / 40) * 100}%`, bottom: 0, width: 3, height: k % 10 === 0 ? 30 : k % 5 === 0 ? 20 : 12, background: k / 40 <= fill * grow ? L.fillGreen : L.rule }} />
               ))}
-              <div style={{ position: "absolute", left: 0, bottom: -8, height: 6, width: `${fill * grow * 100}%`, background: "#0E9F63" }} />
+              <div style={{ position: "absolute", left: 0, bottom: -8, height: 6, width: `${fill * grow * 100}%`, background: L.fillGreen }} />
             </div>
             <div style={{ marginTop: 16, display: "flex", justifyContent: "space-between", fontFamily: MONO, fontWeight: 800, fontSize: 25, letterSpacing: 1.5 }}>
-              <div style={{ color: "#0E9F63" }}>{ep.deal.amount} RAISED</div>
+              <div style={{ color: L.pageGreen }}>{ep.deal.amount} RAISED</div>
               <div style={{ color: INK }}>VALUED AT {ep.deal.valuation}</div>
             </div>
           </div>

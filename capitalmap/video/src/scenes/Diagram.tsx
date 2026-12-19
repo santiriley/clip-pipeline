@@ -4,13 +4,21 @@ import { barHeights } from "../compare";
 import { hasMedia } from "../media";
 import { FONT, MONO } from "../theme";
 import { Beat, Diagram, DiagramIcon, DiagramItem, Word } from "../types";
+import { useLook } from "../look";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const INK = "#121212";
-const FADED = "#6E6A62";
-const GREEN = "#0E9F63";
-const RED = "#C8102E";
-const CARD = "#FFFFFF";
+
+/** Page and card colours from the look (look.tsx). INK is ink on the page; CINK is ink inside a card. On the classic
+ * beige page the two are the same; on the pastel look's dark page, ink is cream and the cards are cream with navy ink. */
+const usePalette = () => {
+  const L = useLook();
+  const dark = L.darkPage;
+  return {
+    dark, INK: L.ink, FADED: L.faded, GREEN: L.pageGreen, RED: L.red, CARD: L.cardBg, CHI: L.cardHi, CINK: L.cardInk,
+    CGREEN: dark ? "#2E8B4E" : L.pageGreen, CBORDER: L.cardBorder, CSHADOW: L.cardShadow, RULE: L.rule, TAPE: L.tape,
+    EDGE: dark ? L.cardBg : L.ink, SHADE: dark ? L.shade : L.ink,
+  };
+};
 
 /** The stage on the deal paper, under the receipt and above the captions. */
 export const STAGE = { left: 50, top: 720, width: 980, height: 760 };
@@ -19,7 +27,7 @@ export const STAGE = { left: 50, top: 720, width: 980, height: 760 };
  * Line icons in ink on a 48 unit grid. Every shape carries pathLength=1 so it can draw itself on: `p` 0..1.
  * Kept to plain strokes so they read as a hand drawing on paper, not a clip-art sticker.
  */
-const ICON: Record<DiagramIcon, (accent: string) => React.ReactNode> = {
+const ICON: Record<DiagramIcon, (accent: string, card: string) => React.ReactNode> = {
   chip: (a) => (
     <>
       <rect x={13} y={13} width={22} height={22} rx={3} />
@@ -27,15 +35,15 @@ const ICON: Record<DiagramIcon, (accent: string) => React.ReactNode> = {
       <path d="M18 13V7M24 13V7M30 13V7M18 41V35M24 41V35M30 41V35M13 18H7M13 24H7M13 30H7M41 18H35M41 24H35M41 30H35" />
     </>
   ),
-  model: (a) => (
+  model: (a, c) => (
     <>
       <path d="M10 14L24 10M10 14L24 24M10 24L24 10M10 24L24 24M10 24L24 38M10 34L24 24M10 34L24 38M24 10L38 24M24 24L38 24M24 38L38 24" />
-      <circle cx={10} cy={14} r={3.2} fill={CARD} />
-      <circle cx={10} cy={24} r={3.2} fill={CARD} />
-      <circle cx={10} cy={34} r={3.2} fill={CARD} />
-      <circle cx={24} cy={10} r={3.2} fill={CARD} />
-      <circle cx={24} cy={24} r={3.2} fill={CARD} />
-      <circle cx={24} cy={38} r={3.2} fill={CARD} />
+      <circle cx={10} cy={14} r={3.2} fill={c} />
+      <circle cx={10} cy={24} r={3.2} fill={c} />
+      <circle cx={10} cy={34} r={3.2} fill={c} />
+      <circle cx={24} cy={10} r={3.2} fill={c} />
+      <circle cx={24} cy={24} r={3.2} fill={c} />
+      <circle cx={24} cy={38} r={3.2} fill={c} />
       <circle cx={38} cy={24} r={4} fill={a} stroke={a} />
     </>
   ),
@@ -159,12 +167,12 @@ const ICON: Record<DiagramIcon, (accent: string) => React.ReactNode> = {
     </>
   ),
   heart: (a) => <path d="M24 40C11 31 7 24 7 18C7 12 11.5 8 16.5 8C20 8 22.5 10 24 13C25.5 10 28 8 31.5 8C36.5 8 41 12 41 18C41 24 37 31 24 40Z" stroke={a} />,
-  car: (a) => (
+  car: (a, c) => (
     <>
       <path d="M6 31V25L11 15H37L42 25V31Z" />
       <path d="M13 15L10 25H38L35 15" />
-      <circle cx={14} cy={33} r={4} fill={CARD} stroke={a} />
-      <circle cx={34} cy={33} r={4} fill={CARD} stroke={a} />
+      <circle cx={14} cy={33} r={4} fill={c} stroke={a} />
+      <circle cx={34} cy={33} r={4} fill={c} stroke={a} />
     </>
   ),
   plane: (a) => (
@@ -183,8 +191,11 @@ const ICON: Record<DiagramIcon, (accent: string) => React.ReactNode> = {
 };
 
 /** One icon, drawing itself on as `p` goes 0 to 1. */
-export const Icon: React.FC<{ name: DiagramIcon; size: number; p: number; accent?: string; color?: string }> = ({ name, size, p, accent = GREEN, color = INK }) => {
-  const el = (ICON[name] || ICON.check)(accent) as React.ReactElement<{ children?: React.ReactNode }>;
+export const Icon: React.FC<{ name: DiagramIcon; size: number; p: number; accent?: string; color?: string; card?: string }> = ({ name, size, p, accent: accentProp, color: colorProp, card: cardProp }) => {
+  const { GREEN, INK, CARD } = usePalette();
+  const accent = accentProp ?? GREEN;
+  const color = colorProp ?? INK;
+  const el = (ICON[name] || ICON.check)(accent, cardProp ?? CARD) as React.ReactElement<{ children?: React.ReactNode }>;
   const parts = el.type === React.Fragment ? React.Children.toArray(el.props.children) : [el];
   const off = 1 - Math.max(0, Math.min(1, p));
   return (
@@ -231,6 +242,7 @@ const drawP = (f: number, at: number, len = 14) => interpolate(f, [at, at + len]
 
 /** A white card with an ink border and a hard offset shadow: one item of a diagram. */
 const ItemCard: React.FC<{ item: DiagramItem; w: number; h: number; s: number; draw: number; dead?: number; horizontal?: boolean; highlight?: boolean }> = ({ item, w, h, s, draw, dead = 0, horizontal, highlight }) => {
+  const { CARD, CHI, CINK, CGREEN, CBORDER, CSHADOW, RED } = usePalette();
   const iconSize = horizontal ? Math.min(h - 34, 84) : Math.min(w * 0.5, h * 0.46, 150);
   const label = item.label.toUpperCase();
   const labelSize = horizontal ? (label.length > 18 ? 32 : 38) : label.length > 14 ? 30 : label.length > 9 ? 35 : 40;
@@ -238,16 +250,16 @@ const ItemCard: React.FC<{ item: DiagramItem; w: number; h: number; s: number; d
     <div style={{ position: "relative", width: w, height: h, opacity: Math.min(1, s * 1.4), transform: `translateY(${(1 - s) * 40}px) scale(${0.9 + 0.1 * s})` }}>
       <div
         style={{
-          position: "absolute", inset: 0, background: highlight ? "#E7F7EF" : CARD, border: `4px solid ${INK}`, borderRadius: 18,
-          boxShadow: `8px 8px 0 ${INK}`, display: "flex", flexDirection: horizontal ? "row" : "column", alignItems: "center",
+          position: "absolute", inset: 0, background: highlight ? CHI : CARD, border: CBORDER, borderRadius: 18,
+          boxShadow: CSHADOW, display: "flex", flexDirection: horizontal ? "row" : "column", alignItems: "center",
           justifyContent: horizontal ? "flex-start" : "center", gap: horizontal ? 26 : 14, padding: horizontal ? "0 30px" : 14,
           filter: dead > 0 ? `grayscale(${dead})` : undefined,
         }}
       >
-        <Icon name={item.icon} size={iconSize} p={draw} />
+        <Icon name={item.icon} size={iconSize} p={draw} color={CINK} accent={CGREEN} />
         <div style={{ display: "flex", flexDirection: "column", alignItems: horizontal ? "flex-start" : "center", minWidth: 0 }}>
-          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: labelSize, lineHeight: 1.02, letterSpacing: -0.5, color: INK, textAlign: horizontal ? "left" : "center" }}>{label}</div>
-          {item.value ? <div style={{ marginTop: 6, fontFamily: MONO, fontWeight: 800, fontSize: 26, color: GREEN, letterSpacing: 1 }}>{item.value.toUpperCase()}</div> : null}
+          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: labelSize, lineHeight: 1.02, letterSpacing: -0.5, color: CINK, textAlign: horizontal ? "left" : "center" }}>{label}</div>
+          {item.value ? <div style={{ marginTop: 6, fontFamily: MONO, fontWeight: 800, fontSize: 26, color: CGREEN, letterSpacing: 1 }}>{item.value.toUpperCase()}</div> : null}
         </div>
       </div>
       {dead > 0 && (
@@ -261,6 +273,7 @@ const ItemCard: React.FC<{ item: DiagramItem; w: number; h: number; s: number; d
 
 /** An ink arrow that draws on; a green packet rides it once it is drawn. Red with a stop bar when blocked. */
 const Arrow: React.FC<{ x1: number; y1: number; x2: number; y2: number; p: number; blocked?: number; packet?: number }> = ({ x1, y1, x2, y2, p, blocked = 0, packet }) => {
+  const { RED, INK, GREEN, SHADE } = usePalette();
   const color = blocked > 0.5 ? RED : INK;
   const ang = Math.atan2(y2 - y1, x2 - x1);
   const hx = x2 - Math.cos(ang) * 4;
@@ -275,7 +288,7 @@ const Arrow: React.FC<{ x1: number; y1: number; x2: number; y2: number; p: numbe
       <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={color} strokeWidth={6} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - p} />
       {p > 0.85 && <polyline points={head(Math.min(1, (p - 0.85) / 0.15))} fill="none" stroke={color} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />}
       {packet !== undefined && blocked < 0.5 && p >= 1 && (
-        <circle cx={x1 + (x2 - x1) * packet} cy={y1 + (y2 - y1) * packet} r={10} fill={GREEN} stroke={INK} strokeWidth={3} />
+        <circle cx={x1 + (x2 - x1) * packet} cy={y1 + (y2 - y1) * packet} r={10} fill={GREEN} stroke={SHADE} strokeWidth={3} />
       )}
       {blocked > 0 && (
         <g opacity={blocked}>
@@ -366,6 +379,7 @@ const numberIn = (v?: string): number => {
 const Compare: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> = ({ d, at, f, fps }) => {
   const items = d.items.slice(0, 3);
   const n = items.length;
+  const { INK, GREEN, CARD, CSHADOW, dark, EDGE } = usePalette();
   const rel = barHeights(items.map((it) => it.value));
   const base = STAGE.height - 150;
   const maxH = base - 150;  // room for the figure over the tallest bar, below the caption ("WEEKS" sat on it at -100)
@@ -374,7 +388,7 @@ const Compare: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> = 
   return (
     <>
       <svg width={STAGE.width} height={STAGE.height} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-        <line x1={0} y1={base} x2={STAGE.width} y2={base} stroke={INK} strokeWidth={5} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - drawP(f, 0, 12)} />
+        <line x1={0} y1={base} x2={STAGE.width} y2={base} stroke={EDGE} strokeWidth={5} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - drawP(f, 0, 12)} />
       </svg>
       {items.map((it, i) => {
         const grow = interpolate(f, [at[i], at[i] + 0.7 * fps], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -384,7 +398,7 @@ const Compare: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> = 
         const label = it.label.toUpperCase();
         return (
           <React.Fragment key={i}>
-            <div style={{ position: "absolute", left: x, top: base - hh, width: colW, height: hh, background: last ? GREEN : CARD, border: `4px solid ${INK}`, borderBottom: "none", boxShadow: `8px 0 0 ${INK}`,
+            <div style={{ position: "absolute", left: x, top: base - hh, width: colW, height: hh, background: last ? GREEN : CARD, border: dark ? "none" : `4px solid ${INK}`, borderBottom: "none", boxShadow: dark ? CSHADOW.replace(/^12px 12px/, "12px 0") : `8px 0 0 ${INK}`,
               backgroundImage: last ? undefined : "repeating-linear-gradient(135deg, rgba(18,18,18,0.18) 0 3px, transparent 3px 14px)" }} />
             <div style={{ position: "absolute", left: x - 30, width: colW + 60, top: base - hh - 84, textAlign: "center", opacity: grow, fontFamily: FONT, fontWeight: 900, fontSize: (it.value || "").length > 7 ? 54 : 70, letterSpacing: -2, color: INK }}>{it.value || ""}</div>
             <div style={{ position: "absolute", left: slot * i, width: slot, top: base + 18, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, opacity: pop(f, at[i], fps) }}>
@@ -403,6 +417,7 @@ const Checklist: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> 
   const items = d.items.slice(0, 4);
   const n = items.length;
   // Bigger rows, centred on the stage: two or three short rows at the top left most of the page bare.
+  const { INK, GREEN, CARD, CINK, CGREEN, RULE, dark } = usePalette();
   const rowH = Math.min(165, (STAGE.height - 70) / n);
   const top0 = 70 + Math.max(0, (STAGE.height - 70 - n * rowH) / 2 - 40);
   return (
@@ -412,10 +427,10 @@ const Checklist: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> 
         const tick = drawP(f, at[i] + 8, 9);
         const label = it.label.toUpperCase();
         return (
-          <div key={i} style={{ position: "absolute", left: 20, right: 20, top: top0 + i * rowH, height: rowH - 20, display: "flex", alignItems: "center", gap: 30, opacity: Math.min(1, s * 1.4), transform: `translateX(${(1 - s) * -50}px)`, borderBottom: i < n - 1 ? `3px dashed rgba(18,18,18,0.3)` : "none" }}>
+          <div key={i} style={{ position: "absolute", left: 20, right: 20, top: top0 + i * rowH, height: rowH - 20, display: "flex", alignItems: "center", gap: 30, opacity: Math.min(1, s * 1.4), transform: `translateX(${(1 - s) * -50}px)`, borderBottom: i < n - 1 ? `3px dashed ${RULE}` : "none" }}>
             <svg width={92} height={92} viewBox="0 0 78 78" style={{ flexShrink: 0 }}>
-              <rect x={5} y={5} width={68} height={68} rx={12} fill={CARD} stroke={INK} strokeWidth={5} />
-              <path d="M19 40L33 53L60 24" fill="none" stroke={GREEN} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - tick} />
+              <rect x={5} y={5} width={68} height={68} rx={12} fill={CARD} stroke={dark ? CARD : INK} strokeWidth={5} />
+              <path d="M19 40L33 53L60 24" fill="none" stroke={dark ? CGREEN : GREEN} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - tick} />
             </svg>
             <Icon name={it.icon} size={84} p={drawP(f, at[i] + 2, 14)} />
             <div style={{ flex: 1, minWidth: 0, fontFamily: FONT, fontWeight: 900, fontSize: label.length > 20 ? 44 : 54, lineHeight: 1.02, letterSpacing: -0.8, color: INK }}>{label}</div>
@@ -431,6 +446,7 @@ const Checklist: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> 
 const Meter: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> = ({ d, at, f, fps }) => {
   const it = d.items[0];
   const other = d.items[1];
+  const { INK, GREEN, CARD, CINK, CGREEN, CBORDER, CSHADOW, FADED, dark } = usePalette();
   const value = (it.value || it.label).toUpperCase();
   const target = numberIn(it.value);
   const grow = interpolate(f, [at[0], at[0] + 0.9 * fps], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
@@ -442,13 +458,13 @@ const Meter: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> = ({
   return (
     <>
       <div style={{ position: "absolute", left: 0, right: 0, top: 70, display: "flex", alignItems: "center", gap: 34, opacity: pop(f, at[0], fps) }}>
-        <div style={{ width: 190, height: 190, flexShrink: 0, background: CARD, border: `4px solid ${INK}`, borderRadius: 26, boxShadow: `8px 8px 0 ${INK}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Icon name={it.icon} size={130} p={drawP(f, at[0] + 2, 16)} />
+        <div style={{ width: 190, height: 190, flexShrink: 0, background: CARD, border: CBORDER, borderRadius: 26, boxShadow: CSHADOW, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <Icon name={it.icon} size={130} p={drawP(f, at[0] + 2, 16)} color={CINK} accent={CGREEN} />
         </div>
         <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 0.92, letterSpacing: -size * 0.04, color: INK, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{shown}</div>
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 310, fontFamily: FONT, fontWeight: 900, fontSize: 44, lineHeight: 1.05, color: INK, opacity: pop(f, at[0] + 6, fps) }}>{it.label.toUpperCase()}</div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 410, height: 44, border: `4px solid ${INK}`, borderRadius: 10, background: CARD, overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 410, height: 44, border: dark ? `4px solid ${CARD}` : `4px solid ${INK}`, borderRadius: 10, background: CARD, overflow: "hidden" }}>
         <div style={{ width: `${grow * 100}%`, height: "100%", background: GREEN, backgroundImage: "repeating-linear-gradient(90deg, transparent 0 46px, rgba(18,18,18,0.35) 46px 50px)" }} />
       </div>
       {other ? (
@@ -464,6 +480,7 @@ const Meter: React.FC<{ d: Diagram; at: number[]; f: number; fps: number }> = ({
 /** A photo taped onto the paper, for an explanation sentence the diagram planner left to a picture. */
 const TapedPhoto: React.FC<{ beat: Beat; f: number; dur: number }> = ({ beat, f, dur }) => {
   const { fps } = useVideoConfig();
+  const { CARD, CINK, TAPE, dark, INK } = usePalette();
   const s = pop(f, 0, fps);
   const t = f / Math.max(1, dur);
   const ratio = beat.w && beat.h ? beat.w / beat.h : 1.5;
@@ -478,16 +495,16 @@ const TapedPhoto: React.FC<{ beat: Beat; f: number; dur: number }> = ({ beat, f,
     : "";
   return (
     <div style={{ position: "absolute", left: (STAGE.width - w) / 2 - 14, top: 60, opacity: Math.min(1, s * 1.4), transform: `rotate(${-2 + (1 - s) * -6}deg) scale(${0.9 + 0.1 * s})` }}>
-      <div style={{ background: CARD, padding: 14, paddingBottom: 18, boxShadow: "10px 12px 0 rgba(18,18,18,0.85)", border: `3px solid ${INK}` }}>
+      <div style={{ background: CARD, padding: 14, paddingBottom: 18, boxShadow: dark ? "12px 14px 0 #0C110B" : "10px 12px 0 rgba(18,18,18,0.85)", border: dark ? "none" : `3px solid ${INK}` }}>
         <div style={{ width: w, height: h, overflow: "hidden", background: "#DDD" }}>
           {beat.video ? <OffthreadVideo src={staticFile(beat.video)} muted style={media} /> : beat.image ? <Img src={staticFile(beat.image)} style={media} /> : null}
         </div>
-        {label ? <div style={{ marginTop: 12, fontFamily: MONO, fontWeight: 800, fontSize: 24, letterSpacing: 1.5, color: INK }}>{label}</div> : null}
+        {label ? <div style={{ marginTop: 12, fontFamily: MONO, fontWeight: 800, fontSize: 24, letterSpacing: 1.5, color: CINK }}>{label}</div> : null}
         {/* An archive photo carries its author and licence (CC BY and CC BY-SA require it), set small under the label. */}
-        {credit ? <div style={{ marginTop: 6, width: w, fontFamily: MONO, fontWeight: 600, fontSize: 15, letterSpacing: 0.6, color: "rgba(18,18,18,0.6)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{credit}</div> : null}
+        {credit ? <div style={{ marginTop: 6, width: w, fontFamily: MONO, fontWeight: 600, fontSize: 15, letterSpacing: 0.6, color: CINK, opacity: 0.6, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{credit}</div> : null}
       </div>
-      <div style={{ position: "absolute", left: -26, top: -14, width: 130, height: 40, background: "rgba(230,214,160,0.85)", transform: "rotate(-24deg)" }} />
-      <div style={{ position: "absolute", right: -26, top: -14, width: 130, height: 40, background: "rgba(230,214,160,0.85)", transform: "rotate(22deg)" }} />
+      <div style={{ position: "absolute", left: -26, top: -14, width: 130, height: 40, background: TAPE, transform: "rotate(-24deg)" }} />
+      <div style={{ position: "absolute", right: -26, top: -14, width: 130, height: 40, background: TAPE, transform: "rotate(22deg)" }} />
     </div>
   );
 };
@@ -501,6 +518,7 @@ const TapedPhoto: React.FC<{ beat: Beat; f: number; dur: number }> = ({ beat, f,
  * the story ("So why does a safety lab need GPUs?"), so the page never sits empty between drawings.
  */
 const Quote: React.FC<{ beat: Beat; words: Word[]; f: number; fps: number }> = ({ beat, words, f, fps }) => {
+  const { INK, GREEN, SHADE } = usePalette();
   const text = (beat.text || "").trim();
   const toks = text.split(/\s+/).filter(Boolean);
   const inBeat = words.filter((w) => w.start >= beat.from - 0.05 && w.start < beat.to);
@@ -509,7 +527,7 @@ const Quote: React.FC<{ beat: Beat; words: Word[]; f: number; fps: number }> = (
   const ask = /\?$/.test(text);
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: 70, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center" }}>
-      {ask && <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 0.8, color: GREEN, WebkitTextStroke: `4px ${INK}` }}>?</div>}
+      {ask && <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 150, lineHeight: 0.8, color: GREEN, WebkitTextStroke: `4px ${SHADE}` }}>?</div>}
       <div style={{ marginTop: ask ? 24 : 0, fontFamily: FONT, fontWeight: 900, fontSize: size, lineHeight: 1.04, letterSpacing: -2, color: INK }}>
         {toks.map((w, i) => {
           const said = inBeat[i] ? t >= inBeat[i].start - 0.05 : f >= (i / Math.max(1, toks.length)) * (beat.to - beat.from) * fps * 0.8;
@@ -527,6 +545,7 @@ const Quote: React.FC<{ beat: Beat; words: Word[]; f: number; fps: number }> = (
 export const StageShot: React.FC<{ beat: Beat; words: Word[]; prev?: Beat; next?: Beat }> = ({ beat, words, next }) => {
   const f = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
+  const { INK, GREEN, SHADE } = usePalette();
   const enter = interpolate(f, [0, 10], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
   const leave = next ? interpolate(f, [durationInFrames - 7, durationInFrames], [0, 1], { ...clamp, easing: Easing.in(Easing.cubic) }) : interpolate(f, [durationInFrames - 8, durationInFrames], [0, 0.4], clamp);
   const x = (1 - enter) * 120 - leave * 160;
@@ -548,7 +567,7 @@ export const StageShot: React.FC<{ beat: Beat; words: Word[]; prev?: Beat; next?
     <div style={{ position: "absolute", left: STAGE.left, top: STAGE.top, width: STAGE.width, height: STAGE.height, opacity: o, transform: `translateX(${x}px)` }}>
       {title && beat.kind === "diagram" ? (
         <div style={{ position: "absolute", left: 0, top: 0, display: "flex", alignItems: "center", gap: 14, fontFamily: MONO, fontWeight: 800, fontSize: 26, letterSpacing: 3, color: INK }}>
-          <div style={{ width: 14, height: 14, background: GREEN, border: `3px solid ${INK}` }} />
+          <div style={{ width: 14, height: 14, background: GREEN, border: `3px solid ${SHADE}` }} />
           {title}
         </div>
       ) : null}
