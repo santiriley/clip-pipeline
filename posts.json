@@ -2225,7 +2225,7 @@
   "views": 130
  },
  "cmxmbadgj0m1ile07bg7o6p1i": {
-  "checked": "2026-12-19T22:30:25.738411+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
@@ -2235,7 +2235,8 @@
    "2026-12-14": 203,
    "2026-12-17": 386,
    "2026-12-18": 386,
-   "2026-12-19": 386
+   "2026-12-19": 386,
+   "2026-12-20": 386
   },
   "hook": "",
   "kind": "deal",
@@ -2255,7 +2256,7 @@
   "views": 386
  },
  "cmxmbadgz0m1jle07coj0m9kl": {
-  "checked": "2026-12-19T22:30:25.738411+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
@@ -2265,7 +2266,8 @@
    "2026-12-14": 19,
    "2026-12-17": 29,
    "2026-12-18": 29,
-   "2026-12-19": 31
+   "2026-12-19": 31,
+   "2026-12-20": 31
   },
   "hook": "",
   "kind": "deal",
@@ -2285,7 +2287,7 @@
   "views": 31
  },
  "cmxmbadhc0m1kle07ttaz5i4i": {
-  "checked": "2026-12-19T22:30:25.738411+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
@@ -2295,7 +2297,8 @@
    "2026-12-14": 929,
    "2026-12-17": 1182,
    "2026-12-18": 1182,
-   "2026-12-19": 1182
+   "2026-12-19": 1182,
+   "2026-12-20": 1182
   },
   "hook": "",
   "kind": "deal",
@@ -2317,7 +2320,7 @@
   "views": 1182
  },
  "cmxmbadhv0m1lle072fuvxkbq": {
-  "checked": "2026-12-19T22:30:25.738411+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
@@ -2327,7 +2330,8 @@
    "2026-12-14": 5,
    "2026-12-17": 8,
    "2026-12-18": 8,
-   "2026-12-19": 9
+   "2026-12-19": 9,
+   "2026-12-20": 9
   },
   "hook": "",
   "kind": "deal",
@@ -2349,7 +2353,7 @@
   "views": 9
  },
  "cmxmbadia0m1mle0761n1kr4s": {
-  "checked": "2026-12-19T22:30:25.738411+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-13-isomorphic-labs",
@@ -2359,7 +2363,8 @@
    "2026-12-14": 129,
    "2026-12-17": 129,
    "2026-12-18": 129,
-   "2026-12-19": 129
+   "2026-12-19": 129,
+   "2026-12-20": 129
   },
   "hook": "",
   "kind": "deal",
@@ -2378,7 +2383,7 @@
   "views": 129
  },
  "cmxmem01i08rbmk06wmv2yvcj": {
-  "checked": "2026-12-19T22:30:25.738411+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-13-yc-edgerun",
@@ -2387,7 +2392,8 @@
   "history": {
    "2026-12-14": 131,
    "2026-12-18": 144,
-   "2026-12-19": 144
+   "2026-12-19": 144,
+   "2026-12-20": 144
   },
   "hook": "a:contrast",
   "kind": "yc",
@@ -2860,7 +2866,7 @@
   "views": 115
  },
  "cmxngl3q90eqjo9061fj3jes9": {
-  "checked": "2026-12-19T08:30:18.264097+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -2870,7 +2876,8 @@
    "2026-12-15": 9,
    "2026-12-16": 8,
    "2026-12-18": 8,
-   "2026-12-19": 8
+   "2026-12-19": 8,
+   "2026-12-20": 8
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2890,7 +2897,7 @@
   "views": 8
  },
  "cmxngl3r30eqko906tjns9ts7": {
-  "checked": "2026-12-19T08:30:18.264097+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -2900,7 +2907,8 @@
    "2026-12-15": 0,
    "2026-12-16": 3,
    "2026-12-18": 3,
-   "2026-12-19": 3
+   "2026-12-19": 3,
+   "2026-12-20": 3
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2922,7 +2930,7 @@
   "views": 3
  },
  "cmxngl3rr0eqlo906dd2u4uqa": {
-  "checked": "2026-12-19T08:30:18.264097+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -2932,7 +2940,8 @@
    "2026-12-15": 9,
    "2026-12-16": 9,
    "2026-12-18": 9,
-   "2026-12-19": 9
+   "2026-12-19": 9,
+   "2026-12-20": 9
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2951,7 +2960,7 @@
   "views": 9
  },
  "cmxngl3sy0eqmo906mrnzu0wt": {
-  "checked": "2026-12-19T08:30:18.264097+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -2961,7 +2970,8 @@
    "2026-12-15": 436,
    "2026-12-16": 437,
    "2026-12-18": 438,
-   "2026-12-19": 439
+   "2026-12-19": 439,
+   "2026-12-20": 440
   },
   "hook": "c:stake",
   "kind": "deal",
@@ -2969,7 +2979,7 @@
    "Comments": 0,
    "Likes": 0,
    "Shares": 0,
-   "Views": 439
+   "Views": 440
   },
   "platform": "TT",
   "publishDate": "2026-12-14T18:30:00.000Z",
@@ -2978,10 +2988,10 @@
   "test_format": "deal",
   "title": "Claims AI used by Mount Sinai raises $40M.",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7719228808733134101",
-  "views": 439
+  "views": 440
  },
  "cmxnibylz0fw2o906p40lqdr5": {
-  "checked": "2026-12-19T08:30:18.264097+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -2991,7 +3001,8 @@
    "2026-12-15": 95,
    "2026-12-16": 99,
    "2026-12-18": 103,
-   "2026-12-19": 103
+   "2026-12-19": 103,
+   "2026-12-20": 103
   },
   "hook": "a:stake",
   "kind": "yc",
@@ -3011,7 +3022,7 @@
   "views": 103
  },
  "cmxnibymz0fw3o9063ibj53d1": {
-  "checked": "2026-12-19T08:30:18.264097+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3021,7 +3032,8 @@
    "2026-12-15": 0,
    "2026-12-16": 0,
    "2026-12-18": 2,
-   "2026-12-19": 2
+   "2026-12-19": 2,
+   "2026-12-20": 2
   },
   "hook": "a:stake",
   "kind": "yc",
@@ -3043,7 +3055,7 @@
   "views": 2
  },
  "cmxnibyni0fw4o906nijj02vh": {
-  "checked": "2026-12-19T08:30:18.264097+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3053,7 +3065,8 @@
    "2026-12-15": 0,
    "2026-12-16": 0,
    "2026-12-18": 0,
-   "2026-12-19": 0
+   "2026-12-19": 0,
+   "2026-12-20": 0
   },
   "hook": "a:stake",
   "kind": "yc",
@@ -3072,7 +3085,7 @@
   "views": 0
  },
  "cmxnibyo00fw5o9061pa1z0b6": {
-  "checked": "2026-12-19T08:30:18.264097+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3082,7 +3095,8 @@
    "2026-12-15": 422,
    "2026-12-16": 423,
    "2026-12-18": 424,
-   "2026-12-19": 424
+   "2026-12-19": 424,
+   "2026-12-20": 425
   },
   "hook": "b:cause",
   "kind": "yc",
@@ -3090,7 +3104,7 @@
    "Comments": 0,
    "Likes": 1,
    "Shares": 0,
-   "Views": 424
+   "Views": 425
   },
   "platform": "TT",
   "publishDate": "2026-12-14T21:30:00.000Z",
@@ -3099,10 +3113,10 @@
   "test_format": "yc",
   "title": "Strike systems allies build at home.",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7719275158711602484",
-  "views": 424
+  "views": 425
  },
  "cmxnibyoi0fw6o906ekeixbf7": {
-  "checked": "2026-12-19T08:30:18.264097+00:00",
+  "checked": "2026-12-20T18:47:16.295960+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3112,17 +3126,18 @@
    "2026-12-15": 141,
    "2026-12-16": 152,
    "2026-12-18": 152,
-   "2026-12-19": 152
+   "2026-12-19": 152,
+   "2026-12-20": 153
   },
   "hook": "c:name",
   "kind": "yc",
   "metrics": {
    "Comments": 0,
    "Likes": 3,
-   "Reach": 129,
+   "Reach": 130,
    "Saves": 3,
    "Shares": 0,
-   "Views": 152
+   "Views": 153
   },
   "platform": "IG",
   "publishDate": "2026-12-14T21:30:00.000Z",
@@ -3131,6 +3146,6 @@
   "test_format": "yc",
   "title": "Strike systems allies build at home.",
   "url": "https://www.instagram.com/reel/Dg8bK1wwDp-/",
-  "views": 152
+  "views": 153
  }
 }
