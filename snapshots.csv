@@ -291,3 +291,16 @@ checked_at,age_hours,episode,platform,post_id,published_at,views,likes,comments,
 2026-12-19T22:30:25Z,142.54,2026-12-13-yc-edgerun,X,cmxmem02o08rdmk06qkdtqxer,2026-12-13T23:58:00.000Z,1,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 1, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",b:cause
 2026-12-19T22:30:25Z,142.54,2026-12-13-yc-edgerun,FB,cmxmem03c08remk06vjs9hmyd,2026-12-13T23:58:00.000Z,95,0,,,,,"{""Engagement"": 0, ""Plays"": 95, ""Reactions"": 0}",b:cause
 2026-12-19T22:30:25Z,142.54,2026-12-13-yc-edgerun,TT,cmxmem03v08rfmk06dts6t1sa,2026-12-13T23:58:00.000Z,450,2,0,0,,,"{""Comments"": 0, ""Likes"": 2, ""Shares"": 0, ""Views"": 450}",c:stake
+2026-12-20T01:24:05Z,275.9,2026-12-08-pangram,IG,cmxept9dx04xzlv078nlt98bd,2026-12-08T13:30:00.000Z,123,0,0,0,0,112,"{""Comments"": 0, ""Likes"": 0, ""Reach"": 112, ""Saves"": 0, ""Shares"": 0, ""Views"": 123}",
+2026-12-20T01:24:05Z,275.9,2026-12-08-pangram,X,cmxept9ea04y0lv077nmlyr08,2026-12-08T13:30:00.000Z,1,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 1, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",
+2026-12-20T01:24:05Z,251.9,2026-12-09-white-circle,TT,cmxg512ie00rzk4074b0egmk5,2026-12-09T13:30:00.000Z,460,2,0,0,,,"{""Comments"": 0, ""Likes"": 2, ""Shares"": 0, ""Views"": 460}",
+2026-12-20T01:24:05Z,251.9,2026-12-09-white-circle,YT,cmxg512jc00s0k407emkeru71,2026-12-09T13:30:00.000Z,26,1,0,,,,"{""Comments"": 0, ""Favorites"": 0, ""Likes"": 1, ""Views"": 26}",
+2026-12-20T01:24:05Z,251.9,2026-12-09-white-circle,X,cmxg512lc00s2k407vycc7arl,2026-12-09T13:30:00.000Z,0,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 0, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",
+2026-12-20T01:24:05Z,251.9,2026-12-09-white-circle,FB,cmxg512m400s3k407olf01e34,2026-12-09T13:30:00.000Z,3,0,,,,,"{""Engagement"": 1, ""Plays"": 3, ""Reactions"": 0}",
+2026-12-20T01:24:05Z,249.9,2026-12-09-white-circle-carousel,X,cmxg5180p00orme07dzker143,2026-12-09T15:30:00.000Z,0,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 0, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",
+2026-12-20T01:24:05Z,249.9,2026-12-09-white-circle-carousel,FB,cmxg5181500osme079y2k2bqo,2026-12-09T15:30:00.000Z,0,0,,,,,"{""Clicks"": 0, ""Clicks by Type"": 0, ""Impressions"": 0, ""Reactions"": 0}",
+2026-12-20T01:24:05Z,242.9,2026-12-09-roundup,TT,cmxg55r2900wgk407hru9kyim,2026-12-09T22:30:00.000Z,438,0,0,0,,,"{""Comments"": 0, ""Likes"": 0, ""Shares"": 0, ""Views"": 438}",
+2026-12-20T01:24:05Z,242.9,2026-12-09-roundup,YT,cmxg55r2t00whk40780yligfu,2026-12-09T22:30:00.000Z,61,0,0,,,,"{""Comments"": 0, ""Favorites"": 0, ""Likes"": 0, ""Views"": 61}",
+2026-12-20T01:24:05Z,242.9,2026-12-09-roundup,IG,cmxg55r3d00wik407c5cijfa5,2026-12-09T22:30:00.000Z,132,2,0,0,0,118,"{""Comments"": 0, ""Likes"": 2, ""Reach"": 118, ""Saves"": 0, ""Shares"": 0, ""Views"": 132}",
+2026-12-20T01:24:05Z,242.9,2026-12-09-roundup,X,cmxg55r3x00wjk407wzlb2vwc,2026-12-09T22:30:00.000Z,0,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 0, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",
+2026-12-20T01:24:05Z,242.9,2026-12-09-roundup,FB,cmxg55r4f00wkk407z5sf1h25,2026-12-09T22:30:00.000Z,38,0,,,,,"{""Engagement"": 0, ""Plays"": 38, ""Reactions"": 0}",
