@@ -304,3 +304,17 @@ checked_at,age_hours,episode,platform,post_id,published_at,views,likes,comments,
 2026-12-20T01:24:05Z,242.9,2026-12-09-roundup,IG,cmxg55r3d00wik407c5cijfa5,2026-12-09T22:30:00.000Z,132,2,0,0,0,118,"{""Comments"": 0, ""Likes"": 2, ""Reach"": 118, ""Saves"": 0, ""Shares"": 0, ""Views"": 132}",
 2026-12-20T01:24:05Z,242.9,2026-12-09-roundup,X,cmxg55r3x00wjk407wzlb2vwc,2026-12-09T22:30:00.000Z,0,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 0, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",
 2026-12-20T01:24:05Z,242.9,2026-12-09-roundup,FB,cmxg55r4f00wkk407z5sf1h25,2026-12-09T22:30:00.000Z,38,0,,,,,"{""Engagement"": 0, ""Plays"": 38, ""Reactions"": 0}",
+2026-12-20T07:02:25Z,325.54,2026-12-05-baseten,TT,cmxbyolhq016onp08ya1dduf9,2026-12-06T17:30:00.000Z,109,2,0,0,,,"{""Comments"": 0, ""Likes"": 2, ""Shares"": 0, ""Views"": 109}",
+2026-12-20T07:02:25Z,325.54,2026-12-05-baseten,YT,cmxbyoli2016pnp089u811w5n,2026-12-06T17:30:00.000Z,18,0,0,,,,"{""Comments"": 0, ""Favorites"": 0, ""Likes"": 0, ""Views"": 18}",
+2026-12-20T07:02:25Z,325.54,2026-12-05-baseten,X,cmxbyoliq016rnp08w1fg07zs,2026-12-06T17:30:00.000Z,7,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 7, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",
+2026-12-20T07:02:25Z,325.54,2026-12-05-baseten,FB,cmxbyoliy016snp08kqnv2vlc,2026-12-06T17:30:00.000Z,18,0,,,,,"{""Engagement"": 0, ""Plays"": 18, ""Reactions"": 0}",
+2026-12-20T07:02:25Z,277.54,2026-12-08-viktor,TT,cmxepwud7002zmn07ht3xr88z,2026-12-08T17:30:00.000Z,453,1,0,0,,,"{""Comments"": 0, ""Likes"": 1, ""Shares"": 0, ""Views"": 453}",
+2026-12-20T07:02:25Z,277.54,2026-12-08-viktor,YT,cmxepwudi0030mn07o1u4lnda,2026-12-08T17:30:00.000Z,15,0,0,,,,"{""Comments"": 0, ""Favorites"": 0, ""Likes"": 0, ""Views"": 15}",
+2026-12-20T07:02:25Z,277.54,2026-12-08-viktor,X,cmxepwue10032mn07qenh9zwn,2026-12-08T17:30:00.000Z,1,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 1, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",
+2026-12-20T07:02:25Z,277.54,2026-12-08-viktor,FB,cmxepwueb0033mn07r5ozn3rn,2026-12-08T17:30:00.000Z,29,0,,,,,"{""Engagement"": 0, ""Plays"": 29, ""Reactions"": 0}",
+2026-12-20T07:02:25Z,148.04,2026-12-13-valkai,YT,cmxmf60c9093kmk066hqoedqg,2026-12-14T03:00:00.000Z,31,0,0,,,,"{""Comments"": 0, ""Favorites"": 0, ""Likes"": 0, ""Views"": 31}",a:name
+2026-12-20T07:02:25Z,148.04,2026-12-13-valkai,IG,cmxmf60cr093lmk06dvos7hzk,2026-12-14T03:00:00.000Z,713,8,0,5,8,613,"{""Comments"": 0, ""Likes"": 8, ""Reach"": 613, ""Saves"": 8, ""Shares"": 5, ""Views"": 713}",a:name
+2026-12-20T07:02:25Z,148.04,2026-12-13-valkai,X,cmxmf60dg093mmk06wx0v2anm,2026-12-14T03:00:00.000Z,1,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 1, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",a:name
+2026-12-20T07:02:25Z,148.04,2026-12-13-valkai,FB,cmxmf60dy093nmk06prq5hywd,2026-12-14T03:00:00.000Z,9,0,,,,,"{""Engagement"": 0, ""Plays"": 9, ""Reactions"": 0}",a:name
+2026-12-20T07:02:25Z,148.04,2026-12-13-valkai,TT,cmxmf60ef093omk06pzje4ody,2026-12-14T03:00:00.000Z,302,1,0,0,,,"{""Comments"": 0, ""Likes"": 1, ""Shares"": 0, ""Views"": 302}",b:cause
+2026-12-20T07:02:25Z,135.54,2026-12-14-ramp,TT,cmxncsn4u0bdko906ae1m0qnp,2026-12-14T15:30:00.000Z,431,0,0,0,,,"{""Comments"": 0, ""Likes"": 0, ""Shares"": 0, ""Views"": 431}",a:name
