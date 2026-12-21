@@ -2536,7 +2536,7 @@
   "views": 450
  },
  "cmxmf60c9093kmk066hqoedqg": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-21T09:35:23.106885+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-13-valkai",
@@ -2545,7 +2545,8 @@
   "history": {
    "2026-12-14": 18,
    "2026-12-18": 31,
-   "2026-12-20": 31
+   "2026-12-20": 31,
+   "2026-12-21": 32
   },
   "hook": "a:name",
   "kind": "deal",
@@ -2553,7 +2554,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 31
+   "Views": 32
   },
   "platform": "YT",
   "publishDate": "2026-12-14T03:00:00.000Z",
@@ -2562,10 +2563,10 @@
   "test_format": "famous-stake",
   "title": "Sequoia, a16z and Index back Valkai. Valuation: one and a half billion dollars. Yet it's n",
   "url": "https://www.youtube.com/watch?v=JrW0C6ybiIM",
-  "views": 31
+  "views": 32
  },
  "cmxmf60cr093lmk06dvos7hzk": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-21T09:35:23.106885+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-13-valkai",
@@ -2574,7 +2575,8 @@
   "history": {
    "2026-12-14": 526,
    "2026-12-18": 713,
-   "2026-12-20": 713
+   "2026-12-20": 713,
+   "2026-12-21": 713
   },
   "hook": "a:name",
   "kind": "deal",
@@ -2596,7 +2598,7 @@
   "views": 713
  },
  "cmxmf60dg093mmk06wx0v2anm": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-21T09:35:23.106885+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-13-valkai",
@@ -2605,13 +2607,14 @@
   "history": {
    "2026-12-14": 0,
    "2026-12-18": 1,
-   "2026-12-20": 1
+   "2026-12-20": 1,
+   "2026-12-21": 2
   },
   "hook": "a:name",
   "kind": "deal",
   "metrics": {
    "Bookmarks": 0,
-   "Impressions": 1,
+   "Impressions": 2,
    "Likes": 0,
    "Quotes": 0,
    "Replies": 0,
@@ -2624,10 +2627,10 @@
   "test_format": "",
   "title": "$1.5B valuation, nearly two years in.",
   "url": "https://twitter.com/capitalmapdaily/status/2132310009383948613",
-  "views": 1
+  "views": 2
  },
  "cmxmf60dy093nmk06prq5hywd": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-21T09:35:23.106885+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-13-valkai",
@@ -2636,7 +2639,8 @@
   "history": {
    "2026-12-14": 9,
    "2026-12-18": 9,
-   "2026-12-20": 9
+   "2026-12-20": 9,
+   "2026-12-21": 9
   },
   "hook": "a:name",
   "kind": "deal",
@@ -2655,7 +2659,7 @@
   "views": 9
  },
  "cmxmf60ef093omk06pzje4ody": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-21T09:35:23.106885+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-13-valkai",
@@ -2664,7 +2668,8 @@
   "history": {
    "2026-12-14": 66,
    "2026-12-18": 302,
-   "2026-12-20": 302
+   "2026-12-20": 302,
+   "2026-12-21": 302
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2684,7 +2689,7 @@
   "views": 302
  },
  "cmxncsn4u0bdko906ae1m0qnp": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-21T09:35:23.106885+00:00",
   "cta": "3: Save this. The last line answers the first",
   "deleted": false,
   "episode": "2026-12-14-ramp",
@@ -2694,7 +2699,8 @@
    "2026-12-15": 354,
    "2026-12-16": 417,
    "2026-12-18": 430,
-   "2026-12-20": 431
+   "2026-12-20": 431,
+   "2026-12-21": 431
   },
   "hook": "a:name",
   "kind": "deal",
