@@ -358,3 +358,17 @@ checked_at,age_hours,episode,platform,post_id,published_at,views,likes,comments,
 2026-12-21T09:35:23Z,174.59,2026-12-13-valkai,FB,cmxmf60dy093nmk06prq5hywd,2026-12-14T03:00:00.000Z,9,0,,,,,"{""Engagement"": 0, ""Plays"": 9, ""Reactions"": 0}",a:name
 2026-12-21T09:35:23Z,174.59,2026-12-13-valkai,TT,cmxmf60ef093omk06pzje4ody,2026-12-14T03:00:00.000Z,302,1,0,0,,,"{""Comments"": 0, ""Likes"": 1, ""Shares"": 0, ""Views"": 302}",b:cause
 2026-12-21T09:35:23Z,162.09,2026-12-14-ramp,TT,cmxncsn4u0bdko906ae1m0qnp,2026-12-14T15:30:00.000Z,431,0,0,0,,,"{""Comments"": 0, ""Likes"": 0, ""Shares"": 0, ""Views"": 431}",a:name
+2026-12-21T19:24:33Z,267.91,2026-12-10-yc-icarus,TT,cmxhlkysx015lno06u2td1355,2026-12-10T15:30:00.000Z,462,2,0,0,,,"{""Comments"": 0, ""Likes"": 2, ""Shares"": 0, ""Views"": 462}",
+2026-12-21T19:24:33Z,267.91,2026-12-10-yc-icarus,YT,cmxhlkyth015mno06xaep8a1q,2026-12-10T15:30:00.000Z,117,1,0,,,,"{""Comments"": 0, ""Favorites"": 0, ""Likes"": 1, ""Views"": 117}",
+2026-12-21T19:24:33Z,267.91,2026-12-10-yc-icarus,X,cmxhlkyu9015ono06ac3lmvln,2026-12-10T15:30:00.000Z,10,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 10, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",
+2026-12-21T19:24:33Z,267.91,2026-12-10-yc-icarus,FB,cmxhlkyuo015pno06j2gdt5px,2026-12-10T15:30:00.000Z,158,0,,,,,"{""Engagement"": 0, ""Plays"": 158, ""Reactions"": 0}",
+2026-12-21T19:24:33Z,260.91,2026-12-10-roundup,TT,cmxhj38dy07n1mx07zjcq5p9q,2026-12-10T22:30:00.000Z,452,1,0,0,,,"{""Comments"": 0, ""Likes"": 1, ""Shares"": 0, ""Views"": 452}",
+2026-12-21T19:24:33Z,260.91,2026-12-10-roundup,YT,cmxhj38e807n2mx079byi2v5m,2026-12-10T22:30:00.000Z,23,0,0,,,,"{""Comments"": 0, ""Favorites"": 0, ""Likes"": 0, ""Views"": 23}",
+2026-12-21T19:24:33Z,260.91,2026-12-10-roundup,IG,cmxhj38ee07n3mx07ucx9yr7m,2026-12-10T22:30:00.000Z,114,4,0,0,0,110,"{""Comments"": 0, ""Likes"": 4, ""Reach"": 110, ""Saves"": 0, ""Shares"": 0, ""Views"": 114}",
+2026-12-21T19:24:33Z,260.91,2026-12-10-roundup,X,cmxhj38ez07n5mx07tnq2wlc1,2026-12-10T22:30:00.000Z,22,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 22, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",
+2026-12-21T19:24:33Z,260.91,2026-12-10-roundup,FB,cmxhj38f707n6mx0747gqi5v2,2026-12-10T22:30:00.000Z,149,1,,,,,"{""Engagement"": 0, ""Plays"": 149, ""Reactions"": 1}",
+2026-12-21T19:24:33Z,171.91,2026-12-14-ramp,IG,cmxncsn5f0bdlo906ry90ly0b,2026-12-14T15:30:00.000Z,124,3,0,0,1,99,"{""Comments"": 0, ""Likes"": 3, ""Reach"": 99, ""Saves"": 1, ""Shares"": 0, ""Views"": 124}",b:cause
+2026-12-21T19:24:33Z,171.91,2026-12-14-ramp,YT,cmxncsn5v0bdmo906wn1u2st0,2026-12-14T15:30:00.000Z,7,0,0,,,,"{""Comments"": 0, ""Favorites"": 0, ""Likes"": 0, ""Views"": 7}",c:contrast
+2026-12-21T19:24:33Z,171.91,2026-12-14-ramp,X,cmxncsn6n0bdno906jpuegcji,2026-12-14T15:30:00.000Z,7,0,0,0,0,,"{""Bookmarks"": 0, ""Impressions"": 7, ""Likes"": 0, ""Quotes"": 0, ""Replies"": 0, ""Retweets"": 0}",c:contrast
+2026-12-21T19:24:33Z,171.91,2026-12-14-ramp,FB,cmxncsn740bdoo906avw8e40g,2026-12-14T15:30:00.000Z,3,0,,,,,"{""Engagement"": 0, ""Plays"": 3, ""Reactions"": 0}",c:contrast
+2026-12-21T19:24:33Z,168.91,2026-12-14-adonis,IG,cmxngl3p20eqio906fu6l51yb,2026-12-14T18:30:00.000Z,115,2,0,0,1,96,"{""Comments"": 0, ""Likes"": 2, ""Reach"": 96, ""Saves"": 1, ""Shares"": 0, ""Views"": 115}",a:name
