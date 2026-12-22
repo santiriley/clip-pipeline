@@ -84,7 +84,7 @@ jobs:
       - name: Chromium for drawn beats (only when CAPMAP_DRAWN_BEATS is on)
         if: vars.CAPMAP_DRAWN_BEATS == 'on' && inputs.which != 'move-posts' && inputs.which != 'probe-shots' && inputs.which != 'queue'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core > /dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
           npm i -g playwright@1.49.1 --no-fund --no-audit
           npx -y playwright@1.49.1 install --with-deps chromium
       - run: ci/data.sh restore
