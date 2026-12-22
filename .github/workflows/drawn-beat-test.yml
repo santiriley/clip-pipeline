@@ -1,0 +1,46 @@
+name: drawn-beat-test
+# Branch-only test: Opus 5.6 writes the Arondite drawn beat, CI renders it next to what posts today.
+# Runs only when capitalmap/animate/drawn-test/RUN changes on this branch, so a push alone spends nothing.
+# Spends about $0.40 to $0.80 of Claude API per run; no ElevenLabs, posts nothing, leaves main alone.
+on:
+  push:
+    branches: [claude/opus-drawn-beats]
+    paths: [capitalmap/animate/drawn-test/RUN]
+permissions:
+  contents: write
+concurrency:
+  group: drawn-beat-test
+  cancel-in-progress: false
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: Python packages, Playwright, Chromium and ffmpeg
+        run: |
+          pip install -q -r capitalmap/requirements.txt
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          npm i -g playwright@1.49.1 --no-fund --no-audit
+          npx -y playwright@1.49.1 install --with-deps chromium
+      - name: Opus 5.6 draws the beat; render and compare
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: bash capitalmap/animate/drawn-test/run.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: arondite-opus56-beat, path: capitalmap/animate/drawn-test }
+      - name: Push the piece and renders back to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf capitalmap/animate/drawn-test/arondite-opus56/frames*
+          git add -f capitalmap/animate/drawn-test
+          git commit -m "Arondite drawn beat by Opus 5.6: piece and renders [skip ci]" || exit 0
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
