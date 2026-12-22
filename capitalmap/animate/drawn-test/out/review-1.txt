@@ -1,0 +1,35 @@
+built /home/runner/work/clip-pipeline/clip-pipeline/capitalmap/animate/drawn-test/arondite-opus56/index.html: 1258 lines from 10 parts (style: capmap-beige); syntax ok; no external assets
+index.html: 1080x1920, 187 frames @ 24fps (7.7917s)
+  24/187 frames  32ms/frame
+  48/187 frames  30ms/frame
+  72/187 frames  30ms/frame
+  96/187 frames  31ms/frame
+  120/187 frames  31ms/frame
+  144/187 frames  33ms/frame
+  168/187 frames  34ms/frame
+frames 0..186 written in 6.4s
+wrote /home/runner/work/clip-pipeline/clip-pipeline/capitalmap/animate/drawn-test/arondite-opus56/renders/final.mp4
+shot 1 (A week from the MoD's AI contract to the raise): 32 frames [0,6,12,18,24,30,36,42,48,54,60,66,72,78,84,90,96,102,108,114,120,126,132,138,144,150,156,162,168,174,180,186] -> review/shot01-sheet.jpg
+
+CUTS vs beat grid @ 120 BPM, 24fps (8ths = 0.25s)
+ #   cut t     grid  grid#   nominal f  cut f   cut f t     err(f)  Δ@cut  peak(±2f)          shot change           result
+all cuts on grid within 1 frame: PASS
+
+PACING: 0 hard cuts (0 in the last 5s), mean segment 7.79s, shortest 7.79s, plus 0 on-2s montage steps
+FLAT FRAMES (contrast < 6/255): 0, 1
+LOOP: diff(last=186, first=0) = 19.06; typical consecutive diff in the first 40 frames = 0.27 (info: F4/F6 loop pixel-exactly and F4 checks it; other formats return to the opening image, changed)
+
+STORY ARC (loudness in dBFS over 100ms windows: median / 90th percentile; music = music stem median)
+ act          role       t0-t1         cuts  cuts/s  motion   mix med  mix p90  music
+ 1 Beat       gift       0.00-7.78s      0    0.00     1.1      -        -       -  
+  PASS  gift is held: <= 0.5 cuts/s (0.00)
+story arc: PASS (1/1 rules)
+
+TEXT (every string drawn, traced to screen; 32 frames sampled, morph windows skipped)
+text: PASS (0 cut-off/overlap, 0 in the safe zone)
+
+DEAD BEATS (the picture's change over 0.5s, every 0.25s; median 2.10, "still" below 0.80; silence acts are exempt)
+dead beats: PASS (0 stretches over 3s)
+PHONE SHEET: review/phone.jpg (one frame a second at 360px wide — read every caption at this size)
+
+video: 1080x1920, 187 frames decoded
