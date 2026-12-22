@@ -274,7 +274,7 @@ def write_script(cfg, b: Brief, brief_path: Path, log=print) -> dict | None:
         "Every fact must come from this brief. Leave chart_points empty unless the brief gives 3 or more comparable numbers.")}]
     for _ in range(2):
         msg = _client().messages.parse(
-            model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
+            model=cfg.get("writer", {}).get("model", "claude-opus-5-6"),
             max_tokens=16000,
             output_config={"effort": "high"},
             script=True,  # the narration itself: high effort in production

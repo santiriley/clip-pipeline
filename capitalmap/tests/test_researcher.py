@@ -28,7 +28,7 @@ def test_researcher_uses_sonnet_at_medium_and_caps_each_source():
                               [{"source": "Axios", "url": "u2", "text": "b" * 20000}, {"source": "Empty", "text": ""}])
     assert out.company == "Acme"
     kw = seen[0]
-    assert kw["model"] == "claude-sonnet-5-5" and kw["output_config"] == {"effort": "medium"}
+    assert kw["model"] == "claude-sonnet-5-6" and kw["output_config"] == {"effort": "medium"}
     assert kw["purpose"] == "researcher"
     content = kw["messages"][0]["content"]
     assert "SOURCE: TechCrunch (u1)" in content and "SOURCE: Axios (u2)" in content and "Empty" not in content

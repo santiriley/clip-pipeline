@@ -27,7 +27,7 @@ class ShotPlansList(BaseModel):
                                            "each an ink drawing of what that sentence says the product does")
 
 
-MODEL, EFFORT, CAP = "claude-sonnet-5-5", "medium", 6000
+MODEL, EFFORT, CAP = "claude-sonnet-5-6", "medium", 6000
 VARIANTS = [("optional (live)", ShotPlans), ("required", ShotPlansReq), ("required", ShotPlansReq),
             ("separate list", ShotPlansList), ("separate list", ShotPlansList)]
 

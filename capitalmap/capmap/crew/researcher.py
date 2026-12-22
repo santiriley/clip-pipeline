@@ -8,7 +8,7 @@ writer runs exactly as before.
 """
 from pydantic import BaseModel, Field
 
-MODEL, EFFORT = "claude-sonnet-5-5", "medium"
+MODEL, EFFORT = "claude-sonnet-5-6", "medium"
 SOURCE_CHARS = 8000  # per article: the round's facts sit early, and this keeps the call near $0.04
 
 RULES = """You are the researcher for Capital Map, a short-video account that explains one startup funding round per

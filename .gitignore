@@ -12,3 +12,5 @@ samples/**/*.png
 capitalmap/samples/**/*.mp4
 capitalmap/samples/**/*.png
 capitalmap/video/public/flags/
+capitalmap/animate/drawn-runs/
+capitalmap/video/public/drawn/

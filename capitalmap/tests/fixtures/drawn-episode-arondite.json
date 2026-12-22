@@ -1,0 +1,1132 @@
+{
+ "id": "2026-12-07-arondite-drawn-proof",
+ "date": "Dec 7, 2026",
+ "kicker": "SERIES A \u00b7 DEFENCE AI",
+ "headline": "Contract first, cash a week later",
+ "company": {
+  "name": "Arondite",
+  "what": "London defence startup holding a UK MoD AI contract",
+  "city": {
+   "name": "London",
+   "lat": 51.5074,
+   "lon": -0.1278
+  }
+ },
+ "deal": {
+  "amount": "$30M",
+  "amountValue": 30.0,
+  "round": "Series A"
+ },
+ "investors": [
+  {
+   "name": "HV Capital",
+   "lead": true,
+   "city": {
+    "name": "Munich",
+    "lat": 48.1351,
+    "lon": 11.582
+   }
+  }
+ ],
+ "take": "Win the government contract first. In European defence, the capital now follows within a week.",
+ "source": {
+  "name": "Sifted",
+  "url": "https://sifted.eu/articles/defence-startup-arondite-fundraise-uk-military-contracts/",
+  "title": "Defence startup Arondite raises $30m led by HV after securing UK military contracts"
+ },
+ "question": "Should defence founders chase the contract before the round?",
+ "look": "classic",
+ "visuals": [
+  {
+   "kind": "callout",
+   "text": "Arondite",
+   "place": "London",
+   "at": 9.2
+  },
+  {
+   "kind": "count",
+   "text": "$30M",
+   "value": 30,
+   "place": "London",
+   "at": 10.8
+  },
+  {
+   "kind": "callout",
+   "text": "HV Capital",
+   "place": "Munich",
+   "at": 16.1
+  },
+  {
+   "kind": "fill",
+   "text": "German fund",
+   "place": "Munich",
+   "at": 17.1
+  }
+ ],
+ "scenes": [
+  {
+   "kind": "hook",
+   "narration": "First the UK Ministry of Defence awarded an AI contract. A week later, thirty million dollars followed.",
+   "audio": "look-test/arondite-simon.mp3",
+   "audioOffsetSec": 0.0,
+   "durationSec": 6.17,
+   "words": [
+    {
+     "text": "First",
+     "start": 0.0,
+     "end": 0.327
+    },
+    {
+     "text": "the",
+     "start": 0.356,
+     "end": 0.574
+    },
+    {
+     "text": "UK",
+     "start": 0.593,
+     "end": 0.757
+    },
+    {
+     "text": "Ministry",
+     "start": 0.771,
+     "end": 1.262
+    },
+    {
+     "text": "of",
+     "start": 1.305,
+     "end": 1.468
+    },
+    {
+     "text": "Defence",
+     "start": 1.482,
+     "end": 1.919
+    },
+    {
+     "text": "awarded",
+     "start": 1.957,
+     "end": 2.393
+    },
+    {
+     "text": "an",
+     "start": 2.431,
+     "end": 2.595
+    },
+    {
+     "text": "AI",
+     "start": 2.609,
+     "end": 2.773
+    },
+    {
+     "text": "contract.",
+     "start": 2.787,
+     "end": 3.333
+    },
+    {
+     "text": "A",
+     "start": 3.84,
+     "end": 3.926
+    },
+    {
+     "text": "week",
+     "start": 3.933,
+     "end": 4.148
+    },
+    {
+     "text": "later,",
+     "start": 4.166,
+     "end": 4.466
+    },
+    {
+     "text": "thirty",
+     "start": 4.492,
+     "end": 4.792
+    },
+    {
+     "text": "million",
+     "start": 4.819,
+     "end": 5.161
+    },
+    {
+     "text": "dollars",
+     "start": 5.191,
+     "end": 5.534
+    },
+    {
+     "text": "followed.",
+     "start": 5.564,
+     "end": 5.993
+    }
+   ]
+  },
+  {
+   "kind": "map",
+   "narration": "The company is Arondite, a defence startup based in London. It has raised a thirty million dollar Series A. The lead check came from HV Capital, a venture firm based in Munich. A German fund, backing a British defence company.",
+   "audio": "look-test/arondite-simon.mp3",
+   "audioOffsetSec": 6.52,
+   "durationSec": 13.27,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.0,
+     "end": 0.202
+    },
+    {
+     "text": "company",
+     "start": 0.219,
+     "end": 0.623
+    },
+    {
+     "text": "is",
+     "start": 0.658,
+     "end": 0.809
+    },
+    {
+     "text": "Arondite,",
+     "start": 0.823,
+     "end": 1.327
+    },
+    {
+     "text": "a",
+     "start": 1.371,
+     "end": 1.472
+    },
+    {
+     "text": "defence",
+     "start": 1.481,
+     "end": 1.884
+    },
+    {
+     "text": "startup",
+     "start": 1.919,
+     "end": 2.323
+    },
+    {
+     "text": "based",
+     "start": 2.358,
+     "end": 2.661
+    },
+    {
+     "text": "in",
+     "start": 2.687,
+     "end": 2.838
+    },
+    {
+     "text": "London.",
+     "start": 2.851,
+     "end": 3.255
+    },
+    {
+     "text": "It",
+     "start": 3.68,
+     "end": 3.801
+    },
+    {
+     "text": "has",
+     "start": 3.812,
+     "end": 3.974
+    },
+    {
+     "text": "raised",
+     "start": 3.988,
+     "end": 4.271
+    },
+    {
+     "text": "a",
+     "start": 4.295,
+     "end": 4.376
+    },
+    {
+     "text": "thirty",
+     "start": 4.383,
+     "end": 4.666
+    },
+    {
+     "text": "million",
+     "start": 4.691,
+     "end": 5.015
+    },
+    {
+     "text": "dollar",
+     "start": 5.043,
+     "end": 5.326
+    },
+    {
+     "text": "Series",
+     "start": 5.35,
+     "end": 5.634
+    },
+    {
+     "text": "A.",
+     "start": 5.658,
+     "end": 5.779
+    },
+    {
+     "text": "The",
+     "start": 6.29,
+     "end": 6.497
+    },
+    {
+     "text": "lead",
+     "start": 6.515,
+     "end": 6.774
+    },
+    {
+     "text": "check",
+     "start": 6.796,
+     "end": 7.106
+    },
+    {
+     "text": "came",
+     "start": 7.133,
+     "end": 7.392
+    },
+    {
+     "text": "from",
+     "start": 7.415,
+     "end": 7.673
+    },
+    {
+     "text": "HV",
+     "start": 7.696,
+     "end": 7.851
+    },
+    {
+     "text": "Capital,",
+     "start": 7.864,
+     "end": 8.33
+    },
+    {
+     "text": "a",
+     "start": 8.371,
+     "end": 8.474
+    },
+    {
+     "text": "venture",
+     "start": 8.483,
+     "end": 8.897
+    },
+    {
+     "text": "firm",
+     "start": 8.933,
+     "end": 9.192
+    },
+    {
+     "text": "based",
+     "start": 9.214,
+     "end": 9.524
+    },
+    {
+     "text": "in",
+     "start": 9.551,
+     "end": 9.707
+    },
+    {
+     "text": "Munich.",
+     "start": 9.72,
+     "end": 10.134
+    },
+    {
+     "text": "A",
+     "start": 10.52,
+     "end": 10.621
+    },
+    {
+     "text": "German",
+     "start": 10.63,
+     "end": 10.983
+    },
+    {
+     "text": "fund,",
+     "start": 11.013,
+     "end": 11.316
+    },
+    {
+     "text": "backing",
+     "start": 11.342,
+     "end": 11.745
+    },
+    {
+     "text": "a",
+     "start": 11.78,
+     "end": 11.881
+    },
+    {
+     "text": "British",
+     "start": 11.89,
+     "end": 12.293
+    },
+    {
+     "text": "defence",
+     "start": 12.328,
+     "end": 12.732
+    },
+    {
+     "text": "company.",
+     "start": 12.767,
+     "end": 13.221
+    }
+   ]
+  },
+  {
+   "kind": "deal",
+   "narration": "The terms we can confirm are simple. Thirty million dollars, Series A, HV Capital leading. No valuation was given, so we won't guess one. The timing is the story. Sifted reports the raise came just a week after the UK Ministry of Defence announced it awarded Arondite an AI contract. The headline calls them military contracts, plural. What the product does day to day isn't spelled out in the text we have.",
+   "audio": "look-test/arondite-simon.mp3",
+   "audioOffsetSec": 20.14,
+   "durationSec": 25.13,
+   "words": [
+    {
+     "text": "The",
+     "start": 0.0,
+     "end": 0.182
+    },
+    {
+     "text": "terms",
+     "start": 0.198,
+     "end": 0.471
+    },
+    {
+     "text": "we",
+     "start": 0.495,
+     "end": 0.631
+    },
+    {
+     "text": "can",
+     "start": 0.643,
+     "end": 0.825
+    },
+    {
+     "text": "confirm",
+     "start": 0.841,
+     "end": 1.205
+    },
+    {
+     "text": "are",
+     "start": 1.236,
+     "end": 1.418
+    },
+    {
+     "text": "simple.",
+     "start": 1.434,
+     "end": 1.798
+    },
+    {
+     "text": "Thirty",
+     "start": 2.2,
+     "end": 2.617
+    },
+    {
+     "text": "million",
+     "start": 2.654,
+     "end": 3.131
+    },
+    {
+     "text": "dollars,",
+     "start": 3.172,
+     "end": 3.709
+    },
+    {
+     "text": "Series",
+     "start": 3.756,
+     "end": 4.173
+    },
+    {
+     "text": "A,",
+     "start": 4.209,
+     "end": 4.388
+    },
+    {
+     "text": "HV",
+     "start": 4.404,
+     "end": 4.583
+    },
+    {
+     "text": "Capital",
+     "start": 4.598,
+     "end": 5.075
+    },
+    {
+     "text": "leading.",
+     "start": 5.117,
+     "end": 5.653
+    },
+    {
+     "text": "No",
+     "start": 6.3,
+     "end": 6.445
+    },
+    {
+     "text": "valuation",
+     "start": 6.458,
+     "end": 6.941
+    },
+    {
+     "text": "was",
+     "start": 6.983,
+     "end": 7.177
+    },
+    {
+     "text": "given,",
+     "start": 7.193,
+     "end": 7.532
+    },
+    {
+     "text": "so",
+     "start": 7.561,
+     "end": 7.706
+    },
+    {
+     "text": "we",
+     "start": 7.719,
+     "end": 7.864
+    },
+    {
+     "text": "won't",
+     "start": 7.877,
+     "end": 8.167
+    },
+    {
+     "text": "guess",
+     "start": 8.192,
+     "end": 8.482
+    },
+    {
+     "text": "one.",
+     "start": 8.507,
+     "end": 8.749
+    },
+    {
+     "text": "The",
+     "start": 9.13,
+     "end": 9.315
+    },
+    {
+     "text": "timing",
+     "start": 9.332,
+     "end": 9.656
+    },
+    {
+     "text": "is",
+     "start": 9.684,
+     "end": 9.824
+    },
+    {
+     "text": "the",
+     "start": 9.836,
+     "end": 10.021
+    },
+    {
+     "text": "story.",
+     "start": 10.037,
+     "end": 10.362
+    },
+    {
+     "text": "Sifted",
+     "start": 10.82,
+     "end": 11.214
+    },
+    {
+     "text": "reports",
+     "start": 11.249,
+     "end": 11.699
+    },
+    {
+     "text": "the",
+     "start": 11.739,
+     "end": 11.964
+    },
+    {
+     "text": "raise",
+     "start": 11.984,
+     "end": 12.322
+    },
+    {
+     "text": "came",
+     "start": 12.351,
+     "end": 12.633
+    },
+    {
+     "text": "just",
+     "start": 12.657,
+     "end": 12.939
+    },
+    {
+     "text": "a",
+     "start": 12.963,
+     "end": 13.076
+    },
+    {
+     "text": "week",
+     "start": 13.086,
+     "end": 13.368
+    },
+    {
+     "text": "after",
+     "start": 13.392,
+     "end": 13.73
+    },
+    {
+     "text": "the",
+     "start": 13.76,
+     "end": 13.985
+    },
+    {
+     "text": "UK",
+     "start": 14.004,
+     "end": 14.173
+    },
+    {
+     "text": "Ministry",
+     "start": 14.188,
+     "end": 14.695
+    },
+    {
+     "text": "of",
+     "start": 14.739,
+     "end": 14.908
+    },
+    {
+     "text": "Defence",
+     "start": 14.923,
+     "end": 15.374
+    },
+    {
+     "text": "announced",
+     "start": 15.413,
+     "end": 15.976
+    },
+    {
+     "text": "it",
+     "start": 16.025,
+     "end": 16.194
+    },
+    {
+     "text": "awarded",
+     "start": 16.209,
+     "end": 16.66
+    },
+    {
+     "text": "Arondite",
+     "start": 16.699,
+     "end": 17.206
+    },
+    {
+     "text": "an",
+     "start": 17.25,
+     "end": 17.419
+    },
+    {
+     "text": "AI",
+     "start": 17.434,
+     "end": 17.603
+    },
+    {
+     "text": "contract.",
+     "start": 17.618,
+     "end": 18.181
+    },
+    {
+     "text": "The",
+     "start": 18.6,
+     "end": 18.79
+    },
+    {
+     "text": "headline",
+     "start": 18.806,
+     "end": 19.233
+    },
+    {
+     "text": "calls",
+     "start": 19.27,
+     "end": 19.554
+    },
+    {
+     "text": "them",
+     "start": 19.579,
+     "end": 19.816
+    },
+    {
+     "text": "military",
+     "start": 19.837,
+     "end": 20.264
+    },
+    {
+     "text": "contracts,",
+     "start": 20.301,
+     "end": 20.822
+    },
+    {
+     "text": "plural.",
+     "start": 20.868,
+     "end": 21.247
+    },
+    {
+     "text": "What",
+     "start": 21.64,
+     "end": 21.851
+    },
+    {
+     "text": "the",
+     "start": 21.87,
+     "end": 22.039
+    },
+    {
+     "text": "product",
+     "start": 22.054,
+     "end": 22.392
+    },
+    {
+     "text": "does",
+     "start": 22.422,
+     "end": 22.633
+    },
+    {
+     "text": "day",
+     "start": 22.651,
+     "end": 22.821
+    },
+    {
+     "text": "to",
+     "start": 22.835,
+     "end": 22.962
+    },
+    {
+     "text": "day",
+     "start": 22.973,
+     "end": 23.142
+    },
+    {
+     "text": "isn't",
+     "start": 23.157,
+     "end": 23.411
+    },
+    {
+     "text": "spelled",
+     "start": 23.433,
+     "end": 23.771
+    },
+    {
+     "text": "out",
+     "start": 23.801,
+     "end": 23.97
+    },
+    {
+     "text": "in",
+     "start": 23.985,
+     "end": 24.111
+    },
+    {
+     "text": "the",
+     "start": 24.122,
+     "end": 24.292
+    },
+    {
+     "text": "text",
+     "start": 24.306,
+     "end": 24.518
+    },
+    {
+     "text": "we",
+     "start": 24.536,
+     "end": 24.663
+    },
+    {
+     "text": "have.",
+     "start": 24.674,
+     "end": 24.928
+    }
+   ],
+   "shots": [
+    {
+     "kind": "diagram",
+     "from": 6.3,
+     "to": 9.13,
+     "text": "No valuation was given, so we won't guess one.",
+     "diagram": {
+      "kind": "checklist",
+      "title": "What we can confirm",
+      "items": [
+       {
+        "icon": "money",
+        "label": "Amount",
+        "value": "$30M"
+       },
+       {
+        "icon": "document",
+        "label": "Round",
+        "value": "Series A"
+       },
+       {
+        "icon": "alert",
+        "label": "Valuation",
+        "value": "Not given"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "quote",
+     "from": 9.13,
+     "to": 10.82,
+     "text": "The timing is the story."
+    },
+    {
+     "kind": "diagram",
+     "from": 10.82,
+     "to": 18.6,
+     "text": "Sifted reports the raise came just a week after the UK Ministry of Defence announced it awarded Arondite an AI contract.",
+     "diagram": {
+      "kind": "flow",
+      "title": "One week apart",
+      "items": [
+       {
+        "icon": "shield",
+        "label": "MoD AI contract"
+       },
+       {
+        "icon": "money",
+        "label": "Series A",
+        "value": "A week later"
+       }
+      ]
+     },
+     "drawn": "drawn/arondite-opus56.mp4"
+    },
+    {
+     "kind": "quote",
+     "from": 18.6,
+     "to": 21.64,
+     "text": "The headline calls them military contracts, plural."
+    },
+    {
+     "kind": "quote",
+     "from": 21.64,
+     "to": 25.48,
+     "text": "What the product does day to day isn't spelled out in the text we have."
+    }
+   ]
+  },
+  {
+   "kind": "take",
+   "narration": "Here's my read. In European defence, a government contract is now the best pitch deck. Win the customer first, and the capital follows within a week. Sovereign buyers are setting the pace for venture, not the other way round. So here's the question: should defence founders chase the contract before the round?",
+   "audio": "look-test/arondite-simon.mp3",
+   "audioOffsetSec": 45.62,
+   "durationSec": 17.357,
+   "words": [
+    {
+     "text": "Here's",
+     "start": 0.0,
+     "end": 0.27
+    },
+    {
+     "text": "my",
+     "start": 0.293,
+     "end": 0.409
+    },
+    {
+     "text": "read.",
+     "start": 0.419,
+     "end": 0.65
+    },
+    {
+     "text": "In",
+     "start": 1.16,
+     "end": 1.291
+    },
+    {
+     "text": "European",
+     "start": 1.302,
+     "end": 1.695
+    },
+    {
+     "text": "defence,",
+     "start": 1.73,
+     "end": 2.123
+    },
+    {
+     "text": "a",
+     "start": 2.157,
+     "end": 2.244
+    },
+    {
+     "text": "government",
+     "start": 2.252,
+     "end": 2.732
+    },
+    {
+     "text": "contract",
+     "start": 2.774,
+     "end": 3.167
+    },
+    {
+     "text": "is",
+     "start": 3.201,
+     "end": 3.332
+    },
+    {
+     "text": "now",
+     "start": 3.343,
+     "end": 3.518
+    },
+    {
+     "text": "the",
+     "start": 3.533,
+     "end": 3.708
+    },
+    {
+     "text": "best",
+     "start": 3.723,
+     "end": 3.941
+    },
+    {
+     "text": "pitch",
+     "start": 3.96,
+     "end": 4.222
+    },
+    {
+     "text": "deck.",
+     "start": 4.245,
+     "end": 4.507
+    },
+    {
+     "text": "Win",
+     "start": 5.05,
+     "end": 5.231
+    },
+    {
+     "text": "the",
+     "start": 5.247,
+     "end": 5.428
+    },
+    {
+     "text": "customer",
+     "start": 5.444,
+     "end": 5.851
+    },
+    {
+     "text": "first,",
+     "start": 5.887,
+     "end": 6.203
+    },
+    {
+     "text": "and",
+     "start": 6.231,
+     "end": 6.412
+    },
+    {
+     "text": "the",
+     "start": 6.428,
+     "end": 6.609
+    },
+    {
+     "text": "capital",
+     "start": 6.625,
+     "end": 6.987
+    },
+    {
+     "text": "follows",
+     "start": 7.018,
+     "end": 7.38
+    },
+    {
+     "text": "within",
+     "start": 7.412,
+     "end": 7.729
+    },
+    {
+     "text": "a",
+     "start": 7.756,
+     "end": 7.847
+    },
+    {
+     "text": "week.",
+     "start": 7.855,
+     "end": 8.126
+    },
+    {
+     "text": "Sovereign",
+     "start": 8.6,
+     "end": 9.03
+    },
+    {
+     "text": "buyers",
+     "start": 9.067,
+     "end": 9.368
+    },
+    {
+     "text": "are",
+     "start": 9.394,
+     "end": 9.566
+    },
+    {
+     "text": "setting",
+     "start": 9.581,
+     "end": 9.925
+    },
+    {
+     "text": "the",
+     "start": 9.955,
+     "end": 10.127
+    },
+    {
+     "text": "pace",
+     "start": 10.141,
+     "end": 10.356
+    },
+    {
+     "text": "for",
+     "start": 10.375,
+     "end": 10.547
+    },
+    {
+     "text": "venture,",
+     "start": 10.562,
+     "end": 10.949
+    },
+    {
+     "text": "not",
+     "start": 10.982,
+     "end": 11.154
+    },
+    {
+     "text": "the",
+     "start": 11.169,
+     "end": 11.341
+    },
+    {
+     "text": "other",
+     "start": 11.356,
+     "end": 11.614
+    },
+    {
+     "text": "way",
+     "start": 11.636,
+     "end": 11.808
+    },
+    {
+     "text": "round.",
+     "start": 11.823,
+     "end": 12.124
+    },
+    {
+     "text": "So",
+     "start": 12.43,
+     "end": 12.574
+    },
+    {
+     "text": "here's",
+     "start": 12.586,
+     "end": 12.922
+    },
+    {
+     "text": "the",
+     "start": 12.951,
+     "end": 13.143
+    },
+    {
+     "text": "question:",
+     "start": 13.16,
+     "end": 13.639
+    },
+    {
+     "text": "should",
+     "start": 13.681,
+     "end": 14.016
+    },
+    {
+     "text": "defence",
+     "start": 14.046,
+     "end": 14.429
+    },
+    {
+     "text": "founders",
+     "start": 14.463,
+     "end": 14.894
+    },
+    {
+     "text": "chase",
+     "start": 14.932,
+     "end": 15.219
+    },
+    {
+     "text": "the",
+     "start": 15.244,
+     "end": 15.436
+    },
+    {
+     "text": "contract",
+     "start": 15.453,
+     "end": 15.884
+    },
+    {
+     "text": "before",
+     "start": 15.922,
+     "end": 16.258
+    },
+    {
+     "text": "the",
+     "start": 16.287,
+     "end": 16.478
+    },
+    {
+     "text": "round?",
+     "start": 16.495,
+     "end": 16.831
+    }
+   ],
+   "shots": [
+    {
+     "kind": "diagram",
+     "from": 0.0,
+     "to": 5.05,
+     "text": "In European defence, a government contract is now the best pitch deck.",
+     "diagram": {
+      "kind": "compare",
+      "title": "The best pitch deck",
+      "items": [
+       {
+        "icon": "document",
+        "label": "Pitch deck"
+       },
+       {
+        "icon": "shield",
+        "label": "Gov contract"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "diagram",
+     "from": 5.05,
+     "to": 8.6,
+     "text": "Win the customer first, and the capital follows within a week.",
+     "diagram": {
+      "kind": "flow",
+      "title": "Customer first",
+      "items": [
+       {
+        "icon": "user",
+        "label": "Win the customer"
+       },
+       {
+        "icon": "money",
+        "label": "Capital follows",
+        "value": "Within a week"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "quote",
+     "from": 8.6,
+     "to": 12.43,
+     "text": "Sovereign buyers are setting the pace for venture, not the other way round."
+    },
+    {
+     "kind": "card",
+     "from": 12.43,
+     "to": 17.26
+    }
+   ]
+  }
+ ]
+}

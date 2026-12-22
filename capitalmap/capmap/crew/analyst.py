@@ -17,7 +17,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
-MODEL, EFFORT = "claude-sonnet-5-5", "high"
+MODEL, EFFORT = "claude-sonnet-5-6", "high"
 WINDOW_DAYS = 28
 MIN_AGE_H = 48  # a post younger than this hasn't had its first two days, so its views aren't compared yet
 NOTE_LINES = 5

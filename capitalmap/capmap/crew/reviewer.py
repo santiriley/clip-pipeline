@@ -10,7 +10,7 @@ script is used unchanged. Notes from a person (a preview's --notes) are passed i
 """
 from pydantic import BaseModel, Field
 
-MODEL, EFFORT = "claude-opus-5-5", "high"
+MODEL, EFFORT = "claude-opus-5-6", "high"
 SOURCE_CHARS = 9000  # per article
 WORD_SLACK = 0.15  # the fixed narration must stay within 15% of the original length
 

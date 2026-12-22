@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import re
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 from typing import Literal
 
 import anthropic
@@ -280,10 +281,10 @@ PICK_RULES = (
 # Every Claude call goes through _client(), which sets the model and effort (Santi, Dec 12): in production everything runs
 # on Opus, and the calls that write the narration (script=True) run at high effort (Santi, Dec 13: max ran out of room and
 # wasted money; review is where heavy effort belongs) while picks and b-roll planning keep their own effort; test runs (previews, CAPMAP_RUN=test) run on Sonnet at each call's own effort.
-PROD_MODEL = "claude-opus-5-5"
+PROD_MODEL = "claude-opus-5-6"
 PROD_EFFORT = "high"
 PROD_MAX_TOKENS = 64000  # room for thinking plus the structured answer; only generated tokens are billed
-TEST_MODEL = "claude-sonnet-5-5"
+TEST_MODEL = "claude-sonnet-5-6"
 
 
 def test_run() -> bool:
@@ -301,16 +302,21 @@ def call_settings(model: str | None, effort: str, max_tokens: int, script: bool 
     return model or PROD_MODEL, effort, max_tokens
 
 
-# Opus 5.5 list prices, dollars per million tokens (input, output). Cache reads bill at $0.20, cache writes at 1.25x input.
-PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50)}
-FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5"}  # Haiku 5.5 has no server-side fallback
+# List prices, dollars per million tokens (input, output). Cache reads bill at $0.20, cache writes at 1.25x input.
+# The 5.6 models cost the same as 5.5. The 5.5 rows stay for older log rows and for answers a refusal fallback serves
+# (Opus 5.6 can fall back to Opus 5.5, Opus 5 or Opus 4.8; Sonnet 5.6 to Sonnet 5.5 or Sonnet 5).
+PRICES = {"claude-opus-5-6": (4.0, 20.0), "claude-sonnet-5-6": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50),
+          "claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-opus-5": (5.0, 25.0),
+          "claude-opus-4-8": (5.0, 25.0), "claude-sonnet-5": (2.0, 10.0)}
+FALLBACK_MODELS = {"claude-opus-5-6", "claude-sonnet-5-6", "claude-opus-5-5", "claude-sonnet-5-5"}  # Haiku 5.5 has none
+SCHEMA_FAILED = "schema_enforcement_failed"  # 5.6 models: a 200 whose output never matched the schema
 FALLBACK_BETA = "server-side-fallback-2026-07-01"
 FALLBACK_EFFORT, FALLBACK_MAX_TOKENS = "high", 32000  # used once when a script call runs out of room with no answer
 
 
 def call_cost(model: str, usage) -> float:
     """Dollars for one call at list price, from the response's usage block (thinking counts as output)."""
-    pin, pout = PRICES.get(model, PRICES["claude-opus-5-5"])
+    pin, pout = PRICES.get(model, PRICES["claude-opus-5-6"])
     u = lambda k: int(getattr(usage, k, 0) or 0)
     return round((u("input_tokens") * pin + u("output_tokens") * pout + u("cache_read_input_tokens") * 0.20
                   + u("cache_creation_input_tokens") * pin * 1.25) / 1e6, 4)
@@ -341,7 +347,7 @@ class _Messages:
 
     def _stream(self, **kw):
         # Streamed: a long call can run past the SDK's 10-minute limit for a plain request.
-        # Opus 5.5 and Sonnet 5.5 ask for a server-side fallback: if a safety check declines the story (biotech deals are
+        # Opus and Sonnet ask for a server-side fallback: if a safety check declines the story (biotech deals are
         # the likely case), the API re-runs it on the model Anthropic recommends for that category instead of losing it.
         if kw.get("model") in FALLBACK_MODELS and os.environ.get("CAPMAP_FALLBACKS", "on") != "off":
             try:
@@ -355,18 +361,48 @@ class _Messages:
     def parse(self, *, model: str | None = None, max_tokens: int, output_config: dict | None = None, script: bool = False,
               purpose: str = "", **kw):
         oc = dict(output_config or {})
+        # Effort is always sent: the 5.6 models default to medium when it's left out.
         model, oc["effort"], max_tokens = call_settings(model, oc.get("effort", "high"), max_tokens, script)
-        msg = self._stream(model=model, max_tokens=max_tokens, output_config=oc, **kw)
-        log_cost(model, oc["effort"], script, msg, purpose)
+        msg = self._checked(model=model, max_tokens=max_tokens, output_config=oc, script=script, purpose=purpose, **kw)
         # Dec 13: at max effort the writer spent all 64k tokens thinking and returned no script, four times in a row
         # (about 10 minutes and $1.30 each). When that happens, ask once more at high effort instead of skipping the story.
         if (getattr(msg, "stop_reason", "") == "max_tokens" and not getattr(msg, "parsed_output", None)
                 and oc["effort"] in ("max", "xhigh")):
             print(f"  {model} at {oc['effort']} effort ran out of room with no answer; retrying once at {FALLBACK_EFFORT}")
             oc = {**oc, "effort": FALLBACK_EFFORT}
-            msg = self._stream(model=model, max_tokens=FALLBACK_MAX_TOKENS, output_config=oc, **kw)
-            log_cost(model, oc["effort"], script, msg, (purpose + " fallback").strip())
+            msg = self._checked(model=model, max_tokens=FALLBACK_MAX_TOKENS, output_config=oc, script=script,
+                                purpose=(purpose + " fallback").strip(), **kw)
         return msg
+
+    def _checked(self, *, model: str, output_config: dict, script: bool, purpose: str, **kw):
+        """One call, logged. On the 5.6 models an answer that never matched its schema comes back as a 200 with
+        stop_reason schema_enforcement_failed (or JSON the SDK can't read, which raises a ValueError). That answer
+        is thrown away and the call is sent once more; if the second try fails too, the caller gets an empty answer
+        (parsed_output None), which every caller already treats as "no answer"."""
+        for attempt in (1, 2):
+            try:
+                msg = self._stream(model=model, output_config=output_config, **kw)
+            except ValueError as e:  # pydantic.ValidationError is a ValueError; API errors are not
+                print(f"  {model}: answer didn't match its schema ({type(e).__name__}); "
+                      + ("sending it once more" if attempt == 1 else "giving up"))
+                costs.append(model=model, effort=output_config.get("effort", ""), kind="script" if script else "helper",
+                             purpose=purpose, stop_reason=SCHEMA_FAILED + " (unreadable)", usd="")
+                msg = _schema_failed(model)
+            else:
+                log_cost(model, output_config.get("effort", ""), script, msg, purpose)
+                if getattr(msg, "stop_reason", "") != SCHEMA_FAILED:
+                    return msg
+                print(f"  {model}: answer didn't match its schema; " + ("sending it once more" if attempt == 1 else "giving up"))
+                msg = _schema_failed(model)
+            purpose = (purpose + " schema retry").strip() if attempt == 1 else purpose
+        return msg
+
+
+def _schema_failed(model: str):
+    """Stand-in for an answer that never matched its schema, so no caller reads cut-off output."""
+    usage = SimpleNamespace(input_tokens=0, output_tokens=0, cache_read_input_tokens=0, cache_creation_input_tokens=0)
+    return SimpleNamespace(stop_reason=SCHEMA_FAILED, parsed_output=None, content=[], model=model, usage=usage,
+                           stop_details=None)
 
 
 class _Claude:
@@ -408,7 +444,7 @@ def pick(cfg, log=print, n=None, lookback=None, leads=False) -> list[dict]:
     listing = "\n".join(f"{i['id']} | {i['source']} (tier {i.get('tier', 3)}, {i['region']}) | {i['title']} | {i['summary'][:200]}" for i in pool)
     n = n or w.get("stories_per_day", 3)
     msg = _client().messages.parse(
-        model=w.get("pick_model") or w.get("model", "claude-opus-5-5"),  # Sonnet in the Jan 2027 config
+        model=w.get("pick_model") or w.get("model", "claude-opus-5-6"),  # pick_model unset: picks stay on Opus (Dec 14)
         max_tokens=4000,
         output_config={"effort": "low"},
         system=STYLE,
@@ -578,7 +614,7 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
     for attempt in range(2):
         try:
             msg = _client().messages.parse(
-                model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
+                model=cfg.get("writer", {}).get("model", "claude-opus-5-6"),
                 max_tokens=16000,
                 output_config={"effort": "high"},
                 script=True,  # the narration itself: high effort in production

@@ -83,7 +83,7 @@ def test_look_asks_opus_at_high_effort_and_splits_by_severity(monkeypatch, tmp_p
     monkeypatch.setattr(write, "_client", lambda: SimpleNamespace(messages=SimpleNamespace(parse=parse)))
     fails, warns = gate.look({}, {"company": {"name": "Acme"}, "investors": [{"name": "Index"}]}, "v.mp4", gate.settings({}))
     assert fails == ["cut_off at frames [7, 8]: tag off the right edge"] and warns == ["repeated_photo at frames [3, 19]: same GPU photo"]
-    assert seen[0]["model"] == "claude-opus-5-5" and seen[0]["output_config"] == {"effort": "high"}
+    assert seen[0]["model"] == "claude-opus-5-6" and seen[0]["output_config"] == {"effort": "high"}
     assert "Acme, Index" in seen[0]["messages"][0]["content"][1]["text"]
 
 
