@@ -81,6 +81,12 @@ jobs:
       - run: npm ci --no-fund --no-audit && npx remotion browser ensure
         if: inputs.which != 'move-posts' && inputs.which != 'probe-shots' && inputs.which != 'queue'
         working-directory: capitalmap/video
+      - name: Chromium for drawn beats (only when CAPMAP_DRAWN_BEATS is on)
+        if: vars.CAPMAP_DRAWN_BEATS == 'on' && inputs.which != 'move-posts' && inputs.which != 'probe-shots' && inputs.which != 'queue'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core > /dev/null
+          npm i -g playwright@1.49.1 --no-fund --no-audit
+          npx -y playwright@1.49.1 install --with-deps chromium
       - run: ci/data.sh restore
       # Raw mp3 + alignment. A new key each run so the saved cache includes this run's misses;
       # restore-keys loads the newest previous cache. The data branch copy (ci/data.sh save on daily/approve) is kept too.
@@ -121,6 +127,7 @@ jobs:
         env:
           CAPMAP_RUN: ${{ inputs.writer == 'production' && 'production' || 'test' }}  # test: Sonnet, not Opus
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CAPMAP_DRAWN_BEATS: ${{ vars.CAPMAP_DRAWN_BEATS }}  # on: one Opus 5.6 drawn beat in YC and breakdown videos
           CAPMAP_SCRIPT_EFFORT: ${{ vars.CAPMAP_SCRIPT_EFFORT }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           POSTIZ_API_KEY: ${{ secrets.POSTIZ_API_KEY }}

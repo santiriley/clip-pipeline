@@ -1,0 +1,100 @@
+{
+  "name": "arondite-opus56",
+  "style": "capmap-beige",
+  "sentence": "Sifted reports the raise came just a week after the UK Ministry of Defence announced it awarded Arondite an AI contract.",
+  "words": [
+    {
+      "text": "Sifted",
+      "start": 0.0
+    },
+    {
+      "text": "reports",
+      "start": 0.43
+    },
+    {
+      "text": "the",
+      "start": 0.92
+    },
+    {
+      "text": "raise",
+      "start": 1.16
+    },
+    {
+      "text": "came",
+      "start": 1.53
+    },
+    {
+      "text": "just",
+      "start": 1.84
+    },
+    {
+      "text": "a",
+      "start": 2.14
+    },
+    {
+      "text": "week",
+      "start": 2.27
+    },
+    {
+      "text": "after",
+      "start": 2.57
+    },
+    {
+      "text": "the",
+      "start": 2.94
+    },
+    {
+      "text": "UK",
+      "start": 3.18
+    },
+    {
+      "text": "Ministry",
+      "start": 3.37
+    },
+    {
+      "text": "of",
+      "start": 3.92
+    },
+    {
+      "text": "Defence",
+      "start": 4.1
+    },
+    {
+      "text": "announced",
+      "start": 4.59
+    },
+    {
+      "text": "it",
+      "start": 5.2
+    },
+    {
+      "text": "awarded",
+      "start": 5.39
+    },
+    {
+      "text": "Arondite",
+      "start": 5.88
+    },
+    {
+      "text": "an",
+      "start": 6.43
+    },
+    {
+      "text": "AI",
+      "start": 6.61
+    },
+    {
+      "text": "contract.",
+      "start": 6.8
+    }
+  ],
+  "duration": 7.78,
+  "script": "[hook] First the UK Ministry of Defence awarded an AI contract. A week later, thirty million dollars followed.\n[map] The company is Arondite, a defence startup based in London. It has raised a thirty million dollar Series A. The lead check came from HV Capital, a venture firm based in Munich. A German fund, backing a British defence company.\n[deal] The terms we can confirm are simple. Thirty million dollars, Series A, HV Capital leading. No valuation was given, so we won't guess one. The timing is the story. Sifted reports the raise came just a week after the UK Ministry of Defence announced it awarded Arondite an AI contract. The headline calls them military contracts, plural. What the product does day to day isn't spelled out in the text we have.\n[take] Here's my read. In European defence, a government contract is now the best pitch deck. Win the customer first, and the capital follows within a week. Sovereign buyers are setting the pace for venture, not the other way round. So here's the question: should defence founders chase the contract before the round?",
+  "facts": "Arondite (London, defence AI) raised a $30M Series A led by HV Capital (Munich). Sifted reports the raise came a week after the UK Ministry of Defence announced an AI contract for Arondite. No valuation given.",
+  "episode": {
+    "props": "capitalmap/look-test/arondite-classic.json",
+    "scene": "deal",
+    "from": 10.82,
+    "to": 18.6
+  }
+}
