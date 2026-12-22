@@ -1,0 +1,24 @@
+shot 1 (Arondite: a week after the contract, the money): 18 frames [0,6,12,18,24,30,36,42,48,54,60,66,72,78,84,90,96,102] -> review/shot01-sheet.jpg
+
+CUTS vs beat grid @ 120 BPM, 24fps (8ths = 0.25s)
+ #   cut t     grid  grid#   nominal f  cut f   cut f t     err(f)  Δ@cut  peak(±2f)          shot change           result
+all cuts on grid within 1 frame: PASS
+
+PACING: 0 hard cuts (0 in the last 5s), mean segment 4.50s, shortest 4.50s, plus 0 on-2s montage steps
+FLAT FRAMES (contrast < 6/255): 0, 1
+LOOP: diff(last=107, first=0) = 34.70; typical consecutive diff in the first 40 frames = 1.27 (info: F4/F6 loop pixel-exactly and F4 checks it; other formats return to the opening image, changed)
+
+STORY ARC (loudness in dBFS over 100ms windows: median / 90th percentile; music = music stem median)
+ act          role       t0-t1         cuts  cuts/s  motion   mix med  mix p90  music
+ 1 Beat       gift       0.00-4.50s      0    0.00     0.9      -        -       -  
+  PASS  gift is held: <= 0.5 cuts/s (0.00)
+story arc: PASS (1/1 rules)
+
+TEXT (every string drawn, traced to screen; 19 frames sampled, morph windows skipped)
+text: PASS (0 cut-off/overlap, 0 in the safe zone)
+
+DEAD BEATS (the picture's change over 0.5s, every 0.25s; median 1.58, "still" below 0.80; silence acts are exempt)
+dead beats: PASS (0 stretches over 3s)
+PHONE SHEET: review/phone.jpg (one frame a second at 360px wide — read every caption at this size)
+
+video: 1080x1920, 108 frames decoded
