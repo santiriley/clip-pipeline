@@ -7,8 +7,9 @@ Animate skill, in the capmap-beige style, timed to the narration's words. CI bui
 (Chromium and ffmpeg on the runner). If the build or the review fails, Opus gets one fix round; if that fails too, the
 caller keeps the template diagram, so every publish still has its diagram (Santi, Dec 13).
 
-Off by default and not wired into the daily pipeline: this is the Arondite test on branch claude/opus-drawn-beats.
-Cost: about $0.40 a call at list price (Opus 5.6, high effort), so $0.40 to $0.80 a beat. Run it from CI, not here.
+Off by default. attach() runs after the shot planner for the formats in config drawn_beats.formats (YC and breakdown),
+only when drawn_beats.enabled is true or the repo variable CAPMAP_DRAWN_BEATS is "on". It draws one beat a video.
+Cost: the Arondite test (Dec 22) was one call, $0.45; a fix round adds about as much again, so $0.45 to $0.90 a beat.
 
     python -m capmap.drawn capitalmap/animate/drawn-test/arondite.json capitalmap/animate/pieces/arondite-opus56
     python -m capmap.drawn ... --fix review.txt    # the one fix round, fed the build or review output
@@ -17,7 +18,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -29,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[2]  # the repo
 SKILL = ROOT / ".claude" / "skills" / "animate"
 PIECES = ROOT / "capitalmap" / "animate" / "pieces"
 STYLES = ROOT / "capitalmap" / "animate" / "styles"
+RUNS = ROOT / "capitalmap" / "animate" / "drawn-runs"  # pipeline pieces (gitignored); under animate/ so the build finds styles/
 EFFORT = "high"  # like the scripts: high, never max (Santi, Dec 13)
 MAX_TOKENS = 32000
 EXAMPLES = ("baseten", "black-forest-labs")  # hand-drawn pieces shown as the bar; arondite is left out on purpose
@@ -90,6 +95,12 @@ SYSTEM = (
     "- Time every reveal to the word times given, through TIMELINE.cues.<name>; list each cue you read.\n"
     "- Show only what the script says. No numbers, names or claims that are not in the sentence or the script. "
     "No whole sentences on screen: Simon says them. One short card at most.\n"
+    "- Open full: the first frame already shows the page with the beat's main object or headline drawn, never "
+    "an empty page or empty placeholder boxes, and something moves by 0.3 s.\n"
+    "- Story order, not word order: draw what happened first first (the cause before the effect, the contract "
+    "before the money). If the sentence names the result before its cause, draw the cause in the opening second "
+    "and land the result on its word or at the end. Reveals may come with their word or before it, never earlier "
+    "than the thing that caused them.\n"
     "- Something new on screen at least every 3 seconds, and the last second settles so the cut back reads.\n"
     "- One clear idea a viewer gets in a glance, drawn so it reads at phone size. Make visuals look better."
 )
@@ -155,6 +166,101 @@ def draw(job: dict, out: Path, fix: str = "", log=print) -> DrawnBeat:
     write_piece(out, job, beat)
     log(f"drawn beat '{beat.title}': {len(beat.scenes_js.splitlines())} lines, cues {[c.name for c in beat.cues]}")
     return beat
+
+
+DEFAULTS = {"enabled": False, "formats": ["yc", "breakdown"], "min_sec": 3.0, "max_sec": 9.0}
+
+
+def settings(cfg) -> dict:
+    s = {**DEFAULTS, **(cfg.get("drawn_beats") or {})}
+    if os.environ.get("CAPMAP_DRAWN_BEATS", "").strip().lower() == "on":
+        s["enabled"] = True
+    return s
+
+
+def choose(ep: dict, lo: float, hi: float) -> tuple[int, int] | None:
+    """(scene index, shot index) of the beat to draw: the longest template diagram between lo and hi seconds,
+    in a deal scene first (the page the explain lines sit on), else in the take."""
+    best, key = None, None
+    for si, sc in enumerate(ep.get("scenes", [])):
+        for bi, b in enumerate(sc.get("shots") or []):
+            d = b.get("diagram") or {}
+            if b.get("kind") != "diagram" or d.get("kind") in (None, "none") or b.get("drawn"):
+                continue
+            dur = float(b["to"]) - float(b["from"])
+            if not lo <= dur <= hi or float(b["from"]) < 1.0:  # not while the page is still opening
+                continue
+            k = (sc.get("kind") == "deal", dur)
+            if key is None or k > key:
+                best, key = (si, bi), k
+    return best
+
+
+def job_for(ep: dict, si: int, bi: int) -> dict:
+    sc, b = ep["scenes"][si], ep["scenes"][si]["shots"][bi]
+    t0, t1 = float(b["from"]), float(b["to"])
+    words = [{"text": w["text"], "start": round(max(0.0, w["start"] - t0), 2)}
+             for w in sc.get("words") or [] if t0 - 0.05 <= w["start"] < t1 - 0.05]
+    sentence = (b.get("text") or " ".join(w["text"] for w in words)).strip()
+    return {"name": f"{ep['id']}-{si}-{bi}", "style": "capmap-beige", "sentence": sentence, "words": words,
+            "duration": round(t1 - t0, 2),
+            "script": "\n".join(f"[{s['kind']}] {s.get('narration', '')}" for s in ep.get("scenes", []))}
+
+
+def _node(args: list[str], log_file: Path) -> bool:
+    with log_file.open("a") as f:
+        return subprocess.run(["node", *args], stdout=f, stderr=subprocess.STDOUT, cwd=ROOT).returncode == 0
+
+
+def render_piece(piece: Path, log_file: Path) -> bool:
+    """Build, render and review a piece with the Animate skill's tools. True when it rendered with no FAIL or WARN."""
+    log_file.write_text("")
+    tools = SKILL / "tools"
+    if not _node([str(tools / "build.mjs"), str(piece)], log_file):
+        return False
+    if not _node([str(tools / "export.mjs"), str(piece), "--no-audio", "--workers", "2"], log_file):
+        return False
+    _node([str(tools / "review.mjs"), str(piece)], log_file)
+    bad = re.search(r"^\s*(FAIL|WARN)\b", log_file.read_text(), re.M)
+    return (piece / "renders" / "final.mp4").exists() and not bad
+
+
+def attach(cfg, ep: dict, log=print) -> dict:
+    """Swap one template diagram for a beat Opus 5.6 draws. Never fails the render: on any problem the template stays,
+    so every publish keeps its diagram (Santi, Dec 13)."""
+    s = settings(cfg)
+    if not s["enabled"] or ep.get("format") not in s["formats"]:
+        return ep
+    at = choose(ep, float(s["min_sec"]), float(s["max_sec"]))
+    if not at:
+        log("  drawn beat: no template diagram of the right length; keeping the templates")
+        return ep
+    if not shutil.which("node"):
+        log("  drawn beat: no Node.js here; keeping the template diagram")
+        return ep
+    job = job_for(ep, *at)
+    piece = RUNS / job["name"]
+    review = piece.parent / f"{job['name']}.review.txt"
+    try:
+        piece.parent.mkdir(parents=True, exist_ok=True)
+        draw(job, piece, log=log)
+        ok = render_piece(piece, review)
+        if not ok:
+            log("  drawn beat: the first try had problems; one fix round")
+            draw(job, piece, fix=review.read_text(), log=log)
+            ok = render_piece(piece, review)
+        if not ok:
+            log(f"  drawn beat: still problems after the fix round; keeping the template diagram ({review.name})")
+            return ep
+        dest = Path(cfg["render"]["video_dir"]) / "public" / "drawn" / f"{job['name']}.mp4"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(piece / "renders" / "final.mp4", dest)
+    except Exception as e:  # noqa: BLE001  the template diagram is always there to fall back on
+        log(f"  drawn beat left out: {type(e).__name__}: {str(e)[:160]}")
+        return ep
+    ep["scenes"][at[0]]["shots"][at[1]]["drawn"] = f"drawn/{dest.name}"
+    log(f"  drawn beat: '{job['sentence'][:70]}' ({job['duration']}s) drawn by {PROD_MODEL}")
+    return ep
 
 
 def main(argv=None) -> int:

@@ -71,3 +71,89 @@ def test_no_answer_keeps_the_template_diagram(monkeypatch, tmp_path):
     assert drawn.main([str(Path(__file__).resolve().parents[1] / "animate" / "drawn-test" / "arondite.json"),
                        str(tmp_path / "p")]) == 1
     assert not (tmp_path / "p").exists()
+
+
+PROOF = Path(__file__).resolve().parents[1] / "animate" / "drawn-test" / "proof" / "arondite-drawn.json"
+
+
+def _ep(fmt="yc"):
+    ep = json.loads(PROOF.read_text())
+    for sc in ep["scenes"]:
+        for b in sc.get("shots") or []:
+            b.pop("drawn", None)
+    return {**ep, "format": fmt}
+
+
+def _cfg(tmp_path, **kw):
+    return {"work_dir": tmp_path, "render": {"video_dir": tmp_path / "video"}, "drawn_beats": kw}
+
+
+def test_off_by_default_and_only_for_yc_and_breakdown(monkeypatch, tmp_path):
+    monkeypatch.delenv("CAPMAP_DRAWN_BEATS", raising=False)
+    monkeypatch.setattr(drawn, "draw", lambda *a, **k: (_ for _ in ()).throw(AssertionError("no call when off")))
+    assert drawn.attach(_cfg(tmp_path), _ep()) == _ep()
+    monkeypatch.setenv("CAPMAP_DRAWN_BEATS", "on")
+    assert drawn.settings(_cfg(tmp_path))["enabled"]
+    assert drawn.attach(_cfg(tmp_path), _ep("deal")) == _ep("deal")  # daily deal stories keep the templates
+
+
+def test_it_picks_the_longest_deal_page_diagram_after_the_page_opens():
+    ep = _ep()
+    si, bi = drawn.choose(ep, 3.0, 9.0)
+    b = ep["scenes"][si]["shots"][bi]
+    assert ep["scenes"][si]["kind"] == "deal" and b["from"] == 10.82
+    job = drawn.job_for(ep, si, bi)
+    assert job["sentence"].startswith("Sifted reports") and job["duration"] == 7.78
+    assert job["words"][0] == {"text": "Sifted", "start": 0.0}
+
+
+def test_a_drawn_beat_replaces_the_template_on_the_page(monkeypatch, tmp_path):
+    monkeypatch.setenv("CAPMAP_DRAWN_BEATS", "on")
+    monkeypatch.setattr(drawn, "RUNS", tmp_path / "runs")
+    monkeypatch.setattr(drawn.shutil, "which", lambda _: "/usr/bin/node")
+    calls = []
+
+    def fake_draw(job, out, fix="", log=print):
+        calls.append(fix)
+        (out / "renders").mkdir(parents=True, exist_ok=True)
+        (out / "renders" / "final.mp4").write_bytes(b"mp4")
+
+    monkeypatch.setattr(drawn, "draw", fake_draw)
+    monkeypatch.setattr(drawn, "render_piece", lambda piece, log_file: True)
+    ep = drawn.attach(_cfg(tmp_path), _ep(), log=lambda *_: None)
+    shot = ep["scenes"][2]["shots"][2]
+    assert shot["drawn"].startswith("drawn/") and shot["diagram"]["kind"] == "flow"  # template kept underneath
+    assert (tmp_path / "video" / "public" / shot["drawn"]).read_bytes() == b"mp4"
+    assert calls == [""]
+
+
+def test_two_failed_checks_keep_the_template(monkeypatch, tmp_path):
+    monkeypatch.setenv("CAPMAP_DRAWN_BEATS", "on")
+    monkeypatch.setattr(drawn, "RUNS", tmp_path / "runs")
+    monkeypatch.setattr(drawn.shutil, "which", lambda _: "/usr/bin/node")
+    calls = []
+
+    def fake_draw(job, out, fix="", log=print):
+        calls.append(fix)
+
+    def fake_render(piece, log_file):
+        log_file.write_text("  FAIL  text in the safe zone")
+        return False
+
+    monkeypatch.setattr(drawn, "draw", fake_draw)
+    monkeypatch.setattr(drawn, "render_piece", fake_render)
+    ep = drawn.attach(_cfg(tmp_path), _ep(), log=lambda *_: None)
+    assert not any(b.get("drawn") for sc in ep["scenes"] for b in sc.get("shots") or [])
+    assert calls == ["", "  FAIL  text in the safe zone"]
+
+
+def test_an_error_never_fails_the_render(monkeypatch, tmp_path):
+    monkeypatch.setenv("CAPMAP_DRAWN_BEATS", "on")
+    monkeypatch.setattr(drawn, "RUNS", tmp_path / "runs")
+    monkeypatch.setattr(drawn.shutil, "which", lambda _: "/usr/bin/node")
+    monkeypatch.setattr(drawn, "draw", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("no drawn beat")))
+    assert drawn.attach(_cfg(tmp_path), _ep(), log=lambda *_: None) == _ep()
+
+
+def test_the_prompt_asks_for_a_full_first_frame_and_story_order():
+    assert "Open full" in drawn.SYSTEM and "Story order, not word order" in drawn.SYSTEM

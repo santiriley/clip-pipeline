@@ -795,7 +795,9 @@ def preview(cfg, ep_id: str, yc_episode: bool = False, yc_company: str = "", not
     log(f"  first comment: {rv.get('first_comment', '')}")
     ep = attach(cfg, narrate(cfg, ep, log), log)
     from .broll import plan as broll
+    from .drawn import attach as drawn_beat
     ep = broll(cfg, ep, log)
+    ep = drawn_beat(cfg, ep, log)  # off unless drawn_beats is on: one Opus 5.6 beat in YC and breakdown videos
     _report_length(ep)
     video = render(cfg, ep, log)
     if (cfg.get("gate") or {}).get("preview", True):  # the check before posting, as a report: a preview never posts
@@ -853,7 +855,9 @@ def remake_story(cfg, ep_id: str) -> None:
         ep.pop(k, None)
     ep = attach(cfg, narrate(cfg, ep, log), log)
     from .broll import plan as broll
+    from .drawn import attach as drawn_beat
     ep = broll(cfg, ep, log)
+    ep = drawn_beat(cfg, ep, log)  # off unless drawn_beats is on: one Opus 5.6 beat in YC and breakdown videos
     _report_length(ep)
     write.save_draft(cfg, ep, d["review"])
     video = render(cfg, ep, log)
@@ -1001,7 +1005,9 @@ def make(cfg, ep_id: str, force: bool = False) -> bool:
         raise SystemExit(f"{ep_id} not made: narration talks about its source or sounds machine-written: {bad}")
     ep = attach(cfg, narrate(cfg, d["episode"], log), log)
     from .broll import plan as broll
+    from .drawn import attach as drawn_beat
     ep = broll(cfg, ep, log)
+    ep = drawn_beat(cfg, ep, log)  # off unless drawn_beats is on: one Opus 5.6 beat in YC and breakdown videos
     _report_length(ep)
     write.save_draft(cfg, ep, d["review"])
     video = render(cfg, ep, log)
@@ -1068,7 +1074,9 @@ def customer(cfg, action: str, path: str, silent: bool = False, rewrite: bool = 
         ep = narrate(cfg, ep, log)
     ep = cb.attach_logo(cfg, attach(cfg, ep, log), b, p, log)
     from .broll import plan as broll
+    from .drawn import attach as drawn_beat
     ep = broll(cfg, ep, log)
+    ep = drawn_beat(cfg, ep, log)  # off unless drawn_beats is on: one Opus 5.6 beat in YC and breakdown videos
     _report_length(ep)
     d["review"]["status"] = "rendered"
     write.save_draft(cfg, ep, d["review"])

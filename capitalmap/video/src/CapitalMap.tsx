@@ -1,6 +1,7 @@
 import React from "react";
 import { Audio, Easing, Freeze, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { Captions } from "./Captions";
+import { DrawnBeat } from "./scenes/DrawnBeat";
 import { Frame } from "./Frame";
 import { Music } from "./Music";
 import { Globe } from "./Globe";
@@ -343,6 +344,15 @@ const Body: React.FC<{ ep: Episode; silent?: boolean }> = ({ ep, silent }) => {
                 <Audio src={staticFile(c.src)} volume={c.volume ?? 0.8} />
               </Sequence>
             ))}
+            {(scene.shots ?? []).filter((b) => !!b.drawn).map((b, k) => {
+              // An Opus 5.6 drawn beat over the page, in place of the template diagram (capmap/drawn.py; off by default).
+              const n = Math.max(1, Math.round((b.to - b.from) * FPS));
+              return (
+                <Sequence key={`drawn${k}`} from={Math.round(b.from * FPS)} durationInFrames={n} layout="none">
+                  <DrawnBeat src={b.drawn!} frames={n} />
+                </Sequence>
+              );
+            })}
             {!silent && <Captions words={sceneWords(scene)} keywords={keywords} paper={(scene.kind === "deal" || scene.kind === "take") && !!portal && portal.p >= 0.95} hide={scene.kind === "take" || scene.kind === "deal" ? paperBeats(scene).filter((b) => b.kind === "quote").map((b) => [b.from - 0.05, b.to] as [number, number]) : []} />}
           </Sequence>
         );
