@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 from capmap import drawn
 
-JOB = json.loads((Path(__file__).resolve().parents[1] / "animate" / "drawn-test" / "arondite.json").read_text())
+JOB = json.loads((Path(__file__).resolve().parent / "fixtures" / "drawn-job-arondite.json").read_text())
 SCENE = "function scene() {\n  paperSheet('pg', { ruled: false });\n  stamp('$30M', 470, 900, 52, C.green, TIMELINE.cues.money);\n}"
 
 
@@ -68,12 +68,12 @@ def test_the_fix_round_sends_the_last_scene_and_the_review(monkeypatch, tmp_path
 
 def test_no_answer_keeps_the_template_diagram(monkeypatch, tmp_path):
     _fake(monkeypatch, None, [])
-    assert drawn.main([str(Path(__file__).resolve().parents[1] / "animate" / "drawn-test" / "arondite.json"),
+    assert drawn.main([str(Path(__file__).resolve().parent / "fixtures" / "drawn-job-arondite.json"),
                        str(tmp_path / "p")]) == 1
     assert not (tmp_path / "p").exists()
 
 
-PROOF = Path(__file__).resolve().parents[1] / "animate" / "drawn-test" / "proof" / "arondite-drawn.json"
+PROOF = Path(__file__).resolve().parent / "fixtures" / "drawn-episode-arondite.json"
 
 
 def _ep(fmt="yc"):

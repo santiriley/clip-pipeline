@@ -11,7 +11,7 @@ Off by default. attach() runs after the shot planner for the formats in config d
 only when drawn_beats.enabled is true or the repo variable CAPMAP_DRAWN_BEATS is "on". It draws one beat a video.
 Cost: the Arondite test (Dec 22) was one call, $0.45; a fix round adds about as much again, so $0.45 to $0.90 a beat.
 
-    python -m capmap.drawn capitalmap/animate/drawn-test/arondite.json capitalmap/animate/pieces/arondite-opus56
+    python -m capmap.drawn capitalmap/tests/fixtures/drawn-job-arondite.json capitalmap/animate/drawn-runs/arondite
     python -m capmap.drawn ... --fix review.txt    # the one fix round, fed the build or review output
 """
 from __future__ import annotations
