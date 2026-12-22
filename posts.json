@@ -2890,7 +2890,7 @@
   "views": 115
  },
  "cmxngl3q90eqjo9061fj3jes9": {
-  "checked": "2026-12-20T18:47:16.295960+00:00",
+  "checked": "2026-12-22T01:50:03.837510+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -2901,7 +2901,8 @@
    "2026-12-16": 8,
    "2026-12-18": 8,
    "2026-12-19": 8,
-   "2026-12-20": 8
+   "2026-12-20": 8,
+   "2026-12-22": 8
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2921,7 +2922,7 @@
   "views": 8
  },
  "cmxngl3r30eqko906tjns9ts7": {
-  "checked": "2026-12-20T18:47:16.295960+00:00",
+  "checked": "2026-12-22T01:50:03.837510+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -2932,7 +2933,8 @@
    "2026-12-16": 3,
    "2026-12-18": 3,
    "2026-12-19": 3,
-   "2026-12-20": 3
+   "2026-12-20": 3,
+   "2026-12-22": 3
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2954,7 +2956,7 @@
   "views": 3
  },
  "cmxngl3rr0eqlo906dd2u4uqa": {
-  "checked": "2026-12-20T18:47:16.295960+00:00",
+  "checked": "2026-12-22T01:50:03.837510+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -2965,7 +2967,8 @@
    "2026-12-16": 9,
    "2026-12-18": 9,
    "2026-12-19": 9,
-   "2026-12-20": 9
+   "2026-12-20": 9,
+   "2026-12-22": 9
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2984,7 +2987,7 @@
   "views": 9
  },
  "cmxngl3sy0eqmo906mrnzu0wt": {
-  "checked": "2026-12-20T18:47:16.295960+00:00",
+  "checked": "2026-12-22T01:50:03.837510+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -2995,7 +2998,8 @@
    "2026-12-16": 437,
    "2026-12-18": 438,
    "2026-12-19": 439,
-   "2026-12-20": 440
+   "2026-12-20": 440,
+   "2026-12-22": 440
   },
   "hook": "c:stake",
   "kind": "deal",
@@ -3015,7 +3019,7 @@
   "views": 440
  },
  "cmxnibylz0fw2o906p40lqdr5": {
-  "checked": "2026-12-20T18:47:16.295960+00:00",
+  "checked": "2026-12-22T01:50:03.837510+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3026,7 +3030,8 @@
    "2026-12-16": 99,
    "2026-12-18": 103,
    "2026-12-19": 103,
-   "2026-12-20": 103
+   "2026-12-20": 103,
+   "2026-12-22": 103
   },
   "hook": "a:stake",
   "kind": "yc",
@@ -3046,7 +3051,7 @@
   "views": 103
  },
  "cmxnibymz0fw3o9063ibj53d1": {
-  "checked": "2026-12-20T18:47:16.295960+00:00",
+  "checked": "2026-12-22T01:50:03.837510+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3057,7 +3062,8 @@
    "2026-12-16": 0,
    "2026-12-18": 2,
    "2026-12-19": 2,
-   "2026-12-20": 2
+   "2026-12-20": 2,
+   "2026-12-22": 2
   },
   "hook": "a:stake",
   "kind": "yc",
@@ -3079,7 +3085,7 @@
   "views": 2
  },
  "cmxnibyni0fw4o906nijj02vh": {
-  "checked": "2026-12-20T18:47:16.295960+00:00",
+  "checked": "2026-12-22T01:50:03.837510+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3090,7 +3096,8 @@
    "2026-12-16": 0,
    "2026-12-18": 0,
    "2026-12-19": 0,
-   "2026-12-20": 0
+   "2026-12-20": 0,
+   "2026-12-22": 0
   },
   "hook": "a:stake",
   "kind": "yc",
@@ -3109,7 +3116,7 @@
   "views": 0
  },
  "cmxnibyo00fw5o9061pa1z0b6": {
-  "checked": "2026-12-20T18:47:16.295960+00:00",
+  "checked": "2026-12-22T01:50:03.837510+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3120,7 +3127,8 @@
    "2026-12-16": 423,
    "2026-12-18": 424,
    "2026-12-19": 424,
-   "2026-12-20": 425
+   "2026-12-20": 425,
+   "2026-12-22": 425
   },
   "hook": "b:cause",
   "kind": "yc",
@@ -3140,7 +3148,7 @@
   "views": 425
  },
  "cmxnibyoi0fw6o906ekeixbf7": {
-  "checked": "2026-12-20T18:47:16.295960+00:00",
+  "checked": "2026-12-22T01:50:03.837510+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3151,7 +3159,8 @@
    "2026-12-16": 152,
    "2026-12-18": 152,
    "2026-12-19": 152,
-   "2026-12-20": 153
+   "2026-12-20": 153,
+   "2026-12-22": 153
   },
   "hook": "c:name",
   "kind": "yc",
