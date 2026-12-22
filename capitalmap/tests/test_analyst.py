@@ -57,7 +57,7 @@ def test_run_writes_lessons_and_the_writer_reads_only_its_notes(tmp_path):
                           writer_notes=["Open on cause and effect", "Name the buyer in sentence one"])
     msgs = _Msgs(out)
     path = analyst.run(stats, data, NOW, msgs)
-    assert msgs.seen["model"] == "claude-sonnet-5-5" and msgs.seen["output_config"] == {"effort": "high"}
+    assert msgs.seen["model"] == "claude-sonnet-5-6" and msgs.seen["output_config"] == {"effort": "high"}
     assert path.read_text() == (data / "lessons" / "2026-12-14.md").read_text()
     notes = analyst.writer_notes(data)
     assert "- Open on cause and effect" in notes and "Arondite beat" not in notes

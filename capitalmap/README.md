@@ -139,7 +139,7 @@ pip install pytest && python -m pytest tests     # from capitalmap/; no network 
 
 | Item | Monthly |
 |---|---|
-| Claude (Opus 5.5, ~6 candidates scored + 2 to 4 scripts a day) | ~$10 to $20 |
+| Claude (Opus 5.6, ~6 candidates scored + 2 to 4 scripts a day) | ~$10 to $20 |
 | ElevenLabs Starter $6 (runs out in ~2 weeks at 2/day); Creator $22 | $6 to $22 |
 | Postiz Cloud | $29 |
 | GitHub Actions (public for now; a private repo gets 2,000 free minutes a month, then billed per minute) | $0 so far |

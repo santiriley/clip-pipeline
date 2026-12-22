@@ -743,12 +743,12 @@ def paper_photo_picks(paper: dict[int, str], picks: dict[int, list[int]], cands:
     return out
 
 
-SHOTS_MODEL, SHOTS_EFFORT = "claude-sonnet-5-5", "medium"
+SHOTS_MODEL, SHOTS_EFFORT = "claude-sonnet-5-6", "medium"
 MAX_SOUNDS = 3
 
 
 def shot_model(cfg) -> tuple[str, str]:
-    """The shot planner's model and effort: Sonnet 5.5 at medium (Santi, Dec 13), unless config says otherwise."""
+    """The shot planner's model and effort: Sonnet 5.6 at medium (Santi, Dec 13), unless config says otherwise."""
     sp = (cfg.get("crew") or {}).get("shot_planner") or {}
     return sp.get("model", SHOTS_MODEL), sp.get("effort", SHOTS_EFFORT)
 
@@ -1036,7 +1036,7 @@ def _plan_roundup(cfg, ep: dict, log) -> dict:
     from .write import _client
     deals = ep["deals"]
     scenes = {s["deal"]: s for s in ep["scenes"] if s["kind"] == "deal" and s.get("deal") is not None}
-    model, _ = shot_model(cfg)  # Sonnet 5.5; each call keeps its own effort
+    model, _ = shot_model(cfg)  # Sonnet 5.6; each call keeps its own effort
     listing = "\n".join(f"{n}. {d['company']} ({d['what']}): {scenes[n]['narration'] if n in scenes else ''}"
                         for n, d in enumerate(deals))
     msg = _client().messages.parse(

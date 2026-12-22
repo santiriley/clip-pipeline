@@ -5,7 +5,7 @@ sample frames for black screens and broken overlays, measure the audio, and chec
 - Earshot (MIT) measures the mix: loudness, true peak, clipped samples and drop-outs inside the narration.
 - faster-whisper transcribes the finished video and the words are compared with the script, which catches stumbles,
   misreads and music loud enough to bury Simon.
-- Opus 5.5 at high effort looks at one frame a second for an empty stage, cut-off or overlapping text, a repeated or
+- Opus 5.6 at high effort looks at one frame a second for an empty stage, cut-off or overlapping text, a repeated or
   wrong photo, and broken overlays.
 config `gate.mode`: block (default: a failure holds the post), report (log only) or off. Every check that cannot run
 (a tool missing, a model unreachable) is a warning, never a failure, so an outage can't stop the day's posts.
@@ -318,7 +318,7 @@ def look(cfg: dict, ep: dict, video: Path, s: dict, dur: float = 60.0, log=print
         names = ", ".join(filter(None, [ep.get("company", {}).get("name", "")]
                                  + [i.get("name", "") for i in ep.get("investors", [])]))
         msg = _client().messages.parse(
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
             max_tokens=16000,
             output_config={"effort": s["vision_effort"]},
             purpose="visual-check",

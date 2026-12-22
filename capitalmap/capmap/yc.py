@@ -139,7 +139,7 @@ def pick(cfg, pool: list[dict], n: int = 3, log=print) -> list[tuple[dict, YCPic
         f"{c['slug']} | {c['name']} | {c.get('batch', '')} | {c['region']} | team {c.get('team_size') or '?'} | "
         f"{c.get('one_liner', '')} | {(c.get('long_description') or '')[:220]}" for c in pool)
     msg = _client().messages.parse(
-        model=cfg.get("writer", {}).get("pick_model") or cfg.get("writer", {}).get("model", "claude-opus-5-5"),
+        model=cfg.get("writer", {}).get("pick_model") or cfg.get("writer", {}).get("model", "claude-opus-5-6"),
         max_tokens=3000,
         output_config={"effort": "low"},
         system=STYLE,
@@ -221,7 +221,7 @@ def draft(cfg, log=print, company: str = "", notes: str = "") -> dict | None:
             "Every fact must come from these texts. The YC company page is the on-screen source.")}]
         for _ in range(2):
             msg = _client().messages.parse(
-                model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
+                model=cfg.get("writer", {}).get("model", "claude-opus-5-6"),
                 max_tokens=16000,
                 output_config={"effort": "high"},
                 script=True,  # the narration itself: high effort in production

@@ -173,7 +173,7 @@ def _draft(cfg, log, mode: str) -> dict | None:
         blocks.append(f"ID {i['id']} | {i['source']} | {i['published'][:10]}\nHEADLINE: {i['title']}\n"
                       f"SUMMARY: {i['summary'][:600]}\nTEXT: {text}")
     msg = _client().messages.parse(
-        model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
+        model=cfg.get("writer", {}).get("model", "claude-opus-5-6"),
         max_tokens=12000,
         output_config={"effort": "high"},
         script=True,  # the narration itself: high effort in production
@@ -274,7 +274,7 @@ def rewrite_lines(cfg, ep: dict, log=print) -> dict:
     listing = "\n".join(f"{s['deal']}: {s['narration']}" for s in scenes)
     try:
         msg = _client().messages.parse(
-            model=cfg.get("writer", {}).get("model", "claude-opus-5-5"),
+            model=cfg.get("writer", {}).get("model", "claude-opus-5-6"),
             max_tokens=3000,
             script=True,  # rewrites narration lines: high effort in production
             system=VOICE + "\n" + ROUNDUP_RULES,

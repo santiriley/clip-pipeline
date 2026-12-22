@@ -436,7 +436,7 @@ def _write(cfg, v: dict, prep: dict, log=print, notes: str = "") -> dict | None:
                                                 "where the sources allow:\n" + notes.strip()) if notes.strip() else "")
     for _ in range(2):
         msg = _client().messages.parse(
-            model=cfg.get("writer", {}).get("model", "claude-opus-5-5"), max_tokens=16000,
+            model=cfg.get("writer", {}).get("model", "claude-opus-5-6"), max_tokens=16000,
             output_config={"effort": "high"}, script=True, system=system, messages=messages, output_format=Draft)
         d = msg.parsed_output
         if msg.stop_reason == "refusal" or not d:
@@ -514,7 +514,7 @@ def pitch_one(cfg, v: dict, log=print) -> dict | None:
     s = prep["subject"]
     w = cfg.get("writer", {})
     msg = _client().messages.parse(
-        model=w.get("pick_model") or w.get("model", "claude-opus-5-5"), max_tokens=2000,
+        model=w.get("pick_model") or w.get("model", "claude-opus-5-6"), max_tokens=2000,
         output_config={"effort": "low"}, purpose="pitch breakdown", system=PITCH_RULES,
         messages=[{"role": "user", "content": (
             f"CHANNEL: {v['channel']['name']}\nTITLE: {v['title']}\nPUBLISHED: {v['published'][:10]}\n"
