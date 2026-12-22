@@ -80,6 +80,9 @@ render:
   media_inset: true
   # Two-pass ffmpeg loudnorm on the finished file. -14 LUFS integrated, -1 dB true peak.
   loudnorm: true
+  # The look: classic (satellite map, beige page) or pastel (the flat pastel vector look Santi picked on Dec 18:
+  # dark green field, cream cards, navy ink). Drawn beats follow it (capmap-beige or capmap-pastel style).
+  look: classic
 
 # Quiet bed under the narration. volume_db is how far below full-scale speech the bed sits.
 # The file is the one committed under video/public/ (an original pad; see that folder's LICENSE).

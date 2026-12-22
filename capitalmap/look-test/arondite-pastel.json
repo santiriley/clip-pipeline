@@ -772,8 +772,30 @@
     {
      "kind": "diagram",
      "from": 10.82,
-     "to": 18.6,
+     "to": 15.32,
+     "drawn": "drawn/arondite-pastel.mp4",
      "text": "Sifted reports the raise came just a week after the UK Ministry of Defence announced it awarded Arondite an AI contract.",
+     "diagram": {
+      "kind": "flow",
+      "title": "One week apart",
+      "items": [
+       {
+        "icon": "shield",
+        "label": "MoD AI contract"
+       },
+       {
+        "icon": "money",
+        "label": "Series A",
+        "value": "A week later"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "diagram",
+     "from": 15.32,
+     "to": 18.6,
+     "text": "Sifted reports the raise came a week after the contract.",
      "diagram": {
       "kind": "flow",
       "title": "One week apart",

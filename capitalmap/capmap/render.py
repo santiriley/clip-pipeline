@@ -86,6 +86,11 @@ def _cues(cfg, ep: dict, log=print) -> None:
 
 
 def render(cfg, ep: dict, log=print) -> Path:
+    # The look (classic beige page, or the pastel vector look Santi picked on Dec 18): render.look in config, unless
+    # the episode names its own. The video template reads ep.look; without it the template draws classic.
+    look = ep.get("look") or cfg.get("render", {}).get("look")
+    if look in ("classic", "pastel"):
+        ep["look"] = look
     _music(cfg, ep)
     _cues(cfg, ep, log)
     vd, props = _prep(cfg, ep)

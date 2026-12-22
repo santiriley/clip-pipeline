@@ -196,13 +196,21 @@ def choose(ep: dict, lo: float, hi: float) -> tuple[int, int] | None:
     return best
 
 
-def job_for(ep: dict, si: int, bi: int) -> dict:
+def look_of(cfg, ep: dict) -> str:
+    """The video's look: the episode's own, else render.look in config, else classic (see render.py)."""
+    return ep.get("look") or (cfg.get("render") or {}).get("look") or "classic"
+
+
+STYLE_FOR_LOOK = {"classic": "capmap-beige", "pastel": "capmap-pastel"}
+
+
+def job_for(ep: dict, si: int, bi: int, style: str = "capmap-beige") -> dict:
     sc, b = ep["scenes"][si], ep["scenes"][si]["shots"][bi]
     t0, t1 = float(b["from"]), float(b["to"])
     words = [{"text": w["text"], "start": round(max(0.0, w["start"] - t0), 2)}
              for w in sc.get("words") or [] if t0 - 0.05 <= w["start"] < t1 - 0.05]
     sentence = (b.get("text") or " ".join(w["text"] for w in words)).strip()
-    return {"name": f"{ep['id']}-{si}-{bi}", "style": "capmap-beige", "sentence": sentence, "words": words,
+    return {"name": f"{ep['id']}-{si}-{bi}", "style": style, "sentence": sentence, "words": words,
             "duration": round(t1 - t0, 2),
             "script": "\n".join(f"[{s['kind']}] {s.get('narration', '')}" for s in ep.get("scenes", []))}
 
@@ -238,7 +246,8 @@ def attach(cfg, ep: dict, log=print) -> dict:
     if not shutil.which("node"):
         log("  drawn beat: no Node.js here; keeping the template diagram")
         return ep
-    job = job_for(ep, *at)
+    # The drawn beat is drawn on the same page as the video around it: beige for classic, dark green for pastel.
+    job = job_for(ep, *at, style=STYLE_FOR_LOOK.get(look_of(cfg, ep), "capmap-beige"))
     piece = RUNS / job["name"]
     review = piece.parent / f"{job['name']}.review.txt"
     try:

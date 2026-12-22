@@ -157,3 +157,13 @@ def test_an_error_never_fails_the_render(monkeypatch, tmp_path):
 
 def test_the_prompt_asks_for_a_full_first_frame_and_story_order():
     assert "Open full" in drawn.SYSTEM and "Story order, not word order" in drawn.SYSTEM
+
+
+def test_drawn_beat_follows_the_look():
+    from capmap import drawn
+    ep = {"id": "x", "scenes": []}
+    assert drawn.look_of({"render": {"look": "pastel"}}, ep) == "pastel"
+    assert drawn.look_of({"render": {"look": "pastel"}}, {**ep, "look": "classic"}) == "classic"
+    assert drawn.look_of({}, ep) == "classic"
+    assert drawn.STYLE_FOR_LOOK["pastel"] == "capmap-pastel"
+    assert (drawn.STYLES / "capmap-pastel" / "kit.js").exists() and (drawn.STYLES / "capmap-pastel" / "STYLE.md").exists()
