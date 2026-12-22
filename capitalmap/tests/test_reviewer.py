@@ -64,7 +64,7 @@ def test_review_passes_notes():
             return SimpleNamespace(stop_reason="refusal", parsed_output=None)
     reviewer.review(Msgs(), _draft(), "src", notes="say total raised", log=lambda *a: None)
     assert "say total raised" in seen["messages"][0]["content"]
-    assert seen["model"] == "claude-opus-5-5" and seen["output_config"] == {"effort": "high"}
+    assert seen["model"] == "claude-opus-5-6" and seen["output_config"] == {"effort": "high"}
 
 
 def _clone(d):

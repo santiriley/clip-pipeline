@@ -40,7 +40,7 @@ def report(path: Path, days: int = 7, today: datetime | None = None) -> str:
     today = (today or datetime.now(timezone.utc)).date()
     since = today - timedelta(days=days - 1)
     by_day, by_kind, wasted = defaultdict(float), defaultdict(float), defaultdict(float)
-    voice_chars, refusals = 0, defaultdict(int)
+    voice_chars, refusals, schema_misses = 0, defaultdict(int), 0
     for r in rows(path):
         d = datetime.fromisoformat(r["time"]).date()
         if d < since:
@@ -50,6 +50,8 @@ def report(path: Path, days: int = 7, today: datetime | None = None) -> str:
             continue
         if (r.get("stop_reason") or "").startswith("refusal"):
             refusals[r["stop_reason"]] += 1
+        if (r.get("stop_reason") or "").startswith("schema_enforcement_failed"):
+            schema_misses += 1
         usd = float(r.get("usd") or 0)
         by_day[d] += usd
         if d == today:
@@ -66,6 +68,8 @@ def report(path: Path, days: int = 7, today: datetime | None = None) -> str:
         lines.append(f"- {d}: ${by_day[d]:.2f}{w}")
     if refusals:
         lines.append("\n**Declined by Claude:** " + ", ".join(f"{k} x{v}" for k, v in sorted(refusals.items())))
+    if schema_misses:
+        lines.append(f"\n**Answers that didn't match their schema (thrown away, sent again):** {schema_misses}")
     if voice_chars:
         lines.append(f"\n**ElevenLabs:** {voice_chars:,} new characters in {days} days (cached lines are free)")
     return "\n".join(lines)

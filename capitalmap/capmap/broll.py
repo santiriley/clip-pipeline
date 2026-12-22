@@ -743,7 +743,7 @@ def paper_photo_picks(paper: dict[int, str], picks: dict[int, list[int]], cands:
     return out
 
 
-SHOTS_MODEL, SHOTS_EFFORT = "claude-sonnet-5-5", "medium"
+SHOTS_MODEL, SHOTS_EFFORT = "claude-sonnet-5-6", "medium"
 MAX_SOUNDS = 3
 
 

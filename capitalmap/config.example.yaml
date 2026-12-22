@@ -2,7 +2,7 @@
 work_dir: ./data
 
 writer:
-  model: claude-opus-5-5        # script writing at high effort; previews and CAPMAP_RUN=test use claude-sonnet-5-5 (capmap/write.py)
+  model: claude-opus-5-6        # script writing at high effort; previews and CAPMAP_RUN=test use claude-sonnet-5-6 (capmap/write.py)
   target_drafts: 3            # single-deal drafts per draft day; with the YC explainer that is 4 candidates, Santi picks 2-3
                               # (Jan 2027 rhythm: drafts Mon + Thu only, ~$25-28/month of Claude; see .github/workflows/capmap-daily.yml)
   # pick_model: unset, so story and YC picks stay on the writer model (Opus), per Santi Dec 14
@@ -198,7 +198,7 @@ crew:
   screener: true   # Haiku drops roundups, repeats and non-deals before the writer runs (~$0.01 a day)
   reviewer: true   # Opus high fact-checker and script editor after the writer; fixes only wrong lines (~$0.10 a story)
   researcher: true # Sonnet fact pack with a quote per fact, conflicts and gaps, read before writing (~$0.04 a story)
-  shot_planner: {model: claude-sonnet-5-5, effort: medium} # picks the pictures, drawings and sound ideas
+  shot_planner: {model: claude-sonnet-5-6, effort: medium} # picks the pictures, drawings and sound ideas
   sound_cues: true # Earshot makes the planner's sound ideas plus a page-cut whoosh (free, ~1 s each)
   cue_volume: 0.8  # cues are made at -20 LUFS, under Simon
   lessons: false   # writer reads the weekly analyst's notes (data/lessons/latest.md); on once a few weeks look right

@@ -318,7 +318,7 @@ def look(cfg: dict, ep: dict, video: Path, s: dict, dur: float = 60.0, log=print
         names = ", ".join(filter(None, [ep.get("company", {}).get("name", "")]
                                  + [i.get("name", "") for i in ep.get("investors", [])]))
         msg = _client().messages.parse(
-            model="claude-opus-5-5",
+            model="claude-opus-5-6",
             max_tokens=16000,
             output_config={"effort": s["vision_effort"]},
             purpose="visual-check",

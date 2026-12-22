@@ -15,9 +15,9 @@ def _ep(tmp_path):
 
 
 def test_shot_model_default_and_override():
-    assert broll.shot_model({}) == ("claude-sonnet-5-5", "medium")
-    cfg = {"crew": {"shot_planner": {"model": "claude-opus-5-5", "effort": "low"}}}
-    assert broll.shot_model(cfg) == ("claude-opus-5-5", "low")
+    assert broll.shot_model({}) == ("claude-sonnet-5-6", "medium")
+    cfg = {"crew": {"shot_planner": {"model": "claude-opus-5-6", "effort": "low"}}}
+    assert broll.shot_model(cfg) == ("claude-opus-5-6", "low")
 
 
 def test_plan_sounds_caps_and_resets():
