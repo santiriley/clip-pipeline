@@ -101,6 +101,11 @@ day you may get none.
   built-in hub table, then OpenStreetMap, never from the model.
 - TikTok posts are marked `video_made_with_ai`.
 
+## Other channels
+
+- **Channels** (`channels/README.md`): a second account runs the same pipeline from `channels/<id>.yaml`, with its own
+  data folder, its own Postiz ids and its own language. Nothing changes for Capital Map unless a channel is named.
+
 ## Cloud setup (already done)
 
 | What | Where |

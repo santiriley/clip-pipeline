@@ -13,7 +13,7 @@ Effort map (Santi, Dec 13): heavy effort on review, not drafting. Nothing runs a
   weekly analyst    Sonnet 5.6, high
   trend scout       code + Haiku 5.5 tags
 
-The fact-checker and script editor are the Checker in PR 67 (capmap/checker.py): it already reads the script against
-the sources, scores hook, clarity and accuracy, and in block mode asks for one rewrite. Once it merges, the effort map
-is config only: checker: {mode: block, effort: high}.
+The fact-checker and script editor run as one pass in crew/reviewer.py (config crew.reviewer); the visual and audio
+checks are crew/gate.py (config gate.mode). Another channel (channels/<id>.yaml) gets the same crew; the gate hears it
+in the channel's language.
 """

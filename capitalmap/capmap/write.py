@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from .fetch import article_text, corroborate, load_inbox, mark
 from .geocode import Geocoder
-from . import costs, story
+from . import costs, lang, story
 from .notes import skipped
 
 STYLE = """You write scripts for Capital Map, a faceless short-video account (TikTok, Reels, Shorts) that explains one
@@ -593,7 +593,7 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
             others += "\n\n" + pack_notes
     if cfg.get("crew", {}).get("lessons", False):
         from .crew.analyst import writer_notes
-        lessons = writer_notes(Path(__file__).resolve().parent.parent / "data")
+        lessons = writer_notes(Path(cfg.get("work_dir") or Path(__file__).resolve().parent.parent / "data"))
         if lessons:
             others += "\n\n" + lessons
     paywall_note = "This outlet is partly paywalled; if the body looks cut off, rely on what is there and flag gaps." if item.get("paywall") != "none" else ""
@@ -609,6 +609,8 @@ def write_one(cfg, item: dict, log=print, variant: str | None = None, rules: str
     variant = variant or item.get("script_variant") or story.script_variant(cfg, story.ab_index(cfg))
     floor = story.script_spec(cfg)["story_shape" if variant == "story-shape" else "control"]["min_words"]
     system = story.with_variant(STYLE, cfg, variant) + (("\n" + rules) if rules else "")
+    if lang.writer_rules(cfg):
+        system += "\n\n" + lang.writer_rules(cfg)
     if notes.strip():
         system += "\nNOTES FROM THE EDITOR (a person) for this story. Follow them where the sources allow:\n" + notes.strip()
     for attempt in range(2):

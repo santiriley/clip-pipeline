@@ -529,6 +529,7 @@ def _hook_groups(cfg, hooks: list[dict], names: list[str], rotation: int) -> lis
 def main() -> None:
     ap = argparse.ArgumentParser(prog="capmap", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", default=None)
+    ap.add_argument("--channel", default=None, help="a channel in channels/ (default: $CAPMAP_CHANNEL, else Capital Map)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("check-feeds", "check-funds", "portfolios", "fetch", "draft", "daily", "list", "sample", "yc"):
         sub.add_parser(name)
@@ -581,7 +582,7 @@ def main() -> None:
     args = ap.parse_args()
     if args.cmd == "customer" and args.action == "validate":  # no config or API keys needed
         return validate_brief(args.brief)
-    cfg = config.load(args.config)
+    cfg = config.load(args.config, channel=args.channel)
 
     if args.cmd == "check-feeds":
         fetch.check_feeds(cfg, log)
