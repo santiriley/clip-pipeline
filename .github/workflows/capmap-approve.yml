@@ -40,9 +40,10 @@ jobs:
       - run: pip install -r requirements.txt
       - run: npm ci --no-fund --no-audit && npx remotion browser ensure
         working-directory: capitalmap/video
-      - name: Chromium for drawn beats (only when CAPMAP_DRAWN_BEATS is on)
-        if: vars.CAPMAP_DRAWN_BEATS == 'on'
+      - name: Chromium for drawn beats (only when drawn_beats is on in config or CAPMAP_DRAWN_BEATS)
         run: |
+          on=$(CAPMAP_DRAWN_BEATS="${{ vars.CAPMAP_DRAWN_BEATS }}" python -c "import yaml; from capmap.drawn import settings; print('on' if settings(yaml.safe_load(open('config.example.yaml')))['enabled'] else 'off')")
+          echo "drawn beats: $on"; [ "$on" = on ] || exit 0
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
           npm i -g playwright@1.49.1 --no-fund --no-audit
           npx -y playwright@1.49.1 install --with-deps chromium

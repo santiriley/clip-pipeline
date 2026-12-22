@@ -204,10 +204,10 @@ crew:
   lessons: false   # writer reads the weekly analyst's notes (data/lessons/latest.md); on once a few weeks look right
 
 # One drawn beat per YC and breakdown video: Opus 5.6 writes the animation for the longest template diagram, the
-# Animate skill renders it, and the template stays if it fails two checks. Off until Santi says so; turn it on here
-# or with the repo variable CAPMAP_DRAWN_BEATS=on. About $0.45 to $0.90 a video (Arondite test, Dec 22: $0.45).
+# Animate skill renders it, and the template stays if it fails two checks. On since Dec 22 (Santi: "Turn them on");
+# set enabled: false to switch it off. About $0.45 to $0.90 a video (Arondite test, Dec 22: $0.45).
 drawn_beats:
-  enabled: false
+  enabled: true
   formats: [yc, breakdown]
   min_sec: 3.0   # template diagrams shorter or longer than this keep the template
   max_sec: 9.0
