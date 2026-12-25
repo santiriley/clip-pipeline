@@ -1787,7 +1787,7 @@
   "views": 41
  },
  "cmxj0di1809rmmx07ttmsw1x7": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-25T17:55:24.706615+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-11-roundup",
@@ -1799,7 +1799,8 @@
    "2026-12-17": 152,
    "2026-12-18": 152,
    "2026-12-19": 152,
-   "2026-12-22": 152
+   "2026-12-22": 152,
+   "2026-12-25": 152
   },
   "hook": "",
   "kind": "roundup",
@@ -1819,7 +1820,7 @@
   "views": 152
  },
  "cmxj0di1n09rnmx07nsgw6wo0": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-25T17:55:24.706615+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-11-roundup",
@@ -1831,7 +1832,8 @@
    "2026-12-17": 35,
    "2026-12-18": 36,
    "2026-12-19": 36,
-   "2026-12-22": 38
+   "2026-12-22": 38,
+   "2026-12-25": 40
   },
   "hook": "",
   "kind": "roundup",
@@ -1839,7 +1841,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 38
+   "Views": 40
   },
   "platform": "YT",
   "publishDate": "2026-12-11T22:30:00.000Z",
@@ -1848,10 +1850,10 @@
   "test_format": "",
   "title": "Breaking down the last 24 hours in VC in 80 seconds \ud83c\udf0d",
   "url": "https://www.youtube.com/watch?v=EV01P-vI4iA",
-  "views": 38
+  "views": 40
  },
  "cmxj0di1y09romx07v2l48yd4": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-25T17:55:24.706615+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-11-roundup",
@@ -1863,7 +1865,8 @@
    "2026-12-17": 136,
    "2026-12-18": 136,
    "2026-12-19": 136,
-   "2026-12-22": 136
+   "2026-12-22": 136,
+   "2026-12-25": 136
   },
   "hook": "",
   "kind": "roundup",
@@ -1885,7 +1888,7 @@
   "views": 136
  },
  "cmxj0di2k09rpmx07xcmdnkjt": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-25T17:55:24.706615+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-11-roundup",
@@ -1897,7 +1900,8 @@
    "2026-12-17": 11,
    "2026-12-18": 11,
    "2026-12-19": 11,
-   "2026-12-22": 11
+   "2026-12-22": 11,
+   "2026-12-25": 11
   },
   "hook": "",
   "kind": "roundup",
@@ -1919,7 +1923,7 @@
   "views": 11
  },
  "cmxj0di2v09rqmx07vjtpm37m": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-25T17:55:24.706615+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-11-roundup",
@@ -1931,7 +1935,8 @@
    "2026-12-17": 38,
    "2026-12-18": 38,
    "2026-12-19": 38,
-   "2026-12-22": 38
+   "2026-12-22": 38,
+   "2026-12-25": 38
   },
   "hook": "",
   "kind": "roundup",
@@ -2914,7 +2919,7 @@
   "views": 4
  },
  "cmxngl3p20eqio906fu6l51yb": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-25T17:55:24.706615+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -2927,7 +2932,8 @@
    "2026-12-19": 115,
    "2026-12-20": 115,
    "2026-12-21": 115,
-   "2026-12-22": 115
+   "2026-12-22": 115,
+   "2026-12-25": 115
   },
   "hook": "a:name",
   "kind": "deal",
