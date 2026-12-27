@@ -132,7 +132,7 @@
   "views": null
  },
  "cmxbyolhq016onp08ya1dduf9": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-05-baseten",
@@ -143,7 +143,8 @@
    "2026-12-08": 109,
    "2026-12-11": 109,
    "2026-12-17": 109,
-   "2026-12-20": 109
+   "2026-12-20": 109,
+   "2026-12-27": 109
   },
   "hook": "",
   "kind": "deal",
@@ -163,7 +164,7 @@
   "views": 109
  },
  "cmxbyoli2016pnp089u811w5n": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-05-baseten",
@@ -174,7 +175,8 @@
    "2026-12-08": 15,
    "2026-12-11": 15,
    "2026-12-17": 18,
-   "2026-12-20": 18
+   "2026-12-20": 18,
+   "2026-12-27": 18
   },
   "hook": "",
   "kind": "deal",
@@ -194,7 +196,7 @@
   "views": 18
  },
  "cmxbyoliq016rnp08w1fg07zs": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-05-baseten",
@@ -205,7 +207,8 @@
    "2026-12-08": 7,
    "2026-12-11": 7,
    "2026-12-17": 7,
-   "2026-12-20": 7
+   "2026-12-20": 7,
+   "2026-12-27": 7
   },
   "hook": "",
   "kind": "deal",
@@ -227,7 +230,7 @@
   "views": 7
  },
  "cmxbyoliy016snp08kqnv2vlc": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-05-baseten",
@@ -238,7 +241,8 @@
    "2026-12-08": 16,
    "2026-12-11": 17,
    "2026-12-17": 18,
-   "2026-12-20": 18
+   "2026-12-20": 18,
+   "2026-12-27": 18
   },
   "hook": "",
   "kind": "deal",
@@ -257,7 +261,7 @@
   "views": 18
  },
  "cmxdalkip03ayoi078vrpg7f2": {
-  "checked": "2026-12-20T13:44:27.803391+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-07-arondite",
@@ -269,7 +273,8 @@
    "2026-12-10": 690,
    "2026-12-13": 691,
    "2026-12-17": 691,
-   "2026-12-20": 691
+   "2026-12-20": 691,
+   "2026-12-27": 691
   },
   "hook": "",
   "kind": "deal",
@@ -289,7 +294,7 @@
   "views": 691
  },
  "cmxdalkj603azoi07topmhf0m": {
-  "checked": "2026-12-20T13:44:27.803391+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-07-arondite",
@@ -301,7 +306,8 @@
    "2026-12-10": 15,
    "2026-12-13": 16,
    "2026-12-17": 25,
-   "2026-12-20": 25
+   "2026-12-20": 25,
+   "2026-12-27": 26
   },
   "hook": "",
   "kind": "deal",
@@ -309,7 +315,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 25
+   "Views": 26
   },
   "platform": "YT",
   "publishDate": "2026-12-07T13:30:00.000Z",
@@ -318,10 +324,10 @@
   "test_format": "",
   "title": "Contract first, cash a week later.",
   "url": "https://www.youtube.com/watch?v=9LNLV0FDv80",
-  "views": 25
+  "views": 26
  },
  "cmxdalkjj03b0oi077exqikps": {
-  "checked": "2026-12-20T13:44:27.803391+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-07-arondite",
@@ -333,17 +339,18 @@
    "2026-12-10": 1177,
    "2026-12-13": 1181,
    "2026-12-17": 1183,
-   "2026-12-20": 1183
+   "2026-12-20": 1183,
+   "2026-12-27": 1184
   },
   "hook": "",
   "kind": "deal",
   "metrics": {
    "Comments": 0,
    "Likes": 8,
-   "Reach": 1054,
+   "Reach": 1055,
    "Saves": 4,
    "Shares": 4,
-   "Views": 1183
+   "Views": 1184
   },
   "platform": "IG",
   "publishDate": "2026-12-07T13:30:00.000Z",
@@ -352,10 +359,10 @@
   "test_format": "",
   "title": "Contract first, cash a week later.",
   "url": "https://www.instagram.com/reel/Dgpio9Mg6ft/",
-  "views": 1183
+  "views": 1184
  },
  "cmxdalkk003b1oi075fy23tkl": {
-  "checked": "2026-12-20T13:44:27.803391+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-07-arondite",
@@ -367,7 +374,8 @@
    "2026-12-10": 4,
    "2026-12-13": 4,
    "2026-12-17": 4,
-   "2026-12-20": 4
+   "2026-12-20": 4,
+   "2026-12-27": 4
   },
   "hook": "",
   "kind": "deal",
@@ -389,7 +397,7 @@
   "views": 4
  },
  "cmxdalkke03b2oi07ahh0r1o5": {
-  "checked": "2026-12-20T13:44:27.803391+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-07-arondite",
@@ -401,7 +409,8 @@
    "2026-12-10": 9,
    "2026-12-13": 9,
    "2026-12-17": 9,
-   "2026-12-20": 9
+   "2026-12-20": 9,
+   "2026-12-27": 9
   },
   "hook": "",
   "kind": "deal",
@@ -673,7 +682,7 @@
   "views": 0
  },
  "cmxepwud7002zmn07ht3xr88z": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-08-viktor",
@@ -685,7 +694,8 @@
    "2026-12-10": 453,
    "2026-12-11": 453,
    "2026-12-17": 453,
-   "2026-12-20": 453
+   "2026-12-20": 453,
+   "2026-12-27": 454
   },
   "hook": "",
   "kind": "deal",
@@ -693,7 +703,7 @@
    "Comments": 0,
    "Likes": 1,
    "Shares": 0,
-   "Views": 453
+   "Views": 454
   },
   "platform": "TT",
   "publishDate": "2026-12-08T17:30:00.000Z",
@@ -702,10 +712,10 @@
   "test_format": "",
   "title": "$450M to $2B in seven months.",
   "url": "https://www.tiktok.com/@capitalmapdaily/video/7716986872643210517",
-  "views": 453
+  "views": 454
  },
  "cmxepwudi0030mn07o1u4lnda": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-08-viktor",
@@ -717,7 +727,8 @@
    "2026-12-10": 12,
    "2026-12-11": 12,
    "2026-12-17": 15,
-   "2026-12-20": 15
+   "2026-12-20": 15,
+   "2026-12-27": 16
   },
   "hook": "",
   "kind": "deal",
@@ -725,7 +736,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 15
+   "Views": 16
   },
   "platform": "YT",
   "publishDate": "2026-12-08T17:30:00.000Z",
@@ -734,10 +745,10 @@
   "test_format": "",
   "title": "$450M to $2B in seven months.",
   "url": "https://www.youtube.com/watch?v=wP6qYu36fiQ",
-  "views": 15
+  "views": 16
  },
  "cmxepwudr0031mn079us4iahq": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-08-viktor",
@@ -762,7 +773,7 @@
   "views": null
  },
  "cmxepwue10032mn07qenh9zwn": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-08-viktor",
@@ -774,7 +785,8 @@
    "2026-12-10": 1,
    "2026-12-11": 1,
    "2026-12-17": 1,
-   "2026-12-20": 1
+   "2026-12-20": 1,
+   "2026-12-27": 1
   },
   "hook": "",
   "kind": "deal",
@@ -796,7 +808,7 @@
   "views": 1
  },
  "cmxepwueb0033mn07r5ozn3rn": {
-  "checked": "2026-12-20T07:02:25.696207+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-08-viktor",
@@ -808,7 +820,8 @@
    "2026-12-10": 29,
    "2026-12-11": 29,
    "2026-12-17": 29,
-   "2026-12-20": 29
+   "2026-12-20": 29,
+   "2026-12-27": 29
   },
   "hook": "",
   "kind": "deal",
@@ -2624,7 +2637,7 @@
   "views": 450
  },
  "cmxmf60c9093kmk066hqoedqg": {
-  "checked": "2026-12-24T10:54:50.090858+00:00",
+  "checked": "2026-12-27T13:54:15.060771+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-13-valkai",
@@ -2635,7 +2648,8 @@
    "2026-12-18": 31,
    "2026-12-20": 31,
    "2026-12-21": 32,
-   "2026-12-24": 34
+   "2026-12-24": 34,
+   "2026-12-27": 36
   },
   "hook": "a:name",
   "kind": "deal",
@@ -2643,7 +2657,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 34
+   "Views": 36
   },
   "platform": "YT",
   "publishDate": "2026-12-14T03:00:00.000Z",
@@ -2652,7 +2666,7 @@
   "test_format": "famous-stake",
   "title": "Sequoia, a16z and Index back Valkai. Valuation: one and a half billion dollars. Yet it's n",
   "url": "https://www.youtube.com/watch?v=JrW0C6ybiIM",
-  "views": 34
+  "views": 36
  },
  "cmxmf60cr093lmk06dvos7hzk": {
   "checked": "2026-12-24T10:54:50.090858+00:00",
