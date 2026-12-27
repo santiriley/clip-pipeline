@@ -2669,7 +2669,7 @@
   "views": 36
  },
  "cmxmf60cr093lmk06dvos7hzk": {
-  "checked": "2026-12-24T10:54:50.090858+00:00",
+  "checked": "2026-12-27T19:05:47.008578+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-13-valkai",
@@ -2680,7 +2680,8 @@
    "2026-12-18": 713,
    "2026-12-20": 713,
    "2026-12-21": 713,
-   "2026-12-24": 713
+   "2026-12-24": 713,
+   "2026-12-27": 713
   },
   "hook": "a:name",
   "kind": "deal",
@@ -2702,7 +2703,7 @@
   "views": 713
  },
  "cmxmf60dg093mmk06wx0v2anm": {
-  "checked": "2026-12-24T10:54:50.090858+00:00",
+  "checked": "2026-12-27T19:05:47.008578+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-13-valkai",
@@ -2713,7 +2714,8 @@
    "2026-12-18": 1,
    "2026-12-20": 1,
    "2026-12-21": 2,
-   "2026-12-24": 2
+   "2026-12-24": 2,
+   "2026-12-27": 2
   },
   "hook": "a:name",
   "kind": "deal",
@@ -2735,7 +2737,7 @@
   "views": 2
  },
  "cmxmf60dy093nmk06prq5hywd": {
-  "checked": "2026-12-24T10:54:50.090858+00:00",
+  "checked": "2026-12-27T19:05:47.008578+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-13-valkai",
@@ -2746,13 +2748,14 @@
    "2026-12-18": 9,
    "2026-12-20": 9,
    "2026-12-21": 9,
-   "2026-12-24": 9
+   "2026-12-24": 9,
+   "2026-12-27": 11
   },
   "hook": "a:name",
   "kind": "deal",
   "metrics": {
    "Engagement": 0,
-   "Plays": 9,
+   "Plays": 11,
    "Reactions": 0
   },
   "platform": "FB",
@@ -2762,10 +2765,10 @@
   "test_format": "famous-stake",
   "title": "$1.5B valuation, nearly two years in.",
   "url": "https://www.facebook.com/reel/1183439464548863",
-  "views": 9
+  "views": 11
  },
  "cmxmf60ef093omk06pzje4ody": {
-  "checked": "2026-12-24T10:54:50.090858+00:00",
+  "checked": "2026-12-27T19:05:47.008578+00:00",
   "cta": "2: Send this to someone who follows the checks",
   "deleted": false,
   "episode": "2026-12-13-valkai",
@@ -2776,7 +2779,8 @@
    "2026-12-18": 302,
    "2026-12-20": 302,
    "2026-12-21": 302,
-   "2026-12-24": 302
+   "2026-12-24": 302,
+   "2026-12-27": 302
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2829,7 +2833,7 @@
   "views": 431
  },
  "cmxncsn5f0bdlo906ry90ly0b": {
-  "checked": "2026-12-24T17:55:04.948748+00:00",
+  "checked": "2026-12-27T19:05:47.008578+00:00",
   "cta": "3: Save this. The last line answers the first",
   "deleted": false,
   "episode": "2026-12-14-ramp",
@@ -2841,7 +2845,8 @@
    "2026-12-18": 124,
    "2026-12-20": 124,
    "2026-12-21": 124,
-   "2026-12-24": 124
+   "2026-12-24": 124,
+   "2026-12-27": 124
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -2863,7 +2868,7 @@
   "views": 124
  },
  "cmxncsn5v0bdmo906wn1u2st0": {
-  "checked": "2026-12-24T17:55:04.948748+00:00",
+  "checked": "2026-12-27T19:05:47.008578+00:00",
   "cta": "3: Save this. The last line answers the first",
   "deleted": false,
   "episode": "2026-12-14-ramp",
@@ -2875,7 +2880,8 @@
    "2026-12-18": 7,
    "2026-12-20": 7,
    "2026-12-21": 7,
-   "2026-12-24": 7
+   "2026-12-24": 7,
+   "2026-12-27": 7
   },
   "hook": "c:contrast",
   "kind": "deal",
@@ -2895,7 +2901,7 @@
   "views": 7
  },
  "cmxncsn6n0bdno906jpuegcji": {
-  "checked": "2026-12-24T17:55:04.948748+00:00",
+  "checked": "2026-12-27T19:05:47.008578+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-14-ramp",
@@ -2907,7 +2913,8 @@
    "2026-12-18": 7,
    "2026-12-20": 7,
    "2026-12-21": 7,
-   "2026-12-24": 7
+   "2026-12-24": 7,
+   "2026-12-27": 7
   },
   "hook": "c:contrast",
   "kind": "deal",
@@ -2929,7 +2936,7 @@
   "views": 7
  },
  "cmxncsn740bdoo906avw8e40g": {
-  "checked": "2026-12-24T17:55:04.948748+00:00",
+  "checked": "2026-12-27T19:05:47.008578+00:00",
   "cta": "3: Save this. The last line answers the first",
   "deleted": false,
   "episode": "2026-12-14-ramp",
@@ -2941,7 +2948,8 @@
    "2026-12-18": 3,
    "2026-12-20": 3,
    "2026-12-21": 3,
-   "2026-12-24": 4
+   "2026-12-24": 4,
+   "2026-12-27": 4
   },
   "hook": "c:contrast",
   "kind": "deal",
