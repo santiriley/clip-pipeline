@@ -3004,7 +3004,7 @@
   "views": 115
  },
  "cmxngl3q90eqjo9061fj3jes9": {
-  "checked": "2026-12-24T23:13:07.847807+00:00",
+  "checked": "2026-12-27T23:13:28.524683+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -3017,7 +3017,8 @@
    "2026-12-19": 8,
    "2026-12-20": 8,
    "2026-12-22": 8,
-   "2026-12-24": 8
+   "2026-12-24": 8,
+   "2026-12-27": 8
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -3037,7 +3038,7 @@
   "views": 8
  },
  "cmxngl3r30eqko906tjns9ts7": {
-  "checked": "2026-12-24T23:13:07.847807+00:00",
+  "checked": "2026-12-27T23:13:28.524683+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -3050,7 +3051,8 @@
    "2026-12-19": 3,
    "2026-12-20": 3,
    "2026-12-22": 3,
-   "2026-12-24": 3
+   "2026-12-24": 3,
+   "2026-12-27": 3
   },
   "hook": "b:cause",
   "kind": "deal",
@@ -3072,7 +3074,7 @@
   "views": 3
  },
  "cmxngl3rr0eqlo906dd2u4uqa": {
-  "checked": "2026-12-24T23:13:07.847807+00:00",
+  "checked": "2026-12-27T23:13:28.524683+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -3085,13 +3087,14 @@
    "2026-12-19": 9,
    "2026-12-20": 9,
    "2026-12-22": 9,
-   "2026-12-24": 9
+   "2026-12-24": 9,
+   "2026-12-27": 11
   },
   "hook": "b:cause",
   "kind": "deal",
   "metrics": {
    "Engagement": 0,
-   "Plays": 9,
+   "Plays": 11,
    "Reactions": 0
   },
   "platform": "FB",
@@ -3101,10 +3104,10 @@
   "test_format": "deal",
   "title": "Claims AI used by Mount Sinai raises $40M.",
   "url": "https://www.facebook.com/reel/1780858142981457",
-  "views": 9
+  "views": 11
  },
  "cmxngl3sy0eqmo906mrnzu0wt": {
-  "checked": "2026-12-24T23:13:07.847807+00:00",
+  "checked": "2026-12-27T23:13:28.524683+00:00",
   "cta": "4: Send this to a founder in the same sector",
   "deleted": false,
   "episode": "2026-12-14-adonis",
@@ -3117,7 +3120,8 @@
    "2026-12-19": 439,
    "2026-12-20": 440,
    "2026-12-22": 440,
-   "2026-12-24": 440
+   "2026-12-24": 440,
+   "2026-12-27": 440
   },
   "hook": "c:stake",
   "kind": "deal",
@@ -3137,7 +3141,7 @@
   "views": 440
  },
  "cmxnibylz0fw2o906p40lqdr5": {
-  "checked": "2026-12-24T23:13:07.847807+00:00",
+  "checked": "2026-12-27T23:13:28.524683+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3150,7 +3154,8 @@
    "2026-12-19": 103,
    "2026-12-20": 103,
    "2026-12-22": 103,
-   "2026-12-24": 104
+   "2026-12-24": 104,
+   "2026-12-27": 104
   },
   "hook": "a:stake",
   "kind": "yc",
@@ -3170,7 +3175,7 @@
   "views": 104
  },
  "cmxnibymz0fw3o9063ibj53d1": {
-  "checked": "2026-12-24T23:13:07.847807+00:00",
+  "checked": "2026-12-27T23:13:28.524683+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3183,7 +3188,8 @@
    "2026-12-19": 2,
    "2026-12-20": 2,
    "2026-12-22": 2,
-   "2026-12-24": 2
+   "2026-12-24": 2,
+   "2026-12-27": 2
   },
   "hook": "a:stake",
   "kind": "yc",
@@ -3205,7 +3211,7 @@
   "views": 2
  },
  "cmxnibyni0fw4o906nijj02vh": {
-  "checked": "2026-12-24T23:13:07.847807+00:00",
+  "checked": "2026-12-27T23:13:28.524683+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3218,7 +3224,8 @@
    "2026-12-19": 0,
    "2026-12-20": 0,
    "2026-12-22": 0,
-   "2026-12-24": 0
+   "2026-12-24": 0,
+   "2026-12-27": 0
   },
   "hook": "a:stake",
   "kind": "yc",
@@ -3237,7 +3244,7 @@
   "views": 0
  },
  "cmxnibyo00fw5o9061pa1z0b6": {
-  "checked": "2026-12-24T23:13:07.847807+00:00",
+  "checked": "2026-12-27T23:13:28.524683+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3250,7 +3257,8 @@
    "2026-12-19": 424,
    "2026-12-20": 425,
    "2026-12-22": 425,
-   "2026-12-24": 425
+   "2026-12-24": 425,
+   "2026-12-27": 425
   },
   "hook": "b:cause",
   "kind": "yc",
@@ -3270,7 +3278,7 @@
   "views": 425
  },
  "cmxnibyoi0fw6o906ekeixbf7": {
-  "checked": "2026-12-24T23:13:07.847807+00:00",
+  "checked": "2026-12-27T23:13:28.524683+00:00",
   "cta": "0: Send this to a founder who is raising",
   "deleted": false,
   "episode": "2026-12-14-yc-isengard-industries-inc",
@@ -3283,7 +3291,8 @@
    "2026-12-19": 152,
    "2026-12-20": 153,
    "2026-12-22": 153,
-   "2026-12-24": 154
+   "2026-12-24": 154,
+   "2026-12-27": 154
   },
   "hook": "c:name",
   "kind": "yc",
