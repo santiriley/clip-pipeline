@@ -840,7 +840,7 @@
   "views": 29
  },
  "cmxepwzsq04zslv078rk0gn3q": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-29T21:30:16.604701+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-08-viktor-carousel",
@@ -864,7 +864,7 @@
   "views": null
  },
  "cmxepwzt504ztlv071pwju4i2": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-29T21:30:16.604701+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-08-viktor-carousel",
@@ -876,7 +876,8 @@
    "2026-12-10": 0,
    "2026-12-16": 0,
    "2026-12-19": 0,
-   "2026-12-22": 0
+   "2026-12-22": 0,
+   "2026-12-29": 0
   },
   "hook": "",
   "kind": "deal",
@@ -898,7 +899,7 @@
   "views": 0
  },
  "cmxepwztk04zulv07vaw1zfjn": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-29T21:30:16.604701+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-08-viktor-carousel",
@@ -910,7 +911,8 @@
    "2026-12-10": 0,
    "2026-12-16": 0,
    "2026-12-19": 0,
-   "2026-12-22": 0
+   "2026-12-22": 0,
+   "2026-12-29": 0
   },
   "hook": "",
   "kind": "deal",
@@ -944,7 +946,7 @@
   "url": "https://www.youtube.com/watch?v=YsNdDGEWHvI"
  },
  "cmxfn8w0x0beary077urbn4dq": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-29T21:30:16.604701+00:00",
   "cta": "",
   "deleted": false,
   "error": "",
@@ -1656,7 +1658,7 @@
   "views": 158
  },
  "cmxizrv0a08j6qr06q6cda3qm": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-29T21:30:16.604701+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
@@ -1669,7 +1671,8 @@
    "2026-12-17": 413,
    "2026-12-18": 413,
    "2026-12-19": 413,
-   "2026-12-22": 413
+   "2026-12-22": 413,
+   "2026-12-29": 413
   },
   "hook": "",
   "kind": "yc",
@@ -1689,7 +1692,7 @@
   "views": 413
  },
  "cmxizrv0t08j7qr06ahr1xags": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-29T21:30:16.604701+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
@@ -1702,7 +1705,8 @@
    "2026-12-17": 23,
    "2026-12-18": 26,
    "2026-12-19": 26,
-   "2026-12-22": 26
+   "2026-12-22": 26,
+   "2026-12-29": 35
   },
   "hook": "",
   "kind": "yc",
@@ -1710,7 +1714,7 @@
    "Comments": 0,
    "Favorites": 0,
    "Likes": 0,
-   "Views": 26
+   "Views": 35
   },
   "platform": "YT",
   "publishDate": "2026-12-11T15:30:00.000Z",
@@ -1719,10 +1723,10 @@
   "test_format": "yc",
   "title": "Y Combinator backed a robot that stops drones. The DoW already bought one point six millio",
   "url": "https://www.youtube.com/watch?v=2gU_RISChXs",
-  "views": 26
+  "views": 35
  },
  "cmxizrv1808j8qr06u58bkb31": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-29T21:30:16.604701+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
@@ -1744,7 +1748,7 @@
   "views": null
  },
  "cmxizrv1z08j9qr062f4ewy5t": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-29T21:30:16.604701+00:00",
   "cta": "",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
@@ -1757,7 +1761,8 @@
    "2026-12-17": 7,
    "2026-12-18": 7,
    "2026-12-19": 7,
-   "2026-12-22": 7
+   "2026-12-22": 7,
+   "2026-12-29": 7
   },
   "hook": "",
   "kind": "yc",
@@ -1779,7 +1784,7 @@
   "views": 7
  },
  "cmxizrv2g08jaqr06quhkzzuk": {
-  "checked": "2026-12-22T17:11:03.368265+00:00",
+  "checked": "2026-12-29T21:30:16.604701+00:00",
   "cta": "1: Save this for the next round you watch",
   "deleted": false,
   "episode": "2026-12-11-yc-9-mothers",
@@ -1792,7 +1797,8 @@
    "2026-12-17": 41,
    "2026-12-18": 41,
    "2026-12-19": 41,
-   "2026-12-22": 41
+   "2026-12-22": 41,
+   "2026-12-29": 41
   },
   "hook": "",
   "kind": "yc",
